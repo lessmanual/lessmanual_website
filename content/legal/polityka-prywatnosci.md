@@ -1,8 +1,8 @@
 # Polityka Prywatności LessManual
 
-**Wersja:** 1.0
+**Wersja:** 1.1
 **Data wejścia w życie:** 30 października 2025
-**Ostatnia aktualizacja:** 30 października 2025
+**Ostatnia aktualizacja:** 30 listopada 2026
 
 ---
 
@@ -37,13 +37,13 @@ Niniejsza Polityka Prywatności (dalej: **"Polityka"**) określa zasady przetwar
 
 Na potrzeby niniejszej Polityki stosuje się następujące definicje:
 
-- **Administrator** – Bartłomiej Chudzik, prowadzący działalność gospodarczą pod firmą LessManual, z siedzibą w ul. Długa 33, 05-530 Cendrowice, Polska, NIP: 1231589909, email: kontakt@LessManual
+- **Administrator** – Bartłomiej Chudzik, prowadzący działalność gospodarczą pod firmą LessManual Bartłomiej Chudzik, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, NIP: 1231589909, REGON: 542947850, email: kontakt@lessmanual.ai
 - **RODO** – Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych (Dz. Urz. UE L 119 z 04.05.2016)
 - **PUODO** – Prezes Urzędu Ochrony Danych Osobowych (organ nadzorczy w Polsce)
 - **Użytkownik/Klient** – osoba fizyczna korzystająca z Serwisu lub Usług Administratora
 - **Dane osobowe** – informacje o zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej (art. 4 pkt 1 RODO)
 - **Przetwarzanie** – operacja lub zestaw operacji wykonywanych na danych osobowych (zgodnie z art. 4 pkt 2 RODO): zbieranie, utrwalanie, organizowanie, porządkowanie, przechowywanie, adaptowanie, modyfikowanie, pobieranie, przeglądanie, wykorzystywanie, ujawnianie, ograniczanie, usuwanie lub niszczenie
-- **Serwis** – serwis internetowy LessManual dostępny pod domeną https://LessManual
+- **Serwis** – serwis internetowy LessManual dostępny pod domeną https://www.lessmanual.ai
 - **Usługi** – usługi automatyzacji biznesowej świadczone przez Administratora, obejmujące:
   - **ChatBot AI** – inteligentny chatbot z integracją do systemów Klienta
   - **VoiceAgent** – asystent głosowy do automatyzacji rozmów telefonicznych
@@ -58,13 +58,16 @@ Administratorem danych osobowych przetwarzanych w związku z korzystaniem z Serw
 
 **Bartłomiej Chudzik**
 LessManual
-ul. Długa 33, 05-530 Cendrowice, Polska
+ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, Polska
 NIP: 1231589909
-Email: kontakt@LessManual
+REGON: 542947850
+Email: kontakt@lessmanual.ai
 
 **Administrator nie wyznaczył Inspektora Ochrony Danych (IOD)** w rozumieniu art. 37 RODO, ponieważ nie zachodzą przesłanki obligujące do takiego wyznaczenia (Administrator nie jest podmiotem publicznym, przetwarzanie nie wymaga regularnego i systematycznego monitorowania na dużą skalę, przetwarzanie nie dotyczy na dużą skalę szczególnych kategorii danych z art. 9 RODO).
 
 W sprawach dotyczących ochrony danych osobowych należy kontaktować się bezpośrednio z Administratorem pod wskazanym adresem email.
+
+Niniejsza Polityka nie obejmuje danych osób, z którymi Administrator kontaktuje się w sprawach B2B na podstawie danych z publicznych źródeł. Zasady tego przetwarzania, wymagane przez art. 14 RODO, opisuje osobny dokument: [Informacja dla osób, z którymi kontaktujemy się w sprawach B2B](https://www.lessmanual.ai/informacja-kontakt-b2b).
 
 ### 1.3 Podstawa prawna przetwarzania
 
@@ -276,7 +279,7 @@ W przypadku gdy Administrator działa jako **Procesor** (przetwarzający dane w 
 
 **Możliwość sprzeciwu:** **TAK** - możesz wnieść sprzeciw w każdej chwili (art. 21 RODO):
 - Kliknij "Unsubscribe" w emailu
-- Napisz do nas: kontakt@LessManual
+- Napisz do nas: kontakt@lessmanual.ai
 
 #### 3.2.4 Newsletter, content marketing
 
@@ -290,7 +293,7 @@ W przypadku gdy Administrator działa jako **Procesor** (przetwarzający dane w 
 
 **Możliwość sprzeciwu:** **TAK** - cofnięcie zgody w każdej chwili:
 - Kliknij "Unsubscribe" w każdym newsletterze
-- Napisz do nas: kontakt@LessManual
+- Napisz do nas: kontakt@lessmanual.ai
 
 #### 3.2.5 Analityka Serwisu
 
@@ -331,8 +334,6 @@ W przypadku gdy Administrator działa jako **Procesor** (przetwarzający dane w 
 **Okres:** Do czasu przedawnienia roszczeń (6 lat zgodnie z Kodeksem cywilnym) LUB zakończenia postępowania sądowego/polubownego.
 
 **Możliwość sprzeciwu:** NIE (nadrzędny interes prawny).
-
----
 
 ## 4. ODBIORCY DANYCH OSOBOWYCH
 
@@ -505,7 +506,7 @@ Zgodnie z wyrokiem TSUE C-311/18 (Schrems II), Administrator wdrożył **dodatko
 - Jeśli wyrażasz **sprzeciw wobec przekazania danych poza EOG**, nie będziemy w stanie świadczyć Usług (ChatBot, VoiceAgent, Content Automation), ponieważ kluczowe komponenty (Claude API, ElevenLabs) są dostępne tylko w USA.
 - **Alternatywa:** Możemy omówić **self-hosting w EU** (dedykowany serwer w Niemczech z open-source LLM: Mistral, LLaMA) - wymaga to jednak wyższych kosztów (5-10x) i może ograniczyć jakość AI.
 
-**Kontakt w sprawie sprzeciwu:** kontakt@LessManual
+**Kontakt w sprawie sprzeciwu:** kontakt@lessmanual.ai
 
 ---
 
@@ -750,7 +751,7 @@ Zgodnie z RODO (Rozdziały II i III), przysługują Ci następujące prawa:
 **Termin realizacji:** **30 dni** od otrzymania żądania.
 
 **Jak wnieść sprzeciw:**
-- Email: kontakt@LessManual
+- Email: kontakt@lessmanual.ai
 - Link "Unsubscribe" w każdym emailu marketingowym
 
 ### 7.7 Prawo do cofnięcia zgody (art. 7 ust. 3 RODO)
@@ -769,7 +770,7 @@ Zgodnie z RODO (Rozdziały II i III), przysługują Ci następujące prawa:
 
 **Jak cofnąć zgodę:**
 - Link "Unsubscribe" w newsletterze
-- Email: kontakt@LessManual
+- Email: kontakt@lessmanual.ai
 
 **Termin realizacji:** **Natychmiastowy** (newsletter) LUB **7 dni** (inne zgody).
 
@@ -810,8 +811,8 @@ ul. Stawki 2, 00-193 Warszawa, Polska
 
 Aby skorzystać z któregokolwiek z praw opisanych w sekcji 7, skontaktuj się z Administratorem:
 
-**📧 Email (preferowany):** kontakt@LessManual
-**✉️ Poczta:** Bartłomiej Chudzik, LessManual, ul. Długa 33, 05-530 Cendrowice, Polska
+**📧 Email (preferowany):** kontakt@lessmanual.ai
+**✉️ Poczta:** Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, Polska
 
 ### 8.2 Wymagania formalne
 
@@ -1070,7 +1071,7 @@ Administrator wdraża odpowiednie środki techniczne i organizacyjne zgodnie z *
 
 **Prawo sprzeciwu:**
 - **TAK** - możesz wnieść sprzeciw w każdej chwili (art. 21 ust. 2 RODO)
-- Link "Unsubscribe" w emailu LUB kontakt: kontakt@LessManual
+- Link "Unsubscribe" w emailu LUB kontakt: kontakt@lessmanual.ai
 
 **Skutek sprzeciwu:** Zaprzestanie profilowania (otrzymasz tylko ogólne emaile marketingowe, bez personalizacji).
 
@@ -1106,7 +1107,7 @@ Administrator wdraża odpowiednie środki techniczne i organizacyjne zgodnie z *
 - **Art. 6 ust. 1 lit. f RODO** (prawnie uzasadniony interes Administratora: optymalizacja sprzedaży)
 
 **Prawo sprzeciwu:**
-- **TAK** - kontakt: kontakt@LessManual
+- **TAK** - kontakt: kontakt@lessmanual.ai
 
 **Skutek sprzeciwu:** Zaprzestanie lead scoring (będziesz traktowany jak każdy inny lead, bez priorytetyzacji).
 
@@ -1188,7 +1189,7 @@ Administrator zastrzega sobie prawo do **zmiany niniejszej Polityki Prywatności
 1. **Email do wszystkich Klientów** - minimum 14 dni przed wejściem w życie nowej Polityki
 2. **Banner w Serwisie** - widoczny przez 30 dni po wejściu w życie
 3. **Możliwość sprzeciwu** - jeśli nie zgadzasz się z nowymi zasadami, możesz:
-   - Wnieść sprzeciw (kontakt: kontakt@LessManual)
+   - Wnieść sprzeciw (kontakt: kontakt@lessmanual.ai)
    - Wypowiedzieć umowę (bez okresów wypowiedzenia, w ciągu 30 dni od powiadomienia)
 
 #### B. Nieistotne zmiany (nie wpływające na prawa)
@@ -1286,7 +1287,7 @@ Administrator prowadzi **Rejestr Czynności Przetwarzania** zgodnie z art. 30 RO
 - **PUODO** - na żądanie (podczas kontroli)
 - **Osoby, których dane dotyczą** - na żądanie (w ramach prawa dostępu, art. 15 RODO)
 
-**Kontakt w sprawie Rejestru:** kontakt@LessManual
+**Kontakt w sprawie Rejestru:** kontakt@lessmanual.ai
 
 ---
 
@@ -1296,20 +1297,21 @@ Administrator prowadzi **Rejestr Czynności Przetwarzania** zgodnie z art. 30 RO
 
 **Bartłomiej Chudzik**
 LessManual
-ul. Długa 33, 05-530 Cendrowice, Polska
+ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, Polska
 NIP: 1231589909
+REGON: 542947850
 
-📧 **Email:** kontakt@LessManual
-🌐 **Strona internetowa:** https://LessManual
+📧 **Email:** kontakt@lessmanual.ai
+🌐 **Strona internetowa:** https://www.lessmanual.ai
 
-**W sprawach dotyczących ochrony danych osobowych:** kontakt@LessManual (Subject: "RODO - [Twoje imię i nazwisko]")
+**W sprawach dotyczących ochrony danych osobowych:** kontakt@lessmanual.ai (Subject: "RODO - [Twoje imię i nazwisko]")
 
 ### 14.2 Obowiązek informacyjny (art. 13-14 RODO)
 
 Niniejsza Polityka Prywatności stanowi realizację obowiązku informacyjnego wynikającego z **art. 13 RODO** (informacje podawane w przypadku zbierania danych od osoby, której dane dotyczą) oraz **art. 14 RODO** (informacje podawane w przypadku, gdy danych osobowych nie uzyskano od osoby, której dane dotyczą).
 
 Administrator spełnił obowiązek informacyjny poprzez:
-- Publikację niniejszej Polityki na stronie https://LessManual/legal/polityka-prywatnosci
+- Publikację niniejszej Polityki na stronie https://www.lessmanual.ai/legal/polityka-prywatnosci
 - Link do Polityki w każdym formularzu kontaktowym, checkboxie RODO, stopce emaili
 - Informację w pierwszym emailu kontaktowym (po zapytaniu z formularza)
 
@@ -1317,7 +1319,7 @@ Administrator spełnił obowiązek informacyjny poprzez:
 
 **Prawo właściwe:** Niniejsza Polityka podlega **prawu polskiemu** oraz **Rozporządzeniu RODO (UE) 2016/679**.
 
-**Jurysdykcja:** W przypadku sporów dotyczących ochrony danych osobowych, właściwy jest **sąd polski** zgodnie z miejscem zamieszkania/siedziby Administratora (ul. Długa 33, 05-530 Cendrowice, Polska) lub miejscem zamieszkania osoby, której dane dotyczą (zgodnie z art. 79 ust. 2 RODO - osoba ma wybór).
+**Jurysdykcja:** W przypadku sporów dotyczących ochrony danych osobowych, właściwy jest **sąd polski** zgodnie z miejscem zamieszkania/siedziby Administratora (ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, Polska) lub miejscem zamieszkania osoby, której dane dotyczą (zgodnie z art. 79 ust. 2 RODO - osoba ma wybór).
 
 ### 14.4 Klauzula salwatoryjna
 
@@ -1335,7 +1337,7 @@ Niniejsza Polityka Prywatności została sporządzona w języku **polskim**. W p
 
 | **Temat**                          | **Kluczowe informacje**                                                                                     |
 |------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| **Administrator**                  | Bartłomiej Chudzik, LessManual, ul. Długa 33, 05-530 Cendrowice, Polska                                                      |
+| **Administrator**                  | Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, Polska                                                      |
 | **Cele przetwarzania**             | Świadczenie Usług, marketing, obowiązki prawne, bezpieczeństwo IT, dochodzenie roszczeń                    |
 | **Podstawy prawne**                | Umowa (art. 6.1.b), obowiązek prawny (6.1.c), uzasadniony interes (6.1.f), zgoda (6.1.a)                   |
 | **Odbiorcy danych**                | Procesorzy (Supabase, Vercel, Anthropic, Google Gemini, ElevenLabs, Google Analytics, Notion, Cal.com), organy publiczne (na żądanie) |
@@ -1352,8 +1354,8 @@ Niniejsza Polityka Prywatności została sporządzona w języku **polskim**. W p
 
 Jeśli masz pytania dotyczące niniejszej Polityki Prywatności lub przetwarzania Twoich danych osobowych, skontaktuj się z nami:
 
-**📧 Email:** kontakt@LessManual (Subject: "RODO - [Twoje pytanie]")
-**✉️ Poczta:** Bartłomiej Chudzik, LessManual, ul. Długa 33, 05-530 Cendrowice, Polska
+**📧 Email:** kontakt@lessmanual.ai (Subject: "RODO - [Twoje pytanie]")
+**✉️ Poczta:** Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, Polska
 
 **Czas odpowiedzi:** 7 dni roboczych (pytania ogólne), 30 dni (żądania dostępu, usunięcia, etc. zgodnie z RODO).
 
@@ -1370,7 +1372,7 @@ Jeśli masz pytania dotyczące niniejszej Polityki Prywatności lub przetwarzani
 **Administrator zobowiązuje się do przestrzegania wszystkich postanowień niniejszej Polityki oraz do ciągłego doskonalenia procesów ochrony danych osobowych.**
 
 **Data wejścia w życie:** 30 października 2025
-**Wersja:** 1.0
+**Wersja:** 1.1
 
 ---
 
