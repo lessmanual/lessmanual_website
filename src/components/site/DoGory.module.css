@@ -1,0 +1,58 @@
+/* Okrągły przycisk 48 px w prawym dolnym rogu, nad strefą bezpieczną telefonu. Bez poświat: biała karta z ramką. */
+.przycisk {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgb(138 74 23 / 0.22);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 20px -10px rgb(60 40 20 / 0.45);
+  cursor: pointer;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    bottom 0.25s var(--ease-out),
+    visibility 0.2s;
+}
+
+.przycisk[data-widoczny="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.przycisk:hover {
+  border-color: var(--copper);
+  color: var(--copper-strong);
+}
+
+.przycisk:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .przycisk {
+    right: calc(24px + env(safe-area-inset-right, 0px));
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .przycisk {
+    transition: none;
+  }
+}
+
+@media print {
+  .przycisk {
+    display: none;
+  }
+}

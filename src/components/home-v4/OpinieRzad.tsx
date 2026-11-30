@@ -2,9 +2,19 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { KartaOpinia } from "@/components/home-v4/KartaOpinia";
+import { Gwiazdki, KartaOpinia, LinkOpinii } from "@/components/home-v4/KartaOpinia";
 import { HOME_V4 } from "@/content/home-v4";
+import { LINKS } from "@/content/site";
 import styles from "./OpinieRzad.module.css";
+
+// Tabliczka z tekstów („5,0 w Google · 6 opinii”) rozbita na dużą ocenę i resztę, jak nagłówek opinii w Google.
+// Liczby pochodzą wyłącznie z tabliczki; gdy format się zmieni, pokazujemy tabliczkę w całości.
+function rozbierzTabliczke(tabliczka: string): { ocena: string; opis: string } | null {
+  const dopasowanie = /^(\d+,\d+)\s+(.+)$/.exec(tabliczka);
+  const ocena = dopasowanie?.[1];
+  const opis = dopasowanie?.[2];
+  return ocena && opis ? { ocena, opis } : null;
+}
 
 function bezRuchu(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,6 +44,25 @@ export function OpinieRzad() {
     return () => window.removeEventListener("resize", odswiez);
   }, [odswiez]);
 
+  // Równa wysokość kart zwiniętych przy wyrównaniu do góry: najwyższa zwinięta karta wyznacza --zwinieta,
+  // rozwinięta karta jest pomijana w pomiarze, więc rośnie sama, a sąsiedzi zostają bez zmian.
+  // Pomiar powtarzamy przy zmianie rozmiaru rzędu (szerokość ekranu, rozwinięcie, wczytanie fontu).
+  useEffect(() => {
+    const rzad = rzadRef.current;
+    if (!rzad) return;
+    const wyrownaj = () => {
+      rzad.style.removeProperty("--zwinieta");
+      const wysokosci = Array.from(rzad.children)
+        .filter((karta) => !karta.querySelector('[data-rozwiniety="tak"]'))
+        .map((karta) => karta.getBoundingClientRect().height);
+      if (wysokosci.length > 0) rzad.style.setProperty("--zwinieta", `${Math.ceil(Math.max(...wysokosci))}px`);
+    };
+    wyrownaj();
+    const obserwator = new ResizeObserver(wyrownaj);
+    obserwator.observe(rzad);
+    return () => obserwator.disconnect();
+  }, []);
+
   const przewin = (krok: -1 | 1) => {
     const rzad = rzadRef.current;
     const pierwsza = rzad?.firstElementChild;
@@ -55,9 +84,7 @@ export function OpinieRzad() {
         <h2 id="opinie-title" className={styles.h2}>
           {opinie.h2}
         </h2>
-        <p className={styles.tabliczka} data-qa="opinie-tabliczka">
-          {opinie.tabliczka}
-        </p>
+        <Podsumowanie />
         <ul
           className={styles.rzad}
           data-qa="opinie-rzad"
@@ -97,5 +124,31 @@ export function OpinieRzad() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Podsumowanie() {
+  const { opinie } = HOME_V4;
+  const czesci = rozbierzTabliczke(opinie.tabliczka);
+  return (
+    <div className={styles.podsumowanie} data-qa="opinie-tabliczka">
+      {czesci ? (
+        <>
+          <span className={styles.ocena}>{czesci.ocena}</span>{" "}
+          <span className={styles.ocenaOpis}>
+            <Gwiazdki rozmiar={22} /> <span className={styles.ocenaTekst}>{czesci.opis}</span>
+          </span>
+        </>
+      ) : (
+        <span className={styles.ocenaTekst}>{opinie.tabliczka}</span>
+      )}
+      <LinkOpinii
+        href={LINKS.googleProfile}
+        tekst={opinie.linkGoogle}
+        dzial="opinie"
+        qa="opinie-wizytowka"
+        className={styles.wizytowka}
+      />
+    </div>
   );
 }

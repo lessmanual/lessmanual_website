@@ -23,7 +23,6 @@ for (const vp of [
     test("karty w kolejności z tekstów (7, a bez referencji 6), każda w wyglądzie swojego źródła", async ({ page }) => {
       await doRzedu(page);
       await expect(page.locator(`${SEKCJA} h2`)).toHaveText(HOME_V4.opinie.h2);
-      await expect(page.locator(SEKCJA)).toContainText(HOME_V4.opinie.tabliczka);
       const zrodla = await page.locator(KARTA).evaluateAll((els) => els.map((el) => el.getAttribute("data-zrodlo")));
       expect(zrodla).toEqual(
         FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
@@ -43,24 +42,78 @@ for (const vp of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
 
-    test("żadna opinia nie jest ucięta, karty mają równą wysokość", async ({ page }) => {
+    // Uwaga Bartka 30.11: opinie w szeryfie 22-26 px wyglądały jak ściana kursywy. Teraz jak w Google:
+    // zwykły bezszeryfowy krój 16-17 px, imię, gwiazdki z podpisem „Opinia Google”, tekst skrócony do 5 linii.
+    test("opinie w wyglądzie Google: bezszeryfowy krój 16-17 px, imię, podpis źródła, gwiazdki tylko u Google", async ({
+      page,
+    }) => {
       await doRzedu(page);
-      const wynik = await page.locator(KARTA).evaluateAll((els) =>
+      const tabliczka = page.locator(`${SEKCJA} [data-qa="opinie-tabliczka"]`);
+      const [ocena = "", ...reszta] = HOME_V4.opinie.tabliczka.split(" ");
+      await expect(tabliczka).toContainText(ocena);
+      await expect(tabliczka).toContainText(reszta.join(" "));
+      const kroje = await page.locator(`${KARTA} [data-qa="opinia-tekst"]`).evaluateAll((els) =>
         els.map((el) => {
-          const tekst = el.querySelector("blockquote");
-          return {
-            kartaUcieta: el.scrollHeight > el.clientHeight + 1,
-            tekstUciety: tekst ? tekst.scrollHeight > tekst.clientHeight + 1 : true,
-            h: Math.round(el.getBoundingClientRect().height),
-          };
+          const s = getComputedStyle(el);
+          return { rodzina: s.fontFamily, styl: s.fontStyle, rozmiar: parseFloat(s.fontSize) };
         }),
       );
-      expect(wynik).toHaveLength(HOME_V4.opinie.karty.length);
-      for (const w of wynik) {
-        expect(w.kartaUcieta).toBe(false);
-        expect(w.tekstUciety).toBe(false);
+      expect(kroje).toHaveLength(HOME_V4.opinie.karty.length);
+      for (const k of kroje) {
+        expect(k.rodzina).not.toContain("Instrument");
+        expect(k.styl).toBe("normal");
+        expect(k.rozmiar).toBeGreaterThanOrEqual(16);
+        expect(k.rozmiar).toBeLessThanOrEqual(17);
       }
-      expect(new Set(wynik.map((w) => w.h)).size).toBe(1);
+      const google = page.locator(`${KARTA}[data-zrodlo="google"]`);
+      await expect(google.first()).toContainText("Opinia Google");
+      await expect(google.first().locator('[role="img"]')).toHaveCount(1);
+      // Gwiazdki są ikonami, więc w napisie podpisu nie ma „★★★★★”.
+      await expect(google.first()).not.toContainText("★");
+      await expect(page.locator(`${KARTA}[data-zrodlo="linkedin"]`)).toContainText("Rekomendacja na LinkedIn");
+      await expect(page.locator(`${KARTA}[data-zrodlo="linkedin"] [role="img"]`)).toHaveCount(0);
+    });
+
+    test("długa opinia skrócona do 5 linii, „Czytaj dalej” rozwija ją w miejscu, karty zwinięte równej wysokości", async ({
+      page,
+    }) => {
+      await doRzedu(page);
+      const pierwsza = page.locator(KARTA).first();
+      const tekst = pierwsza.locator('[data-qa="opinia-tekst"]');
+      const czytaj = pierwsza.locator('[data-qa="opinia-czytaj-dalej"]');
+      await expect(czytaj).toHaveText("Czytaj dalej");
+      await expect(czytaj).toHaveAttribute("aria-expanded", "false");
+      const linie = await tekst.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return Math.round(el.clientHeight / parseFloat(s.lineHeight));
+      });
+      expect(linie).toBe(5);
+      expect(await tekst.evaluate((el) => el.scrollHeight > el.clientHeight + 1)).toBe(true);
+      const wysokosci = await page
+        .locator(RZAD)
+        .evaluate((el) => Array.from(el.children).map((k) => Math.round(k.getBoundingClientRect().height)));
+      expect(new Set(wysokosci).size).toBe(1);
+      const xPrzed = (await pierwsza.boundingBox())?.x;
+      await czytaj.click();
+      await expect(czytaj).toHaveAttribute("aria-expanded", "true");
+      await expect(czytaj).toHaveText("Zwiń");
+      expect(await tekst.evaluate((el) => el.scrollHeight > el.clientHeight + 1)).toBe(false);
+      // W miejscu: karta nie przesuwa się w bok, a rząd nie przewija się do innej karty.
+      expect((await pierwsza.boundingBox())?.x).toBe(xPrzed);
+      // Rozwinięta karta rośnie sama; sąsiednie zostają w wysokości kart zwiniętych (wyrównanie do góry).
+      await expect
+        .poll(() =>
+          page
+            .locator(RZAD)
+            .evaluate((el) => Array.from(el.children).map((k) => Math.round(k.getBoundingClientRect().height))),
+        )
+        .toEqual([expect.any(Number), ...wysokosci.slice(1)]);
+      const poRozwinieciu = await page
+        .locator(RZAD)
+        .evaluate((el) => Math.round(el.children[0]?.getBoundingClientRect().height ?? 0));
+      expect(poRozwinieciu).toBeGreaterThan(wysokosci[0] ?? 0);
+      await czytaj.click();
+      await expect(czytaj).toHaveAttribute("aria-expanded", "false");
     });
 
     if (telefon) {
