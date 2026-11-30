@@ -30,7 +30,7 @@ export function LegalPageContent({ title, filename }: LegalPageContentProps) {
 
             <h1 className="font-serif text-text mb-12">{title}</h1>
 
-            <div className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-text prose-headings:font-normal prose-p:text-text-secondary prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-text prose-li:text-text-secondary prose-blockquote:border-accent prose-blockquote:text-text-secondary prose-table:text-sm prose-th:bg-bg prose-th:p-3 prose-th:text-left prose-th:text-text prose-td:p-3 prose-td:border prose-td:border-border">
+            <div className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-text prose-headings:font-normal prose-p:text-text-secondary prose-a:text-accent prose-a:[overflow-wrap:anywhere] prose-a:no-underline hover:prose-a:underline prose-strong:text-text prose-li:text-text-secondary prose-blockquote:border-accent prose-blockquote:text-text-secondary prose-table:text-sm prose-th:bg-bg prose-th:p-3 prose-th:text-left prose-th:text-text prose-td:p-3 prose-td:border prose-td:border-border">
               <LegalMarkdown content={markdownContent} />
             </div>
           </div>

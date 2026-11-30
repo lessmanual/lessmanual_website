@@ -31,8 +31,8 @@ Używanie cookies podlega przepisom:
 Administratorem cookies i danych osobowych przetwarzanych za ich pomocą jest:
 
 **Bartłomiej Chudzik / LessManual**
-Adres: ul. Długa 33, 05-530 Cendrowice, Polska
-Email: kontakt@LessManual
+Adres: ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria
+Email: kontakt@lessmanual.ai
 Szczegółowe informacje: [Polityka Prywatności](./polityka_prywatnosci.md)
 
 ---
@@ -468,7 +468,7 @@ Ma Pani/Pan prawo uzyskać informację, jakie cookies są ustawione na Pani/Pana
 - Safari (macOS): Preferencje → Prywatność → Zarządzaj danymi stron
 
 **Jak uzyskać informacje od Administratora:**
-Email na kontakt@LessManual z tytułem "RODO - Dostęp do danych z cookies" → otrzymasz listę cookies ustawionych przez LessManual wraz z celem przetwarzania.
+Email na kontakt@lessmanual.ai z tytułem "RODO - Dostęp do danych z cookies" → otrzymasz listę cookies ustawionych przez LessManual wraz z celem przetwarzania.
 
 ---
 
@@ -478,7 +478,7 @@ Ma Pani/Pan prawo żądać usunięcia danych przetwarzanych za pomocą cookies.
 
 **Jak usunąć cookies:**
 - **Natychmiast:** Usuń cookies w przeglądarce (patrz [sekcja 4.2](#42-zarzadzanie-cookies-w-przegladarce)) lub kliknij "Ustawienia cookies" na stronie → Wyłącz wszystkie kategorie
-- **Przez Administratora:** Email na kontakt@LessManual z tytułem "RODO - Usunięcie cookies" → usuniemy dane po stronie serwera (jeśli przechowujemy, np. w bazie danych dla zalogowanych użytkowników)
+- **Przez Administratora:** Email na kontakt@lessmanual.ai z tytułem "RODO - Usunięcie cookies" → usuniemy dane po stronie serwera (jeśli przechowujemy, np. w bazie danych dla zalogowanych użytkowników)
 
 **Uwaga:** Usunięcie cookies niezbędnych spowoduje problemy z działaniem strony (brak sesji, utrata zabezpieczeń CSRF).
 
@@ -490,7 +490,7 @@ Ma Pani/Pan prawo w dowolnym momencie wnieść sprzeciw wobec przetwarzania dany
 
 **Jak wnieść sprzeciw:**
 - Wyłącz cookies analityczne w "Ustawieniach cookies" na stronie
-- Email na kontakt@LessManual z tytułem "RODO - Sprzeciw wobec cookies"
+- Email na kontakt@lessmanual.ai z tytułem "RODO - Sprzeciw wobec cookies"
 
 **Skutek:** Zaprzestaniemy przetwarzania danych za pomocą cookies analitycznych (Google Analytics/Google Analytics) dla Pani/Pana urządzenia.
 
@@ -520,7 +520,7 @@ Telefon: +48 22 531 03 00
 Email: kancelaria@uodo.gov.pl
 Formularz: [https://uodo.gov.pl/pl/p/skargi-i-wnioski](https://uodo.gov.pl/pl/p/skargi-i-wnioski)
 
-**Przed skargą do UODO:** Zachęcamy do bezpośredniego kontaktu z Administratorem (kontakt@LessManual) - rozpatrzymy sprawę w ciągu 14 dni roboczych.
+**Przed skargą do UODO:** Zachęcamy do bezpośredniego kontaktu z Administratorem (kontakt@lessmanual.ai) - rozpatrzymy sprawę w ciągu 14 dni roboczych.
 
 ---
 
@@ -548,7 +548,7 @@ O **istotnych zmianach** (nowe kategorie cookies, nowi dostawcy third-party) uż
 **Aktualna wersja:** 1.0 (30.10.2025)
 **Poprzednie wersje:** Brak (dokument nowy)
 
-Wszystkie poprzednie wersje Polityki Cookies są archiwizowane i dostępne na żądanie (email na kontakt@LessManual).
+Wszystkie poprzednie wersje Polityki Cookies są archiwizowane i dostępne na żądanie (email na kontakt@lessmanual.ai).
 
 ---
 
@@ -591,8 +591,8 @@ Niniejsza Polityka Cookies jest zgodna z:
 Jeśli ma Pani/Pan pytania dotyczące niniejszej Polityki Cookies, przetwarzania danych za pomocą cookies lub chce Pani/Pan skorzystać z przysługujących praw:
 
 **Bartłomiej Chudzik / LessManual**
-Email: **kontakt@LessManual**
-Adres: ul. Długa 33, 05-530 Cendrowice, Polska
+Email: **kontakt@lessmanual.ai**
+Adres: ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria
 
 **Formularz kontaktowy:** [LessManual/kontakt] (link do uzupełnienia po uruchomieniu strony)
 

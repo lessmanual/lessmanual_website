@@ -8,10 +8,10 @@
 ## 1. Postanowienia Ogólne
 
 ### 1.1 Zakres stosowania
-Niniejszy Regulamin określa warunki świadczenia usług automatyzacji procesów biznesowych z wykorzystaniem sztucznej inteligencji (AI) przez Bartłomiej Chudzik, prowadzący działalność gospodarczą pod nazwą **LessManual** z siedzibą w ul. Długa 33, 05-530 Cendrowice, Polska.
+Niniejszy Regulamin określa warunki świadczenia usług automatyzacji procesów biznesowych z wykorzystaniem sztucznej inteligencji (AI) przez Bartłomiej Chudzik, prowadzący działalność gospodarczą pod nazwą **LessManual** z siedzibą w ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria.
 
 ### 1.2 Definicje
-- **Usługodawca**: Bartłomiej Chudzik / LessManual, NIP: 1231589909, adres: ul. Długa 33, 05-530 Cendrowice, Polska
+- **Usługodawca**: Bartłomiej Chudzik / LessManual, NIP: 1231589909, adres: ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria
 - **Klient**: Przedsiębiorca (B2B) zawierający umowę o świadczenie usług automatyzacji
 - **Usługi**: Projektowanie, wdrażanie i utrzymanie systemów automatyzacji (ChatBot, VoiceAgent, Content Automation, Custom Workflows)
 - **Umowa**: Umowa o świadczenie usług zawarta na podstawie niniejszego Regulaminu
@@ -319,7 +319,7 @@ Usługodawca może wypowiedzieć umowę:
 
 ### 10.1 Zgłaszanie reklamacji
 Klient może zgłosić reklamację:
-- **Email**: kontakt@LessManual
+- **Email**: kontakt@lessmanual.ai
 - **Termin zgłoszenia**: 14 dni od zauważenia wady
 
 ### 10.2 Forma reklamacji
@@ -377,8 +377,8 @@ W przypadku uznania któregokolwiek postanowienia Regulaminu za nieważne lub ni
 
 ### 12.5 Kontakt
 **Bartłomiej Chudzik / LessManual**
-- Email: kontakt@LessManual
-- Adres: ul. Długa 33, 05-530 Cendrowice, Polska
+- Email: kontakt@lessmanual.ai
+- Adres: ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria
 - NIP: 1231589909
 
 ---
