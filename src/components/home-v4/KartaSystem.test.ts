@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { HOME_V4, type KartaFilm } from "@/content/home-v4";
 import { KartaSystem } from "./KartaSystem";
 
-// Dziś wszystkie karty mają film: null, więc przycisku nie ma na stronie i Playwright go nie sprawdzi.
+// Dziś wszystkie karty mają film: null, więc przycisku nie ma na stronie i Playwright go nie sprawdzi; wariant z filmem testujemy tu.
 const karta: KartaFilm = {
   ...HOME_V4.dzialy.lista.telefony.karty[0],
   film: { src: "/film.mp4", poster: "/poster.jpg", napisy: null },
@@ -17,11 +17,11 @@ Reflect.set(HTMLMediaElement.prototype, "play", () => Promise.resolve());
 let sprzatanie: (() => void) | null = null;
 afterEach(() => sprzatanie?.());
 
-function wyrenderuj(): HTMLElement {
+function wyrenderuj(k: KartaFilm = karta): HTMLElement {
   const kontener = document.createElement("div");
   document.body.append(kontener);
   const root = createRoot(kontener);
-  act(() => root.render(createElement(KartaSystem, { karta, etykiety: HOME_V4.dzialy.etykiety })));
+  act(() => root.render(createElement(KartaSystem, { karta: k, etykiety: HOME_V4.dzialy.etykiety })));
   sprzatanie = () => {
     act(() => root.unmount());
     kontener.remove();
@@ -45,5 +45,24 @@ describe("KartaSystem z filmem", () => {
     expect(document.activeElement?.tagName).toBe("VIDEO");
     expect(kontener.querySelector('[data-qa="odtworz"]')).toBeNull();
     expect(kontener.querySelector("video")?.hasAttribute("controls")).toBe(true);
+  });
+});
+
+describe("KartaSystem bez filmu", () => {
+  const bezFilmu: KartaFilm = { ...karta, film: null };
+
+  it("nie ma kafla filmu, przycisku ani wideo, bo kafel z samym tytułem wyglądał jak zepsuty film", () => {
+    const kontener = wyrenderuj(bezFilmu);
+    expect(kontener.querySelector('[data-qa="film"]')).toBeNull();
+    expect(kontener.querySelector('[data-qa="poster"]')).toBeNull();
+    expect(kontener.querySelector('[data-qa="odtworz"]')).toBeNull();
+    expect(kontener.querySelector("video")).toBeNull();
+  });
+
+  it("zostaje karta tekstowa: tytuł, plakietka, problem, rozwiązanie i efekt", () => {
+    const tekst = wyrenderuj(bezFilmu).textContent ?? "";
+    for (const fragment of [bezFilmu.tytul, bezFilmu.plakietka, bezFilmu.problem, bezFilmu.rozwiazanie, bezFilmu.efekt]) {
+      expect(tekst).toContain(fragment);
+    }
   });
 });

@@ -33,6 +33,11 @@
   padding-bottom: 24px;
 }
 
+/* Karta bez filmu: jedna kolumna tekstu, bez pustego obszaru po kaflu. */
+.bezFilmu {
+  grid-template-areas: "glowa" "wiersze";
+}
+
 .glowa {
   grid-area: glowa;
   display: grid;
@@ -49,21 +54,6 @@
   border-radius: 8px;
   overflow: hidden;
   background: #1a1410;
-}
-
-.poster {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: 16px;
-  background:
-    radial-gradient(70% 90% at 85% 10%, rgb(184 115 51 / 0.55), transparent 70%),
-    radial-gradient(60% 60% at 10% 100%, rgb(0 117 111 / 0.35), transparent 70%), #1a1410;
-  color: #f4efe8;
-  font-family: var(--font-serif);
-  font-size: 26px;
-  line-height: 1.1;
 }
 
 .wideo {
@@ -156,6 +146,21 @@
   .film {
     align-self: start;
     margin: 16px 0 0 16px;
+  }
+
+  .bezFilmu {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "glowa" "wiersze";
+    grid-template-rows: auto;
+    padding-bottom: 24px;
+  }
+
+  .bezFilmu .glowa {
+    padding: 24px 28px 8px 28px;
+  }
+
+  .bezFilmu .wiersze {
+    padding: 8px 28px 8px 28px;
   }
 
   .glowa {

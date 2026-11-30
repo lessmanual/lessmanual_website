@@ -6,20 +6,10 @@ import { Play } from "@/components/site/Icons";
 import { HOME_V4, type Film, type KartaFilm } from "@/content/home-v4";
 import styles from "./Karty.module.css";
 
-// Film karty: preload="none", start dopiero kliknięciem. Bez filmu (null) poster CSS z tytułem i bez przycisku.
-function FilmKarty({ film, tytul }: { film: Film | null; tytul: string }) {
+// Film karty: preload="none", start dopiero kliknięciem. Komponent dostaje film już sprawdzony (nie null).
+function FilmKarty({ film, tytul }: { film: Film; tytul: string }) {
   const wideoRef = useRef<HTMLVideoElement>(null);
   const [gra, setGra] = useState(false);
-
-  if (film === null) {
-    return (
-      <div className={styles.film} data-qa="film">
-        <div className={styles.poster} data-qa="poster" aria-hidden="true">
-          <span>{tytul}</span>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className={styles.film} data-qa="film">
@@ -58,18 +48,20 @@ function FilmKarty({ film, tytul }: { film: Film | null; tytul: string }) {
   );
 }
 
-// Karta 1: tytuł, plakietka, film (390 nad tekstem, 1440 obok) i trzy wiersze Problem / Rozwiązanie / Efekt.
+// Karta 1: tytuł, plakietka, film, jeśli jest (390 nad tekstem, 1440 obok) i trzy wiersze Problem / Rozwiązanie / Efekt.
 // Jedna liczba na kartę: wyróżnienie „liczba” to fragment efektu w miedzi; „wiersz” to słuchawka i krótki opis.
 export function KartaSystem({ karta, etykiety }: { karta: KartaFilm; etykiety: readonly string[] }) {
   const [problem, rozwiazanie, efekt] = etykiety;
   const { wyroznienie } = karta;
   return (
-    <article className={styles.system}>
+    // Bez filmu (null) karta jest tekstowa: kafel z tytułem bez przycisku wyglądał jak zepsuty film (30.11.2026).
+    // Gdy film zostanie podany, wraca kafel z przyciskiem odtwarzania.
+    <article className={karta.film === null ? `${styles.system} ${styles.bezFilmu}` : styles.system}>
       <header className={styles.glowa}>
         <h3 className={styles.tytul}>{karta.tytul}</h3>
         <p className={styles.plakietka}>{karta.plakietka}</p>
       </header>
-      <FilmKarty film={karta.film} tytul={karta.tytul} />
+      {karta.film === null ? null : <FilmKarty film={karta.film} tytul={karta.tytul} />}
       <dl className={styles.wiersze}>
         <div className={styles.wiersz}>
           <dt>{problem}</dt>

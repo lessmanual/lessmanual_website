@@ -32,26 +32,25 @@ for (const vp of [
   test.describe(`karty ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    test("karta 1 bez filmu nie ma przycisku odtwarzania", async ({ page }) => {
+    test("karta 1 bez filmu to karta tekstowa: bez kafla filmu i przycisku odtwarzania", async ({ page }) => {
       await doDzialow(page);
       const karta = await pokazKarte(page, "telefony", 1);
-      await expect(karta.locator('[data-qa="poster"]')).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].tytul);
+      await expect(karta.locator('[data-qa="film"]')).toHaveCount(0);
+      await expect(karta.locator('[data-qa="poster"]')).toHaveCount(0);
+      await expect(karta).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].tytul);
       await expect(karta.locator('[data-qa="odtworz"]')).toHaveCount(0);
       await expect(karta.locator("video")).toHaveCount(0);
       await expect(karta).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].wyroznienie.tekst);
     });
 
-    test("karta 1: 16 px od filmu do krawędzi karty z obu stron", async ({ page }) => {
+    test("karta 1 bez filmu: tytuł przy lewej krawędzi karty (bez pustej kolumny po kaflu), liczba 56 px", async ({ page }) => {
       await doDzialow(page);
       const karta = await pokazKarte(page, "marketing", 1);
-      const [k, f] = await Promise.all([
+      const [k, t] = await Promise.all([
         karta.evaluate((el) => el.getBoundingClientRect().toJSON()),
-        karta.locator('[data-qa="film"]').evaluate((el) => el.getBoundingClientRect().toJSON()),
+        karta.locator("h3").evaluate((el) => el.getBoundingClientRect().toJSON()),
       ]);
-      expect(Math.abs(f.left - k.left - 16)).toBeLessThanOrEqual(1);
-      // 390: film nad tekstem, więc 16 px z prawej; 1440: film obok tekstu, więc 16 px od góry.
-      if (telefon) expect(Math.abs(k.right - f.right - 16)).toBeLessThanOrEqual(1);
-      else expect(Math.abs(f.top - k.top - 16)).toBeLessThanOrEqual(1);
+      expect(t.left - k.left).toBeLessThanOrEqual(32);
       const liczba = karta.locator('[data-qa="liczba"]');
       await expect(liczba).toHaveText("2 906");
       expect(await liczba.evaluate((el) => getComputedStyle(el).fontSize)).toBe("56px");
