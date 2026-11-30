@@ -458,7 +458,7 @@ SCC zapewniają:
 #### B. EU-US Data Privacy Framework (DPF)
 
 Część Procesorów jest **certyfikowana w ramach EU-US Data Privacy Framework** (następca Privacy Shield, uznany przez Komisję Europejską w lipcu 2023):
-- Anthropic (Claude) - DPF certified
+- Anthropic (Claude API) - standardowe klauzule umowne w umowie powierzenia
 - Google LLC (Gemini, Analytics) - DPF certified
 - ElevenLabs - DPF certified
 
