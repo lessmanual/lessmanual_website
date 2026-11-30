@@ -65,7 +65,9 @@
 
 .rzad {
   display: flex;
-  align-items: stretch;
+  /* Karty od góry: rozwinięta opinia rośnie sama, sąsiedzi się nie rozciągają. Równą wysokość kart zwiniętych
+     daje min-height z --zwinieta (OpinieRzad mierzy najwyższą zwiniętą kartę). */
+  align-items: flex-start;
   gap: 16px;
   margin: 0;
   padding: 0 0 8px;
@@ -86,13 +88,14 @@
   display: flex;
   flex: 0 0 88%;
   min-width: 0;
+  min-height: var(--zwinieta, auto);
   scroll-snap-align: start;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
 }
 
-/* Równa wysokość rzędu (stretch); link „Zobacz w Google” stoi na dole karty (margin-top: auto). */
+/* Treść wypełnia kartę; wolne miejsce krótszej opinii zostaje na dole karty. */
 .karta > * {
   flex: 1;
   min-width: 0;

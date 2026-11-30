@@ -44,6 +44,25 @@ export function OpinieRzad() {
     return () => window.removeEventListener("resize", odswiez);
   }, [odswiez]);
 
+  // Równa wysokość kart zwiniętych przy wyrównaniu do góry: najwyższa zwinięta karta wyznacza --zwinieta,
+  // rozwinięta karta jest pomijana w pomiarze, więc rośnie sama, a sąsiedzi zostają bez zmian.
+  // Pomiar powtarzamy przy zmianie rozmiaru rzędu (szerokość ekranu, rozwinięcie, wczytanie fontu).
+  useEffect(() => {
+    const rzad = rzadRef.current;
+    if (!rzad) return;
+    const wyrownaj = () => {
+      rzad.style.removeProperty("--zwinieta");
+      const wysokosci = Array.from(rzad.children)
+        .filter((karta) => !karta.querySelector('[data-rozwiniety="tak"]'))
+        .map((karta) => karta.getBoundingClientRect().height);
+      if (wysokosci.length > 0) rzad.style.setProperty("--zwinieta", `${Math.ceil(Math.max(...wysokosci))}px`);
+    };
+    wyrownaj();
+    const obserwator = new ResizeObserver(wyrownaj);
+    obserwator.observe(rzad);
+    return () => obserwator.disconnect();
+  }, []);
+
   const przewin = (krok: -1 | 1) => {
     const rzad = rzadRef.current;
     const pierwsza = rzad?.firstElementChild;

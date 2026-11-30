@@ -526,10 +526,11 @@
   margin: 0;
 }
 
+/* Żółte gwiazdki w kolorze Google (decyzja 30.11: opinie mają wyglądać jak w Google; wyjątek od miedzi). */
 .gwiazdki {
   display: inline-flex;
   gap: 1px;
-  color: var(--copper);
+  color: #fbbc04;
 }
 
 .zrodloOpinii {

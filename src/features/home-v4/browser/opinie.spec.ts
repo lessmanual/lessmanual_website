@@ -100,6 +100,18 @@ for (const vp of [
       expect(await tekst.evaluate((el) => el.scrollHeight > el.clientHeight + 1)).toBe(false);
       // W miejscu: karta nie przesuwa się w bok, a rząd nie przewija się do innej karty.
       expect((await pierwsza.boundingBox())?.x).toBe(xPrzed);
+      // Rozwinięta karta rośnie sama; sąsiednie zostają w wysokości kart zwiniętych (wyrównanie do góry).
+      await expect
+        .poll(() =>
+          page
+            .locator(RZAD)
+            .evaluate((el) => Array.from(el.children).map((k) => Math.round(k.getBoundingClientRect().height))),
+        )
+        .toEqual([expect.any(Number), ...wysokosci.slice(1)]);
+      const poRozwinieciu = await page
+        .locator(RZAD)
+        .evaluate((el) => Math.round(el.children[0]?.getBoundingClientRect().height ?? 0));
+      expect(poRozwinieciu).toBeGreaterThan(wysokosci[0] ?? 0);
       await czytaj.click();
       await expect(czytaj).toHaveAttribute("aria-expanded", "false");
     });
