@@ -1,6 +1,21 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HOME_V4 } from "../../../content/home-v4";
 import { FLAGI_TRESCI } from "../../../content/flagi-tresci";
+import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
+
+// Decyzja o cookies zapisana przed wejściem. Bez niej baner zasłania „Czytaj dalej” w drugiej karcie,
+// a Playwright, szukając odsłoniętego miejsca do kliknięcia, przewija rząd w bok (fałszywy „przeskok” 30.11).
+async function zDecyzjaOCookies(page: Page) {
+  await page.addInitScript(
+    ({ klucz, wersja }) => {
+      window.localStorage.setItem(
+        klucz,
+        JSON.stringify({ wersja, czas: new Date().toISOString(), analityczne: false, kalendarz: false }),
+      );
+    },
+    { klucz: KLUCZ_ZGODY_COOKIES, wersja: WERSJA_ZGODY_COOKIES },
+  );
+}
 
 const SEKCJA = "section#opinie";
 const RZAD = `${SEKCJA} [data-qa="opinie-rzad"]`;
@@ -77,8 +92,14 @@ for (const vp of [
     test("długa opinia skrócona do 5 linii, „Czytaj dalej” rozwija ją w miejscu, karty zwinięte równej wysokości", async ({
       page,
     }) => {
+      await zDecyzjaOCookies(page);
       await doRzedu(page);
-      const pierwsza = page.locator(KARTA).first();
+      // Pierwsza w rzędzie jest krótka rekomendacja Arka (bez skrótu), więc bierzemy pierwszą długą opinię.
+      // Stały indeks (nth), nie filtr: filtr liczy się na nowo po kliknięciu i mógłby wskazać inną kartę.
+      const nrKarty = await page
+        .locator(KARTA)
+        .evaluateAll((els) => els.findIndex((el) => el.querySelector('[data-qa="opinia-czytaj-dalej"]') !== null));
+      const pierwsza = page.locator(KARTA).nth(nrKarty);
       const tekst = pierwsza.locator('[data-qa="opinia-tekst"]');
       const czytaj = pierwsza.locator('[data-qa="opinia-czytaj-dalej"]');
       await expect(czytaj).toHaveText("Czytaj dalej");
@@ -93,6 +114,17 @@ for (const vp of [
         .locator(RZAD)
         .evaluate((el) => Array.from(el.children).map((k) => Math.round(k.getBoundingClientRect().height)));
       expect(new Set(wysokosci).size).toBe(1);
+      // Numer rozwijanej karty w rzędzie (dziecko rzędu, w którym siedzi karta).
+      const nr = await page.locator(RZAD).evaluate((rzad) => {
+        const dzieci = Array.from(rzad.children);
+        return dzieci.findIndex((d) => d.querySelector('[data-qa="opinia-czytaj-dalej"]') !== null);
+      });
+      expect(nr).toBeGreaterThanOrEqual(0);
+      // Karta nie musi być pierwsza w rzędzie; przed pomiarem przewijamy ją do widoku tak jak click(),
+      // żeby test mierzył przesunięcie od rozwinięcia, a nie od automatycznego przewinięcia Playwrighta.
+      // Na 390 druga karta wystaje za ekran: użytkownik najpierw przesuwa rząd do niej, test robi to samo.
+      await pierwsza.evaluate((el) => el.scrollIntoView({ inline: "start", block: "nearest", behavior: "instant" }));
+      await page.waitForTimeout(300);
       const xPrzed = (await pierwsza.boundingBox())?.x;
       await czytaj.click();
       await expect(czytaj).toHaveAttribute("aria-expanded", "true");
@@ -107,11 +139,11 @@ for (const vp of [
             .locator(RZAD)
             .evaluate((el) => Array.from(el.children).map((k) => Math.round(k.getBoundingClientRect().height))),
         )
-        .toEqual([expect.any(Number), ...wysokosci.slice(1)]);
+        .toEqual(wysokosci.map((h, i) => (i === nr ? expect.any(Number) : h)));
       const poRozwinieciu = await page
         .locator(RZAD)
-        .evaluate((el) => Math.round(el.children[0]?.getBoundingClientRect().height ?? 0));
-      expect(poRozwinieciu).toBeGreaterThan(wysokosci[0] ?? 0);
+        .evaluate((el, n) => Math.round(el.children[n]?.getBoundingClientRect().height ?? 0), nr);
+      expect(poRozwinieciu).toBeGreaterThan(wysokosci[nr] ?? 0);
       await czytaj.click();
       await expect(czytaj).toHaveAttribute("aria-expanded", "false");
     });
