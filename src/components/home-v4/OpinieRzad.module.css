@@ -15,11 +15,52 @@
   text-wrap: balance;
 }
 
-/* Miedź na tabliczce: ciemna miedź daje kontrast AA na bazie. */
-.tabliczka {
-  margin: 12px 0 28px;
-  color: var(--copper-strong);
-  font: 700 18px/1.3 var(--font-sans);
+/* Podsumowanie jak nagłówek opinii w Google: duża ocena, gwiazdki, liczba opinii, link do wizytówki. */
+/* Biała tabliczka jak w S4: wyróżnia ocenę na tle sekcji bez cienia i poświaty. */
+.podsumowanie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px 0 28px;
+  padding: 14px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.ocena {
+  font: 600 52px/1 var(--font-sans);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ocenaOpis {
+  display: grid;
+  gap: 4px;
+}
+
+.ocenaTekst {
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.wizytowka {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wizytowka:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .rzad {
@@ -40,14 +81,18 @@
   outline-offset: 4px;
 }
 
+/* Biała karta jak w Google: jasne tło, cienka ramka, małe zaokrąglenie, bez cienia i poświaty. */
 .karta {
   display: flex;
   flex: 0 0 88%;
   min-width: 0;
   scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
 }
 
-/* Karta opinii ma height: 100%; flex: 1 daje równą wysokość całego rzędu bez ucinania tekstu. */
+/* Równa wysokość rzędu (stretch); link „Zobacz w Google” stoi na dole karty (margin-top: auto). */
 .karta > * {
   flex: 1;
   min-width: 0;

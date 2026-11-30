@@ -5,6 +5,7 @@ import { CookieBanner } from "@/components/legal/CookieBanner";
 import { ORGANIZATION_SCHEMA, serializeJsonLd } from "@/lib/schema";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { BzykDefs } from "@/components/site/Bzyk";
+import { DoGory } from "@/components/site/DoGory";
 import { META, SITE_URL } from "@/content/site";
 import { SKRYPT_ZGODY_PRZED_MALOWANIEM } from "@/lib/consent";
 
@@ -104,6 +105,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <DoGory />
         <CookieBanner />
       </body>
     </html>

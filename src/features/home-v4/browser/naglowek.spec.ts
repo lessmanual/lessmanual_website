@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 const POZYCJE = ["Działy", "Współpraca", "Opinie", "Pytania", "Blog"];
 
@@ -12,7 +13,7 @@ for (const vp of [
 
     test("ma pięć pozycji z Blogiem i przycisk Umów rozmowę", async ({ page }) => {
       await page.goto("/");
-      if (telefon) await page.locator('[data-qa="menu"]').click();
+      if (telefon) await otworzMenu(page);
       const lista = page.locator(
         telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a',
       );
@@ -66,3 +67,135 @@ test.describe("nagłówek 360", () => {
     expect(szerokosc).toBeLessThanOrEqual(360);
   });
 });
+
+// Ważna decyzja o cookies przed załadowaniem strony: baner schowany, pasek mobilny wolno pokazać.
+async function zDecyzjaOCookies(page: Page) {
+  await page.addInitScript(
+    ({ klucz, wersja }) => {
+      window.localStorage.setItem(
+        klucz,
+        JSON.stringify({ wersja, czas: new Date().toISOString(), analityczne: false, kalendarz: false }),
+      );
+    },
+    { klucz: KLUCZ_ZGODY_COOKIES, wersja: WERSJA_ZGODY_COOKIES },
+  );
+}
+
+async function przewinDo(page: Page, id: string) {
+  await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+}
+
+const DO_GORY = '[data-qa="do-gory"]';
+
+// Dotknięcie w środek przycisku Menu bez locator.click(): Playwright przed kliknięciem przewija element przyklejony
+// (sticky) „do widoku” i przesuwa stronę o kilkaset pikseli (sprawdzone 30.11: scrollY 2050 -> 1622), czego
+// prawdziwe dotknięcie nie robi. Wtedy bieżąca sekcja zmieniała się przez sam test.
+async function otworzMenu(page: Page) {
+  const menu = await page.locator('[data-qa="menu"]').boundingBox();
+  if (!menu) throw new Error("brak przycisku Menu");
+  await page.mouse.click(menu.x + menu.width / 2, menu.y + menu.height / 2);
+  await expect(page.locator('[data-qa="menu-lista"]')).toBeVisible();
+}
+
+for (const vp of [
+  { width: 390, height: 844 },
+  { width: 1440, height: 900 },
+]) {
+  const telefon = vp.width === 390;
+  test.describe(`nagłówek-pigułka ${vp.width}`, () => {
+    test.use({ viewport: vp, hasTouch: telefon });
+
+    // Uwaga Bartka 30.11: pasek w kolorze tła „się nie wyróżnia”. Pigułka ma własne tło, zaokrąglenie
+    // i odstęp od krawędzi ekranu, a przycisk rozmowy jest miedziany jak w szkicu S4.
+    test("pigułka odsunięta od krawędzi, z tłem i miedzianym przyciskiem, zostaje na górze przy przewijaniu", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      const pigulka = page.locator("header > div").first();
+      const styl = await pigulka.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { promien: parseFloat(s.borderTopLeftRadius), tlo: s.backgroundColor };
+      });
+      expect(styl.promien).toBeGreaterThanOrEqual(24);
+      expect(styl.tlo).not.toBe("rgba(0, 0, 0, 0)");
+      const box = await pigulka.boundingBox();
+      if (!box) throw new Error("brak boundingBox pigułki");
+      expect(box.y).toBeGreaterThanOrEqual(8);
+      expect(box.x).toBeGreaterThanOrEqual(8);
+      const przycisk = page.locator(telefon ? '[data-qa="naglowek-umow"]' : 'nav[aria-label="Główna nawigacja"] a.lm-btn');
+      expect(await przycisk.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(184, 115, 51)");
+      await przewinDo(page, "opinie");
+      const poPrzewinieciu = await pigulka.boundingBox();
+      if (!poPrzewinieciu) throw new Error("brak boundingBox po przewinięciu");
+      expect(poPrzewinieciu.y).toBeGreaterThanOrEqual(8);
+      expect(poPrzewinieciu.y).toBeLessThan(24);
+    });
+
+    test("pozycja menu bieżącej sekcji ma aria-current, inne nie", async ({ page }) => {
+      await page.goto("/");
+      const linki = telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a:not(.lm-btn)';
+      for (const [id, nazwa] of [
+        ["dzialy", "Działy"],
+        ["opinie", "Opinie"],
+        ["pytania", "Pytania"],
+      ] as const) {
+        await przewinDo(page, id);
+        if (telefon) await otworzMenu(page);
+        await expect(page.locator(`${linki}[aria-current="location"]`)).toHaveText([nazwa]);
+        if (telefon) await page.keyboard.press("Escape");
+      }
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      if (telefon) await otworzMenu(page);
+      await expect(page.locator(`${linki}[aria-current]`)).toHaveCount(0);
+    });
+
+    test("przycisk do góry: ukryty na górze, po 1,5 ekranu w prawym dolnym rogu, przewija na początek", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await zDecyzjaOCookies(page);
+      await page.goto("/");
+      const przycisk = page.locator(DO_GORY);
+      await expect(przycisk).toBeHidden();
+      await expect(przycisk).toHaveAttribute("aria-label", "Przewiń do góry strony");
+      await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.2, behavior: "instant" }));
+      await expect(przycisk).toBeHidden();
+      await przewinDo(page, "opinie");
+      await expect(przycisk).toBeVisible();
+      const box = await przycisk.boundingBox();
+      if (!box) throw new Error("brak boundingBox przycisku");
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(vp.width - (box.x + box.width)).toBeLessThanOrEqual(40);
+      expect(vp.height - (box.y + box.height)).toBeLessThanOrEqual(telefon ? 120 : 40);
+      if (telefon) {
+        // Pasek mobilny jest widoczny poza hero i formularzem; przycisk stoi nad nim, nie na nim.
+        const pasek = page.locator('[data-qa="pasek-mobilny"]');
+        await expect(pasek).toHaveAttribute("data-widoczny", "true");
+        await expect
+          .poll(async () => {
+            const [p, g] = await Promise.all([pasek.boundingBox(), przycisk.boundingBox()]);
+            return p && g ? p.y - (g.y + g.height) : -1;
+          })
+          .toBeGreaterThanOrEqual(8);
+      }
+      await przycisk.click();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      await expect(przycisk).toBeHidden();
+    });
+
+    test("przycisk do góry nie zasłania banera cookies", async ({ page }) => {
+      await page.goto("/");
+      const baner = page.locator('[role="region"].lm-cookie-banner');
+      await expect(baner).toBeVisible();
+      await przewinDo(page, "opinie");
+      const przycisk = page.locator(DO_GORY);
+      await expect(przycisk).toBeVisible();
+      await expect
+        .poll(async () => {
+          const [b, g] = await Promise.all([baner.boundingBox(), przycisk.boundingBox()]);
+          return b && g ? b.y - (g.y + g.height) : -1;
+        })
+        .toBeGreaterThanOrEqual(8);
+    });
+  });
+}

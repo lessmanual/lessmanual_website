@@ -1,84 +1,135 @@
+/* Nagłówek-pigułka ze szkicu S4 (s4.css, „pasek”): odsunięta od krawędzi, jasne tło z rozmyciem, cień,
+   miedziany przycisk. Pasek pod pigułką jest przezroczysty i nie łapie kliknięć, więc treść za nim działa. */
 .header {
   position: sticky;
   top: 0;
   z-index: 40;
-  /* Pełne tło: przy przewijaniu tekst nie prześwituje za logo i menu (delta QA 11.11). */
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0;
+  pointer-events: none;
 }
 
-.inner {
+.pigulka {
+  pointer-events: auto;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 72px;
   gap: 8px;
+  max-width: var(--container);
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  /* Tło prawie kryjące: tekst przewijany pod pigułką nie miesza się z menu (delta QA 11.11). */
+  background: rgb(255 253 249 / 0.92);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.14),
+    0 14px 34px -20px rgb(60 40 20 / 0.45),
+    0 2px 6px rgb(60 40 20 / 0.06);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  /* Cel dotyku min. 44 px (logo ma 24 px wysokości); nagłówek ma 72 px, więc układ się nie zmienia. */
+  flex: none;
+  /* Cel dotyku min. 44 px. */
   min-height: 44px;
 }
 
-/* Na telefonie logo 24 px wysokości: razem z przyciskiem i Menu mieści się w 350 px. */
+/* Na telefonie logo 22 px wysokości: razem z przyciskiem i Menu mieści się w pigułce na 360 px. */
 .logo svg {
-  height: 24px;
+  height: 22px;
   width: auto;
-}
-
-@media (min-width: 1024px) {
-  .logo svg {
-    height: 30px;
-  }
 }
 
 .nav {
   display: none;
   align-items: center;
-  gap: 28px;
+  gap: 4px;
+  margin-left: auto;
 }
 
 .navLink {
-  font-size: var(--fs-ui);
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
   text-decoration: none;
+  transition:
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
 }
 
 .navLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--ink);
+  background: rgb(184 115 51 / 0.1);
+}
+
+/* Bieżąca sekcja (albo strona bloga): tło w miedzi i ciemny tekst, bez zmiany grubości (menu nie skacze). */
+.navLink[aria-current] {
+  color: var(--ink);
+  background: rgb(184 115 51 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(138 74 23 / 0.22);
+}
+
+.navLink:focus-visible,
+.sheetLink:focus-visible,
+.cta:focus-visible,
+.burger:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Miedziany przycisk jak w S4, ale płaski (bez gradientu). Ciemny tekst na miedzi ma kontrast 5,05:1. */
+.cta {
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--copper);
+  color: #170d05;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: inset 0 -1px 0 rgb(60 25 5 / 0.25);
+}
+
+.cta:hover {
+  background: var(--copper-light);
 }
 
 .mobileGroup {
   display: flex;
   align-items: center;
-  gap: 0;
+  gap: 2px;
   min-width: 0;
 }
 
-/* 44 px wysokości i 16 px tekstu: mieści się w jednym rzędzie z logo i Menu na 390 px. */
 .mobileCta {
-  min-height: 44px;
+  margin-left: 0;
   padding: 0 14px;
-  font-size: 16px;
 }
 
 /* Wąskie telefony (360 px): ciaśniejszy przycisk, żeby rząd mieścił się bez przewijania w bok. */
 @media (max-width: 374px) {
-  .inner {
-    gap: 4px;
+  .header {
+    padding-inline: 16px;
+  }
+
+  .pigulka {
+    padding-left: 10px;
+    padding-right: 4px;
   }
 
   .mobileCta {
     padding: 0 10px;
     font-size: 14px;
   }
-}
-
-.mobile {
-  position: relative;
 }
 
 .burger {
@@ -88,6 +139,7 @@
   justify-content: center;
   width: 44px;
   height: 44px;
+  border-radius: 50%;
   cursor: pointer;
   color: var(--ink);
 }
@@ -96,32 +148,55 @@
   display: none;
 }
 
+.burger:hover {
+  background: rgb(184 115 51 / 0.1);
+}
+
+/* Lista menu pod pigułką, wyrównana do jej prawej krawędzi (details nie ma position, więc liczy się pigułka). */
 .sheet {
   position: absolute;
   right: 0;
-  top: 56px;
-  width: min(320px, calc(100vw - 2 * var(--gutter)));
+  top: calc(100% + 8px);
+  width: min(320px, calc(100vw - 24px));
   display: grid;
-  gap: 4px;
-  padding: 16px;
+  gap: 2px;
+  padding: 10px;
   background: var(--surface);
   border-radius: var(--radius-lg);
-  box-shadow: 0 8px 24px #0a0a0a14, 0 0 0 1px #0a0a0a0f;
+  box-shadow:
+    0 14px 34px -14px rgb(60 40 20 / 0.35),
+    0 0 0 1px rgb(138 74 23 / 0.14);
 }
 
 .sheetLink {
-  display: block;
-  padding: 12px 8px;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
   font-size: 18px;
   color: var(--ink);
   text-decoration: none;
 }
 
-.sheet :global(.lm-btn) {
-  margin-top: 8px;
+.sheetLink[aria-current] {
+  background: rgb(184 115 51 / 0.14);
+  font-weight: 600;
 }
 
 @media (min-width: 1024px) {
+  .header {
+    padding-inline: var(--gutter);
+  }
+
+  .pigulka {
+    padding-left: 20px;
+  }
+
+  .logo svg {
+    height: 28px;
+  }
+
   .nav {
     display: flex;
   }
@@ -129,4 +204,15 @@
   .mobileGroup {
     display: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink {
+    transition: none;
+  }
+}
+
+/* <details> bez własnego pozycjonowania: lista menu liczy położenie od pigułki. */
+.mobile {
+  position: static;
 }

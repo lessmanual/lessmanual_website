@@ -468,82 +468,122 @@
   }
 }
 
-/* ---------- Karta 3: opinia w wyglądzie źródła ---------- */
+/* ---------- Karta 3: opinia w wyglądzie opinii Google ---------- */
+/* Uwaga Bartka 30.11: szeryf 22-26 px czytał się jak kursywa i ściana tekstu. Teraz jak w Google: inicjał w kółku,
+   imię, szczegóły, gwiazdki z podpisem źródła, zwykły Inter 16-17 px skrócony do 5 linii z „Czytaj dalej”.
+   Tło i ramka karty pochodzą z kontenera (karuzela działu albo rząd Opinii). */
 .opinia {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   margin: 0;
-  padding: 24px 20px;
+  padding: 22px 20px;
 }
 
 .opiniaGlowa {
   display: flex;
   align-items: center;
   gap: 12px;
-  /* Podpisy Google mają 2-3 linie; stała wysokość wyrównuje gwiazdki i cytaty w rzędzie kart. */
-  min-height: 64px;
 }
 
 .inicjal {
   flex: none;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--sea);
   color: #fff;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
 }
 
-.podpis {
-  font-size: 16px;
+.kto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.autor {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.meta {
+  font-size: 15px;
   line-height: 1.35;
-  color: var(--ink-2);
+  color: var(--ink-3);
+}
+
+.ocenaRzad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
 }
 
 .gwiazdki {
-  display: flex;
-  gap: 2px;
+  display: inline-flex;
+  gap: 1px;
   color: var(--copper);
 }
 
-.cytat {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  line-height: 1.3;
-  color: #1a1410;
+.zrodloOpinii {
+  font-size: 15px;
+  color: var(--ink-3);
 }
 
-.cytat::before {
-  content: "„";
-  color: var(--sea);
-}
-
-.cytat::after {
-  content: "”";
-  color: var(--sea);
-}
-
-.opiniaReferencja {
-  background:
-    linear-gradient(180deg, rgb(255 253 248 / 0.9), rgb(249 243 234 / 0.9)),
-    #fbf7ef;
-  box-shadow: inset 0 0 0 1px #e4d9c8;
-}
-
-.podpisPapier {
-  padding-top: 12px;
-  border-top: 1px solid #e4d9c8;
+.tekstOpinii {
+  margin: 0;
+  font-family: var(--font-sans);
   font-size: 16px;
-  color: var(--ink-2);
+  line-height: 1.6;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.tekstOpinii[data-rozwiniety="tak"] {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+
+.czytajDalej {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 16px/1.2 var(--font-sans);
+  color: var(--sea);
+  cursor: pointer;
+}
+
+.czytajDalej:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.czytajDalej:focus-visible,
+.linkOpinii:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .tlumaczenie {
-  font-size: 17px;
-  line-height: 1.45;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--ink-2);
 }
 
@@ -557,7 +597,9 @@
   align-items: center;
   align-self: flex-start;
   min-height: 44px;
-  margin-top: auto;
+  /* Link tuż pod tekstem, jak w Google; przy rzędzie równej wysokości wolne miejsce zostaje na dole karty,
+     a nie w środku między „Czytaj dalej” i linkiem (zrzut 03-opinie-rzad 30.11). */
+  margin-top: -6px;
   font-size: 16px;
   font-weight: 600;
   color: var(--sea);
@@ -617,13 +659,16 @@
 }
 
 @media (min-width: 768px) {
-  .opinia,
+  .opinia {
+    padding: 26px 28px;
+  }
+
   .pomysly {
     padding: 32px 40px;
   }
 
-  .cytat {
-    font-size: 26px;
+  .tekstOpinii {
+    font-size: 17px;
   }
 }
 
