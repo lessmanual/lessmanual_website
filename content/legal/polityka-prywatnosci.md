@@ -210,7 +210,7 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 | Adresy zapisane wcześniej na newsletter | jak w § 4.7 |
 | Zgoda na marketing e-mailowy | do cofnięcia zgody albo sprzeciwu |
 | Umowy, faktury i korespondencja dotycząca umowy | przez czas umowy, potem do przedawnienia roszczeń (co do zasady 3 lata dla roszczeń związanych z działalnością gospodarczą, liczone do końca roku kalendarzowego); dokumenty księgowe przez okres wymagany przepisami podatkowymi i rachunkowymi |
-| Google Analytics | [DO UZUPEŁNIENIA: 2 albo 14 miesięcy, zgodnie z ustawieniem przechowywania danych w GA4]; pliki cookie do 2 lat |
+| Google Analytics | dane o zdarzeniach 2 miesiące, dane powiązane z identyfikatorem użytkownika 14 miesięcy (okres liczymy od ostatniej aktywności użytkownika na stronie); pliki cookie do 2 lat |
 | Logi serwera Vercel | do 1 godziny (logi funkcji w planie Hobby, według dokumentacji Vercel) |
 | Kopie powiadomień w Resend | 30 dni (plany Free, Pro i Scale według dokumentacji Resend) |
 | Wiadomości w archiwum poczty w AWS (baza DynamoDB) | najdłużej 24 miesiące od otrzymania wiadomości (automatyczne wygaszanie); korespondencję usuwamy wcześniej według wiersza „Korespondencja e-mail” |
