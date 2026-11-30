@@ -81,6 +81,9 @@ const nextConfig: NextConfig = {
       { source: "/demo-layouts", destination: "/", statusCode: 301 },
       // Narzędzia wycofane przed publikacją v3 (audyt zgodności P11): SafeDraft i lead magnet
       // przetwarzały dane bez opisu w polityce prywatności.
+      // Newsletter z poprzedniej wersji: v3 nie ma tej strony (adresy zapisane wcześniej opisuje § 4.7 polityki).
+      { source: "/newsletter", destination: "/", statusCode: 301 },
+      { source: "/newsletter/:path*", destination: "/", statusCode: 301 },
       { source: "/safedraft", destination: "/", statusCode: 301 },
       { source: "/safedraft/:path*", destination: "/", statusCode: 301 },
       { source: "/ai-growth-opportunity-map", destination: "/", statusCode: 301 },
