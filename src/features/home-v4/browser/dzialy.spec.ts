@@ -112,23 +112,111 @@ for (const vp of [
           .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
         expect(wysokosci).toHaveLength(5);
         for (const h of wysokosci) expect(h).toBeGreaterThanOrEqual(44);
-        const rzut = await page.locator('[data-qa="rzut"]').evaluate((el) => el.getBoundingClientRect().height);
-        expect(Math.abs(rzut - 120)).toBeLessThanOrEqual(2);
+        // Plan na całą szerokość treści w proporcji planu 960 × 600 (wcześniej miniatura 120 px).
+        const mapka = await page.locator('[data-qa="mapka"]').evaluate((el) => el.getBoundingClientRect());
+        expect(Math.abs(mapka.height - mapka.width * 0.625)).toBeLessThanOrEqual(2);
+        expect(mapka.width).toBeGreaterThanOrEqual(340);
         const [szer, okno] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
         expect(szer).toBeLessThanOrEqual(okno);
       });
-    } else {
-      test("1440: rzut ok. 420 px, klik w pokój Sprzedaż ustawia zakładkę Sprzedaż", async ({ page }) => {
+
+      test("390: pokój otwiera okno od dołu na pełną szerokość, Esc zamyka i oddaje fokus pokojowi", async ({ page }) => {
         await doDzialow(page);
-        const rzut = await page.locator('[data-qa="rzut"]').evaluate((el) => el.getBoundingClientRect().height);
-        expect(Math.abs(rzut - 420)).toBeLessThanOrEqual(10);
+        const pokoj = page.locator('[data-qa="pokoj"][data-dzial="sprzedaz"]:visible');
+        await pokoj.click();
+        const okno = page.locator('[data-qa="okno-pokoju"]');
+        await expect(okno).toBeVisible();
+        await expect(okno).toHaveAttribute("aria-modal", "true");
+        // Poll: arkusz wjeżdża od dołu animacją 0,45 s.
+        await expect.poll(() => okno.evaluate((el) => Math.round(el.getBoundingClientRect().bottom))).toBe(844);
+        expect(Math.round(await okno.evaluate((el) => el.getBoundingClientRect().width))).toBe(390);
+        await page.keyboard.press("Escape");
+        await expect(okno).toHaveCount(0);
+        await expect(pokoj).toBeFocused();
+      });
+    } else {
+      test("1440: rzut na pełną szerokość okna, klik w pokój Sprzedaż ustawia zakładkę i otwiera okno pokoju", async ({ page }) => {
+        await doDzialow(page);
+        const rzut = await page.locator('[data-qa="rzut"]').evaluate((el) => el.getBoundingClientRect());
+        expect(Math.round(rzut.width)).toBe(1440);
+        expect(rzut.height).toBeGreaterThanOrEqual(560);
+        expect(rzut.height).toBeLessThanOrEqual(760);
         const karta = await page.locator(KARTA).first().evaluate((el) => el.getBoundingClientRect().width);
         expect(Math.abs(karta - 920)).toBeLessThanOrEqual(2);
         await page.locator('[data-qa="pokoj"][data-dzial="sprzedaz"]:visible').click();
         await expect(page.locator(ZAKLADKA_AKTYWNA)).toHaveAttribute("data-dzial", "sprzedaz");
         await expect(page.locator(KARUZELA)).toHaveAttribute("data-dzial", "sprzedaz");
-        const [szer, okno] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
-        expect(szer).toBeLessThanOrEqual(okno);
+        const okno = page.locator('[data-qa="okno-pokoju"]');
+        await expect(okno).toBeVisible();
+        await expect(okno).toHaveAttribute("role", "dialog");
+        await expect(okno.locator("h3")).toHaveText(HOME_V4.dzialy.lista.sprzedaz.nazwa);
+        await expect(okno).toContainText(HOME_V4.dzialy.lista.sprzedaz.karty[0].problem);
+        // Pusta ramka jak w S4: podpis „Film: Sprzedaż” i miedziany play, nieaktywny do czasu podania filmu.
+        await expect(okno).toContainText(`${HOME_V4.dzialy.rzut.filmPodpis}: ${HOME_V4.dzialy.lista.sprzedaz.nazwa}`);
+        await expect(okno.locator('[data-qa="okno-play"]')).toHaveAttribute("aria-disabled", "true");
+        // Bzyk podlatuje do etykiety klikniętego pokoju (lot 1,2 s): kończy kilkadziesiąt px od pigułki „Sprzedaż”.
+        const lot = page.locator('[data-qa="rzut-bzyk-lot"]');
+        await expect(lot).toHaveAttribute("data-przy-pokoju", "sprzedaz");
+        await expect
+          .poll(
+            async () => {
+              const bzyk = await lot.evaluate((el) => el.getBoundingClientRect());
+              const pigulka = await page
+                .locator('[data-qa="pokoj"][data-dzial="sprzedaz"]:visible span')
+                .first()
+                .evaluate((el) => el.getBoundingClientRect());
+              return Math.round(Math.hypot(bzyk.x - pigulka.right, bzyk.y + bzyk.height / 2 - (pigulka.y + pigulka.height / 2)));
+            },
+            { timeout: 4_000 },
+          )
+          .toBeLessThan(90);
+        await expect(okno.locator('[data-qa="okno-liczba"]')).toHaveText("97,8%");
+        // Na 1440 × 900 całe okno (z Bzykiem i przyciskami) mieści się bez przewijania wewnątrz.
+        await expect
+          .poll(() => okno.evaluate((el) => el.scrollHeight - el.clientHeight))
+          .toBeLessThanOrEqual(1);
+        const [szer, oknoPrzegladarki] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+        expect(szer).toBeLessThanOrEqual(oknoPrzegladarki);
+      });
+
+      test("1440: okno pokoju zamyka X, klik poza oknem i Esc; fokus wraca na pokój; Tab krąży w oknie", async ({ page }) => {
+        await doDzialow(page);
+        const okno = page.locator('[data-qa="okno-pokoju"]');
+        const pokoj = page.locator('[data-qa="pokoj"][data-dzial="marketing"]:visible');
+
+        await pokoj.focus();
+        await page.keyboard.press("Enter");
+        await expect(okno).toBeVisible();
+        await expect(page.locator('[data-qa="okno-zamknij"]')).toBeFocused();
+        // Pułapka fokusu: Shift+Tab z pierwszego elementu idzie na ostatni, Tab z ostatniego wraca na pierwszy.
+        await page.keyboard.press("Shift+Tab");
+        await expect(okno.locator('[data-qa="tak-to-u-nas"]')).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(page.locator('[data-qa="okno-zamknij"]')).toBeFocused();
+        await page.keyboard.press("Escape");
+        await expect(okno).toHaveCount(0);
+        await expect(pokoj).toBeFocused();
+
+        await pokoj.click();
+        await page.locator('[data-qa="okno-zamknij"]').click();
+        await expect(okno).toHaveCount(0);
+
+        await pokoj.click();
+        await expect(okno).toBeVisible();
+        await page.locator('[data-qa="okno-nastepny"]').click();
+        await expect(okno).toHaveAttribute("data-dzial", "sprzedaz");
+        // Klik w nagłówek sekcji, poza oknem i poza pokojami.
+        await page.locator("#dzialy-title").click();
+        await expect(okno).toHaveCount(0);
+      });
+
+      test("1440: „Zobacz karty działu” zamyka okno i pokazuje karty tego działu", async ({ page }) => {
+        await doDzialow(page);
+        await page.locator('[data-qa="pokoj"][data-dzial="logistyka"]:visible').click();
+        await page.locator('[data-qa="okno-do-kart"]').click();
+        await expect(page.locator('[data-qa="okno-pokoju"]')).toHaveCount(0);
+        await expect(page.locator(KARUZELA)).toHaveAttribute("data-dzial", "logistyka");
+        await expect(page.locator(`${KARTA}`).first()).toBeInViewport();
       });
     }
 

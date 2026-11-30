@@ -27,8 +27,8 @@ for (const vp of [
       const zrodla = await page.locator(KARTA).evaluateAll((els) => els.map((el) => el.getAttribute("data-zrodlo")));
       expect(zrodla).toEqual(
         FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
-          ? ["google", "google", "google", "referencja", "google", "google", "linkedin"]
-          : ["google", "google", "google", "google", "google", "linkedin"],
+          ? ["linkedin", "google", "google", "google", "referencja", "google", "google"]
+          : ["linkedin", "google", "google", "google", "google", "google"],
       );
       expect(zrodla).toEqual(HOME_V4.opinie.karty.map((k) => k.zrodlo));
       // Kolejność z tekstów: pierwsza karta zaczyna się od tekstu pierwszej opinii.

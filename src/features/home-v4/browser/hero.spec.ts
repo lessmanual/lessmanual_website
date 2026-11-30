@@ -32,19 +32,40 @@ for (const vp of [
 
     test("wybór Marketingu zaznacza tylko jeden klawisz i zmienia dymek", async ({ page }) => {
       await page.goto("/");
+      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
       await page.locator(`${KLAWISZ}[data-dzial="marketing"]`).click();
       await expect(page.locator(`${KLAWISZ}[aria-pressed="true"]`)).toHaveCount(1);
       await expect(page.locator('[data-qa="hero-dymek"]')).toHaveText(bzykPoWyborze("Marketing"));
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       await page.locator(`${KLAWISZ}[data-dzial="marketing"]`).click();
       await expect(page.locator(`${KLAWISZ}[aria-pressed="true"]`)).toHaveCount(1);
     });
 
-    test("Pokaż bez wyboru przewija do działów z Telefonami", async ({ page }) => {
+    // Uwaga Bartka 30.11: wcześniej klawisz tylko zaznaczał, a do kart prowadził drugi klik „Pokaż”.
+    test("jeden klik w klawisz od razu przewija do kart wybranego działu, bez przycisku Pokaż", async ({ page }) => {
       await page.goto("/");
-      await page.locator('[data-qa="hero-pokaz"]').click();
-      await expect(page.locator("#dzialy-zakladki")).toBeInViewport();
+      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await expect(page.locator('[data-qa="hero-pokaz"]')).toHaveCount(0);
+      await page.locator(`${KLAWISZ}[data-dzial="zamowienia"]`).click();
       // Zawężone do paska działów: karty przykładów mają własne zakładki role="tab".
-      await expect(page.locator('#dzialy-zakladki [role="tab"][aria-selected="true"]')).toContainText("Telefony");
+      await expect(page.locator('#dzialy-zakladki [role="tab"][aria-selected="true"]')).toHaveText("Operacje");
+      await expect(page.locator('[data-qa="karuzela"]:visible')).toHaveAttribute("data-dzial", "zamowienia");
+      // Płynne przewijanie: czekamy, aż zakładki staną przy górnej krawędzi (pod nagłówkiem), nie tylko wejdą na ekran.
+      await expect
+        .poll(() => page.locator("#dzialy-zakladki").evaluate((el) => Math.round(el.getBoundingClientRect().top)), {
+          timeout: 8_000,
+        })
+        .toBeLessThan(140);
+      await expect(page.locator('[data-qa="karuzela"]:visible [data-qa="karta"]').first()).toBeInViewport();
+    });
+
+    test("Bzyk w hero ma co najmniej 56 px i dymek z pytaniem", async ({ page }) => {
+      await page.goto("/");
+      const szerokosc = await page.locator('[data-qa="hero-dymek"]').evaluate((el) => {
+        const bzyk = el.closest("div")?.parentElement?.querySelector("svg.bzyk");
+        return bzyk ? bzyk.getBoundingClientRect().width : 0;
+      });
+      expect(szerokosc).toBeGreaterThanOrEqual(telefon ? 56 : 80);
     });
 
     test(`cytat: ${telefon ? 22 : 26} px, bez kursywy`, async ({ page }) => {

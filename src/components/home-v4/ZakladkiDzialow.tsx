@@ -113,11 +113,13 @@ export function DymekDzialow() {
     return () => obserwator.disconnect();
   }, []);
 
+  // Wybór w hero przewija prosto do kart, więc Bzyk od razu mówi o wybranym dziale.
+  const oDziale = mowiODziale || stan.wybranyWHero === stan.aktywny;
   return (
     <div className={styles.dymekRzad} ref={dymekRef}>
-      <Bzyk width={36} mood={mowiODziale ? "happy" : "neutral"} />
+      <Bzyk width={56} className={styles.bzyk} mood={oDziale ? "happy" : "neutral"} />
       <p className={styles.dymek} data-qa="dymek-dzialy" aria-live="polite">
-        {mowiODziale ? dzialy.lista[stan.aktywny].bzyk : dzialy.bzykWejscie}
+        {oDziale ? dzialy.lista[stan.aktywny].bzyk : dzialy.bzykWejscie}
       </p>
     </div>
   );

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   dzialZHasha,
-  przewinOdRazuPoKlawiszu,
   stanPoczatkowy,
   zdarzenieRoomOpen,
   zmienStan,
@@ -54,10 +53,13 @@ describe("stan modułu działu", () => {
     });
   });
 
-  it("klawisz w hero przewija od razu dopiero po zaliczonym przejściu", () => {
+  // Uwaga Bartka 30.11: jeden klik w hero ma od razu pokazać karty działu. Przejście z obiektem leży między hero
+  // a działami i skraca się w czasie przewijania, więc wybór z hero je zalicza (pomija), a inne źródła nie.
+  it("wybór w hero zalicza przejście, bo klawisz od razu przewija do kart działu", () => {
     const s = stanPoczatkowy("");
-    expect(przewinOdRazuPoKlawiszu(s)).toBe(false);
-    expect(przewinOdRazuPoKlawiszu(zmienStan(s, { typ: "przejscie_zaliczone" }))).toBe(true);
+    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "hero" }).przejscieZaliczone).toBe(true);
+    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "rzut" }).przejscieZaliczone).toBe(false);
+    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "zakladka" }).przejscieZaliczone).toBe(false);
   });
 
   it("ponowny wybór tego samego działu nie cofa karty", () => {

@@ -54,25 +54,23 @@ Gdzie u Ciebie ucieka najwięcej czasu?
 
 Miejsce: Hero → klawisze działów · limit 22 zn. · najdłuższy punkt 21 zn.
 
-- Telefony i recepcja
+- Recepcja i telefony
 - Marketing
 - Sprzedaż
-- Zamówienia i operacje
+- Operacje i zamówienia
 - Logistyka i dokumenty
 
-Miejsce: Hero → przycisk przy klawiszach · limit 10 zn. · długość 5 zn.
+Notatka: 30.11 nazwy Recepcja i Operacje wracają z szkicu S4 (uwaga Bartka). Przycisk „Pokaż” usunięty: klawisz od razu przewija do kart działu, jeden klik.
 
-Pokaż
+Miejsce: Hero → dymek Bzyka pod klawiszami, przed wyborem · limit 90 zn. · długość 66 zn.
 
-Miejsce: Hero → dymek Bzyka pod klawiszami, przed wyborem · limit 90 zn. · długość 64 zn.
+Kliknij dział, a od razu pokażę systemy, które w nim zbudowaliśmy.
 
-Zaznacz dział, a niżej pokażę systemy, które w nim zbudowaliśmy.
+Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 85 zn.
 
-Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 88 zn.
+Wybrany dział: Operacje i zamówienia. Niżej są systemy, które w nim zbudowaliśmy.
 
-Zaznaczone: Zamówienia i operacje. Kliknij „Pokaż”, a przeniosę Cię do kart tego działu.
-
-Notatka: w kodzie zamiast „Zamówienia i operacje” wstawiamy nazwę wybranego działu. Znak zaznaczenia: ptaszek w kole patyny (decyzja 8).
+Notatka: w kodzie zamiast „Operacje i zamówienia” wstawiamy nazwę wybranego działu. Znak zaznaczenia: ptaszek w kole patyny (decyzja 8).
 
 Miejsce: Hero → przycisk główny · limit 26 zn. · długość 23 zn.
 
@@ -124,11 +122,29 @@ Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy.
 
 Miejsce: Działy → zakładki nad karuzelą · limit 12 zn. · najdłuższy punkt 10 zn.
 
-- Telefony
+- Recepcja
 - Marketing
 - Sprzedaż
-- Zamówienia
+- Operacje
 - Logistyka
+
+Miejsce: Działy → dymek Bzyka przy rzucie firmy · limit 90 zn. · długość 53 zn. · 30.11
+
+Kliknij pokój, a pokażę system, który w nim pracuje.
+
+Miejsce: Działy → okno pokoju → podpis ramki filmu, w kodzie „: <nazwa działu>” · limit 40 zn. · długość 4 zn. · 30.11
+
+Film
+
+Miejsce: Działy → okno pokoju → dymek Bzyka · limit 90 zn. · długość 69 zn. · 30.11
+
+Przykład działania i pomysły na podobne systemy są w kartach działu.
+
+Miejsce: Działy → okno pokoju → przycisk do kart działu · limit 22 zn. · długość 19 zn. · 30.11
+
+Zobacz karty działu
+
+Notatka: 30.11 okno pokoju (szkic S4, uwaga Bartka) pokazuje tytuł, plakietkę, Problem, Rozwiązanie i Efekt z karty 1 działu, bez nowych liczb. Drugi przycisk to „Tak, to u nas”.
 
 Miejsce: Działy → dymek Bzyka przy pierwszym wejściu do działów · limit 90 zn. · długość 68 zn.
 
@@ -168,9 +184,9 @@ System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od 
 
 ### 4.1 Telefony i recepcja
 
-Miejsce: Telefony → dymek Bzyka po zmianie działu · limit 90 zn. · długość 72 zn.
+Miejsce: Telefony → dymek Bzyka po zmianie działu · limit 90 zn. · długość 68 zn.
 
-Telefony i recepcja. Zacznij od filmu albo przesuń do przykładu rozmowy.
+Recepcja i telefony. Przesuń w bok, żeby zobaczyć przykład rozmowy.
 
 Miejsce: Telefony → karta 1 → tytuł nad filmem · limit 40 zn. · długość 24 zn.
 
@@ -400,7 +416,7 @@ Miejsce: Sprzedaż → karta 4 → lista pomysłów · limit 70 zn. na punkt · 
 
 Miejsce: Zamówienia → dymek Bzyka po zmianie działu · limit 90 zn. · długość 79 zn.
 
-Zamówienia i operacje. Przesuń w bok, żeby zobaczyć zamówienie złożone z SMS-a.
+Operacje i zamówienia. Przesuń w bok, żeby zobaczyć zamówienie złożone z SMS-a.
 
 Miejsce: Zamówienia → karta 1 → tytuł nad filmem · limit 40 zn. · długość 26 zn.
 
@@ -798,7 +814,7 @@ Miejsce: Opinie → link pod rekomendacją z LinkedIn · limit 20 zn. · długo�
 
 Zobacz na LinkedIn
 
-Kolejność kart w rzędzie: Marcin, Dawid, Paweł, Bartosz, CreativeDanceRumia, Maciej, Arek. Paweł i jego szkoła tańca nie stoją obok siebie (uwaga Bartka o „za dużo Pawła”). Wszystkie teksty 1:1 z `constants.ts`, bez poprawek pisowni.
+Kolejność kart w rzędzie (od 30.11): Arek, Marcin, Dawid, Paweł, Bartosz, CreativeDanceRumia, Maciej. Arek pierwszy na prośbę Bartka 30.11. Paweł i jego szkoła tańca nie stoją obok siebie (uwaga Bartka o „za dużo Pawła”). Wszystkie teksty 1:1 z `constants.ts`, bez poprawek pisowni.
 
 Miejsce: Opinie → karta 1 (Google) · 1:1 · długość 390 zn.
 
@@ -995,10 +1011,10 @@ LessManual buduje systemy AI szyte na miarę firm od 10 do 100 osób i opiekuje 
 
 Miejsce: Stopka → kolumna Działy (linki do zakładek) · limit 24 zn. · najdłuższy punkt 21 zn.
 
-- Telefony i recepcja
+- Recepcja i telefony
 - Marketing
 - Sprzedaż
-- Zamówienia i operacje
+- Operacje i zamówienia
 - Logistyka i dokumenty
 
 Miejsce: Stopka → kolumna Współpraca · limit 24 zn. · najdłuższy punkt 13 zn.

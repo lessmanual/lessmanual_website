@@ -13,33 +13,117 @@
   --m-leaf-t: #7a8558; --m-leaf-s: #626c45; --m-leaf-w: #4f5737;
   --floor-sh: inset 0 0 30px rgb(110 70 30 / 0.22), inset 0 0 2px rgb(110 70 30 / 0.35);
   --cam: cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
   margin-top: 24px;
 }
 
-/* 390: mapka z tymi samymi pokojami co scena; każdy pokój ≥ 44 × 44 px. */
+/* Bzyk przewodnik przy rzucie (szkic S4: Bzyk nad planem z dymkiem). Na telefonie w rzędzie nad planem. */
+.przewodnik {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.bzyk {
+  flex: 0 0 auto;
+  width: 56px;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgb(63 208 194 / 0.32)) drop-shadow(0 4px 6px rgb(70 40 15 / 0.2));
+  animation: unosi 3.6s ease-in-out infinite;
+}
+.dymek {
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(138 74 23 / 0.08), 0 16px 30px -22px rgb(70 40 15 / 0.5);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+@keyframes unosi {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 390: płaski plan na całą szerokość z tymi samymi pokojami co scena i nazwami w pokojach; pokój ≥ 44 × 44 px. */
 .scena { display: none; }
-.mapka { position: relative; width: 192px; height: 120px; margin-inline: auto; }
+.mapka {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 960 / 600;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 30px -22px rgb(70 40 15 / 0.55), inset 0 0 0 1px rgb(138 74 23 / 0.1);
+}
 .mapkaPokoj {
   position: absolute;
-  border: 2px solid #b9a48c;
+  display: grid;
+  place-items: center;
+  border: 2px solid #c9b59c;
   margin: -1px;
-  background: #e6dacb;
+  padding: 0;
+  background: linear-gradient(135deg, #f3ebe0, #e6dacb);
   cursor: pointer;
-  transition: background-color 0.15s var(--ease-out);
+  transition: background-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
 }
-.mapkaPokoj[data-aktywny="true"] { background: var(--patina); border-color: #1a1410; z-index: 1; }
+.mapkaPokoj:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; z-index: 2; }
+.mapkaNazwa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(255 252 247 / 0.95);
+  box-shadow: 0 0 0 1px rgb(26 21 17 / 0.08), 0 8px 14px -8px rgb(70 40 15 / 0.5);
+  font: 600 13px/1 var(--font-sans);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.mapkaNazwa::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--copper);
+}
+.mapkaPokoj[data-aktywny="true"] {
+  background: linear-gradient(135deg, #d9f6f2, #bfeee8);
+  border-color: var(--patina);
+  box-shadow: inset 0 0 18px rgb(63 208 194 / 0.45);
+  z-index: 1;
+}
+.mapkaPokoj[data-aktywny="true"] .mapkaNazwa { background: var(--patina); color: var(--on-patina); }
+.mapkaPokoj[data-aktywny="true"] .mapkaNazwa::before { background: #0a0a0a; }
 
+/* Od 768: scena 3D na pełną szerokość okna (jak w szkicu), sekcja ucina nadmiar w poziomie (overflow-x: clip). */
 @media (min-width: 768px) {
+  .rzut {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
   .mapka { display: none; }
+  .przewodnik {
+    position: absolute;
+    z-index: 3;
+    left: max(24px, calc(50% - 640px));
+    bottom: 28px;
+    margin: 0;
+    max-width: 340px;
+    pointer-events: none;
+  }
+  .bzyk { width: 84px; }
+  .rzut[data-otwarty] .przewodnik { opacity: 0; transform: translateY(8px); }
   .scena {
     display: block;
     position: relative;
-    height: 420px;
+    height: clamp(560px, calc(100svh - 150px), 760px);
     perspective: 2600px;
     perspective-origin: 50% 40%;
-    overflow: hidden;
+    /* clip, nie hidden: hidden da się przewinąć programowo i fokus pokoju (klik, Tab) przesuwał cały świat w górę. */
+    overflow: clip;
     contain: layout paint;
-    border-radius: var(--radius-xl);
     background:
       radial-gradient(50% 45% at 22% 30%, rgb(255 251 245 / 0.95), rgb(255 251 245 / 0) 70%),
       radial-gradient(50% 50% at 78% 88%, rgb(184 115 51 / 0.12), transparent 70%), var(--bg);
@@ -223,6 +307,50 @@
 .scena[data-przyblizony="true"] .pokoj:not([data-aktywny="true"]) .podloga { filter: saturate(0.55) brightness(0.88); }
 .scena[data-przyblizony="true"] .pokoj:not([data-aktywny="true"]) .etykietaIn { opacity: 0; }
 
+/* Hover i fokus pokoju (s4 .room3.is-hover): obwódka patyny i uniesiona etykieta mówią, że pokój da się kliknąć. */
+.pokoj:focus { outline: none; }
+.pokoj:hover .podloga {
+  box-shadow: var(--floor-sh), inset 0 0 0 3px rgb(63 208 194 / 0.6), inset 0 0 30px rgb(63 208 194 / 0.18);
+}
+.pokoj:focus-visible .podloga {
+  box-shadow: var(--floor-sh), inset 0 0 0 5px var(--focus), inset 0 0 30px rgb(63 208 194 / 0.25);
+}
+.pigulka { transition: background-color 0.3s var(--ease-out), transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out); }
+.pokoj:hover .pigulka, .pokoj:focus-visible .pigulka {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 2px var(--patina), 0 18px 30px -14px rgb(70 40 15 / 0.6);
+}
+.pokoj[data-aktywny="true"] .pigulka i { background: #0a0a0a; box-shadow: none; }
+.scena[data-przyblizony="true"] .pokoj[data-aktywny="true"] .pigulka {
+  box-shadow: 0 0 0 4px rgb(63 208 194 / 0.3), 0 0 26px rgb(63 208 194 / 0.7), 0 18px 30px -14px rgb(70 40 15 / 0.6);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .swiat, .podloga, .lampa, .pigulka, .etykieta, .mapkaPokoj { transition: none; }
+  .swiat, .podloga, .lampa, .pigulka, .etykieta, .mapkaPokoj, .przewodnik { transition: none; }
+  .bzyk { animation: none; }
+}
+
+/* Od 1024 px scena wchodzi pod H2 i lead (jak w szkicu, gdzie nagłówek stał na planie): budynek stoi w prawej
+   części sceny, więc lewy górny róg jest pusty i nic nie zasłania pokoi. */
+@media (min-width: 1024px) {
+  .rzut { margin-top: -96px; }
+}
+
+/* Bzyk w locie: tylko na scenie 3D. Bzyk przewodnika zostaje w układzie (trzyma miejsce przy dymku), ale jest
+   niewidoczny; zamiast niego lata ten, w spoczynku w tym samym miejscu. Lot w czasie i krzywej kamery. */
+.bzykLot { display: none; }
+@media (min-width: 768px) {
+  .przewodnik .bzyk { visibility: hidden; }
+  .bzykLot {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    pointer-events: none;
+    transition: transform 1.2s var(--cam);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bzykLot { transition: none; }
 }

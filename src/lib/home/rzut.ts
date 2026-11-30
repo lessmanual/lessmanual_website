@@ -149,12 +149,13 @@ export function kameraSpoczynku(szer: number, wys: number): Kamera {
 }
 
 /** roomCam z s4.js bez zmiany kątów (etykiety pokoi zostają zwrócone do patrzącego w czasie przybliżenia).
- *  Pokój stoi na środku sceny: przesunięcie w lewo i w dół w szkicu robiło miejsce na panel boczny, którego v4 nie ma. */
-export function kameraPokoju(szer: number, wys: number, pokoj: Pokoj): Kamera {
+ *  `przesuniecieX` stawia pokój o tyle pikseli od środka sceny: okno pokoju zajmuje prawą część sceny (jak panel
+ *  w szkicu), więc pokój przesuwamy w lewo, na środek wolnego miejsca. 0 = pokój na środku. */
+export function kameraPokoju(szer: number, wys: number, pokoj: Pokoj, przesuniecieX = 0): Kamera {
   const baza = kameraSpoczynku(szer, wys);
   const k = Math.max(1.18, Math.min(1.5, 470 / Math.max(pokoj.w, pokoj.d * 0.8)));
   return {
-    tx: 0,
+    tx: Math.round(przesuniecieX),
     ty: 0,
     s: Number((baza.s * k).toFixed(3)),
     cx: -(pokoj.x + pokoj.w / 2 - SZEROKOSC_PLANU / 2),
@@ -170,4 +171,20 @@ export function transformKamery(k: Kamera): string {
 export function srodekPokojuNaEkranie(k: Kamera, pokoj: Pokoj): { X: number; Y: number } {
   const p = rzutPunktu(pokoj.x + pokoj.w / 2 - SZEROKOSC_PLANU / 2 + k.cx, pokoj.y + pokoj.d / 2 - GLEBOKOSC_PLANU / 2 + k.cy, 0);
   return { X: k.tx + p.X * k.s, Y: k.ty + p.Y * k.s };
+}
+
+export const BZYK_SZEROKOSC = 84;
+export const BZYK_WYSOKOSC = Math.round((BZYK_SZEROKOSC * 182) / 240);
+
+/** Miejsce (lewy górny róg, px od lewego górnego rogu sceny) Bzyka zawieszonego przy etykiecie pokoju, jak w szkicu
+ *  S4 (Bzyk podlatuje do wybranego pokoju). Etykieta stoi na trzonie lz × sin(KAT_X) × skala nad środkiem pokoju;
+ *  Bzyk wisi na prawo od pigułki, na jej wysokości. Bez perspektywy, więc to przybliżenie rzędu kilku pikseli. */
+export function bzykPrzyPokoju(k: Kamera, pokoj: Pokoj, szer: number, wys: number): { x: number; y: number } {
+  const srodek = srodekPokojuNaEkranie(k, pokoj);
+  const trzon = pokoj.lz * Math.sin(rad(KAT_X)) * k.s;
+  const pigulkaY = wys / 2 + srodek.Y - trzon - 18;
+  return {
+    x: Math.round(szer / 2 + srodek.X + 64),
+    y: Math.round(pigulkaY - BZYK_WYSOKOSC / 2 - 10),
+  };
 }

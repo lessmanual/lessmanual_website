@@ -6,7 +6,8 @@ import { przejdzDoFormularza } from "./przejdzDoFormularza";
 import styles from "./Karuzela.module.css";
 
 // „Tak, to u nas”: zgłasza prefill pytania o ból tego działu i przenosi do formularza. Zaznaczenia tylko dokłada.
-export function TakToUNas({ dzial }: { dzial: DzialId }) {
+// `przedPrzejsciem`: okno pokoju zamyka się, zanim strona ruszy do formularza (fokus nie może zostać w zamkniętym oknie).
+export function TakToUNas({ dzial, przedPrzejsciem }: { dzial: DzialId; przedPrzejsciem?: () => void }) {
   return (
     <button
       type="button"
@@ -14,6 +15,7 @@ export function TakToUNas({ dzial }: { dzial: DzialId }) {
       data-qa="tak-to-u-nas"
       data-dzial={dzial}
       onClick={() => {
+        przedPrzejsciem?.();
         zglosPrefill(prefillDlaDzialu(dzial));
         przejdzDoFormularza();
       }}

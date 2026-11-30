@@ -10,7 +10,7 @@ import { EKRAN_PROBA_NIEUDANA, PYTANIA } from "./formularz";
 const DECK = resolve(process.cwd(), "docs/superpowers/specs/2026-11-12-strona-v4-teksty.md");
 
 // Sprawdza go osobny test, bo w kodzie nazwa działu jest podstawiana.
-const DYMEK_Z_NAZWA = "Zaznaczone: Zamówienia i operacje. Kliknij „Pokaż”, a przeniosę Cię do kart tego działu.";
+const DYMEK_Z_NAZWA = "Wybrany dział: Operacje i zamówienia. Niżej są systemy, które w nim zbudowaliśmy.";
 
 // Cudzysłowy zdejmujemy po obu stronach: dane trzymają tekst bez cudzysłowu zewnętrznego, bo dodaje go wygląd karty.
 const norm = (s: string): string => s.replace(/[„”“]/g, "").replace(/\s+/g, " ").trim();
@@ -88,7 +88,7 @@ describe("teksty v4 1:1", () => {
   });
 
   it("najdłuższa nazwa działu daje dymek z tekstów", () => {
-    expect(bzykPoWyborze("Zamówienia i operacje")).toBe(DYMEK_Z_NAZWA);
+    expect(bzykPoWyborze("Operacje i zamówienia")).toBe(DYMEK_Z_NAZWA);
   });
 
   it("liczba w efekcie jest fragmentem efektu, bo karta ma jedną liczbę i musi się zgadzać z tekstem", () => {
@@ -103,14 +103,27 @@ describe("teksty v4 1:1", () => {
     expect(kwoty).toEqual(["6 900 zł"]);
   });
 
-  it("opinie w rzędzie w kolejności z tekstów", () => {
+  it("opinie w rzędzie w kolejności z tekstów, Arek pierwszy, bo polecenie z LinkedIna ma być widać bez strzałek (30.11)", () => {
     expect(HOME_V4.opinie.karty.map((o) => o.podpis.split(/[ ,·]/)[0])).toEqual([
+      "Arek",
       "Marcin",
       "Dawid",
       "Paweł",
       ...(FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA ? ["Bartosz", "CreativeDanceRumia", "Maciej"] : ["Maciej", "CreativeDanceRumia"]),
-      "Arek",
     ]);
+  });
+
+  it("nazwy działów z szkicu S4: Recepcja i Operacje w zakładkach, pełne nazwy w hero", () => {
+    expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].zakladka)).toEqual([
+      "Recepcja",
+      "Marketing",
+      "Sprzedaż",
+      "Operacje",
+      "Logistyka",
+    ]);
+    expect(HOME_V4.hero.klawisze[0]).toBe("Recepcja i telefony");
+    expect(HOME_V4.hero.klawisze[3]).toBe("Operacje i zamówienia");
+    expect(JSON.stringify(HOME_V4)).not.toMatch(/Pokaż/);
   });
 
   it("opinie Google i LinkedIn są 1:1 z constants.ts, bo to cudze słowa i nie wolno ich poprawiać", () => {

@@ -45,6 +45,10 @@ export function zmienStan(stan: StanDzialu, akcja: AkcjaDzialu): StanDzialu {
         karta: akcja.dzial === stan.aktywny ? stan.karta : 0,
         wybranyWHero: akcja.z === "hero" ? akcja.dzial : stan.wybranyWHero,
         byloPierwszeWybranie: true,
+        // Klawisz w hero od razu przewija do kart (uwaga Bartka 30.11: jeden klik). Przejście z obiektem leży po drodze
+        // i w trybie obrotu ma ok. 230 svh, które w czasie płynnego przewijania skracają się do pasa; cel by uciekał.
+        // Wybór w hero zalicza więc przejście przed przewinięciem (decyzja: animacja wtedy pomijana).
+        przejscieZaliczone: stan.przejscieZaliczone || akcja.z === "hero",
       };
     case "karta":
       return { ...stan, karta: akcja.nr };
@@ -60,8 +64,4 @@ export function zdarzenieRoomOpen(
 ): { nazwa: "room_open"; params: { dzial: DzialId; z: SposobZmiany } } | null {
   if (przed.aktywny === po.aktywny) return null;
   return { nazwa: "room_open", params: { dzial: po.aktywny, z } };
-}
-
-export function przewinOdRazuPoKlawiszu(stan: StanDzialu): boolean {
-  return stan.przejscieZaliczone;
 }

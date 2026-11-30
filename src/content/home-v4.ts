@@ -62,8 +62,9 @@ export type Dzial = {
 
 export type KrokOsi = { nr: 0 | 1 | 2 | 3 | 4 | 5; naglowek: string; my: string; ty: string };
 
+// Klawisz w hero od razu przewija do kart działu (uwaga Bartka 30.11: jeden klik), więc dymek tylko potwierdza wybór.
 export function bzykPoWyborze(nazwaDzialu: string): string {
-  return `Zaznaczone: ${nazwaDzialu}. Kliknij „Pokaż”, a przeniosę Cię do kart tego działu.`;
+  return `Wybrany dział: ${nazwaDzialu}. Niżej są systemy, które w nim zbudowaliśmy.`;
 }
 
 // Etykieta dostępności karuzeli; kod podstawia numer karty.
@@ -76,10 +77,11 @@ export function inicjal(podpis: string): string {
 }
 
 const NAZWY = {
-  telefony: "Telefony i recepcja",
+  // Nazwy z szkicu S4 (uwaga Bartka 30.11); klucze techniczne `telefony` i `zamowienia` zostają.
+  telefony: "Recepcja i telefony",
   marketing: "Marketing",
   sprzedaz: "Sprzedaż",
-  zamowienia: "Zamówienia i operacje",
+  zamowienia: "Operacje i zamówienia",
   logistyka: "Logistyka i dokumenty",
 } as const;
 
@@ -101,8 +103,7 @@ const HERO = {
     "Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pilnujemy, więc nie spada to na Ciebie. Efekt zapisujemy liczbą.",
   pytanieBzyka: "Gdzie u Ciebie ucieka najwięcej czasu?",
   klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
-  przyciskPokaz: "Pokaż",
-  bzykPrzedWyborem: "Zaznacz dział, a niżej pokażę systemy, które w nim zbudowaliśmy.",
+  bzykPrzedWyborem: "Kliknij dział, a od razu pokażę systemy, które w nim zbudowaliśmy.",
   przyciskGlowny: "Umów rozmowę z Bartkiem",
   liniaPodPrzyciskiem: "Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.",
   cytat: {
@@ -143,6 +144,19 @@ const DZIALY_WSPOLNE = {
     nastepnaKarta: "Następna karta",
     // Przycisk filmu na karcie 1; kod dopisuje „: <tytuł karty>”.
     odtworzFilm: "Odtwórz film",
+    // Pokój na rzucie; kod dopisuje „: <nazwa działu>”.
+    otworzPokoj: "Otwórz okno działu",
+    zamknijOkno: "Zamknij okno działu",
+    poprzedniDzial: "Poprzedni dział",
+    nastepnyDzial: "Następny dział",
+  },
+  // Rzut firmy i okno pokoju (szkic S4, uwaga Bartka 30.11: klik w pokój otwiera okno z wyjaśnieniem).
+  rzut: {
+    bzyk: "Kliknij pokój, a pokażę system, który w nim pracuje.",
+    // Podpis ramki filmu w oknie pokoju; kod dopisuje „: <nazwa działu>” (jak „Film: Sprzedaż” w szkicu S4).
+    filmPodpis: "Film",
+    bzykOkna: "Przykład działania i pomysły na podobne systemy są w kartach działu.",
+    przyciskKarty: "Zobacz karty działu",
   },
 } as const;
 
@@ -193,8 +207,8 @@ const TELEFONY_KARTY_PELNE = [
 const TELEFONY = {
   id: "telefony",
   nazwa: NAZWY.telefony,
-  zakladka: "Telefony",
-  bzyk: "Telefony i recepcja. Zacznij od filmu albo przesuń do przykładu rozmowy.",
+  zakladka: "Recepcja",
+  bzyk: "Recepcja i telefony. Przesuń w bok, żeby zobaczyć przykład rozmowy.",
   karty: FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
     ? TELEFONY_KARTY_PELNE
     : ([TELEFONY_KARTY_PELNE[0], TELEFONY_KARTY_PELNE[1], TELEFONY_KARTY_PELNE[3]] as const),
@@ -302,8 +316,8 @@ const SPRZEDAZ = {
 const ZAMOWIENIA = {
   id: "zamowienia",
   nazwa: NAZWY.zamowienia,
-  zakladka: "Zamówienia",
-  bzyk: "Zamówienia i operacje. Przesuń w bok, żeby zobaczyć zamówienie złożone z SMS-a.",
+  zakladka: "Operacje",
+  bzyk: "Operacje i zamówienia. Przesuń w bok, żeby zobaczyć zamówienie złożone z SMS-a.",
   karty: [
     {
       rodzaj: "film",
@@ -508,8 +522,16 @@ const BEZPIECZENSTWO = {
     : ["Centra danych w UE", "Umowa powierzenia danych", "Hasła w sejfie haseł"],
 } as const;
 
-// Kolejność kart w rzędzie z tekstów: Paweł i CreativeDanceRumia nie stoją obok siebie.
+// Kolejność kart w rzędzie z tekstów: Arek pierwszy (30.11), Paweł i CreativeDanceRumia nie stoją obok siebie.
 const OPINIE_KARTY_PELNE = [
+  {
+    zrodlo: "linkedin",
+    oryginal:
+      "Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.",
+    tlumaczenie:
+      "Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.",
+    podpis: "Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn",
+  },
   {
     zrodlo: "google",
     tekst:
@@ -546,18 +568,11 @@ const OPINIE_KARTY_PELNE = [
       "Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!",
     podpis: "Maciej Osiecki · 7 opinii · ★★★★★",
   },
-  {
-    zrodlo: "linkedin",
-    oryginal:
-      "Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.",
-    tlumaczenie:
-      "Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.",
-    podpis: "Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn",
-  },
 ] as const satisfies readonly Opinia[];
 
 // Bez referencji (flaga false) Paweł i CreativeDanceRumia stanęliby obok siebie, więc Maciej wchodzi między nich.
-const KOLEJNOSC_BEZ_REFERENCJI = ["Marcin", "Dawid", "Paweł", "Maciej", "CreativeDanceRumia", "Arek"];
+// Arek pierwszy w obu wariantach (uwaga Bartka 30.11: polecenie z LinkedIna ma być widoczne bez klikania strzałek).
+const KOLEJNOSC_BEZ_REFERENCJI = ["Arek", "Marcin", "Dawid", "Paweł", "Maciej", "CreativeDanceRumia"];
 const imiePodpisu = (o: Opinia): string => o.podpis.split(/[ ,·]/)[0] ?? "";
 const OPINIE_KARTY: readonly Opinia[] = FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
   ? OPINIE_KARTY_PELNE

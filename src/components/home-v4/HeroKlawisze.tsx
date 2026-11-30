@@ -1,10 +1,9 @@
 "use client";
 
 import { Bzyk } from "@/components/site/Bzyk";
-import { ArrowRight, Check } from "@/components/site/Icons";
+import { Check } from "@/components/site/Icons";
 import { useDzial } from "@/components/home-v4/DzialProvider";
 import { bzykPoWyborze, DZIALY, HOME_V4 } from "@/content/home-v4";
-import { przewinOdRazuPoKlawiszu } from "@/lib/home/dzial-stan";
 import styles from "./HeroV4.module.css";
 
 function przewinDoZakladek() {
@@ -14,7 +13,8 @@ function przewinDoZakladek() {
   cel.scrollIntoView({ block: "start", behavior: bezRuchu ? "auto" : "smooth" });
 }
 
-// Pytanie Bzyka, pięć klawiszy działów, dymek i „Pokaż”. Wybór pojedynczy: ponowny klik nie odznacza.
+// Pytanie Bzyka w dymku i pięć klawiszy działów. Jeden klik: klawisz wybiera dział i od razu przewija do jego kart
+// (uwaga Bartka 30.11, wcześniej drugi klik „Pokaż”). Wybór pojedynczy: ponowny klik nie odznacza, tylko przewija.
 export function HeroKlawisze() {
   const { stan, wybierz } = useDzial();
   const { hero } = HOME_V4;
@@ -24,9 +24,17 @@ export function HeroKlawisze() {
 
   return (
     <div className={styles.pytanie}>
-      <p className={styles.pytanieTekst} id="hero-pytanie">
-        {hero.pytanieBzyka}
-      </p>
+      <div className={styles.przewodnik}>
+        <Bzyk width={84} className={styles.bzyk} mood={nazwaWybranego ? "happy" : "neutral"} />
+        <div className={styles.dymekDuzy}>
+          <p className={styles.pytanieTekst} id="hero-pytanie">
+            {hero.pytanieBzyka}
+          </p>
+          <p className={styles.dymek} data-qa="hero-dymek" aria-live="polite">
+            {nazwaWybranego ? bzykPoWyborze(nazwaWybranego) : hero.bzykPrzedWyborem}
+          </p>
+        </div>
+      </div>
       <div className={styles.klawisze} role="group" aria-labelledby="hero-pytanie">
         {DZIALY.map((id, i) => (
           <button
@@ -37,8 +45,10 @@ export function HeroKlawisze() {
             data-dzial={id}
             aria-pressed={wybrany === id}
             onClick={() => {
+              // Wybór z hero zalicza przejście (dzial-stan.ts), więc sekcja nad działami kurczy się do pasa jeszcze
+              // przed przewinięciem. Dwie klatki: React wpisuje nowy układ, dopiero potem liczymy cel przewijania.
               wybierz(id, "hero");
-              if (przewinOdRazuPoKlawiszu(stan)) przewinDoZakladek();
+              requestAnimationFrame(() => requestAnimationFrame(przewinDoZakladek));
             }}
           >
             <span className={styles.kolo} aria-hidden="true">
@@ -47,16 +57,6 @@ export function HeroKlawisze() {
             <span className={styles.etykieta}>{hero.klawisze[i]}</span>
           </button>
         ))}
-      </div>
-      <div className={styles.dymekRzad}>
-        <Bzyk width={36} mood={nazwaWybranego ? "happy" : "neutral"} />
-        <p className={styles.dymek} data-qa="hero-dymek" aria-live="polite">
-          {nazwaWybranego ? bzykPoWyborze(nazwaWybranego) : hero.bzykPrzedWyborem}
-        </p>
-        <button type="button" className={styles.pokaz} data-qa="hero-pokaz" onClick={przewinDoZakladek}>
-          {hero.przyciskPokaz}
-          <ArrowRight size={18} />
-        </button>
       </div>
     </div>
   );
