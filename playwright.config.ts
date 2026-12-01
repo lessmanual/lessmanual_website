@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 import { realpathSync } from "node:fs";
 
 const configDirectory = realpathSync(process.cwd());
+// Równoległe worktree (builderzy) potrzebują osobnych portów: inaczej reuseExistingServer testuje cudzy kod.
+const port = process.env.PW_PORT ?? "3010";
 
 export default defineConfig({
   testDir: "./src/features",
@@ -15,14 +17,14 @@ export default defineConfig({
   },
   reporter: [["list"]],
   use: {
-    baseURL: "http://127.0.0.1:3010",
+    baseURL: `http://127.0.0.1:${port}`,
     trace: "retain-on-failure",
     launchOptions: { args: ["--mute-audio"] },
   },
   webServer: {
-    command: "npm run dev -- --webpack --hostname 127.0.0.1 --port 3010",
+    command: `npm run dev -- --webpack --hostname 127.0.0.1 --port ${port}`,
     cwd: configDirectory,
-    url: "http://127.0.0.1:3010",
+    url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
     stdout: "ignore",
     stderr: "pipe",
