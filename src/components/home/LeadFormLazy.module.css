@@ -1,7 +1,10 @@
 .placeholder {
   width: 100%;
   max-width: 700px;
-  min-height: 190px;
+  /* Wysokość zbliżona do gotowego formularza (pomiar 08.12: 390 px ok. 1120, 768 px ok. 1030, 1440 px ok. 1030), nie do
+     samego dymku. Formularz doładowuje się po hydratacji i dawniej rósł z 190 do ponad 1000 px nad sekcją Pytania:
+     wejście na /#pytania z innej strony lądowało wtedy za nisko, bo przeglądarka zrobiła skok do kotwicy przed wzrostem. */
+  min-height: 1120px;
   margin-inline: auto;
   background: var(--surface);
   border-radius: var(--radius-lg);
@@ -17,6 +20,7 @@
 
 @media (min-width: 768px) {
   .placeholder {
+    min-height: 1030px;
     padding: 28px 32px 32px;
   }
 }

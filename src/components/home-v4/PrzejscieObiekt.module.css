@@ -6,6 +6,10 @@
 .sticky {
   position: relative;
   overflow: hidden;
+  /* Poświata i miedziane światło są ucinane przez overflow na dolnej krawędzi sekcji i dawały widoczną poziomą linię
+     (QA 08.12, ok. y=478 na 1440). Maska wygasza dolne 160 px do przezroczystości, więc przejście w tło jest płynne. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent 100%);
 }
 
 .swiatlo {

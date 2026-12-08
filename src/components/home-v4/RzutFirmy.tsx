@@ -119,6 +119,11 @@ function widocznyPokoj(dzial: DzialId): HTMLElement | null {
   return [...pokoje].find((el) => el.getClientRects().length > 0) ?? null;
 }
 
+// Kolejność pokoi w DOM = kolejność Tab: jak klawisze w hero (Recepcja i telefony pierwsza), a nie jak w tablicy planu
+// (QA 08.12: w rzucie fokus zaczynał od Marketingu). Pokoje leżą na jednej podłodze obok siebie, więc kolejność w DOM
+// nie zmienia ich widoku.
+const POKOJE = [...PLAN].sort((a, b) => DZIALY.indexOf(a.id) - DZIALY.indexOf(b.id));
+
 // Rzut firmy jak w szkicu S4: od 768 px scena CSS 3D na pełną szerokość, na telefonie płaski plan z tymi samymi pokojami.
 // Klik w pokój (albo Enter/Spacja na pokoju) wybiera dział i otwiera w tym samym miejscu panel działu (uwaga Bartka 01.12:
 // jedno miejsce i jeden sposób nawigacji, wcześniej okno pokoju plus pigułki i karuzela pod rzutem). Na telefonie panel
@@ -252,7 +257,7 @@ export function RzutFirmy() {
         <div className={styles.swiat} style={swiat}>
           <div className={styles.grunt} />
           <Bryla b={COKOL} bezGory />
-          {PLAN.map((p) => {
+          {POKOJE.map((p) => {
             const lampa = Math.min(p.w, p.d) * 1.05;
             return (
               <div
@@ -325,7 +330,7 @@ export function RzutFirmy() {
         </div>
       </div>
       <div className={styles.mapka} data-qa="mapka">
-        {PLAN.map((p) => (
+        {POKOJE.map((p) => (
           <button
             key={p.id}
             type="button"

@@ -573,7 +573,7 @@ Miejsce: Logistyka → karta 3 → fragment opinii w wyglądzie Google · 1:1, j
 
 Miejsce: Logistyka → karta 3 → podpis · limit 70 zn. · długość 46 zn.
 
-Dawid Kar · 1 opinia · ★★★★★ · opinia w Google
+Dawid Kar · 2 opinie · ★★★★★ · opinia w Google
 
 Miejsce: Logistyka → karta 4 → lista pomysłów · limit 70 zn. na punkt · najdłuższy punkt 61 zn.
 

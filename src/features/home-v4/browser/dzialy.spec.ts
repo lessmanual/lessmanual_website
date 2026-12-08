@@ -87,6 +87,14 @@ for (const vp of [
       }
     });
 
+    test("kolejność Tab w rzucie jak w hero: pierwszy pokój to Recepcja i telefony", async ({ page }) => {
+      await doDzialow(page);
+      const kolejnosc = await page
+        .locator('[data-qa="pokoj"]:visible')
+        .evaluateAll((els) => els.map((el) => el.getAttribute("data-dzial")));
+      expect(kolejnosc).toEqual(["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"]);
+    });
+
     test("na ekranie jest najwyżej jeden dymek Bzyka, a jego tekst zmienia się z zakładką", async ({ page }) => {
       await doDzialow(page);
       await expect(page.locator(DYMEK)).toHaveCount(1);

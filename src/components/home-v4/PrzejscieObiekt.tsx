@@ -104,7 +104,15 @@ export function PrzejscieObiekt() {
     // Sekcja zalicza się, gdy jest już nad ekranem. Samo IntersectionObserver nie wystarcza: skok (kotwica, klawisz End,
     // klik w hero) potrafi ominąć ją w jednej klatce, bez zmiany „widoczna / niewidoczna”, i obserwator nic nie zgłasza.
     // Wtedy 230 svh pustej wysokości zostawało nad czytelnikiem; zdarzenie scroll łapie ten przypadek.
+    //
+    // Skrócenie sekcji (230 svh -> pas) robimy dopiero, gdy przewijanie ustanie (150 ms bez zdarzenia scroll), nigdy w
+    // trakcie ruchu. Błąd z fresh QA 08.12: płynne przewijanie do kotwicy za przejściem (klik „Umów rozmowę”, menu,
+    // wejście na /#formularz) przelatywało przez sekcję, ta kurczyła się o ok. 1170 px, a kompensacja
+    // scrollBy({ behavior: "instant" }) przerywała animację w połowie drogi: cel zostawał kilka tysięcy pikseli niżej.
+    // Animacja liczy cel z układu z początku ruchu, więc układ nie może się w jej trakcie zmienić. Po zatrzymaniu
+    // kompensacja nikogo nie przerywa i cel (który razem z całą treścią przesunął się o tyle samo) zostaje na ekranie.
     let zgloszone = false;
+    let czekaNaSpokoj = 0;
     const zaliczJesliMinelo = (margines: number) => {
       if (zgloszone || sekcja.getBoundingClientRect().bottom >= -margines) return;
       zgloszone = true;
@@ -113,9 +121,13 @@ export function PrzejscieObiekt() {
       document.documentElement.style.overflowAnchor = "none";
       zaliczPrzejscie();
     };
+    const zaliczPoSpokoju = (margines: number) => {
+      window.clearTimeout(czekaNaSpokoj);
+      czekaNaSpokoj = window.setTimeout(() => zaliczJesliMinelo(margines), 150);
+    };
     const naPrzewijaniu = () => {
       // Margines jak w obserwatorze (200 px): sekcja tuż nad krawędzią jeszcze nie jest miniona.
-      if (!zaliczone) zaliczJesliMinelo(200);
+      if (!zaliczone && sekcja.getBoundingClientRect().bottom < -200) zaliczPoSpokoju(200);
       poPrzewinieciu();
     };
     const poPrzewinieciu = () => {
@@ -167,7 +179,7 @@ export function PrzejscieObiekt() {
           if (!wpis) return;
           aktywny = wpis.isIntersecting;
           if (aktywny) poPrzewinieciu();
-          else zaliczJesliMinelo(0);
+          else zaliczPoSpokoju(0);
         },
         { rootMargin: "200px 0px" },
       );
@@ -180,6 +192,7 @@ export function PrzejscieObiekt() {
 
     return () => {
       obserwator?.disconnect();
+      window.clearTimeout(czekaNaSpokoj);
       window.removeEventListener("scroll", naPrzewijaniu);
       obrot.removeEventListener("change", start);
       ograniczony.removeEventListener("change", start);

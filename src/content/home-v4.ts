@@ -427,7 +427,7 @@ const LOGISTYKA = {
       opinia: {
         zrodlo: "google",
         tekst: "Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow.",
-        podpis: "Dawid Kar · 1 opinia · ★★★★★ · opinia w Google",
+        podpis: "Dawid Kar · 2 opinie · ★★★★★ · opinia w Google",
       },
     },
     {
