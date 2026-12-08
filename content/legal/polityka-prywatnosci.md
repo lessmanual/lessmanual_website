@@ -172,7 +172,7 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
    3. rozmowa 30 minut o szybkim pilocie,
    4. odpowiedź Bartka mailem w ciągu 1 dnia roboczego, bez kalendarza, dla dużej firmy (ponad 250 osób albo decyzja po stronie zarządu lub zakupów),
    5. ekran „Nie teraz” bez kalendarza.
-2. O wyborze decydują stałe reguły i punktacja odpowiedzi (rola, wielkość firmy, to, co musi się stać, budżet, termin i opis). Na przykład ekran „Nie teraz” pojawia się, gdy firma ma 1-9 osób i budżet do 15 tys. zł albo gdy budżet wynosi do 7 tys. zł i firma dopiero się rozgląda. Formularz zapisuje też punkty, ścieżkę i to, czy z odpowiedzi wynika, że decydujesz o zakupie.
+2. O wyborze decydują stałe reguły i punktacja odpowiedzi (to, co najbardziej przeszkadza w pracy, rola, wielkość firmy, to, co musi się stać, budżet, termin i opis). Na przykład ekran „Nie teraz” pojawia się, gdy firma ma 1-9 osób i budżet do 15 tys. zł albo gdy budżet wynosi do 7 tys. zł i firma dopiero się rozgląda. Formularz zapisuje też punkty, ścieżkę i to, czy z odpowiedzi wynika, że decydujesz o zakupie.
 3. To jest ocena oparta na Twoich odpowiedziach, więc traktujemy ją jak profilowanie. Uważamy jednak, że nie jest to decyzja, o której mówi art. 22 RODO. Nie wywołuje skutków prawnych i nie wpływa na Ciebie w podobnie istotny sposób. Wybór dotyczy tylko rodzaju i długości pierwszej rozmowy.
 4. Każde zgłoszenie, także z ekranu „Nie teraz”, trafia do nas i czyta je człowiek. Jeśli uważasz, że formularz źle dobrał rozmowę, napisz na kontakt@lessmanual.ai. Przeczytamy Twoje odpowiedzi i odpowiemy bez udziału reguł formularza.
 5. Masz prawo sprzeciwu wobec tego profilowania (art. 21 RODO).
