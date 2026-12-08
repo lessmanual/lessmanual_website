@@ -227,7 +227,8 @@ for (const vp of [
         const wysokosci = await page
           .locator(`${PANEL} [data-qa="zakladka-panelu"]`)
           .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-        for (const h of wysokosci) expect(h).toBeGreaterThanOrEqual(44);
+        // Tolerancja 0,1 px: układ ułamkowy daje 43,9999 przy zakładce o wysokości 44 px.
+        for (const h of wysokosci) expect(h).toBeGreaterThanOrEqual(43.9);
         await bezPrzewijaniaWBok(page);
         // Trzy krótkie zakładki mieszczą się na 390 bez przewijania paska; klawiatura nie rusza strony w bok.
         await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="przyklad"]`).focus();

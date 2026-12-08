@@ -178,6 +178,11 @@ for (const vp of [
       await expect(bol).toBeVisible({ timeout: 15000 });
       await bol.locator("label").first().click();
       await bol.getByRole("button", { name: /Dalej/ }).click();
+      // Od 08.12 etap jest 4. z 7 pytań: rolę i wielkość klikamy po drodze.
+      const rola = page.locator(`${KROK_FORM}[data-krok="rola"]`);
+      await rola.locator("label", { hasText: /^\s*Właściciel albo prezes\s*$/ }).click();
+      const wielkosc = page.locator(`${KROK_FORM}[data-krok="wielkosc"]`);
+      await wielkosc.locator("label", { hasText: /^\s*10-30\s*$/ }).click();
       await expect(page.locator(`${KROK_FORM}[data-krok="etap"]`)).toBeVisible();
       await expect(page.getByLabel("Nie wiem, od czego zacząć")).toBeChecked();
     });
