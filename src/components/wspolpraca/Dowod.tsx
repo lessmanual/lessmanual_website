@@ -7,7 +7,9 @@ import styles from "./Dowod.module.css";
 
 // Liczby z HOME_V4.wspolpraca.dowod (dwie: systemy u jednego klienta i firmy); animacja tylko ilustruje liczbę.
 function Licznik({ cel, wlaczony }: { cel: number; wlaczony: boolean }) {
-  const [wartosc, ustawWartosc] = useState(0);
+  // Start od wartości docelowej, nie od zera: HTML z serwera, markdown dla botów i wersja bez JS muszą mówić „9”.
+  // Animacja zaczyna od zera dopiero, gdy sekcja wejdzie w widok (pierwsza klatka `krok` liczy postęp 0).
+  const [wartosc, ustawWartosc] = useState(cel);
   useEffect(() => {
     if (!wlaczony) return;
     const bezRuchu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,11 +28,11 @@ function Licznik({ cel, wlaczony }: { cel: number; wlaczony: boolean }) {
     ramka = requestAnimationFrame(krok);
     return () => cancelAnimationFrame(ramka);
   }, [cel, wlaczony]);
-  // Czytnik ekranu dostaje wartość końcową, nie przelatujące cyfry.
+  // Czytnik ekranu dostaje wartość końcową (aria-label), nie przelatujące cyfry. Jeden węzeł tekstu zamiast pary
+  // „animowana + dla czytnika”: konwerter markdown sklejał oba w „09” i „08” (QA 08.12).
   return (
-    <span className={styles.liczba}>
-      <span aria-hidden="true">{wartosc}</span>
-      <span className={styles.tylkoCzytnik}>{cel}</span>
+    <span className={styles.liczba} role="img" aria-label={String(cel)}>
+      {wartosc}
     </span>
   );
 }
@@ -54,6 +56,7 @@ export function DowodLiczniki({ ciemny = false }: { ciemny?: boolean }) {
               <i key={i} />
             ))}
           </span>
+          {" "}
           <span className={styles.podpis}>{d.podpis}</span>
         </li>
       ))}

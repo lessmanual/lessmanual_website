@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-08T18:54:01.606Z
+> Generated: 2026-12-08T19:26:34.645Z
 
 ---
 
@@ -801,8 +801,8 @@ Spotkanie raz na kwartał i decyzja
 
 Jedna opłata za opiekę, do trzech systemów
 
--   09systemów uruchomiliśmy u jednego klienta od grudnia 2025
--   08firm, dla których zbudowaliśmy co najmniej dwa systemy
+-   9 systemów uruchomiliśmy u jednego klienta od grudnia 2025
+-   8 firm, dla których zbudowaliśmy co najmniej dwa systemy
 
 ### Efekt zapisany przed startem
 
@@ -882,7 +882,7 @@ Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 sys
 
 ## Umów rozmowę o systemie dla Twojej firmy
 
-7 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
+7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
 Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.
 
