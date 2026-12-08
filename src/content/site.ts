@@ -427,7 +427,7 @@ export const FAQ = {
 
 export const FINAL_CTA = {
   title: "Umów rozmowę o systemie dla Twojej firmy",
-  body: "Formularz ma 7 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem.",
+  body: "Formularz ma 7 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem.",
   note: "Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
 } as const;
 
