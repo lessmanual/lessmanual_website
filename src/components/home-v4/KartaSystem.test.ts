@@ -5,8 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { HOME_V4, type KartaFilm } from "@/content/home-v4";
 import { FilmSystemu, TrzyObrazki } from "./KartaSystem";
 
-// Dziś żaden system nie ma filmu, więc działający przycisk odtwarzania nie pojawia się na stronie i Playwright go nie
-// sprawdzi; wariant z filmem testujemy tu. Pole `film` to `{ src, poster, napisy }` (16:9), które CTO wpisze w treści.
+// Warianty z filmem i bez niego (pole `film` = null) testujemy tu, na własnych kartach, niezależnie od treści strony.
 const karta: KartaFilm = {
   ...HOME_V4.dzialy.lista.telefony.karty[0],
   film: { src: "/film.mp4", poster: "/poster.jpg", napisy: null },
@@ -46,6 +45,20 @@ describe("film systemu z plikiem", () => {
     expect(wideo?.querySelector("track")?.getAttribute("src")).toBe("/napisy.vtt");
   });
 
+  it("ścieżka napisów jest kind=captions bez default, bo napisy są wypalone w obrazie i nie mogą się dublować", () => {
+    const z: KartaFilm = { ...karta, film: { src: "/film.mp4", poster: "/poster.jpg", napisy: "/napisy.vtt" } };
+    const sciezka = film(z).querySelector("track");
+    expect(sciezka?.getAttribute("kind")).toBe("captions");
+    expect(sciezka?.hasAttribute("default")).toBe(false);
+  });
+
+  it("film startuje po kliknięciu, z plakatem i bez wczytywania z góry", () => {
+    const wideo = film(karta).querySelector("video");
+    expect(wideo?.getAttribute("preload")).toBe("none");
+    expect(wideo?.hasAttribute("autoplay")).toBe(false);
+    expect(wideo?.hasAttribute("muted")).toBe(false);
+  });
+
   it("po kliknięciu fokus jest na filmie, nie na body, bo przycisk znika", () => {
     const kontener = film(karta);
     const przycisk = kontener.querySelector('[data-qa="odtworz"]');
@@ -59,8 +72,8 @@ describe("film systemu z plikiem", () => {
 });
 
 describe("film systemu bez pliku", () => {
-  it("plakat z podpisem „Film wkrótce” i bez martwego przycisku play, bo filmów jeszcze nie ma", () => {
-    const kontener = film(HOME_V4.dzialy.lista.telefony.karty[0]);
+  it("plakat z podpisem „Film wkrótce” i bez martwego przycisku play, bo film można w treści ustawić na null", () => {
+    const kontener = film({ ...HOME_V4.dzialy.lista.telefony.karty[0], film: null });
     expect(kontener.querySelector("button")).toBeNull();
     expect(kontener.querySelector("video")).toBeNull();
     expect(kontener.textContent).toContain(HOME_V4.dzialy.panel.filmWkrotce);

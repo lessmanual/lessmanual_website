@@ -285,6 +285,86 @@
   color: var(--ink);
 }
 
+/* Film z lektorem (08.12): kadr 16:9, a na telefonie do 600 px 9:16 (HeroFilm dobiera plik tym samym progiem).
+   Napisy są wypalone w obrazie, więc podpis stoi pod ramką, a nie na niej. */
+.film[data-film="jest"] {
+  display: block;
+}
+
+.ekranFilmu {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a1410;
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    0 22px 40px -28px rgb(70 40 15 / 0.55),
+    0 8px 18px -12px rgb(70 40 15 / 0.3);
+}
+
+.film[data-film="jest"] .podpisFilmu {
+  position: static;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.plakatPionowy {
+  display: none;
+}
+
+/* Miedziany przycisk odtwarzania jak w panelu systemu (Karty.module.css). */
+.play {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 35% 28%, #f2b67c, #c47a3a 55%, #9a5520);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 0 6px rgb(255 255 255 / 0.35),
+    0 14px 26px -10px rgb(138 74 23 / 0.7);
+  cursor: pointer;
+}
+
+.play svg {
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .ekranFilmu {
+    aspect-ratio: 9 / 16;
+    max-width: 260px;
+  }
+
+  .plakatSzeroki {
+    display: none;
+  }
+
+  .plakatPionowy {
+    display: block;
+  }
+}
+
 .cta {
   margin-top: 28px;
   display: grid;
@@ -452,6 +532,12 @@
       "reszta film";
     grid-template-rows: auto auto 1fr;
     column-gap: 56px;
+  }
+
+  /* Z filmem 16:9 prawa kolumna jest szersza, bo wąska ramka zjadałaby wypalone napisy. */
+  .hero[data-film-hero="jest"] .grid {
+    grid-template-columns: minmax(0, 1fr) clamp(380px, 36vw, 520px);
+    column-gap: 48px;
   }
 
   /* Ramka idzie z treścią przy przewijaniu hero, żeby film nie zostawał nad pustą kolumną. */

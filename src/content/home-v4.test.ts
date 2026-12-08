@@ -1,8 +1,8 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REVIEWS } from "@/lib/constants";
-import { DZIALY, HOME_V4, bzykPoWyborze, inicjal, opiniaDzialu, type DzialId } from "./home-v4";
+import { DZIALY, FILM_HERO, HOME_V4, bzykPoWyborze, inicjal, opiniaDzialu, type DzialId } from "./home-v4";
 import { PRZYKLADY } from "./home-v4-przyklady";
 import { FLAGI_TRESCI, ukrywaneTeksty } from "./flagi-tresci";
 import { EKRAN_PROBA_NIEUDANA, PYTANIA, START } from "./formularz";
@@ -151,7 +151,7 @@ describe("teksty v4 1:1", () => {
       expect(d.karty.map((k) => k.rodzaj)).toEqual(
         bezOpinii ? ["film", "przyklad", "pomysly"] : ["film", "przyklad", "opinia", "pomysly"],
       );
-      expect(d.karty[0].film).toBeNull();
+      expect(d.karty[0].film?.src).toMatch(/^\/wideo\/systemy\//);
     }
     expect(DZIALY).toEqual(["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"]);
   });
@@ -291,5 +291,30 @@ describe("opinia Pawła Muchewicza za flagą (01.12: brak na wizytówce Google)"
     const liczba = /(\d+) opini/.exec(HOME_V4.opinie.tabliczka)?.[1];
     expect(liczba).toBeDefined();
     expect(HOME_V4.hero.paskLiczb).toContain(`(${liczba} opini`);
+  });
+});
+
+describe("pliki filmów", () => {
+  // Pliki filmów leżą w public/. Literówka w ścieżce dałaby panel z plakatem, który po kliknięciu nic nie gra.
+  const istnieje = (sciezka: string) => existsSync(join(process.cwd(), "public", sciezka));
+
+  it("każdy system ma film, plakat i napisy, które istnieją w public/", () => {
+    for (const id of DZIALY) {
+      const film = HOME_V4.dzialy.lista[id].karty[0].film;
+      expect(film, id).not.toBeNull();
+      if (!film) continue;
+      expect(istnieje(film.src), film.src).toBe(true);
+      expect(istnieje(film.poster), film.poster).toBe(true);
+      expect(film.napisy && istnieje(film.napisy), String(film.napisy)).toBe(true);
+    }
+  });
+
+  it("film hero ma kadr 16:9 i 9:16 z plakatami oraz napisy, wszystko istnieje w public/", () => {
+    expect(FILM_HERO).not.toBeNull();
+    if (!FILM_HERO) return;
+    for (const sciezka of [FILM_HERO.szeroki.src, FILM_HERO.szeroki.plakat, FILM_HERO.pionowy.src, FILM_HERO.pionowy.plakat]) {
+      expect(istnieje(sciezka), sciezka).toBe(true);
+    }
+    expect(FILM_HERO.napisy && istnieje(FILM_HERO.napisy)).toBe(true);
   });
 });

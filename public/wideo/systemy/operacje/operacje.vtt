@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.550 --> 00:00:04.638
+Klient pisze SMS-a, że na czwartek potrzebuje soku i wody.
+
+2
+00:00:04.638 --> 00:00:06.891
+Ktoś w biurze przepisuje to do programu.
+
+3
+00:00:06.891 --> 00:00:09.090
+Gdy się pomyli, wyjaśniasz to Ty.
+
+4
+00:00:09.620 --> 00:00:14.179
+Tutaj bot czyta SMS-a i składa zamówienie z produktów z kartoteki.
+
+5
+00:00:14.179 --> 00:00:16.490
+Gdy czegoś brakuje, dopytuje klienta.
+
+6
+00:00:16.490 --> 00:00:19.351
+Potem zamówienie czeka gotowe do importu.
+
+7
+00:00:19.881 --> 00:00:25.587
+W naszych testach bot odpowiadał na SMS w 7 do 36 sekund.

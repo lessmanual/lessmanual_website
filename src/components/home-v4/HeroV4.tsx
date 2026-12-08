@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Star } from "@/components/site/Icons";
 import { FILM_HERO, HOME_V4, LICZBY_HERO } from "@/content/home-v4";
 import { LINKS } from "@/content/site";
+import { HeroFilm } from "./HeroFilm";
 import { HeroKlawisze } from "./HeroKlawisze";
 import styles from "./HeroV4.module.css";
 
@@ -18,17 +19,17 @@ function H1ZAkcentem({ tekst, akcent }: { tekst: string; akcent: string }) {
   );
 }
 
-// Pionowa ramka filmu Bartka (wzór S4, „Rolka: Bartek do kamery, 30 s”). Bez pliku (filmy od 14.12, decyzja CTO
-// 08.12): samo zdjęcie z podpisem „imię, rola”, bez martwego przycisku play, który wyglądałby jak zepsuta strona.
-// Po nagraniu wystarczy wpisać ścieżkę w HOME_V4.hero.film: wraca odtwarzacz z podpisem filmu, plakat zostaje okładką.
+// Ramka filmu hero w prawej kolumnie (wzór S4). Z plikiem: film z lektorem (08.12; później nagranie Bartka), plakat i
+// play, start po kliknięciu. Bez pliku (`FILM_HERO` = null): samo zdjęcie z podpisem „imię, rola”, bez martwego play,
+// który wyglądałby jak zepsuta strona.
 function FilmHero() {
   const { hero } = HOME_V4;
-  const { film, napisy } = FILM_HERO;
+  const film = FILM_HERO;
   return (
-    <figure className={styles.film} data-qa="hero-film">
-      <div className={styles.ekran}>
-        {film === null ? (
-          // Plakat nie jest elementem LCP (H1 jest), więc ładuje się leniwie i nie wypiera tekstu.
+    <figure className={styles.film} data-qa="hero-film" data-film={film === null ? "brak" : "jest"}>
+      {film === null ? (
+        <div className={styles.ekran}>
+          {/* Plakat nie jest elementem LCP (H1 jest), więc ładuje się leniwie i nie wypiera tekstu. */}
           <Image
             src={hero.plakatFilmu.src}
             alt={hero.plakatFilmu.alt}
@@ -36,20 +37,10 @@ function FilmHero() {
             sizes="(min-width: 1024px) 300px, 96px"
             className={styles.plakat}
           />
-        ) : (
-          <video
-            className={styles.wideo}
-            src={film}
-            poster={hero.plakatFilmu.src}
-            preload="none"
-            controls
-            playsInline
-            aria-label={hero.podpisFilmu}
-          >
-            {napisy ? <track kind="captions" src={napisy} srcLang="pl" default /> : null}
-          </video>
-        )}
-      </div>
+        </div>
+      ) : (
+        <HeroFilm film={film} tytul={hero.podpisFilmu} etykietaPrzycisku={hero.odtworzFilm} />
+      )}
       <figcaption className={styles.podpisFilmu}>{film === null ? hero.plakatFilmu.alt : hero.podpisFilmu}</figcaption>
     </figure>
   );
@@ -63,7 +54,7 @@ export function HeroV4() {
   const { autor, zrodlo, ocena, etykietaOceny } = hero.cytat;
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section className={styles.hero} aria-labelledby="hero-title" data-film-hero={FILM_HERO === null ? "brak" : "jest"}>
       <div className={`lm-container ${styles.grid}`}>
         <div className={styles.glowa}>
           <p className={styles.nadtytul}>{hero.nadtytul}</p>

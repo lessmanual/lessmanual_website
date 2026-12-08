@@ -10,6 +10,14 @@ export const DZIALY: readonly DzialId[] = ["telefony", "marketing", "sprzedaz", 
 
 export type Film = { src: string; poster: string; napisy: string | null };
 
+// Film 16:9 systemu z pliku w public/wideo/systemy/<folder>/ (08.12). Folder ma nazwę z toru filmów, a nie z id działu:
+// telefony = recepcja, zamowienia = operacje (dopasowane po tytule karty i treści napisów). Napisy są wypalone w obrazie,
+// ścieżka WebVTT jest dla czytników ekranu i wyszukiwarek.
+function filmSystemu(folder: "recepcja" | "marketing" | "sprzedaz" | "operacje" | "logistyka"): Film {
+  const baza = `/wideo/systemy/${folder}/${folder}`;
+  return { src: `${baza}-169.mp4`, poster: `${baza}-169.jpg`, napisy: `${baza}.vtt` };
+}
+
 export type Wyroznienie =
   | { rodzaj: "liczba"; tekst: string } // podciąg `efekt`, miedź
   | { rodzaj: "wiersz"; tekst: string; ikona: "sluchawka" }; // Telefony: bez liczby (decyzja Bartka 12.11)
@@ -91,6 +99,8 @@ const NAV = {
   pozycje: [
     // uwaga Bartka 08.12: Systemy zamiast Działów (nikt nie rozumie „działów”). Stara kotwica #dzialy dalej działa (alias).
     { label: "Systemy", href: "/#systemy" },
+    // R2-SEO P0-1: indeks podstron systemów w nagłówku (z niego idą linki do czterech opisów).
+    { label: "Wszystkie systemy", href: "/systemy" },
     { label: "Współpraca", href: "/#wspolpraca" },
     { label: "Opinie", href: "/#opinie" },
     { label: "Pytania", href: "/#pytania" },
@@ -128,20 +138,27 @@ const HERO = {
     { wartosc: "31", podpis: "wdrożeń" },
     { wartosc: "5,0", podpis: "w Google (4 opinie)" },
   ],
-  // Pionowy film Bartka w prawej kolumnie (wzór S4). Dziś bez pliku: ramka z plakatem i nieaktywnym play.
-  // Po nagraniu wystarczy wpisać ścieżkę, np. "/filmy/bartek-hero.mp4"; napisy (WebVTT) w `napisyFilmu`.
-  film: null,
-  napisyFilmu: null,
+  // Film hero z lektorem (08.12), do podmiany na nagranie Bartka: ten sam kształt `FilmHero`, inne pliki.
+  // Dwa kadry: 16:9 od 601 px, 9:16 na telefonie do 600 px. Napisy są wypalone w obrazie; ścieżka WebVTT jest dla
+  // czytników ekranu i wyszukiwarek.
+  film: {
+    szeroki: { src: "/wideo/hero/hero-169.mp4", plakat: "/wideo/hero/hero-169-plakat.jpg" },
+    pionowy: { src: "/wideo/hero/hero-916.mp4", plakat: "/wideo/hero/hero-916-plakat.jpg" },
+    napisy: "/wideo/hero/hero.vtt",
+  },
   plakatFilmu: { src: "/bartek.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
   podpisFilmu: "Bartek, 30 s",
   odtworzFilm: "Odtwórz film",
 } as const;
 
-// Jawne typy pól filmu: bez nich `as const` zawęża je do `null` i gałąź z filmem staje się `never`.
-export const FILM_HERO: { film: string | null; napisy: string | null } = {
-  film: HERO.film,
-  napisy: HERO.napisyFilmu,
+export type FilmHero = {
+  szeroki: { src: string; plakat: string };
+  pionowy: { src: string; plakat: string };
+  napisy: string | null;
 };
+
+// Jawny typ: bez niego `as const` zawęża pole do literału, a po zmianie na `null` gałąź bez filmu byłaby `never`.
+export const FILM_HERO: FilmHero | null = HERO.film;
 
 export const LICZBY_HERO: readonly LiczbaDowodu[] = HERO.liczby;
 
@@ -195,8 +212,18 @@ const DZIALY_WSPOLNE = {
     },
     innyDzial: "Inny system",
     chceTakiSystem: "Chcę taki system",
+    // Link do podstrony opisu systemu (R2-SEO P0-1: podstrony /systemy/* nie miały linków ze strony głównej).
+    opisSystemu: "Zobacz opis systemu",
   },
 } as const;
+
+// Podstrona opisu systemu dla działu, o ile ma ona tę samą treść co panel (po tytule i opisie). Telefony i Operacje
+// nie mają własnej podstrony; Panel firmy (/systemy/panel-firmy) nie pasuje do żadnego pokoju, więc jest w stopce.
+export const PODSTRONA_SYSTEMU: Partial<Record<DzialId, string>> = {
+  marketing: "/systemy/tresci-sklepu-pod-google",
+  sprzedaz: "/systemy/okazje-sprzedazowe-i-przetargi",
+  logistyka: "/systemy/odczyt-dokumentow",
+};
 
 export type ZakladkaPanelu = keyof typeof DZIALY_WSPOLNE.panel.zakladki;
 
@@ -213,7 +240,7 @@ const TELEFONY_KARTY_PELNE = [
         "Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie.",
       efekt: "Telefon jest odebrany także po godzinach, a zespół dostaje zapisaną sprawę do załatwienia.",
       wyroznienie: { rodzaj: "wiersz", tekst: "Odbiera, umawia, przekazuje sprawę zespołowi", ikona: "sluchawka" },
-      film: null,
+      film: filmSystemu("recepcja"),
     },
     {
       rodzaj: "przyklad",
@@ -268,7 +295,7 @@ const MARKETING = {
         "Agent AI pisze poradniki i rankingi na danych Twojego sklepu, a Ty zatwierdzasz plan.",
       efekt: "2 906 kliknięć z Google z artykułów opublikowanych w 2026 roku (raport z 21.09.2026).",
       wyroznienie: { rodzaj: "liczba", tekst: "2 906" },
-      film: null,
+      film: filmSystemu("marketing"),
     },
     {
       rodzaj: "przyklad",
@@ -315,7 +342,7 @@ const SPRZEDAZ = {
         "Bot codziennie sprawdza rejestry i wiadomości o firmach, a handlowiec dostaje kartę z oceną od 1 do 10 i powodem kontaktu.",
       efekt: "131 ze 134 sprawdzonych firm było trafnych, czyli 97,8%. Bot zebrał 403 leady (pomiar z 20.10.2026).",
       wyroznienie: { rodzaj: "liczba", tekst: "97,8%" },
-      film: null,
+      film: filmSystemu("sprzedaz"),
     },
     {
       rodzaj: "przyklad",
@@ -366,7 +393,7 @@ const ZAMOWIENIA_PELNE = {
         "Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki.",
       efekt: "W naszych testach bot odpowiadał na SMS w 7-36 sekund (15.10.2026).",
       wyroznienie: { rodzaj: "liczba", tekst: "7-36 sekund" },
-      film: null,
+      film: filmSystemu("operacje"),
     },
     {
       rodzaj: "przyklad",
@@ -421,7 +448,7 @@ const LOGISTYKA = {
         "Pracownik wysyła dokument mailem, a bot wpisuje dane do arkusza właściwego handlowca.",
       efekt: "215 dokumentów przyjęcia od kwietnia do października 2026, każdy przetworzony bez błędu.",
       wyroznienie: { rodzaj: "liczba", tekst: "215" },
-      film: null,
+      film: filmSystemu("logistyka"),
     },
     {
       rodzaj: "przyklad",
@@ -500,7 +527,7 @@ const WSPOLPRACA = {
   mapaLink: "Nie wiesz, od czego zacząć? Zacznij od Mapy AI",
   // Liczby z dawnego akapitu dowodu (bez „stan na”, uwaga Bartka 01.12).
   dowod: [
-    { liczba: "7", podpis: "naszych systemów pracuje u jednego klienta od grudnia 2025" },
+    { liczba: "9", podpis: "naszych systemów uruchomiliśmy u jednego klienta od grudnia 2025" },
     { liczba: "2", podpis: "kolejne systemy budujemy u tego samego klienta" },
     { liczba: "8", podpis: "firm, dla których zbudowaliśmy co najmniej dwa systemy" },
   ],
@@ -720,6 +747,14 @@ const STOPKA = {
     { label: NAZWY.zamowienia, dzial: "zamowienia" },
     { label: NAZWY.logistyka, dzial: "logistyka" },
   ] as const satisfies readonly { label: string; dzial: DzialId }[],
+  // Podstrony systemów (R2-SEO P0-1): indeks i cztery opisy, linkowane z każdej strony przez stopkę.
+  podstrony: [
+    { label: "Wszystkie systemy", href: "/systemy" },
+    { label: "Odczyt dokumentów", href: "/systemy/odczyt-dokumentow" },
+    { label: "Okazje i przetargi", href: "/systemy/okazje-sprzedazowe-i-przetargi" },
+    { label: "Panel firmy", href: "/systemy/panel-firmy" },
+    { label: "Treści sklepu pod Google", href: "/systemy/tresci-sklepu-pod-google" },
+  ],
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [
     { label: "Mapa AI firmy", href: "/#wejscie-mapa" },

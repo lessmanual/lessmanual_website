@@ -12,7 +12,8 @@ function filmKarty(karta: KartaFilm): Film | null {
 }
 
 // Film 16:9: preload="none", start dopiero kliknięciem. Komponent dostaje film już sprawdzony (nie null).
-// `film.poster` to plakat 16:9, `film.napisy` to plik WebVTT (polskie napisy; null, gdy filmu bez mowy).
+// `film.poster` to plakat 16:9, `film.napisy` to plik WebVTT bez `default`: napisy są wypalone w obrazie, więc ścieżka służy
+// czytnikom ekranu i wyszukiwarkom, a przeglądarka nie rysuje drugich napisów na pierwszych.
 function Wideo({ film, tytul }: { film: Film; tytul: string }) {
   const wideoRef = useRef<HTMLVideoElement>(null);
   const [gra, setGra] = useState(false);
@@ -31,7 +32,7 @@ function Wideo({ film, tytul }: { film: Film; tytul: string }) {
         controls={gra}
         aria-label={tytul}
       >
-        {film.napisy ? <track kind="captions" src={film.napisy} srcLang="pl" default /> : null}
+        {film.napisy ? <track kind="captions" src={film.napisy} srcLang="pl" label="Polski" /> : null}
       </video>
       {gra ? null : (
         <button
