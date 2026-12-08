@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 // uwaga Bartka 08.12: Systemy zamiast Działów.
-const POZYCJE = ["Systemy", "Wszystkie systemy", "Współpraca", "Opinie", "Pytania", "Blog"];
+const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Blog"];
 
 for (const vp of [
   { width: 390, height: 844 },
@@ -12,7 +12,7 @@ for (const vp of [
   test.describe(`nagłówek ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("ma sześć pozycji z Blogiem i indeksem systemów i przycisk Umów rozmowę", async ({ page }) => {
+    test("ma pięć pozycji z Blogiem (bez osobnego „Wszystkie systemy”, decyzja Bartka 08.12) i przycisk Umów rozmowę", async ({ page }) => {
       await page.goto("/");
       if (telefon) await otworzMenu(page);
       const lista = page.locator(
@@ -200,3 +200,15 @@ for (const vp of [
     });
   });
 }
+
+test.describe("indeks systemów poza nagłówkiem", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  // Decyzja Bartka 08.12: nagłówek ma samo „Systemy”, a link do /systemy stoi w sekcji Systemy i w stopce.
+  test("link do /systemy jest w sekcji Systemy i w stopce, a nie w nagłówku", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('nav[aria-label="Główna nawigacja"] a[href="/systemy"]')).toHaveCount(0);
+    await expect(page.locator('#systemy a[href="/systemy"]')).toHaveText("Zobacz wszystkie systemy");
+    await expect(page.locator('footer a[href="/systemy"]')).toHaveText("Wszystkie systemy");
+  });
+});

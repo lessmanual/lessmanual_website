@@ -108,3 +108,9 @@
     max-width: min(560px, calc(48vw - 160px));
   }
 }
+
+/* Link do indeksu podstron pod rzutem firmy. */
+.wszystkie {
+  margin: 20px 0 0;
+  font-size: 1rem;
+}

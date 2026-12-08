@@ -149,6 +149,10 @@ Miejsce: Systemy → instrukcja w trzech ikonach nad rzutem · limit 20 zn. na k
 - Obejrzyj film
 - Zobacz przykład
 
+Miejsce: Systemy → link pod rzutem firmy, do /systemy · limit 30 zn. · długość 24 zn. · 08.12 (nagłówek ma samo „Systemy”, bez „Wszystkie systemy”)
+
+Zobacz wszystkie systemy
+
 Miejsce: Systemy → pokoje na rzucie firmy, nazwa działu i system · limit 32 zn. · najdłuższy punkt 30 zn. · 08.12
 
 - Recepcja: agent głosowy

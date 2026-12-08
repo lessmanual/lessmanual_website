@@ -99,8 +99,6 @@ const NAV = {
   pozycje: [
     // uwaga Bartka 08.12: Systemy zamiast Działów (nikt nie rozumie „działów”). Stara kotwica #dzialy dalej działa (alias).
     { label: "Systemy", href: "/#systemy" },
-    // R2-SEO P0-1: indeks podstron systemów w nagłówku (z niego idą linki do czterech opisów).
-    { label: "Wszystkie systemy", href: "/systemy" },
     { label: "Współpraca", href: "/#wspolpraca" },
     { label: "Opinie", href: "/#opinie" },
     { label: "Pytania", href: "/#pytania" },
@@ -173,6 +171,8 @@ const PLAKIETKA_POKAZU = "Pokaz koncepcji, dane wymyślone";
 const DZIALY_WSPOLNE = {
   h2: "Systemy, które już pracują u naszych klientów",
   lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.",
+  // Link do indeksu podstron pod rzutem (decyzja Bartka 08.12: w nagłówku zostaje samo „Systemy”, indeks stoi tu i w stopce).
+  linkWszystkie: { label: "Zobacz wszystkie systemy", href: "/systemy" },
   // Instrukcja w trzech ikonach nad rzutem (uwaga Bartka 08.12: strona zrozumiała po jednym rzucie oka).
   instrukcja: {
     etykieta: "Jak oglądać systemy w trzech krokach",

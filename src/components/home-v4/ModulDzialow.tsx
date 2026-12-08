@@ -1,4 +1,5 @@
-import { Eye, MousePointerClick, Play, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { Eye,MousePointerClick, Play, type LucideIcon } from "lucide-react";
 import { HOME_V4 } from "@/content/home-v4";
 import { RzutFirmy } from "./RzutFirmy";
 import styles from "./ModulDzialow.module.css";
@@ -34,6 +35,11 @@ export function ModulDzialow() {
           })}
         </ol>
         <RzutFirmy />
+        <p className={styles.wszystkie}>
+          <Link href={dzialy.linkWszystkie.href} className="lm-link" data-qa="wszystkie-systemy">
+            {dzialy.linkWszystkie.label}
+          </Link>
+        </p>
       </div>
     </section>
   );
