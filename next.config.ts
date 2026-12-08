@@ -60,8 +60,10 @@ const nextConfig: NextConfig = {
       },
       { source: "/oferta/pipeline-machine", destination: "/systemy", statusCode: 301 },
       { source: "/oferta/ai-sdr", destination: "/systemy", statusCode: 301 },
-      { source: "/oferta/obsluga-klienta", destination: "/systemy", statusCode: 301 },
-      { source: "/oferta/generator-ofert", destination: "/systemy", statusCode: 301 },
+      // R2-SEO P0-6: zapytania tych starych stron („automatyzacja obsługi klienta”, „generator ofert”) mają odpowiedź we wpisach,
+      // a /systemy takiej treści nie ma.
+      { source: "/oferta/obsluga-klienta", destination: "/blog/automatyzacja-obslugi-klienta-5-procesow", statusCode: 301 },
+      { source: "/oferta/generator-ofert", destination: "/blog/generator-ofert-agencja-marketingowa", statusCode: 301 },
       { source: "/oferta/indywidualne-wdrozenia", destination: "/", statusCode: 301 },
       { source: "/oferta/:path*", destination: "/systemy", statusCode: 301 },
       // Slugi z poprzedniej wersji podstron systemów (wersja 2 tekstów) przeniesione na slugi v3.

@@ -3,7 +3,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Bzyk } from "@/components/site/Bzyk";
-import { HOME_V4, type DzialId, type Opinia, type ZakladkaPanelu } from "@/content/home-v4";
+import { HOME_V4, PODSTRONA_SYSTEMU, type DzialId, type Opinia, type ZakladkaPanelu } from "@/content/home-v4";
 import { trackEvent } from "@/lib/analytics";
 import { prefillDlaDzialu, zglosPrefill } from "@/lib/home/prefill";
 import { KartaOpinia } from "./KartaOpinia";
@@ -210,6 +210,11 @@ export function PanelDzialu({ dzial, widoczny, innyDzial }: Props) {
         >
           {dzialy.panel.chceTakiSystem}
         </button>
+        {PODSTRONA_SYSTEMU[dzial] ? (
+          <a href={PODSTRONA_SYSTEMU[dzial]} className="lm-btn lm-btn--secondary" data-qa="opis-systemu">
+            {dzialy.panel.opisSystemu}
+          </a>
+        ) : null}
       </div>
     </section>
   );

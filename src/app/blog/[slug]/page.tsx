@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -17,6 +18,7 @@ import { extractFaqSchema } from "@/lib/blog-faq-schema";
 import { normalizePublicProse } from "@/lib/public-prose";
 import { categoryLabel } from "@/lib/blog-category";
 import { isNoindexBlogSlug } from "@/lib/blog-noindex";
+import { czyWpisKosztowy } from "@/lib/blog-koszty";
 
 export const revalidate = 60;
 
@@ -193,6 +195,21 @@ export default async function BlogPostPage({
             )}
 
             {post.content_pl && <BlogContent html={post.content_pl} />}
+
+            {czyWpisKosztowy(slug) && (
+              <aside className={styles.ctaBox} aria-labelledby="blog-systemy" data-qa="blog-systemy">
+                <h2 id="blog-systemy">Zobacz, jak wyglądają gotowe systemy</h2>
+                <p>
+                  Pokazujemy systemy, które pracują u naszych klientów: z filmem, przykładem i efektem. Na ich podstawie łatwiej
+                  ocenić, ile kosztowałby taki system w Twojej firmie.
+                </p>
+                <p>
+                  <Link href="/systemy" className="lm-btn lm-btn--secondary">
+                    Zobacz systemy
+                  </Link>
+                </p>
+              </aside>
+            )}
 
             <aside className={styles.ctaBox} aria-labelledby="blog-cta">
               <h2 id="blog-cta">Umów rozmowę</h2>

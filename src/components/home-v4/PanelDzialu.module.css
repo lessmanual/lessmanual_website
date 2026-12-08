@@ -217,6 +217,9 @@
 }
 
 .stopka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 4px 16px 20px;
 }
 

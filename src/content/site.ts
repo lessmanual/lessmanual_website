@@ -45,7 +45,7 @@ export const PROOF = {
   implementations: 31,
   bar: "24+ firm · 31 wdrożeń",
   oneClient:
-    "U jednego klienta od grudnia 2025 uruchomiliśmy 9 systemów, 7 z nich pracuje (stan na 11.11.2026).",
+    "U jednego klienta od grudnia 2025 uruchomiliśmy 9 systemów.",
   asOf: "2026-11-11",
   // Ocena z wizytówki „LessManual - Agencja Automatyzacji AI” (Mapy Google, odczyt Bartka 11.11).
   // Zatwierdzone przez Bartka 11.11; ustawienie null zdejmuje ocenę i AggregateRating.
@@ -67,7 +67,7 @@ export const NAV = HOME_V4.nav.pozycje;
 
 export const BZYK_LINES = {
   hero: "Poprowadzę Cię przez formularz i wytłumaczę, o co pytamy.",
-  paths: "Nie wiesz, którą drogę wybrać? Formularz wskaże ją po 10 pytaniach.",
+  paths: "Nie wiesz, którą drogę wybrać? Formularz wskaże ją po 6 pytaniach.",
   end: "Formularz zajmuje około 2 minut, potem wybierasz termin rozmowy.",
   hide: "Schowaj Bzyka",
   show: "Pokaż Bzyka",
@@ -81,7 +81,7 @@ export const HERO = {
   subtitle:
     "Systemy AI szyte na miarę firm od 10 do 100 osób. Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.",
   cta: "Umów rozmowę",
-  ctaNote: "Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 10 pytań, około 2 minut.",
+  ctaNote: "Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 6 pytań, około 2 minut.",
 } as const;
 
 /** Scena hero: prawdziwy system z karty 2 (215 dokumentów). Nazwy wierszy są przykładowe (notatka CSO). */
@@ -427,7 +427,7 @@ export const FAQ = {
 
 export const FINAL_CTA = {
   title: "Umów rozmowę o systemie dla Twojej firmy",
-  body: "Formularz ma 10 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem.",
+  body: "Formularz ma 6 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem.",
   note: "Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
 } as const;
 

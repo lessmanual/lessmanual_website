@@ -661,13 +661,13 @@ Nie wiesz, od czego zacząć? Zacznij od Mapy AI
 
 Miejsce: Współpraca → liczby dowodu
 
-- 7
+- 9
 - 2
 - 8
 
 Miejsce: Współpraca → podpisy liczb · limit 70 zn.
 
-- naszych systemów pracuje u jednego klienta od grudnia 2025
+- naszych systemów uruchomiliśmy u jednego klienta od grudnia 2025
 - kolejne systemy budujemy u tego samego klienta
 - firm, dla których zbudowaliśmy co najmniej dwa systemy
 

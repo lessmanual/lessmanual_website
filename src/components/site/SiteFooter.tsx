@@ -41,6 +41,11 @@ export function SiteFooter() {
                 <a href={`/#system-${d.dzial}`}>{d.label}</a>
               </li>
             ))}
+            {s.podstrony.map((pozycja) => (
+              <li key={pozycja.href}>
+                <Link href={pozycja.href}>{pozycja.label}</Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
