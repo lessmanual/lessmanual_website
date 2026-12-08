@@ -21,5 +21,4 @@ export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
   { path: "/legal/regulamin", lastModified: "2026-11-30" },
   { path: "/legal/polityka-prywatnosci", lastModified: "2026-11-30" },
   { path: "/legal/polityka-cookies", lastModified: "2026-11-30" },
-  { path: "/informacja-kontakt-b2b", lastModified: "2026-11-30" },
 ];
