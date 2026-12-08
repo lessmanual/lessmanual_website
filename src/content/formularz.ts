@@ -244,7 +244,7 @@ export const DROGI: Readonly<Record<TrasaZKalendarzem, EkranDrogi>> = {
     bzyk: "Wybierz termin rozmowy o Mapie AI firmy, potrwa 30 minut.",
     tytul: "Rozmowa o Mapie AI firmy, 30 minut",
     tekst:
-      "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok. Cena: 6 900 zł netto, w całości odliczana od pierwszego wdrożenia.",
+      "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.",
   },
   C: {
     bzyk: "Wybierz termin rozmowy o pilocie, potrwa 30 minut.",
@@ -278,7 +278,7 @@ export const NIE_TERAZ = {
   bzyk: "Na dziś nie możemy Ci pomóc i wolimy to powiedzieć od razu.",
   naglowek: "Nie teraz",
   tekst:
-    "Nasze projekty zwykle zaczynają się od kilkunastu tysięcy zł netto. Zostaw maila, a wyślemy Ci krótkie filmiki z przykładami systemów.",
+    "Nasze projekty zwykle wymagają większego budżetu na start. Zostaw maila, a wyślemy Ci krótkie filmiki z przykładami systemów.",
   poleEmail: "E-mail",
   zgoda: "Proszę o jednorazowe wysłanie przykładów systemów LessManual na ten adres e-mail.",
   pomylka: "Uważasz, że to pomyłka? Napisz na kontakt@lessmanual.ai, a przeczytamy Twoje odpowiedzi.",

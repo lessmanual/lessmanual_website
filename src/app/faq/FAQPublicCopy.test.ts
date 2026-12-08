@@ -39,9 +39,9 @@ describe("FAQ public copy", () => {
     }
   });
 
-  it("keeps the single price the site allows: Mapa AI firmy 6 900 zł netto", () => {
+  it("shows no amounts: Bartek 08.12 dropped the public price list, price comes in writing after the call", () => {
     const text = FAQ.items.map((item) => item.a).join("\n");
-    const amounts = text.match(/\d[\d ]*\s?zł/g) ?? [];
-    expect(amounts.every((amount) => amount.replace(/\s/g, "").includes("6900"))).toBe(true);
+    expect(text.match(/\d[\d ]*\s?(zł|PLN)/g) ?? []).toEqual([]);
+    expect(text).not.toMatch(/kilkunastu/);
   });
 });

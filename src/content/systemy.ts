@@ -25,7 +25,7 @@ type SystemPageCopy = {
 
 const PRICE_FAQ: FaqItem = {
   q: "Ile kosztuje taki system?",
-  a: "Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto. Cenę każdego etapu dostajesz przed startem.",
+  a: "Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac.",
 };
 
 const PAGE_COPY: readonly SystemPageCopy[] = [

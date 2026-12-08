@@ -111,7 +111,7 @@ export const FOR_WHOM = {
   noTitle: "To nie dla Ciebie, jeśli:",
   no: [
     "zakup musi przejść przez dział zakupów i przetarg;",
-    "budżet na start to 2-3 tys. zł albo szukasz najtańszego wykonawcy;",
+    "szukasz najtańszego wykonawcy;",
     "chcesz kupić gotowe narzędzie i nie planujesz zmieniać sposobu pracy w firmie;",
     "potrzebujesz dyżuru technicznego przez całą dobę.",
   ],
@@ -287,7 +287,7 @@ export const PATHS = {
       forWhom: "Masz pomysł, listę spraw do zautomatyzowania albo własny plan.",
       how: "Rozmowa z Bartkiem, 45 minut, o Twoich programach i o tym, co zabiera najwięcej czasu.",
       gets: "Spisany zakres z efektem systemu i ceną każdego etapu.",
-      cost: "Rozmowa bez opłat. Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto.",
+      cost: "Rozmowa bez opłat. Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie.",
       cta: "Umów rozmowę",
       primary: true,
     },
@@ -298,7 +298,7 @@ export const PATHS = {
       forWhom: "Czujesz, że AI może odciążyć firmę, ale nie wiesz, od którego procesu zacząć.",
       how: "Dłuższa rozmowa z Tobą i 2-3 krótsze, po około 30 minut, z osobami, które znają procesy na co dzień. Pracujemy na Twoich dokumentach i liczbach. Wynik dostajesz w ciągu 5 dni roboczych od ostatniej rozmowy.",
       gets: "Plan systemów na kwartał i na rok, ułożony w kolejności wdrażania. Przy każdym systemie jest efekt i cena każdego etapu.",
-      cost: "6 900 zł netto, w całości odliczane od pierwszego wdrożenia.",
+      cost: "Cenę Mapy AI dostajesz na piśmie po rozmowie i odliczamy ją w całości od pierwszego wdrożenia.",
       cta: "Umów rozmowę o Mapie",
       primary: false,
     },
@@ -340,7 +340,7 @@ export const PRICING = {
   items: [
     {
       title: "Wdrożenie systemu",
-      body: "Płacisz za etapy, a cenę każdego etapu znasz przed startem. Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto. Płatność w trzech częściach: 35% przy zamówieniu, 35% po działającej demonstracji, 30% po odbiorze.",
+      body: "Płacisz za etapy, a zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem. Płatność w trzech częściach: 35% przy zamówieniu, 35% po działającej demonstracji, 30% po odbiorze.",
     },
     {
       title: "Opieka co miesiąc",
@@ -348,7 +348,7 @@ export const PRICING = {
     },
     {
       title: "Mapa AI firmy",
-      body: "6 900 zł netto, w całości odliczane od pierwszego wdrożenia.",
+      body: "Cenę dostajesz na piśmie po rozmowie i odliczamy ją w całości od pierwszego wdrożenia.",
     },
     {
       title: "Szybki pilot na Twoich danych",
@@ -380,7 +380,7 @@ export const FAQ = {
   items: [
     {
       q: "Ile kosztuje system AI dla mojej firmy?",
-      a: "Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto, a dokładną cenę każdego etapu dostajesz przed startem. Jeśli nie wiesz, od czego zacząć, Mapa AI firmy kosztuje 6 900 zł netto i odliczamy ją w całości od pierwszego wdrożenia.",
+      a: "Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą odliczamy w całości od pierwszego wdrożenia.",
     },
     {
       q: "Moja firma jest specyficzna. Macie gotowe rozwiązanie?",

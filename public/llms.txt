@@ -10,14 +10,14 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 - Dla właściciela firmy z 10-100 osobami, który decyduje sam albo ze wspólnikiem.
 - Dla firm, w których ludzie ręcznie przepisują zamówienia, dokumenty albo maile i pracują na kilku programach, które się ze sobą nie łączą.
-- Nie dla firm, w których zakup musi przejść przez dział zakupów i przetarg, ani dla budżetu na start rzędu 2-3 tys. zł, ani dla kogoś, kto potrzebuje dyżuru technicznego przez całą dobę.
+- Nie dla firm, w których zakup musi przejść przez dział zakupów i przetarg, ani dla kogoś, kto szuka najtańszego wykonawcy, ani dla kogoś, kto potrzebuje dyżuru technicznego przez całą dobę.
 
-## Co kosztuje (ceny netto)
+## Jak wyceniamy
 
 - Rozmowa z Bartkiem: 0 zł, 45 minut.
-- Mapa AI firmy: 6 900 zł netto, w całości odliczana od pierwszego wdrożenia. Plan systemów na kwartał i na rok, wynik w ciągu 5 dni roboczych od ostatniej rozmowy.
+- Mapa AI firmy: cenę podajemy na piśmie po rozmowie, w całości odliczamy ją od pierwszego wdrożenia. Plan systemów na kwartał i na rok, wynik w ciągu 5 dni roboczych od ostatniej rozmowy.
 - Szybki pilot: dwa tygodnie, jeden proces na próbce spraw klienta. Koszt podajemy na rozmowie i odliczamy od wdrożenia tego systemu.
-- Wdrożenie: od kilkunastu tysięcy zł netto, cenę każdego etapu klient zna przed startem. Płatność: 35% przy zamówieniu, 35% po działającej demonstracji, 30% po odbiorze.
+- Wdrożenie: zakres i cenę każdego etapu klient dostaje na piśmie po rozmowie, przed startem. Płatność: 35% przy zamówieniu, 35% po działającej demonstracji, 30% po odbiorze.
 - Opieka: stała kwota miesięczna, jedna dla maksymalnie trzech systemów. Koszty narzędzi i modeli AI klient pokrywa osobno.
 
 ## Przykłady systemów, które już pracują
