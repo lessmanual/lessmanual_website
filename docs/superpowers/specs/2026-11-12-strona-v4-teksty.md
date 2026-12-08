@@ -18,7 +18,7 @@ Jak czytać: „limit” i „długość” to znaki ze spacjami, długość pol
 
 Miejsce: Nagłówek → pozycje menu · limit 12 zn. na pozycję · najdłuższy punkt 10 zn.
 
-- Działy
+- Systemy
 - Współpraca
 - Opinie
 - Pytania
@@ -66,11 +66,11 @@ Notatka: 30.11 nazwy Recepcja i Operacje wracają z szkicu S4 (uwaga Bartka). Pr
 
 Miejsce: Hero → dymek Bzyka pod klawiszami, przed wyborem · limit 90 zn. · długość 66 zn.
 
-Kliknij dział, a od razu pokażę systemy, które w nim zbudowaliśmy.
+Kliknij temat, a od razu pokażę system, który się tym zajmuje.
 
 Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 85 zn.
 
-Wybrany dział: Operacje i zamówienia. Niżej są systemy, które w nim zbudowaliśmy.
+Wybrane: Operacje i zamówienia. Niżej pokazuję system, który się tym zajmuje.
 
 Notatka: w kodzie zamiast „Operacje i zamówienia” wstawiamy nazwę wybranego działu. Od 01.12 klawisze mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany klawisz jest wciśnięty z obwódką patyny.
 
@@ -131,79 +131,77 @@ Notatka: finalny przegląd CSO 12.11: ból słowami klienta („osobiście pilnu
 
 ---
 
-## 4. Działy
+## 4. Systemy
 
 ### 4.0 Elementy wspólne modułu
 
-Miejsce: Działy → H2 · limit 50 zn. · długość 48 zn.
+Miejsce: Systemy → H2 · limit 50 zn. · długość 45 zn. · 08.12 (wcześniej „…dział po dziale”)
 
-Systemy, które już zbudowaliśmy, dział po dziale
+Systemy, które już pracują u naszych klientów
 
-Miejsce: Działy → lead pod H2 · limit 160 zn. · długość 144 zn.
+Miejsce: Systemy → lead pod H2 · limit 160 zn. · długość 147 zn. · 08.12
 
-Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Niżej są przykłady z wdrożeń i pomysły na podobne systemy u Ciebie.
+Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.
 
-Miejsce: Działy → nazwy pokoi na rzucie firmy · limit 12 zn. · najdłuższy punkt 10 zn.
+Miejsce: Systemy → instrukcja w trzech ikonach nad rzutem · limit 20 zn. na krok · najdłuższy punkt 15 zn. · 08.12 (uwaga Bartka: strona zrozumiała po jednym rzucie oka)
 
-- Recepcja
-- Marketing
-- Sprzedaż
-- Operacje
-- Logistyka
+- Kliknij pokój
+- Obejrzyj film
+- Zobacz przykład
 
-Miejsce: Działy → dymek Bzyka przy rzucie firmy, przed kliknięciem pokoju · limit 90 zn. · długość 53 zn. · 30.11
+Miejsce: Systemy → pokoje na rzucie firmy, nazwa działu i system · limit 32 zn. · najdłuższy punkt 30 zn. · 08.12
+
+- Recepcja: agent głosowy
+- Marketing: treści pod Google
+- Sprzedaż: sygnały zakupu
+- Operacje: zamówienia z SMS-a
+- Logistyka: dokumenty z maila
+
+Miejsce: Systemy → dymek Bzyka przy rzucie firmy, przed kliknięciem pokoju · limit 90 zn. · długość 53 zn. · 30.11
 
 Kliknij pokój, a pokażę system, który w nim pracuje.
 
-Notatka: 01.12 (uwaga Bartka: „trochę w pokojach, a trochę pod spodem”) klik w pokój albo w dział w hero otwiera w miejscu rzutu jeden panel działu. Znikają okno pokoju, pigułki działów pod rzutem, karuzela kart ze strzałkami i kropkami oraz drugi dymek Bzyka. Panel ma nagłówek (nazwa działu, tytuł systemu i plakietka z karty systemu), przycisk „Inny dział”, jednego Bzyka z jednym dymkiem, pięć zakładek i przycisk „Chcę taki system”. Bez nowych liczb.
+Notatka: 01.12 (uwaga Bartka: „trochę w pokojach, a trochę pod spodem”) klik w pokój albo w klawisz w hero otwiera w miejscu rzutu jeden panel. 08.12 (uwagi Bartka: „działy to powinny być systemy, nikt nie rozumie działów”, „przy każdym systemie miał być film”, „każdy wymyślony to tylko pokaz koncepcji a nie referencje”) wszędzie „system” zamiast „dział”, panel ma u góry duży film 16:9 i trzy obrazki Przed, System, Efekt, a zakładki to Przykład, Opinia, Pomysły. Kotwica sekcji to `#systemy`, stare `#dzialy` i `#dzial-<id>` dalej działają. Bez nowych liczb.
 
-Miejsce: Działy → panel działu → zakładki · limit 12 zn. · najdłuższy punkt 10 zn. · 01.12
+Miejsce: Systemy → panel systemu → zakładki · limit 12 zn. · najdłuższy punkt 8 zn. · 08.12
 
-- Film
-- Jak działa
 - Przykład
 - Opinia
 - Pomysły
 
-Miejsce: Działy → panel działu → przycisk powrotu do rzutu · limit 16 zn. · długość 10 zn. · 01.12
+Miejsce: Systemy → panel systemu → przycisk powrotu do rzutu · limit 16 zn. · długość 11 zn. · 08.12
 
-Inny dział
+Inny system
 
-Miejsce: Działy → panel działu → zakładka Film → podpis ramki filmu, w kodzie „: <nazwa działu>” · limit 40 zn. · długość 4 zn. · 30.11
+Miejsce: Systemy → panel systemu → podpis ramki filmu, gdy filmu jeszcze nie ma · limit 20 zn. · długość 12 zn. · 08.12
 
-Film
+Film wkrótce
 
-Notatka: obok ramki filmu stoi etykieta „Jak działa” i zdanie Rozwiązanie z karty systemu działu, żeby bez filmu też było wiadomo, co system robi.
+Notatka: ramka 16:9 u góry panelu. Gdy plik filmu jest, odtwarzacz (`film: { src, poster, napisy }`); bez pliku animowany plakat z ikoną systemu i tytułem, bez martwego play.
 
-Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Film, gdy filmu jeszcze nie ma · limit 90 zn. · długość 75 zn. · 01.12
+Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Przykład · limit 90 zn. · długość 80 zn. · 08.12
 
-Film jeszcze montujemy. Kliknij Przykład, pokażę, jak to wygląda u klienta.
+Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Film, gdy film jest · limit 90 zn. · długość 70 zn. · 01.12
-
-Obejrzyj film albo kliknij Przykład, pokażę, jak to wygląda u klienta.
-
-Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Jak działa · limit 90 zn. · długość 80 zn. · 01.12
-
-Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.
-
-Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Przykład · limit 90 zn. · długość 74 zn. · 01.12
-
-Klikaj zakładki przykładu. Na końcu są pomysły na podobny system u Ciebie.
-
-Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Opinia · limit 90 zn. · długość 82 zn. · 01.12
+Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Opinia · limit 90 zn. · długość 82 zn. · 01.12
 
 Tak o naszej pracy pisze klient. W Pomysłach jest to, co możemy zbudować u Ciebie.
 
-Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Pomysły · limit 90 zn. · długość 88 zn. · 01.12
+Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Pomysły · limit 90 zn. · długość 90 zn. · 08.12
 
-Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten dział w formularzu.
+Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten system w formularzu.
 
-Miejsce: Działy → etykiety w zakładce Jak działa · limit 12 zn. · najdłuższy punkt 11 zn.
+Miejsce: Systemy → panel systemu → etykiety trzech obrazków · limit 12 zn. · najdłuższy punkt 6 zn. · 08.12
 
-- Problem
-- Rozwiązanie
+- Przed
+- System
 - Efekt
+
+Miejsce: Systemy → plakietka przy każdym przykładzie · limit 40 zn. · długość 31 zn. · 08.12
+
+Pokaz koncepcji, dane wymyślone
+
+Notatka: zastępuje pięć plakietek „… w przykładzie są wymyślone”. Przykład z wymyślonymi danymi to pokaz koncepcji, nie referencja.
 
 Miejsce: Działy → panel działu → przycisk pod każdą zakładką · limit 22 zn. · długość 16 zn. · 01.12
 
@@ -235,11 +233,11 @@ Zbudowany dla poradni medycznej, oddany we wrześniu 2026
 
 Miejsce: Telefony → karta 1 → Problem · limit 160 zn. · długość 131 zn.
 
-Telefon dzwoni, gdy wszyscy są zajęci albo jest po godzinach. Klient, który się nie dodzwonił, często wybiera numer kolejnej firmy.
+Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
 
 Miejsce: Telefony → karta 1 → Rozwiązanie · limit 160 zn. · długość 131 zn.
 
-Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie. Sprawy, których nie załatwi, przekazuje mailem do zespołu.
+Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie.
 
 Miejsce: Telefony → karta 1 → Efekt · limit 160 zn. · długość 90 zn.
 
@@ -275,7 +273,7 @@ W budowie dla sklepu internetowego
 
 Miejsce: Telefony → karta 2 → plakietka wspólna · limit 60 zn. · długość 34 zn.
 
-Rozmowy w przykładzie są wymyślone
+Pokaz koncepcji, dane wymyślone
 
 Notatka: decyzja 2 przewiduje plakietkę „Działa u klienta od…”, ale żaden system telefoniczny nie ma dziś ruchu (w. 15 pilot, w. 30 w budowie, telefonia nieaktywna 09.11). CMO miał „Zbudowaliśmy dla sklepu internetowego”; zmieniłem na „W budowie”, bo tak mówi inwentarz. Jeśli Bartek nie chce plakietki „W budowie” na stronie, zakładkę „Status zamówienia” przenosimy do pomysłów na karcie 4.
 
@@ -309,11 +307,11 @@ Działa w sklepie z oświetleniem LED od grudnia 2025
 
 Miejsce: Marketing → karta 1 → Problem · limit 160 zn. · długość 115 zn.
 
-Poradniki i rankingi produktów ściągają klientów z Google, ale nikt w firmie nie ma czasu ich pisać i aktualizować.
+Poradniki ściągają klientów z Google, ale nikt nie ma czasu ich pisać i aktualizować.
 
 Miejsce: Marketing → karta 1 → Rozwiązanie · limit 160 zn. · długość 121 zn.
 
-Agent AI pisze poradniki i rankingi na danych Twojego sklepu. Ty zatwierdzasz plan, a wpisy wychodzą według harmonogramu.
+Agent AI pisze poradniki i rankingi na danych Twojego sklepu, a Ty zatwierdzasz plan.
 
 Miejsce: Marketing → karta 1 → Efekt · limit 160 zn. · długość 85 zn.
 
@@ -347,7 +345,7 @@ Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
 Miejsce: Marketing → karta 2 → plakietka wspólna · limit 60 zn. · długość 33 zn.
 
-Tematy w przykładzie są wymyślone
+Pokaz koncepcji, dane wymyślone
 
 Miejsce: Marketing → karta 3 → fragment opinii w wyglądzie Google · 1:1, fragment · długość 250 zn.
 
@@ -379,11 +377,11 @@ Działa codziennie od 12.10.2026
 
 Miejsce: Sprzedaż → karta 1 → Problem · limit 160 zn. · długość 119 zn.
 
-O inwestycji albo przetargu handlowcy dowiadują się za późno, bo informacja jest tylko na czyjejś stronie internetowej.
+O inwestycji albo przetargu handlowcy dowiadują się za późno.
 
 Miejsce: Sprzedaż → karta 1 → Rozwiązanie · limit 160 zn. · długość 142 zn.
 
-Bot codziennie sprawdza rejestry i wiadomości o firmach z Twojego rynku. Handlowiec dostaje kartę firmy z oceną od 1 do 10 i powodem kontaktu.
+Bot codziennie sprawdza rejestry i wiadomości o firmach, a handlowiec dostaje kartę z oceną od 1 do 10 i powodem kontaktu.
 
 Miejsce: Sprzedaż → karta 1 → Efekt · limit 160 zn. · długość 100 zn.
 
@@ -411,7 +409,7 @@ Działa codziennie u klienta pod NDA od 12.10.2026
 
 Miejsce: Sprzedaż → karta 2 → plakietka wspólna · limit 60 zn. · długość 32 zn.
 
-Firmy w przykładzie są wymyślone
+Pokaz koncepcji, dane wymyślone
 
 Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 114 zn.
 
@@ -453,11 +451,11 @@ Uruchomiony 15.10.2026
 
 Miejsce: Zamówienia → karta 1 → Problem · limit 160 zn. · długość 131 zn.
 
-Klienci wciąż zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu. Gdy się pomyli, wyjaśniasz to Ty.
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu.
 
 Miejsce: Zamówienia → karta 1 → Rozwiązanie · limit 160 zn. · długość 121 zn.
 
-Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki. Gdy czegoś brakuje, dopytuje klienta.
+Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki.
 
 Miejsce: Zamówienia → karta 1 → Efekt · limit 160 zn. · długość 67 zn.
 
@@ -489,7 +487,7 @@ Zbudowany dla hurtowni blach, przekazany 04.09.2026
 
 Miejsce: Zamówienia → karta 2 → plakietka wspólna · limit 60 zn. · długość 45 zn.
 
-Klienci i produkty w przykładzie są wymyśleni
+Pokaz koncepcji, dane wymyślone
 
 Miejsce: Zamówienia → karta 3 → fragment opinii w wyglądzie Google · 1:1, jedno zdanie · długość 114 zn.
 
@@ -521,11 +519,11 @@ Działa w zakładzie recyklingu od kwietnia 2026
 
 Miejsce: Logistyka → karta 1 → Problem · limit 160 zn. · długość 106 zn.
 
-Ktoś codziennie przepisuje te same pola z dokumentów do arkusza. Gdy ta osoba ma urlop, dokumenty czekają.
+Ktoś codziennie przepisuje pola z dokumentów do arkusza, a gdy ma urlop, dokumenty czekają.
 
 Miejsce: Logistyka → karta 1 → Rozwiązanie · limit 160 zn. · długość 142 zn.
 
-Pracownik wysyła dokument mailem na jeden adres. Bot wpisuje dane do arkusza właściwego handlowca. Gdy czegoś brakuje, odpisuje, co uzupełnić.
+Pracownik wysyła dokument mailem, a bot wpisuje dane do arkusza właściwego handlowca.
 
 Miejsce: Logistyka → karta 1 → Efekt · limit 160 zn. · długość 88 zn.
 
@@ -561,7 +559,7 @@ Ten sam mechanizm, przykład możliwości
 
 Miejsce: Logistyka → karta 2 → plakietka wspólna · limit 60 zn. · długość 39 zn.
 
-Firmy i dane w przykładzie są wymyślone
+Pokaz koncepcji, dane wymyślone
 
 Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 98 zn.
 
@@ -939,7 +937,7 @@ Moja firma pracuje inaczej niż wszystkie. Macie gotowe rozwiązanie?
 
 Miejsce: FAQ → odpowiedź 3 · limit 300 zn. · długość 216 zn.
 
-Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system z kart działów powstał dla jednej firmy.
+Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system, który pokazujemy na stronie, powstał dla jednej firmy.
 
 Miejsce: FAQ → pytanie 4 · limit 70 zn. · długość 45 zn.
 
@@ -1029,7 +1027,7 @@ Miejsce: Stopka → zdanie o firmie · limit 160 zn. · długość 100 zn.
 
 LessManual buduje systemy AI szyte na miarę firm od 10 do 100 osób i opiekuje się nimi po wdrożeniu.
 
-Miejsce: Stopka → kolumna Działy (linki do zakładek) · limit 24 zn. · najdłuższy punkt 21 zn.
+Miejsce: Stopka → kolumna Systemy (linki do paneli systemów, `/#system-<id>`, stare `/#dzial-<id>` dalej działa) · limit 24 zn. · najdłuższy punkt 21 zn.
 
 - Recepcja i telefony
 - Marketing

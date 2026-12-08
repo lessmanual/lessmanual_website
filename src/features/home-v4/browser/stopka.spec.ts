@@ -39,7 +39,7 @@ for (const vp of [
       await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
       expect(logistyka).toBeDefined();
       const link = page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" });
-      await expect(link).toHaveAttribute("href", "/#dzial-logistyka");
+      await expect(link).toHaveAttribute("href", "/#system-logistyka");
       await link.click();
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
       expect(zaladowania).toBe(1);
@@ -52,22 +52,36 @@ for (const vp of [
       const link = page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" });
       await link.click();
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
-      // Hash zostaje #dzial-logistyka, więc kolejny klik nie wywoła hashchange: obsługuje go klik.
+      // Hash zostaje #system-logistyka, więc kolejny klik nie wywoła hashchange: obsługuje go klik.
       await page.locator('[data-qa="pokoj"][data-dzial="marketing"]').first().evaluate((el) => {
         if (el instanceof HTMLElement) el.click();
       });
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "marketing");
       await link.click();
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
-      await expect(page).toHaveURL(/\/#dzial-logistyka$/);
+      await expect(page).toHaveURL(/\/#system-logistyka$/);
     });
 
     test("z /blog link działu otwiera / z tym działem", async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto("/blog");
       await page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" }).click();
-      await expect(page).toHaveURL(/\/#dzial-logistyka$/);
+      await expect(page).toHaveURL(/\/#system-logistyka$/);
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
+    });
+
+    // uwaga Bartka 08.12: Systemy zamiast Działów. Stare linki (`#dzialy`, `#dzial-<id>`) mogły się rozejść, więc dalej działają.
+    test("stary link /#dzial-logistyka otwiera panel Logistyki, a /#dzialy trafia na sekcję Systemy", async ({ page }) => {
+      await zDecyzjaOCookies(page);
+      await page.goto("/#dzial-logistyka");
+      await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
+      await page.goto("/o-nas");
+      await page.goto("/#dzialy");
+      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await expect(page).toHaveURL(/\/#systemy$/);
+      await expect
+        .poll(() => page.locator("#systemy").evaluate((el) => Math.round(el.getBoundingClientRect().top)), { timeout: 6000 })
+        .toBeLessThan(200);
     });
 
     test("kolumny, teksty 1:1, hrefy i zewnętrzne linki z noopener", async ({ page }) => {
@@ -80,7 +94,7 @@ for (const vp of [
       await expect(stopka).toContainText(s.dane);
       await expect(stopka).not.toContainText("Partner technologiczny");
       for (const d of s.dzialy) {
-        await expect(stopka.getByRole("link", { name: d.label })).toHaveAttribute("href", `/#dzial-${d.dzial}`);
+        await expect(stopka.getByRole("link", { name: d.label })).toHaveAttribute("href", `/#system-${d.dzial}`);
       }
       const wsp = ["/#wejscie-mapa", "/#wejscie-pilot", "/#pytania", "/o-nas", "/blog"];
       for (const [i, href] of wsp.entries()) {

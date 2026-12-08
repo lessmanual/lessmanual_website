@@ -10,7 +10,7 @@ async function doDzialow(page: Page) {
   await page.goto("/");
   // Klik przed hydratacją przepada; data-gotowe pojawia się po niej.
   await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
-  await page.locator("#dzialy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+  await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
 }
 
 async function wybierzDzial(page: Page, dzial: string) {
@@ -72,14 +72,14 @@ for (const vp of [
       await expect.poll(async () => (await zdarzenia(page)).filter((z) => z.nazwa === "room_open")).toEqual([
         { nazwa: "room_open", params: { dzial: "marketing", z: "rzut" } },
       ]);
-      // Otwarcie panelu na zakładce Film nie jest zmianą zakładki.
+      // Otwarcie panelu na pierwszej zakładce (Przykład, od 08.12) nie jest zmianą zakładki.
       expect((await zdarzenia(page)).filter((z) => z.nazwa === "zakladka_open")).toEqual([]);
-      await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="przyklad"]`).click();
+      await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="pomysly"]`).click();
       await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="opinia"]`).click();
       // Ponowny klik w aktywną zakładkę niczego nie zmienia, więc nie wysyła zdarzenia.
       await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="opinia"]`).click();
       expect((await zdarzenia(page)).filter((z) => z.nazwa === "zakladka_open")).toEqual([
-        { nazwa: "zakladka_open", params: { dzial: "marketing", zakladka: "przyklad" } },
+        { nazwa: "zakladka_open", params: { dzial: "marketing", zakladka: "pomysly" } },
         { nazwa: "zakladka_open", params: { dzial: "marketing", zakladka: "opinia" } },
       ]);
 

@@ -23,7 +23,7 @@ type Wartosc = {
 const Kontekst = createContext<Wartosc | null>(null);
 
 function przewinDoDzialow() {
-  const cel = document.getElementById("dzialy");
+  const cel = document.getElementById("systemy");
   if (!cel) return;
   const bezRuchu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   cel.scrollIntoView({ block: "start", behavior: bezRuchu ? "auto" : "smooth" });
@@ -57,20 +57,22 @@ export function DzialProvider({ children }: { children: ReactNode }) {
       wybierz(dzial, "kotwica");
       przewinDoDzialow();
     };
-    // Linki `/#dzial-<id>` spoza modułu (stopka) są poza providerem. Gdy hash już jest ten sam (np. po zmianie
+    // Stary link `/#dzialy` (sama sekcja) trafia w alias w HTML; hash przepisujemy na nowy, żeby adres w pasku był aktualny.
+    if (window.location.hash === "#dzialy") window.history.replaceState(null, "", "/#systemy");
+    // Linki `/#system-<id>` (i stare `/#dzial-<id>`) spoza modułu (stopka) są poza providerem. Gdy hash już jest ten sam (np. po zmianie
     // działu w rzucie), przeglądarka nie wywoła hashchange, więc klik obsługujemy sami. Z innych stron zostaje zwykły link.
     const naKliku = (zdarzenie: MouseEvent) => {
       if (zdarzenie.defaultPrevented || zdarzenie.button !== 0) return;
       if (zdarzenie.metaKey || zdarzenie.ctrlKey || zdarzenie.shiftKey || zdarzenie.altKey) return;
       if (window.location.pathname !== "/" || !(zdarzenie.target instanceof Element)) return;
-      const link = zdarzenie.target.closest('a[href^="/#dzial-"]');
+      const link = zdarzenie.target.closest('a[href^="/#system-"], a[href^="/#dzial-"]');
       if (!link || (link instanceof HTMLAnchorElement && link.target === "_blank")) return;
       const dzial = dzialZHasha(new URL(link.getAttribute("href") ?? "", window.location.origin).hash);
       if (!dzial) return;
       zdarzenie.preventDefault();
       wybierz(dzial, "kotwica");
       przewinDoDzialow();
-      window.history.replaceState(null, "", `/#dzial-${dzial}`);
+      window.history.replaceState(null, "", `/#system-${dzial}`);
     };
     naKotwice();
     window.addEventListener("hashchange", naKotwice);

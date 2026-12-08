@@ -29,7 +29,7 @@ test.describe("pasek 390", () => {
     await page.goto("/");
     const pasek = page.locator(PASEK);
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
-    await przewinDo(page, "#dzialy");
+    await przewinDo(page, "#systemy");
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
     await expect(pasek.locator("button")).toHaveText(HOME_V4.cta.pasek);
     const przycisk = await pasek.locator("button").boundingBox();
@@ -97,14 +97,14 @@ test.describe("pasek 390", () => {
 
   test("pasek nie przykrywa banera zgody", async ({ page }) => {
     await page.goto("/");
-    await przewinDo(page, "#dzialy");
+    await przewinDo(page, "#systemy");
     await expect(page.locator('[role="region"].lm-cookie-banner')).toBeVisible();
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "false");
   });
 
   test("po decyzji w banerze pasek się pojawia, a pod stopką jest miejsce na pasek", async ({ page }) => {
     await page.goto("/");
-    await przewinDo(page, "#dzialy");
+    await przewinDo(page, "#systemy");
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "false");
     await page.getByRole("button", { name: /akceptuj/i }).first().click();
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");
@@ -137,7 +137,7 @@ test.describe("pasek 1440", () => {
   test("paska nie ma", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
-    await przewinDo(page, "#dzialy");
+    await przewinDo(page, "#systemy");
     // Pasek istnieje w DOM (komponent jest zamontowany), ale od 1024 px CSS go nie pokazuje.
     await expect(page.locator(PASEK)).toBeAttached();
     await expect(page.locator(PASEK)).toBeHidden();

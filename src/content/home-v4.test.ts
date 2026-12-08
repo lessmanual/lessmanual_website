@@ -10,7 +10,8 @@ import { EKRAN_PROBA_NIEUDANA, PYTANIA, START } from "./formularz";
 const DECK = resolve(process.cwd(), "docs/superpowers/specs/2026-11-12-strona-v4-teksty.md");
 
 // Sprawdza go osobny test, bo w kodzie nazwa działu jest podstawiana.
-const DYMEK_Z_NAZWA = "Wybrany dział: Operacje i zamówienia. Niżej są systemy, które w nim zbudowaliśmy.";
+// uwaga Bartka 08.12: Systemy zamiast Działów.
+const DYMEK_Z_NAZWA = "Wybrane: Operacje i zamówienia. Niżej pokazuję system, który się tym zajmuje.";
 
 // Cudzysłowy zdejmujemy po obu stronach: dane trzymają tekst bez cudzysłowu zewnętrznego, bo dodaje go wygląd karty.
 const norm = (s: string): string => s.replace(/[„”“]/g, "").replace(/\s+/g, " ").trim();
@@ -116,13 +117,14 @@ describe("teksty v4 1:1", () => {
     ]);
   });
 
-  it("nazwy działów z szkicu S4: Recepcja i Operacje w zakładkach, pełne nazwy w hero", () => {
+  // uwaga Bartka 08.12: Systemy zamiast Działów; pokój na rzucie ma podpis „nazwa działu: system”.
+  it("pokoje na rzucie podpisane nazwą systemu, pełne nazwy tematów w hero", () => {
     expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].zakladka)).toEqual([
-      "Recepcja",
-      "Marketing",
-      "Sprzedaż",
-      "Operacje",
-      "Logistyka",
+      "Recepcja: agent głosowy",
+      "Marketing: treści pod Google",
+      "Sprzedaż: sygnały zakupu",
+      "Operacje: zamówienia z SMS-a",
+      "Logistyka: dokumenty z maila",
     ]);
     expect(HOME_V4.hero.klawisze[0]).toBe("Recepcja i telefony");
     expect(HOME_V4.hero.klawisze[3]).toBe("Operacje i zamówienia");

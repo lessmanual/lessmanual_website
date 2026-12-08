@@ -3,7 +3,8 @@ import { DZIALY, HOME_V4, type DzialId, type ZakladkaPanelu } from "../../../con
 import { FLAGI_TRESCI } from "../../../content/flagi-tresci";
 import { LINKS } from "../../../content/site";
 
-// Treść działu w zakładkach panelu (uwaga Bartka 01.12). Wcześniej te same treści były czterema kartami karuzeli;
+// uwaga Bartka 08.12: Systemy zamiast Działów; film i „Jak działa” przeszły do stałej góry panelu (film 16:9 i trzy obrazki).
+// Treść systemu w zakładkach panelu (uwaga Bartka 01.12). Wcześniej te same treści były czterema kartami karuzeli;
 // testy treści zostały, zmienił się tylko sposób dojścia do nich (zakładka panelu zamiast strzałki karuzeli).
 const PANEL = '[data-qa="panel-dzialu"]:visible';
 
@@ -35,7 +36,7 @@ async function doDzialow(page: Page) {
   await page.goto("/");
   // Klik przed hydratacją przepada; data-gotowe pojawia się po niej.
   await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
-  await page.locator("#dzialy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+  await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
 }
 
 for (const vp of [
@@ -46,30 +47,29 @@ for (const vp of [
   test.describe(`zakładki działu ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    // Filmy od 14.12, do tego czasu bez martwego play (decyzja CTO 08.12): dział bez filmu nie ma zakładki Film,
-    // a rozwiązanie w skrócie jest w „Jak działa”.
-    test("dział bez filmu: brak zakładki Film i martwego play, panel otwiera się na Jak działa", async ({ page }) => {
+    // Filmy od 14.12 (decyzja CTO 08.12): do tego czasu plakat z podpisem „Film wkrótce”, bez martwego play i bez <video>.
+    test("system bez filmu: plakat „Film wkrótce” zamiast martwego play, panel otwiera się na Przykładzie", async ({ page }) => {
       await doDzialow(page);
-      const tresc = await pokazZakladke(page, "telefony", "jak");
-      const karta = HOME_V4.dzialy.lista.telefony.karty[0];
-      await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="film"]`)).toHaveCount(0);
-      await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`).first()).toHaveAttribute("data-zakladka", "jak");
+      await pokazZakladke(page, "telefony", "przyklad");
+      await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`).first()).toHaveAttribute("data-zakladka", "przyklad");
       await expect(page.locator(`${PANEL} [data-qa="film-play"]`)).toHaveCount(0);
-      await expect(tresc.locator("video")).toHaveCount(0);
-      await expect(tresc).toContainText(karta.rozwiazanie);
+      await expect(page.locator(`${PANEL} [data-qa="film-ramka"] video`)).toHaveCount(0);
+      await expect(page.locator(`${PANEL} [data-qa="film-wkrotce"]`)).toHaveText(HOME_V4.dzialy.panel.filmWkrotce);
     });
 
-    test(`Jak działa: problem, rozwiązanie i efekt z jedną dużą liczbą (${telefon ? 56 : 64} px)`, async ({ page }) => {
+    test(`Trzy obrazki: Przed, System i Efekt z jedną dużą liczbą (${telefon ? 56 : 48} px)`, async ({ page }) => {
       await doDzialow(page);
-      const tresc = await pokazZakladke(page, "marketing", "jak");
+      await pokazZakladke(page, "marketing", "przyklad");
+      const obrazki = page.locator(`${PANEL} [data-qa="trzy-obrazki"]`);
       const karta = HOME_V4.dzialy.lista.marketing.karty[0];
-      await expect(tresc).toContainText(karta.problem);
-      await expect(tresc).toContainText(karta.rozwiazanie);
-      const liczba = tresc.locator('[data-qa="liczba"]');
+      await expect(obrazki).toContainText(karta.problem);
+      await expect(obrazki).toContainText(karta.rozwiazanie);
+      const liczba = obrazki.locator('[data-qa="liczba"]');
       await expect(liczba).toHaveText("2 906");
-      expect(await liczba.evaluate((el) => getComputedStyle(el).fontSize)).toBe(telefon ? "56px" : "64px");
+      expect(await liczba.evaluate((el) => getComputedStyle(el).fontSize)).toBe(telefon ? "56px" : "48px");
       // Telefony nie mają liczby (decyzja Bartka 12.11): słuchawka i krótki opis.
-      const telefony = await pokazZakladke(page, "telefony", "jak");
+      await pokazZakladke(page, "telefony", "przyklad");
+      const telefony = page.locator(`${PANEL} [data-qa="trzy-obrazki"]`);
       await expect(telefony.locator('[data-qa="liczba"]')).toHaveCount(0);
       await expect(telefony).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].wyroznienie.tekst);
     });
@@ -102,8 +102,8 @@ for (const vp of [
         await expect(telefony.locator('[data-qa="opinia"]')).toHaveAttribute("data-zrodlo", "referencja");
         await expect(telefony.locator('[data-qa="link-opinii"]')).toHaveCount(0);
       } else {
-        await pokazZakladke(page, "telefony", "jak");
-        await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`)).toHaveCount(3);
+        await pokazZakladke(page, "telefony", "przyklad");
+        await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`)).toHaveCount(2);
         await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="opinia"]`)).toHaveCount(0);
       }
       const sprzedaz = await pokazZakladke(page, "sprzedaz", "opinia");

@@ -57,8 +57,9 @@ export type Karta = KartaFilm | KartaPrzyklad | KartaOpinia | KartaPomysly;
 export type Dzial = {
   id: DzialId;
   nazwa: string;
+  // Podpis pokoju na rzucie: nazwa działu i system (uwaga Bartka 08.12), np. „Recepcja: agent głosowy”.
   zakladka: string;
-  // Treść zakładek panelu: karta „film” daje zakładki Film i Jak działa, reszta po jednej. Dział bez własnej opinii
+  // Treść panelu: karta „film” daje film i trzy obrazki u góry, reszta po jednej zakładce. System bez własnej opinii
   // (Telefony przy wyłączonej referencji) nie ma zakładki Opinia, bez pustego miejsca.
   karty:
     | readonly [KartaFilm, KartaPrzyklad, KartaOpinia, KartaPomysly]
@@ -67,9 +68,9 @@ export type Dzial = {
 
 export type KrokWspolpracy = { nr: 1 | 2 | 3; naglowek: string; my: string; ty: string; dopisek: string | null };
 
-// Klawisz w hero od razu przewija do kart działu (uwaga Bartka 30.11: jeden klik), więc dymek tylko potwierdza wybór.
+// Klawisz w hero od razu przewija do panelu systemu (uwaga Bartka 30.11: jeden klik), więc dymek tylko potwierdza wybór.
 export function bzykPoWyborze(nazwaDzialu: string): string {
-  return `Wybrany dział: ${nazwaDzialu}. Niżej są systemy, które w nim zbudowaliśmy.`;
+  return `Wybrane: ${nazwaDzialu}. Niżej pokazuję system, który się tym zajmuje.`;
 }
 
 
@@ -88,7 +89,8 @@ const NAZWY = {
 
 const NAV = {
   pozycje: [
-    { label: "Działy", href: "/#dzialy" },
+    // uwaga Bartka 08.12: Systemy zamiast Działów (nikt nie rozumie „działów”). Stara kotwica #dzialy dalej działa (alias).
+    { label: "Systemy", href: "/#systemy" },
     { label: "Współpraca", href: "/#wspolpraca" },
     { label: "Opinie", href: "/#opinie" },
     { label: "Pytania", href: "/#pytania" },
@@ -106,7 +108,7 @@ const HERO = {
     "Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pilnujemy, więc nie spada to na Ciebie. Efekt zapisujemy liczbą.",
   pytanieBzyka: "Gdzie u Ciebie ucieka najwięcej czasu?",
   klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
-  bzykPrzedWyborem: "Kliknij dział, a od razu pokażę systemy, które w nim zbudowaliśmy.",
+  bzykPrzedWyborem: "Kliknij temat, a od razu pokażę system, który się tym zajmuje.",
   przyciskGlowny: "Umów rozmowę z Bartkiem",
   liniaPodPrzyciskiem: "Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.",
   cytat: {
@@ -148,10 +150,20 @@ const PRZEJSCIE = {
     "Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.",
 } as const;
 
+// Jedna plakietka dla każdego przykładu (uwaga Bartka 08.12), żeby dane wymyślone nie wyglądały na referencję.
+const PLAKIETKA_POKAZU = "Pokaz koncepcji, dane wymyślone";
+
 const DZIALY_WSPOLNE = {
-  h2: "Systemy, które już zbudowaliśmy, dział po dziale",
-  lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Niżej są przykłady z wdrożeń i pomysły na podobne systemy u Ciebie.",
-  etykiety: ["Problem", "Rozwiązanie", "Efekt"],
+  h2: "Systemy, które już pracują u naszych klientów",
+  lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.",
+  // Instrukcja w trzech ikonach nad rzutem (uwaga Bartka 08.12: strona zrozumiała po jednym rzucie oka).
+  instrukcja: {
+    etykieta: "Jak oglądać systemy w trzech krokach",
+    kroki: ["Kliknij pokój", "Obejrzyj film", "Zobacz przykład"],
+  },
+  // Plakietka przy każdym przykładzie i podglądzie ekranu (uwaga Bartka 08.12: wymyślone dane to pokaz koncepcji, nie referencja).
+  plakietkaPokazu: PLAKIETKA_POKAZU,
+  etykiety: ["Przed", "System", "Efekt"],
   naglowekPomyslow: "Co możemy zbudować u Ciebie",
   plakietkaPomyslow: "Możliwe u Ciebie",
   liniaPomyslow: "System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.",
@@ -162,29 +174,26 @@ const DZIALY_WSPOLNE = {
     nastepnaKarta: "Następna karta",
     // Przycisk filmu; kod dopisuje „: <tytuł systemu>”.
     odtworzFilm: "Odtwórz film",
-    // Pokój na rzucie; kod dopisuje „: <nazwa działu>”.
-    otworzPokoj: "Otwórz dział",
+    // Pokój na rzucie; kod dopisuje „: <nazwa systemu>”.
+    otworzPokoj: "Otwórz system",
   },
   // Rzut firmy (szkic S4). Przed kliknięciem jedyny dymek Bzyka w sekcji.
   rzut: {
     bzyk: "Kliknij pokój, a pokażę system, który w nim pracuje.",
-    // Podpis ramki filmu; kod dopisuje „: <nazwa działu>” (jak „Film: Sprzedaż” w szkicu S4).
-    filmPodpis: "Film",
   },
-  // Panel działu (uwaga Bartka 01.12): klik w pokój albo w dział w hero otwiera w miejscu rzutu jeden panel z zakładkami.
+  // Panel systemu (uwagi Bartka 01.12 i 08.12): klik w pokój albo w klawisz w hero otwiera w miejscu rzutu jeden panel:
+  // u góry film 16:9 i trzy obrazki (Przed, System, Efekt), niżej zakładki Przykład, Opinia, Pomysły.
   // Bzyk przy panelu ma jeden dymek, który zmienia się z zakładką i mówi, co kliknąć dalej.
   panel: {
-    zakladki: { film: "Film", jak: "Jak działa", przyklad: "Przykład", opinia: "Opinia", pomysly: "Pomysły" },
+    zakladki: { przyklad: "Przykład", opinia: "Opinia", pomysly: "Pomysły" },
+    // Podpis ramki filmu, dopóki filmu nie ma (bez martwego przycisku play).
+    filmWkrotce: "Film wkrótce",
     bzyk: {
-      // Dziś żaden dział nie ma jeszcze filmu (ramka z nieaktywnym przyciskiem), więc dymek nie zachęca do oglądania.
-      filmBrak: "Film jeszcze montujemy. Kliknij Przykład, pokażę, jak to wygląda u klienta.",
-      film: "Obejrzyj film albo kliknij Przykład, pokażę, jak to wygląda u klienta.",
-      jak: "Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.",
-      przyklad: "Klikaj zakładki przykładu. Na końcu są pomysły na podobny system u Ciebie.",
+      przyklad: "Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.",
       opinia: "Tak o naszej pracy pisze klient. W Pomysłach jest to, co możemy zbudować u Ciebie.",
-      pomysly: "Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten dział w formularzu.",
+      pomysly: "Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten system w formularzu.",
     },
-    innyDzial: "Inny dział",
+    innyDzial: "Inny system",
     chceTakiSystem: "Chcę taki system",
   },
 } as const;
@@ -199,9 +208,9 @@ const TELEFONY_KARTY_PELNE = [
       tytul: "Agent głosowy w recepcji",
       plakietka: "Zbudowany dla poradni medycznej, oddany we wrześniu 2026",
       problem:
-        "Telefon dzwoni, gdy wszyscy są zajęci albo jest po godzinach. Klient, który się nie dodzwonił, często wybiera numer kolejnej firmy.",
+        "Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.",
       rozwiazanie:
-        "Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie. Sprawy, których nie załatwi, przekazuje mailem do zespołu.",
+        "Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie.",
       efekt: "Telefon jest odebrany także po godzinach, a zespół dostaje zapisaną sprawę do załatwienia.",
       wyroznienie: { rodzaj: "wiersz", tekst: "Odbiera, umawia, przekazuje sprawę zespołowi", ikona: "sluchawka" },
       film: null,
@@ -211,7 +220,7 @@ const TELEFONY_KARTY_PELNE = [
       tytul: "Rozmowa zamienia się w zgłoszenie",
       opis: "Wybierz rozmowę i zobacz, co agent zapisał dla zespołu.",
       zakladki: PRZYKLADY.telefony,
-      plakietkaWspolna: "Rozmowy w przykładzie są wymyślone",
+      plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod: null,
     },
     {
@@ -238,7 +247,7 @@ const TELEFONY_KARTY_PELNE = [
 const TELEFONY = {
   id: "telefony",
   nazwa: NAZWY.telefony,
-  zakladka: "Recepcja",
+  zakladka: "Recepcja: agent głosowy",
   karty: FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
     ? TELEFONY_KARTY_PELNE
     : ([TELEFONY_KARTY_PELNE[0], TELEFONY_KARTY_PELNE[1], TELEFONY_KARTY_PELNE[3]] as const),
@@ -247,16 +256,16 @@ const TELEFONY = {
 const MARKETING = {
   id: "marketing",
   nazwa: NAZWY.marketing,
-  zakladka: "Marketing",
+  zakladka: "Marketing: treści pod Google",
   karty: [
     {
       rodzaj: "film",
       tytul: "Treści sklepu pod Google",
       plakietka: "Działa w sklepie z oświetleniem LED od grudnia 2025",
       problem:
-        "Poradniki i rankingi produktów ściągają klientów z Google, ale nikt w firmie nie ma czasu ich pisać i aktualizować.",
+        "Poradniki ściągają klientów z Google, ale nikt nie ma czasu ich pisać i aktualizować.",
       rozwiazanie:
-        "Agent AI pisze poradniki i rankingi na danych Twojego sklepu. Ty zatwierdzasz plan, a wpisy wychodzą według harmonogramu.",
+        "Agent AI pisze poradniki i rankingi na danych Twojego sklepu, a Ty zatwierdzasz plan.",
       efekt: "2 906 kliknięć z Google z artykułów opublikowanych w 2026 roku (raport z 21.09.2026).",
       wyroznienie: { rodzaj: "liczba", tekst: "2 906" },
       film: null,
@@ -266,7 +275,7 @@ const MARKETING = {
       tytul: "Plan wpisów do zatwierdzenia",
       opis: "Wybierz źródło tematu i zobacz plan, który dostajesz do akceptacji.",
       zakladki: PRZYKLADY.marketing,
-      plakietkaWspolna: "Tematy w przykładzie są wymyślone",
+      plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod: null,
     },
     {
@@ -294,16 +303,16 @@ const MARKETING = {
 const SPRZEDAZ = {
   id: "sprzedaz",
   nazwa: NAZWY.sprzedaz,
-  zakladka: "Sprzedaż",
+  zakladka: "Sprzedaż: sygnały zakupu",
   karty: [
     {
       rodzaj: "film",
       tytul: "Firmy z sygnałem zakupu",
       plakietka: "Działa codziennie od 12.10.2026",
       problem:
-        "O inwestycji albo przetargu handlowcy dowiadują się za późno, bo informacja jest tylko na czyjejś stronie internetowej.",
+        "O inwestycji albo przetargu handlowcy dowiadują się za późno.",
       rozwiazanie:
-        "Bot codziennie sprawdza rejestry i wiadomości o firmach z Twojego rynku. Handlowiec dostaje kartę firmy z oceną od 1 do 10 i powodem kontaktu.",
+        "Bot codziennie sprawdza rejestry i wiadomości o firmach, a handlowiec dostaje kartę z oceną od 1 do 10 i powodem kontaktu.",
       efekt: "131 ze 134 sprawdzonych firm było trafnych, czyli 97,8%. Bot zebrał 403 leady (pomiar z 20.10.2026).",
       wyroznienie: { rodzaj: "liczba", tekst: "97,8%" },
       film: null,
@@ -313,7 +322,7 @@ const SPRZEDAZ = {
       tytul: "Sygnał zakupu zamienia się w kartę firmy",
       opis: "Wybierz sygnał i zobacz ocenę firmy oraz następny krok.",
       zakladki: PRZYKLADY.sprzedaz,
-      plakietkaWspolna: "Firmy w przykładzie są wymyślone",
+      plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod:
         "Podobny bot szuka przetargów i sygnałów zakupu dla zakładu recyklingu. W tygodniu 19-26.10.2026 znalazł 62 tematy.",
     },
@@ -345,16 +354,16 @@ const SPRZEDAZ = {
 const ZAMOWIENIA_PELNE = {
   id: "zamowienia",
   nazwa: NAZWY.zamowienia,
-  zakladka: "Operacje",
+  zakladka: "Operacje: zamówienia z SMS-a",
   karty: [
     {
       rodzaj: "film",
       tytul: "Zamówienia z SMS-a i maila",
       plakietka: "Uruchomiony 15.10.2026",
       problem:
-        "Klienci wciąż zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu. Gdy się pomyli, wyjaśniasz to Ty.",
+        "Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu.",
       rozwiazanie:
-        "Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki. Gdy czegoś brakuje, dopytuje klienta.",
+        "Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki.",
       efekt: "W naszych testach bot odpowiadał na SMS w 7-36 sekund (15.10.2026).",
       wyroznienie: { rodzaj: "liczba", tekst: "7-36 sekund" },
       film: null,
@@ -364,7 +373,7 @@ const ZAMOWIENIA_PELNE = {
       tytul: "Wiadomość klienta staje się zamówieniem",
       opis: "Wybierz wiadomość i zobacz zamówienie, które system z niej złożył.",
       zakladki: PRZYKLADY.zamowienia,
-      plakietkaWspolna: "Klienci i produkty w przykładzie są wymyśleni",
+      plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod: null,
     },
     {
@@ -400,16 +409,16 @@ const ZAMOWIENIA = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA
 const LOGISTYKA = {
   id: "logistyka",
   nazwa: NAZWY.logistyka,
-  zakladka: "Logistyka",
+  zakladka: "Logistyka: dokumenty z maila",
   karty: [
     {
       rodzaj: "film",
       tytul: "Dokumenty z maila do arkusza",
       plakietka: "Działa w zakładzie recyklingu od kwietnia 2026",
       problem:
-        "Ktoś codziennie przepisuje te same pola z dokumentów do arkusza. Gdy ta osoba ma urlop, dokumenty czekają.",
+        "Ktoś codziennie przepisuje pola z dokumentów do arkusza, a gdy ma urlop, dokumenty czekają.",
       rozwiazanie:
-        "Pracownik wysyła dokument mailem na jeden adres. Bot wpisuje dane do arkusza właściwego handlowca. Gdy czegoś brakuje, odpisuje, co uzupełnić.",
+        "Pracownik wysyła dokument mailem, a bot wpisuje dane do arkusza właściwego handlowca.",
       efekt: "215 dokumentów przyjęcia od kwietnia do października 2026, każdy przetworzony bez błędu.",
       wyroznienie: { rodzaj: "liczba", tekst: "215" },
       film: null,
@@ -419,7 +428,7 @@ const LOGISTYKA = {
       tytul: "Dokument z maila trafia do arkusza",
       opis: "Wybierz dokument i zobacz pola, które system z niego odczytał.",
       zakladki: PRZYKLADY.logistyka,
-      plakietkaWspolna: "Firmy i dane w przykładzie są wymyślone",
+      plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod: "U klienta pod NDA system uporządkował 9 674 z 9 674 plików dokumentacji technicznej (lipiec 2026).",
     },
     {
@@ -650,7 +659,7 @@ const FAQ = {
     {
       id: "inna-firma",
       q: "Moja firma pracuje inaczej niż wszystkie. Macie gotowe rozwiązanie?",
-      a: "Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system z kart działów powstał dla jednej firmy.",
+      a: "Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system, który pokazujemy na stronie, powstał dla jednej firmy.",
     },
     {
       id: "szkody",
@@ -702,8 +711,8 @@ const CTA = {
 
 const STOPKA = {
   zdanie: "LessManual buduje systemy AI szyte na miarę firm od 10 do 100 osób i opiekuje się nimi po wdrożeniu.",
-  naglowki: { dzialy: "Działy", wspolpraca: "Współpraca", kontakt: "Kontakt" },
-  // Dział w polu `dzial` buduje link `/#dzial-<id>`, który działa też spoza strony głównej.
+  naglowki: { dzialy: "Systemy", wspolpraca: "Współpraca", kontakt: "Kontakt" },
+  // Pole `dzial` buduje link `/#system-<id>` (stary `/#dzial-<id>` dalej działa), który działa też spoza strony głównej.
   dzialy: [
     { label: NAZWY.telefony, dzial: "telefony" },
     { label: NAZWY.marketing, dzial: "marketing" },

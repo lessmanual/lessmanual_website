@@ -24,19 +24,8 @@
   color: var(--sea);
 }
 
-/* ---------- Zakładki Film i Jak działa (dane z karty systemu działu) ---------- */
-/* Odstępy jak w pozostałych zakładkach panelu: 20/16 px na telefonie, 24/28 px od 768. */
-.filmUklad,
-.jak {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-  margin: 0;
-  padding: 20px 16px;
-  overflow-wrap: anywhere;
-}
-
-/* Ramka filmu jak .frame w szkicu S4: ciepłe światło, połysk i obwódka. Przy `film: null` tylko podpis i nieaktywny play. */
+/* ---------- Ramka filmu 16:9 (panel systemu) ---------- */
+/* Ramka filmu jak .frame w szkicu S4: ciepłe światło, połysk i obwódka. Przy `film: null` plakat z podpisem „Film wkrótce”. */
 .ramka {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -138,37 +127,78 @@
   outline-offset: 4px;
 }
 
-.skrot {
+/* ---------- Góra panelu systemu: film 16:9 i trzy obrazki (uwaga Bartka 08.12) ---------- */
+.trzy {
   display: grid;
-  gap: 4px;
-  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
-.skrotEtykieta,
-.wiersz dt,
-.efektBlok dt {
+/* Plakat bez filmu: duża ikona systemu, tytuł i podpis „Film wkrótce”; światło dryfuje (.poswiata), bez przycisku play. */
+.plakatIkona {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 38%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  color: var(--copper);
+}
+
+.plakatTytul {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 18px;
+  top: calc(38% + 48px);
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #3d2d1f;
+  text-wrap: balance;
+}
+
+.obrazek {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgb(255 253 248 / 0.9);
+  box-shadow: inset 0 0 0 1px rgb(138 74 23 / 0.12);
+}
+
+.obrazek dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 16px;
   font-weight: 600;
   color: var(--sea);
 }
 
-.skrotTekst,
-.wiersz dd,
-.efektBlok dd {
+.obrazek dd {
   margin: 0;
   font-size: 17px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: #1a1410;
 }
 
-.jak {
-  gap: 14px;
+.obrazekIkona {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--copper);
 }
 
-.wiersz,
-.efektBlok {
-  display: grid;
-  gap: 2px;
+.obrazekEfekt {
+  background: rgb(184 115 51 / 0.09);
+  box-shadow: inset 0 0 0 1px rgb(184 115 51 / 0.28);
 }
 
 .liczba {
@@ -186,8 +216,9 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 6px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
+  line-height: 1.25;
 }
 
 .sluchawka {
@@ -199,44 +230,21 @@
   display: block;
 }
 
-/* Od 768 px tekst obok ramki filmu, a w Jak działa efekt z liczbą w prawej kolumnie obok problemu i rozwiązania. */
+/* Od 768 px trzy obrazki w jednym rzędzie, a przy filmie z plikiem lub bez niego ramka zostaje nad nimi. */
 @media (min-width: 768px) {
-  .filmUklad,
-  .jak {
-    padding: 24px 28px;
+  .trzy {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
   }
 
-  .filmUklad {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-  }
-
-  .jak {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-areas: "problem efekt" "rozwiazanie efekt";
-    column-gap: 28px;
-    row-gap: 16px;
-    align-items: start;
-  }
-
-  .problem {
-    grid-area: problem;
-  }
-
-  .rozwiazanie {
-    grid-area: rozwiazanie;
-  }
-
-  .efektBlok {
-    grid-area: efekt;
-    padding: 18px 20px;
-    border-radius: 16px;
-    background: rgb(184 115 51 / 0.07);
+  .obrazek {
+    align-content: start;
+    padding: 16px 18px;
   }
 
   .liczba {
-    font-size: 64px;
+    font-size: 48px;
   }
 }
 
@@ -501,9 +509,30 @@
   color: #1a1410;
 }
 
+/* Plakietka „Pokaz koncepcji, dane wymyślone” (uwaga Bartka 08.12): miedziana obwódka w motywie LessManual,
+   wyraźnie widoczna nad przykładem, żeby wymyślone dane nie wyglądały na referencję. */
 .plakietkaWspolna {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(184 115 51 / 0.1);
+  box-shadow: inset 0 0 0 1.5px rgb(184 115 51 / 0.55);
   font-size: 16px;
-  color: var(--ink-3);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #6b3d12;
+}
+
+.plakietkaWspolna::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--copper);
 }
 
 .drugiDowod {

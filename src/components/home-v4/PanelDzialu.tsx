@@ -3,23 +3,17 @@
 import { ArrowLeft } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Bzyk } from "@/components/site/Bzyk";
-import { HOME_V4, type DzialId, type KartaFilm, type Opinia, type ZakladkaPanelu } from "@/content/home-v4";
+import { HOME_V4, type DzialId, type Opinia, type ZakladkaPanelu } from "@/content/home-v4";
 import { trackEvent } from "@/lib/analytics";
 import { prefillDlaDzialu, zglosPrefill } from "@/lib/home/prefill";
 import { KartaOpinia } from "./KartaOpinia";
 import { KartaPomysly } from "./KartaPomysly";
 import { KartaPrzyklad } from "./KartaPrzyklad";
-import { FilmDzialu, JakDziala } from "./KartaSystem";
+import { FilmSystemu, TrzyObrazki } from "./KartaSystem";
 import { przejdzDoFormularza } from "./przejdzDoFormularza";
 import styles from "./PanelDzialu.module.css";
 
 type Zakladka = { id: ZakladkaPanelu; tresc: ReactNode };
-
-// Jawny typ zwrotny: bez niego TS zawęża `film` do `null` (dziś żaden dział nie ma filmu) i dymek „Obejrzyj film” znika z typów.
-function maFilm(karta: KartaFilm): boolean {
-  const film: KartaFilm["film"] = karta.film;
-  return film !== null;
-}
 
 // Opinia działu albo null, gdy dział jej nie ma (Telefony przy wyłączonej referencji, opinia ukryta flagą).
 // Tymczasowo z kart działu; przy scaleniu z częścią hero zastępuje ją wspólna funkcja opiniaDzialu z tekstów (flagi opinii).
@@ -28,20 +22,16 @@ function opiniaDzialu(dzial: DzialId): Opinia | null {
   return karta?.rodzaj === "opinia" ? karta.opinia : null;
 }
 
-// Zakładki z danych działu: karta systemu daje Film i Jak działa, potem Przykład, Opinia i Pomysły.
-// Dział bez opinii nie ma zakładki Opinia (4 zakładki zamiast pustej karty).
+// Zakładki z danych systemu: Przykład, Opinia i Pomysły (uwaga Bartka 08.12: film i „Jak działa” przeszły do stałej
+// góry panelu). System bez opinii nie ma zakładki Opinia (2 zakładki zamiast pustej karty).
 function zakladkiDzialu(dzial: DzialId): readonly Zakladka[] {
   const d = HOME_V4.dzialy.lista[dzial];
   const opinia = opiniaDzialu(dzial);
   return d.karty.flatMap((k): Zakladka[] => {
     switch (k.rodzaj) {
+      // Karta systemu rysuje się nad zakładkami (film i trzy obrazki), nie jako zakładka.
       case "film":
-        // Filmy od 14.12 (decyzja CTO 08.12): bez pliku nie ma zakładki Film, bo martwy play wyglądałby jak błąd.
-        // Gdy dział dostanie film (ścieżka zamiast null), zakładka wraca na pierwsze miejsce.
-        const zakladkaFilmu: Zakladka[] = maFilm(k)
-          ? [{ id: "film", tresc: <FilmDzialu karta={k} nazwaDzialu={d.nazwa} /> }]
-          : [];
-        return [...zakladkaFilmu, { id: "jak", tresc: <JakDziala karta={k} /> }];
+        return [];
       case "przyklad":
         return [{ id: "przyklad", tresc: <KartaPrzyklad karta={k} dzial={dzial} /> }];
       // Opinię wstawia gałąź „pomysly” z opiniaDzialu, żeby o jej obecności decydowało jedno źródło.
@@ -74,17 +64,16 @@ type Props = {
   innyDzial(): void;
 };
 
-// Panel działu (uwaga Bartka 01.12): jedno miejsce i jeden sposób nawigacji. Nagłówek z nazwą działu i przyciskiem
-// „Inny dział” (powrót do rzutu), Bzyk z jednym dymkiem, który mówi, co kliknąć dalej, zakładki Film, Jak działa,
-// Przykład, Opinia, Pomysły i „Chcę taki system”. Wysokość panelu to wysokość aktywnej zakładki (nieaktywne mają
+// Panel systemu (uwagi Bartka 01.12 i 08.12): jedno miejsce i jeden sposób nawigacji. Nagłówek z nazwą działu i przyciskiem
+// „Inny system” (powrót do rzutu), Bzyk z jednym dymkiem, który mówi, co kliknąć dalej, film 16:9 i trzy obrazki,
+// zakładki Przykład, Opinia, Pomysły i „Chcę taki system”. Wysokość panelu to wysokość aktywnej zakładki (nieaktywne mają
 // `hidden`). Wszystkie panele są w HTML po SSR (indeksowanie), ukryte do czasu wyboru działu.
 export function PanelDzialu({ dzial, widoczny, innyDzial }: Props) {
   const { dzialy } = HOME_V4;
   const d = dzialy.lista[dzial];
   const karta = d.karty[0];
   const zakladki = zakladkiDzialu(dzial);
-  // Pierwsza zakładka to Film, a gdy działu nie ma filmu, „Jak działa” (filmy od 14.12, decyzja CTO 08.12).
-  const pierwsza: ZakladkaPanelu = zakladki[0]?.id ?? "jak";
+  const pierwsza: ZakladkaPanelu = zakladki[0]?.id ?? "przyklad";
   const [aktywna, setAktywna] = useState<ZakladkaPanelu>(pierwsza);
   const [byl, setByl] = useState(widoczny);
   const pasekRef = useRef<HTMLDivElement>(null);
@@ -125,7 +114,7 @@ export function PanelDzialu({ dzial, widoczny, innyDzial }: Props) {
     pasek.scrollTo({ left: Math.max(0, lewa - 16), behavior: bezRuchu ? "instant" : "smooth" });
   };
 
-  const dymek = aktywna === "film" ? (maFilm(karta) ? dzialy.panel.bzyk.film : dzialy.panel.bzyk.filmBrak) : dzialy.panel.bzyk[aktywna];
+  const dymek = dzialy.panel.bzyk[aktywna];
 
   return (
     <section
@@ -159,6 +148,12 @@ export function PanelDzialu({ dzial, widoczny, innyDzial }: Props) {
         <p className={styles.dymek} data-qa="dymek-bzyka" aria-live="polite">
           {dymek}
         </p>
+      </div>
+
+      {/* Stała góra panelu (uwaga Bartka 08.12): duży film 16:9 i trzy obrazki Przed, System, Efekt. */}
+      <div className={styles.gora}>
+        <FilmSystemu karta={karta} dzial={dzial} />
+        <TrzyObrazki karta={karta} dzial={dzial} />
       </div>
 
       <div ref={pasekRef} className={styles.zakladki} role="tablist" aria-labelledby={tytulId} data-qa="pasek-zakladek">

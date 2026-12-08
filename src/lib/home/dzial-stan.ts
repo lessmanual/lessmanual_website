@@ -19,7 +19,8 @@ export type AkcjaDzialu =
   | { typ: "zamknij" }
   | { typ: "przejscie_zaliczone" };
 
-const KOTWICA = /^#dzial-([a-z]+)$/;
+// `#system-<id>` to kotwica od 08.12 (Systemy zamiast Działów); `#dzial-<id>` zostaje, bo stare linki mogły się rozejść.
+const KOTWICA = /^#(?:system|dzial)-([a-z]+)$/;
 
 export function dzialZHasha(hash: string): DzialId | null {
   const id = KOTWICA.exec(hash)?.[1];

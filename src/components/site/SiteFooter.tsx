@@ -38,7 +38,7 @@ export function SiteFooter() {
               <li key={d.dzial}>
                 {/* Zwykły <a>, nie <Link>: nawigacja Next na tę samą stronę zmienia hash przez pushState i nie wywołuje
                     hashchange, na którym DzialProvider przełącza dział. Z /blog to pełne wejście na / z hashem. */}
-                <a href={`/#dzial-${d.dzial}`}>{d.label}</a>
+                <a href={`/#system-${d.dzial}`}>{d.label}</a>
               </li>
             ))}
           </ul>

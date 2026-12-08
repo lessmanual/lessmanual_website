@@ -1,14 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HOME_V4 } from "../../../content/home-v4";
 
+// uwaga Bartka 08.12: Systemy zamiast Działów; panel ma u góry film 16:9 i trzy obrazki, zakładki to Przykład, Opinia, Pomysły.
 // Uwaga Bartka 01.12: działy były „trochę w pokojach, a trochę pod spodem” (okno pokoju, pigułki, karuzela, dwa dymki).
 // Teraz klik w pokój otwiera w miejscu rzutu jeden panel działu z zakładkami i jednym dymkiem Bzyka. Te testy
 // zastąpiły testy karuzeli, zakładek działów i okna pokoju, bo tych elementów już nie ma.
 const { dzialy } = HOME_V4;
 const PANEL = '[data-qa="panel-dzialu"]:visible';
-const DYMEK = '#dzialy [data-qa="dymek-bzyka"]:visible';
-// Filmy od 14.12, do tego czasu bez martwego play i bez zakładki Film (decyzja CTO 08.12): panel otwiera się na „Jak działa”.
-const ZAKLADKI_MARKETINGU = ["Jak działa", "Przykład", "Opinia", "Pomysły"];
+const DYMEK = '#systemy [data-qa="dymek-bzyka"]:visible';
+// Film i „Jak działa” przeszły do stałej góry panelu (uwaga Bartka 08.12), więc zakładki to tylko trzy.
+const ZAKLADKI_MARKETINGU = ["Przykład", "Opinia", "Pomysły"];
 
 // html ma scroll-behavior: smooth, więc przewijamy „instant”. Po minięciu przejścia (Task 5) sekcja nad działami
 // skraca się do pasa i kompensuje przewinięcie; czekamy na ten stan i przewijamy drugi raz, żeby pomiar był stabilny.
@@ -17,7 +18,7 @@ async function doDzialow(page: Page) {
   // Klik przed hydratacją przepada; data-gotowe pojawia się po niej.
   await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
   const naSekcje = () =>
-    page.locator("#dzialy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
   await naSekcje();
   // Na 390 przejście jest płaskie (bez przyklejenia), więc nie zmienia wysokości i nie ma na co czekać.
   const szerokosc = page.viewportSize()?.width ?? 0;
@@ -53,8 +54,8 @@ for (const vp of [
       await page.goto("/");
       await expect(page.locator('[data-qa="panel-dzialu"]')).toHaveCount(5);
       await expect(page.locator(PANEL)).toHaveCount(0);
-      // Treść zakładek też jest w HTML: Marketing ma cztery (bez Film do 14.12), w tym Przykład z planem wpisów.
-      await expect(page.locator('[data-qa="panel-dzialu"][data-dzial="marketing"] [data-qa="panel-tresc"]')).toHaveCount(4);
+      // Treść zakładek też jest w HTML: Marketing ma trzy (Przykład, Opinia, Pomysły), w tym Przykład z planem wpisów.
+      await expect(page.locator('[data-qa="panel-dzialu"][data-dzial="marketing"] [data-qa="panel-tresc"]')).toHaveCount(3);
       await expect(page.locator('[data-qa="panel-dzialu"][data-dzial="marketing"]')).toContainText(
         dzialy.lista.marketing.karty[1].tytul,
       );
@@ -63,7 +64,7 @@ for (const vp of [
       await kontekst.close();
     });
 
-    test("klik w pokój Marketing otwiera w miejscu rzutu panel z 4 zakładkami (bez Film), otwarta jest Jak działa", async ({ page }) => {
+    test("klik w pokój Marketing otwiera w miejscu rzutu panel z film 16:9, trzema obrazkami i 3 zakładkami, otwarty jest Przykład", async ({ page }) => {
       await doDzialow(page);
       await pokoj(page, "marketing").click();
       const panel = page.locator(PANEL);
@@ -72,19 +73,52 @@ for (const vp of [
       await expect(panel.locator("h3").first()).toHaveText(dzialy.lista.marketing.nazwa);
       await expect(panel).toContainText(dzialy.lista.marketing.karty[0].plakietka);
       await expect(panel.locator('[data-qa="zakladka-panelu"]')).toHaveText(ZAKLADKI_MARKETINGU);
-      await expect(panel.locator('[data-qa="zakladka-panelu"][aria-selected="true"]')).toHaveText("Jak działa");
-      // Fokus na nazwie działu: na telefonie kliknięty pokój znika razem z planem.
+      await expect(panel.locator('[data-qa="zakladka-panelu"][aria-selected="true"]')).toHaveText("Przykład");
+      // Fokus na nazwie systemu: na telefonie kliknięty pokój znika razem z planem.
       await expect(panel.locator('[data-qa="panel-tytul"]')).toBeFocused();
-      // Bez filmu nie ma ramki z martwym play, a treść „Jak działa” pokazuje, co system robi.
+      // Stała góra: ramka filmu 16:9 z podpisem „Film wkrótce” (bez martwego play) i trzy obrazki Przed, System, Efekt.
       const tresc = panel.locator('[data-qa="panel-tresc"]:visible');
       await expect(tresc).toHaveCount(1);
-      await expect(tresc.locator('[data-qa="film-play"]')).toHaveCount(0);
-      await expect(tresc).toContainText(dzialy.lista.marketing.karty[0].rozwiazanie);
+      const ramka = panel.locator('[data-qa="film-ramka"]');
+      await expect(ramka).toBeVisible();
+      await expect(ramka).toContainText(dzialy.panel.filmWkrotce);
+      await expect(ramka.locator("button")).toHaveCount(0);
+      const rozmiar = await ramka.evaluate((el) => el.getBoundingClientRect());
+      expect(Math.abs(rozmiar.width / rozmiar.height - 16 / 9)).toBeLessThan(0.02);
+      const obrazki = panel.locator('[data-qa="trzy-obrazki"]');
+      await expect(obrazki.locator("dt")).toHaveText([...dzialy.etykiety]);
+      await expect(obrazki).toContainText(dzialy.lista.marketing.karty[0].problem);
+      await expect(obrazki).toContainText(dzialy.lista.marketing.karty[0].rozwiazanie);
+      await expect(obrazki.locator('[data-qa="liczba"]')).toHaveText(dzialy.lista.marketing.karty[0].wyroznienie.tekst);
       await expect(page.locator(`${PANEL} [data-qa="chce-taki-system"]`)).toHaveText(dzialy.panel.chceTakiSystem);
       if (telefon) {
-        // Jedno miejsce: na telefonie panel zastępuje plan, plan wraca po „Inny dział”.
+        // Jedno miejsce: na telefonie panel zastępuje plan, plan wraca po „Inny system”.
         await expect(page.locator('[data-qa="mapka"]')).toBeHidden();
       }
+    });
+
+    // uwaga Bartka 08.12: strona zrozumiała po jednym rzucie oka, instrukcja w trzech ikonach nad rzutem.
+    test("nad rzutem instrukcja w trzech krokach z ikonami, tekst ≥ 16 px, bez poziomego przewijania", async ({ page }) => {
+      await doDzialow(page);
+      const kroki = page.locator('[data-qa="instrukcja"] li');
+      await expect(kroki).toHaveText([...dzialy.instrukcja.kroki]);
+      await expect(page.locator('[data-qa="instrukcja"] li svg')).toHaveCount(3);
+      const rozmiary = await kroki.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+      for (const px of rozmiary) expect(px).toBeGreaterThanOrEqual(16);
+      await bezPrzewijaniaWBok(page);
+    });
+
+    test("pokoje na rzucie mają podpis z nazwą systemu, np. „Recepcja: agent głosowy”", async ({ page }) => {
+      await doDzialow(page);
+      await expect(pokoj(page, "telefony")).toHaveAttribute("aria-label", `${dzialy.dostepnosc.otworzPokoj}: ${dzialy.lista.telefony.nazwa}`);
+      await expect(page.locator(`[data-qa="rzut"]`)).toContainText("Recepcja: agent głosowy");
+    });
+
+    test("każdy przykład ma plakietkę „Pokaz koncepcji, dane wymyślone”", async ({ page }) => {
+      await doDzialow(page);
+      await pokoj(page, "logistyka").click();
+      await expect(page.locator(`${PANEL} [data-qa="plakietka-pokazu"]`)).toHaveText(dzialy.plakietkaPokazu);
+      await expect(page.locator(`${PANEL} [data-qa="plakietka-pokazu"]`)).toBeVisible();
     });
 
     test("kolejność Tab w rzucie jak w hero: pierwszy pokój to Recepcja i telefony", async ({ page }) => {
@@ -102,9 +136,8 @@ for (const vp of [
       await pokoj(page, "marketing").click();
       // Poll: dymek „Kliknij pokój” gaśnie przejściem 0,4 s.
       await expect.poll(() => page.locator(DYMEK).count()).toBe(1);
-      await expect(page.locator(DYMEK)).toHaveText(dzialy.panel.bzyk.jak);
+      await expect(page.locator(DYMEK)).toHaveText(dzialy.panel.bzyk.przyklad);
       const oczekiwane = [
-        ["jak", dzialy.panel.bzyk.jak],
         ["przyklad", dzialy.panel.bzyk.przyklad],
         ["opinia", dzialy.panel.bzyk.opinia],
         ["pomysly", dzialy.panel.bzyk.pomysly],
@@ -125,30 +158,30 @@ for (const vp of [
       // Klatkę po kliknięciu pokoju fokus trafia na nazwę działu (celowo, WCAG 2.4.3). Bez tego czekania test
       // ustawiał fokus na zakładce zbyt wcześnie, a ta klatka mu go zabierała i strzałka nic nie robiła.
       await expect(page.locator(`${PANEL} [data-qa="panel-tytul"]`)).toBeFocused();
-      await zakladka("jak").focus();
+      await zakladka("przyklad").focus();
       await page.keyboard.press("ArrowRight");
-      await expect(zakladka("przyklad")).toHaveAttribute("aria-selected", "true");
-      await expect(zakladka("przyklad")).toBeFocused();
+      await expect(zakladka("opinia")).toHaveAttribute("aria-selected", "true");
+      await expect(zakladka("opinia")).toBeFocused();
       await page.keyboard.press("End");
       await expect(zakladka("pomysly")).toHaveAttribute("aria-selected", "true");
       await page.keyboard.press("ArrowRight");
-      await expect(zakladka("jak")).toHaveAttribute("aria-selected", "true");
+      await expect(zakladka("przyklad")).toHaveAttribute("aria-selected", "true");
       await page.keyboard.press("ArrowLeft");
       await expect(zakladka("pomysly")).toHaveAttribute("aria-selected", "true");
       await page.keyboard.press("Home");
-      await expect(zakladka("jak")).toBeFocused();
+      await expect(zakladka("przyklad")).toBeFocused();
       // Alt+strzałka to „wstecz” w przeglądarce; zakładki nie mogą jej przejąć.
       await page.keyboard.press("Alt+ArrowRight");
-      await expect(zakladka("jak")).toHaveAttribute("aria-selected", "true");
+      await expect(zakladka("przyklad")).toHaveAttribute("aria-selected", "true");
       const kontrolowane = await page
         .locator(`${PANEL} [data-qa="zakladka-panelu"]`)
         .evaluateAll((els) =>
           els.map((el) => document.getElementById(el.getAttribute("aria-controls") ?? "")?.getAttribute("role")),
         );
-      expect(kontrolowane).toEqual(["tabpanel", "tabpanel", "tabpanel", "tabpanel"]);
+      expect(kontrolowane).toEqual(["tabpanel", "tabpanel", "tabpanel"]);
     });
 
-    test("„Inny dział” wraca do rzutu i oddaje fokus pokojowi; kolejny pokój otwiera swój panel od pierwszej zakładki (Jak działa)", async ({
+    test("„Inny system” wraca do rzutu i oddaje fokus pokojowi; kolejny pokój otwiera swój panel od pierwszej zakładki (Przykład)", async ({
       page,
     }) => {
       await doDzialow(page);
@@ -160,19 +193,19 @@ for (const vp of [
       await expect(page.locator(DYMEK)).toHaveText(dzialy.rzut.bzyk);
       await pokoj(page, "logistyka").click();
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
-      await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"][aria-selected="true"]`)).toHaveText("Jak działa");
+      await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"][aria-selected="true"]`)).toHaveText("Przykład");
     });
 
     test("panel ma wysokość treści aktywnej zakładki, bez pustego dołu karty", async ({ page }) => {
       // Uwaga Bartka 01.12: karta 1 miała pusty dół (na telefonie ok. 400 px białej karty).
       await doDzialow(page);
       await pokoj(page, "telefony").click();
-      for (const z of ["jak", "przyklad", "pomysly"]) {
+      for (const z of ["przyklad", "pomysly"]) {
         await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="${z}"]`).click();
         const luz = await page.locator(`${PANEL} [data-qa="panel-tresc"]:visible`).evaluate((el) => {
           const tresc = el.firstElementChild;
           if (!(tresc instanceof HTMLElement)) return Number.POSITIVE_INFINITY;
-          // Najniższy element treści (w Jak działa od 768 px dwie kolumny kończą się na różnej wysokości).
+          // Najniższy element treści (w zakładce Przykład dwie kolumny kończą się na różnej wysokości).
           const dol = Math.max(...[...tresc.children].map((dziecko) => dziecko.getBoundingClientRect().bottom));
           return el.getBoundingClientRect().bottom - dol;
         });
@@ -196,11 +229,11 @@ for (const vp of [
           .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
         for (const h of wysokosci) expect(h).toBeGreaterThanOrEqual(44);
         await bezPrzewijaniaWBok(page);
-        // Klawiatura dosuwa pasek do zakładki poza widokiem, bez ruszania strony w bok.
-        await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="jak"]`).focus();
+        // Trzy krótkie zakładki mieszczą się na 390 bez przewijania paska; klawiatura nie rusza strony w bok.
+        await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="przyklad"]`).focus();
         await page.keyboard.press("End");
-        await expect.poll(() => pasek.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-        for (const z of ["jak", "przyklad", "opinia", "pomysly"]) {
+        await bezPrzewijaniaWBok(page);
+        for (const z of ["przyklad", "opinia", "pomysly"]) {
           await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="${z}"]`).evaluate((el) => {
             if (el instanceof HTMLElement) el.click();
           });

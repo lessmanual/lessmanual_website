@@ -1,16 +1,18 @@
 "use client";
 
-import { Phone, Play } from "lucide-react";
+import { CircleAlert, Phone, Play } from "lucide-react";
 import { useRef, useState } from "react";
-import { HOME_V4, type Film, type KartaFilm } from "@/content/home-v4";
+import { HOME_V4, type DzialId, type Film, type KartaFilm } from "@/content/home-v4";
+import { IkonaSystemu } from "./ikony-systemow";
 import styles from "./Karty.module.css";
 
-// Jawny typ zwrotny: bez niego TS zawęża `film` do `null` (dziś żaden dział nie ma filmu) i gałąź z filmem staje się `never`.
+// Jawny typ zwrotny: bez niego TS zawęża `film` do `null` (dziś żaden system nie ma filmu) i gałąź z filmem staje się `never`.
 function filmKarty(karta: KartaFilm): Film | null {
   return karta.film;
 }
 
-// Film: preload="none", start dopiero kliknięciem. Komponent dostaje film już sprawdzony (nie null).
+// Film 16:9: preload="none", start dopiero kliknięciem. Komponent dostaje film już sprawdzony (nie null).
+// `film.poster` to plakat 16:9, `film.napisy` to plik WebVTT (polskie napisy; null, gdy filmu bez mowy).
 function Wideo({ film, tytul }: { film: Film; tytul: string }) {
   const wideoRef = useRef<HTMLVideoElement>(null);
   const [gra, setGra] = useState(false);
@@ -52,59 +54,52 @@ function Wideo({ film, tytul }: { film: Film; tytul: string }) {
   );
 }
 
-// Zakładka Film panelu działu: ramka 16:9 jak w szkicu S4 i obok (na telefonie pod spodem) rozwiązanie z karty systemu,
-// żeby bez filmu też było wiadomo, co ten system robi.
-export function FilmDzialu({ karta, nazwaDzialu }: { karta: KartaFilm; nazwaDzialu: string }) {
+// Duża ramka filmu 16:9 u góry panelu systemu (uwaga Bartka 08.12: „przy każdym systemie miał być film”).
+// Z plikiem: odtwarzacz. Bez pliku: animowany plakat z ikoną systemu i podpisem „Film wkrótce”, bez martwego play
+// (decyzja CTO 08.12). CTO wpisuje film w treści jako `film: { src, poster, napisy }` (16:9).
+export function FilmSystemu({ karta, dzial }: { karta: KartaFilm; dzial: DzialId }) {
   const { dzialy } = HOME_V4;
   const film = filmKarty(karta);
   return (
-    <div className={styles.filmUklad}>
-      <div className={styles.ramka} data-qa="film-ramka">
-        <span className={styles.poswiata} aria-hidden="true" />
-        {film === null ? (
-          // Filmu jeszcze nie ma: miedziany play jest nieaktywny (aria-disabled zostawia go w kolejności Tab,
-          // a czytnik mówi, że jest wyłączony), podpis mówi, czego film dotyczy.
-          <>
-            <button
-              type="button"
-              className={styles.play}
-              data-qa="film-play"
-              aria-disabled="true"
-              aria-label={`${dzialy.dostepnosc.odtworzFilm}: ${karta.tytul}`}
-            >
-              <Play size={26} aria-hidden="true" />
-            </button>
-            <p className={styles.podpisRamki}>{`${dzialy.rzut.filmPodpis}: ${nazwaDzialu}`}</p>
-          </>
-        ) : (
-          <Wideo film={film} tytul={karta.tytul} />
-        )}
-      </div>
-      <div className={styles.skrot}>
-        <p className={styles.skrotEtykieta}>{dzialy.panel.zakladki.jak}</p>
-        <p className={styles.skrotTekst}>{karta.rozwiazanie}</p>
-      </div>
+    <div className={styles.ramka} data-qa="film-ramka" data-film={film === null ? "brak" : "jest"}>
+      <span className={styles.poswiata} aria-hidden="true" />
+      {film === null ? (
+        <>
+          <IkonaSystemu dzial={dzial} className={styles.plakatIkona} />
+          <p className={styles.plakatTytul}>{karta.tytul}</p>
+          <p className={styles.podpisRamki} data-qa="film-wkrotce">
+            {dzialy.panel.filmWkrotce}
+          </p>
+        </>
+      ) : (
+        <Wideo film={film} tytul={karta.tytul} />
+      )}
     </div>
   );
 }
 
-// Zakładka Jak działa: Problem, Rozwiązanie i Efekt z jedną dużą liczbą (miedź). Telefony zamiast liczby mają
-// słuchawkę i krótki opis (decyzja Bartka 12.11).
-export function JakDziala({ karta }: { karta: KartaFilm }) {
-  const [problem, rozwiazanie, efekt] = HOME_V4.dzialy.etykiety;
+// Trzy obrazki pod filmem: Przed (ikona i jedno zdanie problemu), System (ikona i jedno zdanie rozwiązania),
+// Efekt (jedna duża liczba albo wyróżnienie i zdanie efektu). Telefony zamiast liczby mają słuchawkę (decyzja Bartka 12.11).
+export function TrzyObrazki({ karta, dzial }: { karta: KartaFilm; dzial: DzialId }) {
+  const [przed, system, efekt] = HOME_V4.dzialy.etykiety;
   const { wyroznienie } = karta;
   return (
-    // Kolejność czytania: problem, rozwiązanie, efekt. Od 768 px efekt z liczbą stoi w prawej kolumnie (siatka w CSS).
-    <dl className={styles.jak}>
-      <div className={`${styles.wiersz} ${styles.problem}`}>
-        <dt>{problem}</dt>
+    <dl className={styles.trzy} data-qa="trzy-obrazki">
+      <div className={`${styles.obrazek} ${styles.obrazekPrzed}`}>
+        <dt>
+          <CircleAlert className={styles.obrazekIkona} size={30} strokeWidth={1.7} aria-hidden="true" />
+          {przed}
+        </dt>
         <dd>{karta.problem}</dd>
       </div>
-      <div className={`${styles.wiersz} ${styles.rozwiazanie}`}>
-        <dt>{rozwiazanie}</dt>
+      <div className={`${styles.obrazek} ${styles.obrazekSystem}`}>
+        <dt>
+          <IkonaSystemu dzial={dzial} className={styles.obrazekIkona} />
+          {system}
+        </dt>
         <dd>{karta.rozwiazanie}</dd>
       </div>
-      <div className={styles.efektBlok}>
+      <div className={`${styles.obrazek} ${styles.obrazekEfekt}`}>
         <dt>{efekt}</dt>
         <dd>
           {wyroznienie.rodzaj === "liczba" ? (

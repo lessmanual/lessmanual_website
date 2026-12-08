@@ -1,4 +1,4 @@
-/* Panel działu (uwaga Bartka 01.12): telefon najpierw. Na 390 panel stoi w miejscu planu (plan znika na czas panelu),
+/* Panel systemu (uwagi Bartka 01.12 i 08.12): telefon najpierw. Na 390 panel stoi w miejscu planu (plan znika na czas panelu),
    od 768 pod sceną rzutu, od 1100 po prawej stronie sceny, jak dawne okno pokoju. Wygląd okna pokoju z szkicu S4:
    ciepła biel, miedziana obwódka; patyna tylko jako wypełnienie aktywnej zakładki z ciemnym tekstem. */
 
@@ -144,6 +144,14 @@
   line-height: 1.45;
 }
 
+/* Stała góra panelu (uwaga Bartka 08.12): film 16:9 na całą szerokość, pod nim trzy obrazki (Karty.module.css). */
+.gora {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 16px 0;
+}
+
 /* Zakładki: na 390 pasek przewija się w bok we własnym kontenerze (strona nie przewija się w bok). */
 .zakladki {
   position: relative;
@@ -259,6 +267,10 @@
 
   .bzyk {
     visibility: hidden;
+  }
+
+  .gora {
+    padding: 16px 28px 0;
   }
 
   .zakladki {

@@ -147,6 +147,10 @@ export function KartaPrzyklad({ karta, dzial }: { karta: DaneKarty; dzial: Dzial
   const id = (nr: number) => `przyklad-${dzial}-${nr}`;
   return (
     <article className={styles.przyklad} ref={kartaRef}>
+      {/* Plakietka pokazu (uwaga Bartka 08.12): na górze, żeby dane wymyślone nie wyglądały na referencję. */}
+      <p className={styles.plakietkaWspolna} data-qa="plakietka-pokazu">
+        {karta.plakietkaWspolna}
+      </p>
       <h3 className={styles.tytul}>{karta.tytul}</h3>
       <p className={styles.opis}>{karta.opis}</p>
       <div className={styles.zakladkiPrzykladu} role="tablist" aria-label={karta.tytul} ref={zakladkiRef}>
@@ -215,7 +219,6 @@ export function KartaPrzyklad({ karta, dzial }: { karta: DaneKarty; dzial: Dzial
           );
         })}
       </div>
-      <p className={styles.plakietkaWspolna}>{karta.plakietkaWspolna}</p>
       {karta.drugiDowod ? <p className={styles.drugiDowod}>{karta.drugiDowod}</p> : null}
     </article>
   );

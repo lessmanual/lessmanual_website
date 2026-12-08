@@ -17,7 +17,13 @@ describe("stan modułu działu", () => {
     expect([s.aktywny, s.panelOtwarty]).toEqual(["logistyka", true]);
   });
 
-  it.each(["#dzial-", "#dzial-LOGISTYKA", "#dzial-xyz", "#dzialy", "#"])(
+  // uwaga Bartka 08.12: Systemy zamiast Działów. Nowa kotwica #system-<id>, stara #dzial-<id> dalej działa (stare linki).
+  it("kotwica #system-logistyka otwiera panel Logistyki tak samo jak stara #dzial-logistyka", () => {
+    expect(dzialZHasha("#system-logistyka")).toBe("logistyka");
+    expect(stanPoczatkowy("#system-logistyka")).toEqual(stanPoczatkowy("#dzial-logistyka"));
+  });
+
+  it.each(["#dzial-", "#dzial-LOGISTYKA", "#dzial-xyz", "#dzialy", "#systemy", "#system-", "#"])(
     "zła kotwica %s nie zmienia działu",
     (h) => {
       expect(dzialZHasha(h)).toBeNull();

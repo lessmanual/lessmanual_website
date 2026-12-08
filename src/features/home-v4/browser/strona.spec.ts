@@ -11,14 +11,15 @@ for (const vp of [
       await page.goto("/");
       const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
       // Hero i przejście nie mają id sekcji; od działów w dół kolejność jest stała.
-      expect(ids).toEqual(["dzialy", "wspolpraca", "bezpieczenstwo", "opinie", "formularz", "pytania", "wezwanie"]);
+      expect(ids).toEqual(["systemy", "wspolpraca", "bezpieczenstwo", "opinie", "formularz", "pytania", "wezwanie"]);
       const pierwsza = await page.locator("main > :first-child").evaluate((el) => el.getAttribute("aria-labelledby"));
       expect(pierwsza).toBe("hero-title");
     });
 
     test("starych sekcji i pływającego przewodnika nie ma, id się nie powtarzają", async ({ page }) => {
       await page.goto("/");
-      for (const stare of ["#drogi", "#ceny", "#systemy", "#faq", "#dla-kogo", "#gwarancja"]) {
+      // #systemy to od 08.12 id sekcji Systemy (nie stara sekcja z v3), więc nie ma go na liście starych.
+      for (const stare of ["#drogi", "#ceny", "#faq", "#dla-kogo", "#gwarancja"]) {
         await expect(page.locator(stare)).toHaveCount(0);
       }
       await expect(page.locator('[data-qa="bzyk-guide"], [aria-label*="Bzyk" i]')).toHaveCount(0);

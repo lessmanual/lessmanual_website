@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
-const POZYCJE = ["Działy", "Współpraca", "Opinie", "Pytania", "Blog"];
+// uwaga Bartka 08.12: Systemy zamiast Działów.
+const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Blog"];
 
 for (const vp of [
   { width: 390, height: 844 },
@@ -135,7 +136,7 @@ for (const vp of [
       await page.goto("/");
       const linki = telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a:not(.lm-btn)';
       for (const [id, nazwa] of [
-        ["dzialy", "Działy"],
+        ["systemy", "Systemy"],
         ["opinie", "Opinie"],
         ["pytania", "Pytania"],
       ] as const) {

@@ -86,12 +86,16 @@
   border-radius: 999px;
   background: rgb(255 252 247 / 0.95);
   box-shadow: 0 0 0 1px rgb(26 21 17 / 0.08), 0 8px 14px -8px rgb(70 40 15 / 0.5);
-  font: 600 13px/1 var(--font-sans);
+  font: 600 13px/1.2 var(--font-sans);
   color: var(--ink);
-  white-space: nowrap;
+  /* Podpis „Recepcja: agent głosowy” jest dłuższy niż sama nazwa działu, więc na wąskim planie zawija się do dwóch linii. */
+  white-space: normal;
+  text-align: left;
+  max-width: calc(100% - 8px);
 }
 .mapkaNazwa::before {
   content: "";
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
