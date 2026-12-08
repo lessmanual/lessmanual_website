@@ -55,7 +55,7 @@ const SZUM: Profil = {
 type Zgloszenie = {
   wersja: string;
   odpowiedzi: Record<string, { ids: string[] }>;
-  zrodlo?: { utm_source: string | null; referrer: string | null };
+  zrodlo?: { utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; referrer: string | null };
 };
 
 function jestZgloszeniem(x: unknown): x is Zgloszenie {
@@ -327,6 +327,20 @@ for (const vp of [
       await expect(page.locator(DYMEK)).not.toContainText("termin");
       await expect(page.getByRole("button", { name: KONTAKT_DUZA_FIRMA.przycisk })).toBeVisible();
       await expect(page.getByRole("button", { name: new RegExp(KONTAKT.przycisk) })).toHaveCount(0);
+    });
+
+    // P3 z QA 08.12: utm_source z pierwszego wejścia (np. /systemy) ginął po przejściu na stronę z formularzem.
+    test("źródło z pierwszego wejścia na podstronie trafia do żądania formularza ze strony głównej", async ({ page }) => {
+      await page.goto("/systemy?utm_source=linkedin&utm_medium=post&utm_campaign=grudzien");
+      await page.waitForFunction(() => window.sessionStorage.getItem("lm_zrodlo_wejscia") !== null);
+      const wyslane = await przejdzDoWyniku(page, ZDECYDOWANY, "A");
+      const tresc = wyslane[0];
+      expect(jestZgloszeniem(tresc) && tresc.zrodlo).toEqual({
+        utm_source: "linkedin",
+        utm_medium: "post",
+        utm_campaign: "grudzien",
+        referrer: null,
+      });
     });
 
     test("DUŻA FIRMA: dane bez kalendarza i obietnica odpowiedzi mailem w 1 dzień roboczy", async ({ page }) => {

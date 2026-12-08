@@ -4,6 +4,7 @@ import "./globals.css";
 import { CookieBanner } from "@/components/legal/CookieBanner";
 import { ORGANIZATION_SCHEMA, serializeJsonLd } from "@/lib/schema";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { ZapamietajZrodlo } from "@/components/analytics/ZapamietajZrodlo";
 import { BzykDefs } from "@/components/site/Bzyk";
 import { DoGory } from "@/components/site/DoGory";
 import { META, SITE_URL } from "@/content/site";
@@ -92,6 +93,7 @@ export default function RootLayout({
       <body className={`${instrumentSerif.variable} ${inter.variable}`}>
         <BzykDefs />
         <GoogleAnalytics />
+        <ZapamietajZrodlo />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

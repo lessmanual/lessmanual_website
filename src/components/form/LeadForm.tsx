@@ -28,6 +28,7 @@ import {
 } from "@/content/formularz";
 import { LINKS } from "@/content/site";
 import { trackEvent } from "@/lib/analytics";
+import { zrodloDoFormularza, zrodloZAdresu, type ZrodloWejscia } from "@/lib/zrodlo-wejscia";
 import {
   ZDARZENIE_ZGODY_COOKIES,
   czytajZgodeCookies,
@@ -57,7 +58,6 @@ type Ekran =
   | { rodzaj: "droga"; trasa: TrasaZKalendarzem };
 
 type Odpowiedzi = Record<string, WybranaOdpowiedz>;
-type ZrodloZgloszenia = { utm_source: string | null; referrer: string | null };
 type BledyKontaktu = Partial<Record<PoleKontaktu, string>>;
 
 const LICZBA_PYTAN = PYTANIA.length;
@@ -184,7 +184,7 @@ export function LeadForm() {
   const naglowekRef = useRef<HTMLHeadingElement | null>(null);
   const poprzedniKluczRef = useRef<string | null>(null);
   // Źródło wejścia (R1): `utm_source` z adresu i strona odsyłająca, bez pytania w formularzu; do CRM idzie kanał.
-  const zrodloRef = useRef<ZrodloZgloszenia>({ utm_source: null, referrer: null });
+  const zrodloRef = useRef<ZrodloWejscia>({ utm_source: null, utm_medium: null, utm_campaign: null, referrer: null });
 
   // Czas wypełnienia (antyspam po stronie serwera) liczymy od montażu, a od pierwszej odpowiedzi, gdy ta padnie.
   useEffect(() => {
@@ -228,8 +228,17 @@ export function LeadForm() {
   }, []);
 
   useEffect(() => {
-    const utm = new URLSearchParams(window.location.search).get("utm_source");
-    zrodloRef.current = { utm_source: utm, referrer: document.referrer === "" ? null : document.referrer };
+    // Źródło z pierwszego wejścia w tej karcie (zapisuje je `ZapamietajZrodlo`), a gdy go brak, z bieżącego adresu.
+    let magazyn: Storage | null = null;
+    try {
+      magazyn = window.sessionStorage;
+    } catch {
+      magazyn = null;
+    }
+    zrodloRef.current = zrodloDoFormularza(
+      magazyn,
+      zrodloZAdresu(window.location.search, document.referrer, window.location.host),
+    );
   }, []);
 
   // Prefill z kart działów („Tak, to u nas”): najpierw to, co kliknięto przed montażem formularza, potem nasłuch.
