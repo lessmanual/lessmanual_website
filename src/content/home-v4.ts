@@ -115,7 +115,7 @@ const HERO = {
   // Fragment H1 w kolorze miedzi, jak w szkicu S4. Musi być podciągiem `h1` (pilnuje home-v4.test.ts).
   h1Akcent: "więcej kontroli",
   podtytul:
-    "Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pilnujemy, więc nie spada to na Ciebie. Efekt zapisujemy liczbą.",
+    "Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy. Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.",
   pytanieBzyka: "Gdzie u Ciebie ucieka najwięcej czasu?",
   klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
   bzykPrzedWyborem: "Kliknij temat, a od razu pokażę system, który się tym zajmuje.",
@@ -147,7 +147,7 @@ const HERO = {
     napisy: "/wideo/hero/hero.vtt",
   },
   plakatFilmu: { src: "/bartek.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
-  podpisFilmu: "Bartek, 30 s",
+  podpisFilmu: "Kim jesteśmy i jak zaczynamy, 40 s",
   odtworzFilm: "Odtwórz film",
 } as const;
 
