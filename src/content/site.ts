@@ -58,7 +58,7 @@ export const META = {
     "Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.",
   ogTitle: "Systemy AI, które ograniczają ręczną pracę w firmie",
   ogDescription:
-    "Budujemy systemy etapami i każdy etap wyceniamy przed startem. Dane i system należą do Ciebie.",
+    "Budujemy systemy etapami i każdy etap wyceniamy przed startem. Dane należą do Ciebie, system przekazujemy po zakończeniu opieki.",
   llmsSentence:
     "LessManual to partner technologiczny, który buduje systemy AI szyte na miarę polskich firm 10-100 osób prowadzonych przez właściciela, odpowiada za efekt spisany przed startem i opiekuje się systemami po wdrożeniu.",
 } as const;
@@ -324,7 +324,7 @@ export const GUARANTEE = {
       body: "Zanim zaczniemy, zapisujemy liczbą, jaki efekt ma dawać system i jak go zmierzymy. Jeżeli odebrany system tego efektu nie daje, poprawiamy go na nasz koszt, aż zacznie go dawać.",
     },
     {
-      title: "Dane i system należą do Ciebie",
+      title: "Dane należą do Ciebie, system przekazujemy po zakończeniu opieki",
       body: "Przy zakończeniu współpracy dostajesz pełną dokumentację i wszystkie dostępy. Dostajesz też eksport danych. System możesz przekazać własnemu informatykowi albo innej firmie.",
     },
     {
