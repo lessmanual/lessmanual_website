@@ -61,5 +61,6 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 - [Regulamin](https://www.lessmanual.ai/legal/regulamin)
 - [Polityka prywatności](https://www.lessmanual.ai/legal/polityka-prywatnosci)
 - [Polityka cookies](https://www.lessmanual.ai/legal/polityka-cookies)
+- [Informacja dla osób, z którymi kontaktujemy się w sprawach B2B](https://www.lessmanual.ai/informacja-kontakt-b2b)
 
 Strony główne i systemów mają też wersję markdown: żądanie z nagłówkiem `Accept: text/markdown`.
