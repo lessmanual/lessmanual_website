@@ -42,7 +42,7 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 ## Jak zacząć
 
-- Formularz (7 krótkich pytań, potem wybór terminu rozmowy): https://www.lessmanual.ai/#formularz
+- Formularz (7 krótkich pytań; zależnie od odpowiedzi termin rozmowy albo odpowiedź mailem): https://www.lessmanual.ai/#formularz
 - Email: kontakt@lessmanual.ai
 - Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
