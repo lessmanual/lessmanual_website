@@ -6,6 +6,7 @@ import {
   EKRAN_WCZESNIE,
   KALENDARZ_ZGODA,
   KONTAKT,
+  KONTAKT_DUZA_FIRMA,
   PRZYKLADY_WCZESNIE,
   PYTANIA,
   NIE_TERAZ,
@@ -107,14 +108,14 @@ function krok(page: Page, id: string) {
   return page.locator(`${KROK}[data-krok="${id}"]`);
 }
 
-async function wypelnijKontakt(page: Page) {
+async function wypelnijKontakt(page: Page, przycisk: string = KONTAKT.przycisk) {
   await expect(krok(page, "kontakt")).toBeVisible();
   await page.getByLabel(KONTAKT.pola.imie).fill("Test Testowy");
   await page.getByLabel(KONTAKT.pola.firma).fill("Testowa Firma");
   await page.getByLabel(KONTAKT.pola.strona).fill("testowa-firma.example");
   await page.getByLabel(KONTAKT.pola.email).fill("test@testowa-firma.example");
   await page.getByLabel(KONTAKT.zgoda).check();
-  await page.getByRole("button", { name: new RegExp(KONTAKT.przycisk) }).click();
+  await page.getByRole("button", { name: new RegExp(przycisk) }).click();
 }
 
 // Wspólny przebieg myszą: klik w odpowiedź jednokrotną sam przechodzi dalej, „Dalej” tylko przy wyborze wielokrotnym i opisie.
@@ -140,7 +141,7 @@ async function przejdzDoWyniku(page: Page, profil: Profil, trasa: string) {
   const wyslane = await podstawSerwer(page, trasa);
   await doPierwszegoPytania(page);
   await odpowiedzNaPytania(page, profil);
-  await wypelnijKontakt(page);
+  await wypelnijKontakt(page, trasa === "duza_firma" ? KONTAKT_DUZA_FIRMA.przycisk : KONTAKT.przycisk);
   return wyslane;
 }
 
@@ -314,6 +315,18 @@ for (const vp of [
       await expect(page.locator(DYMEK)).toContainText(PRZYKLADY_WCZESNIE.potwierdzenieBzyk);
       const tresc = wyslane[0];
       expect(typeof tresc === "object" && tresc !== null && "rodzaj" in tresc && tresc.rodzaj).toBe("odsiew");
+    });
+
+    // P1 z QA 08.12: ekran danych mówił „potem wybierzesz termin” i miał przycisk „Wybierz termin”, a kalendarza nie ma.
+    test("DUŻA FIRMA: ekran danych ma własną kwestię Bzyka i przycisk, bez zapowiedzi terminu", async ({ page }) => {
+      await podstawSerwer(page, "duza_firma");
+      await doPierwszegoPytania(page);
+      await odpowiedzNaPytania(page, DUZA_FIRMA);
+      await expect(krok(page, "kontakt")).toBeVisible();
+      await expect(page.locator(DYMEK)).toContainText(KONTAKT_DUZA_FIRMA.bzyk);
+      await expect(page.locator(DYMEK)).not.toContainText("termin");
+      await expect(page.getByRole("button", { name: KONTAKT_DUZA_FIRMA.przycisk })).toBeVisible();
+      await expect(page.getByRole("button", { name: new RegExp(KONTAKT.przycisk) })).toHaveCount(0);
     });
 
     test("DUŻA FIRMA: dane bez kalendarza i obietnica odpowiedzi mailem w 1 dzień roboczy", async ({ page }) => {

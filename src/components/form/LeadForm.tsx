@@ -9,6 +9,7 @@ import {
   KALENDARZ_ZGODA,
   KOMUNIKATY,
   KONTAKT,
+  KONTAKT_DUZA_FIRMA,
   NIE_TERAZ,
   PO_WYSLANIU,
   PRZYKLADY_WCZESNIE,
@@ -542,6 +543,9 @@ export function LeadForm() {
   }
 
   // --- kwestia Bzyka (jedyny region aria-live; zmienia się razem z ekranem) ---
+  // Duża firma nie dostaje kalendarza: dymek i przycisk nie mogą zapowiadać terminu (GHOST 08.12).
+  const dlaDuzejFirmy = ekran.rodzaj === "kontakt" && zdecyduj(odpowiedzi).trasa === "duza_firma";
+
   function kwestiaBzyka(): string {
     if (wysylanie) {
       return KOMUNIKATY.wysylanie;
@@ -557,7 +561,10 @@ export function LeadForm() {
         return bladPytania ?? pytanie?.bzyk ?? powitanie;
       }
       case "kontakt":
-        return Object.keys(bledyKontaktu).length > 0 || bladZgody ? KONTAKT.bzykBlad : KONTAKT.bzyk;
+        if (Object.keys(bledyKontaktu).length > 0 || bladZgody) {
+          return KONTAKT.bzykBlad;
+        }
+        return dlaDuzejFirmy ? KONTAKT_DUZA_FIRMA.bzyk : KONTAKT.bzyk;
       case "nie_teraz":
         return tekstyOdsiewu().bzyk;
       case "wczesnie":
@@ -778,7 +785,7 @@ export function LeadForm() {
         <div className={styles.akcje}>
           {przyciskWstecz}
           <button type="submit" className={`lm-btn lm-btn--primary ${styles.naprzod}`} aria-disabled={wysylanie}>
-            {wysylanie ? "Zapisuję…" : KONTAKT.przycisk} <ArrowRight className="lm-btn__arrow" />
+            {wysylanie ? "Zapisuję…" : dlaDuzejFirmy ? KONTAKT_DUZA_FIRMA.przycisk : KONTAKT.przycisk} <ArrowRight className="lm-btn__arrow" />
           </button>
         </div>
         {renderKlauzula(KONTAKT.klauzula)}

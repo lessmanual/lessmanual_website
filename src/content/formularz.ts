@@ -213,6 +213,15 @@ export function odpowiedzDlaDrogi(wartosc: string | null): string | null {
   return null;
 }
 
+/**
+ * Dymek i przycisk ekranu danych dla trasy `duza_firma` (GHOST 08.12): ta droga nie dostaje kalendarza, więc ekran nie
+ * może zapowiadać terminu. Reszta ekranu (pola, zgoda, klauzula) jest wspólna z `KONTAKT`.
+ */
+export const KONTAKT_DUZA_FIRMA = {
+  bzyk: "Zostaw dane, a Bartek odpisze Ci sam, mailem.",
+  przycisk: "Wyślij do Bartka",
+} as const;
+
 export const KONTAKT = {
   bzyk: "Podaj dane kontaktowe, potem wybierzesz termin rozmowy.",
   bzykBlad: "Popraw zaznaczone pola.",
@@ -337,7 +346,7 @@ export const PRZYKLADY_WCZESNIE = {
 /** Ekran DUŻA FIRMA (R1): dane kontaktowe bez kalendarza, odpowiedź Bartka mailem w 1 dzień roboczy. */
 export const EKRAN_DUZA_FIRMA = {
   bzyk: "Przy takiej decyzji pierwszą rozmowę ustalamy mailem.",
-  naglowek: "Odpiszemy mailem",
+  naglowek: "Bartek odpisze Ci osobiście",
   tekst: "Bartek przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego.",
 } as const;
 
