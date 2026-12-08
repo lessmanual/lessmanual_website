@@ -1,18 +1,40 @@
-# Kontakt | LessManual
+# Umów rozmowę | LessManual
 
-> Umów rozmowę przez formularz (około 2 minut) albo napisz na kontakt@lessmanual.ai.
+> Odpowiedz na 10 krótkich pytań o firmę i wybierz termin rozmowy z Bartkiem. Formularz zajmuje około 2 minut.
 
 > Source: https://www.lessmanual.ai/kontakt
-> Updated: 2026-11-11 (edytowane ręcznie, nie generowane skryptem md:gen)
+> Generated: 2026-12-08T16:31:26.587Z
 
 ---
 
-# Kontakt
+# Umów rozmowę
 
-- Formularz: https://www.lessmanual.ai/#formularz (10 pytań, potem wybierasz termin rozmowy z Bartkiem)
-- Email: [kontakt@lessmanual.ai](mailto:kontakt@lessmanual.ai)
-- LinkedIn: https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197
+Pytanie 1 z 6
 
-Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+BzykCześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
 
-LessManual Bartłomiej Chudzik, NIP 1231589909
+## Co dziś zabiera Wam najwięcej ręcznej pracy?
+
+Możesz zaznaczyć kilka.
+
+Przepisywanie dokumentów i faktur
+
+Maile i korespondencja
+
+Zamówienia i zapytania od klientów
+
+Przygotowanie ofert i wycen
+
+Raporty i zestawienia dla mnie
+
+Szukanie informacji w mailach, plikach i programach
+
+Szukanie klientów, zleceń i przetargów
+
+Odbieranie telefonów
+
+Programy, które się nie łączą
+
+Inne
+
+Dalej

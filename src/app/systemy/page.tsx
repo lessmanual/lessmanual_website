@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -11,20 +12,11 @@ import { FINAL_CTA, SITE_URL } from "@/content/site";
 import { SYSTEMS_INDEX, SYSTEM_PAGES, VISIBLE_CARDS } from "@/content/systemy";
 import { generateBreadcrumbSchema, generateItemListSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: { absolute: SYSTEMS_INDEX.metaTitle },
+export const metadata: Metadata = pageMetadata({
+  title: SYSTEMS_INDEX.metaTitle,
   description: SYSTEMS_INDEX.metaDescription,
-  alternates: { canonical: SYSTEMS_INDEX.url },
-  openGraph: {
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-    title: SYSTEMS_INDEX.metaTitle,
-    description: SYSTEMS_INDEX.metaDescription,
-    url: SYSTEMS_INDEX.url,
-    siteName: "LessManual.ai",
-    locale: "pl_PL",
-    type: "website",
-  },
-};
+  path: "/systemy",
+});
 
 export default function SystemyPage() {
   const breadcrumb = generateBreadcrumbSchema([

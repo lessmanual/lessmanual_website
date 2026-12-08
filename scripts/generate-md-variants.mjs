@@ -12,18 +12,19 @@ import { dirname } from "node:path";
 import { JSDOM } from "jsdom";
 import TurndownService from "turndown";
 
+// Te same trasy co MARKDOWNABLE_ROUTES w src/middleware.ts i ALLOWED w src/app/md/[[...slug]]/route.ts.
+// Do 08.12.2026 lista zawierała nieistniejące /oferta/*, a warianty markdown zostały z wersji 3 strony
+// (10 pytań w formularzu, stara ocena), więc boty z Accept: text/markdown dostawały nieaktualny tekst.
 const ROUTES = [
   "/",
-  "/faq",
+  "/systemy",
+  "/systemy/odczyt-dokumentow",
+  "/systemy/okazje-sprzedazowe-i-przetargi",
+  "/systemy/panel-firmy",
+  "/systemy/tresci-sklepu-pod-google",
   "/o-nas",
+  "/faq",
   "/kontakt",
-  "/oferta",
-  "/oferta/hot-lead-catcher",
-  "/oferta/pipeline-machine",
-  "/oferta/content-machine",
-  "/oferta/obsluga-klienta",
-  "/oferta/generator-ofert",
-  "/oferta/indywidualne-wdrozenia",
   "/blog",
 ];
 
@@ -51,7 +52,9 @@ async function generate(route) {
   const main = doc.querySelector("main") || doc.body;
   const md = turndown
     .turndown(main.innerHTML)
-    .replace(/\]\(([^)\n]+)\)(?=\[)/g, "]($1)\n\n");
+    .replace(/\]\(([^)\n]+)\)(?=\[)/g, "]($1)\n\n")
+    // Wersja dla botów jest czytana poza stroną: adresy względne i obrazki z /_next/image nic im nie dają.
+    .replace(/\]\(\/(?!\/)/g, `](${PUBLIC_BASE}/`);
 
   const title = doc.querySelector("title")?.textContent || "LessManual";
   const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";

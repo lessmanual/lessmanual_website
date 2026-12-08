@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { HOME_V4 } from "@/content/home-v4";
 import { FAQ, LINKS, META, PROOF } from "@/content/site";
 import {
   ORGANIZATION_NODE,
+  PERSON_NODE,
   ORGANIZATION_SCHEMA,
   generateAboutPageSchema,
   generateFaqPageSchema,
@@ -18,22 +20,37 @@ describe("ORGANIZATION_SCHEMA", () => {
     expect(organization.areaServed.name).toBe("Polska");
   });
 
-  it("links the founder profile as sameAs", () => {
-    expect(organization.sameAs).toEqual([LINKS.linkedinBartek]);
-    expect(organization.founder.name).toBe("Bartłomiej Chudzik");
+  // Adres i NIP muszą być te same co w stopce (home-v4.ts, `dane`), regulaminie i polityce prywatności:
+  // rozjazd między danymi strukturalnymi a stroną to sygnał niskiej wiarygodności dla botów.
+  it("carries the registered address and NIP from the footer", () => {
+    const footer = HOME_V4.stopka.dane;
+    expect(footer).toContain(organization.address.streetAddress);
+    expect(footer).toContain(organization.address.addressLocality);
+    expect(footer).toContain(organization.address.postalCode);
+    expect(footer).toContain(`NIP ${organization.taxID}`);
+    expect(organization.identifier.value).toBe(organization.taxID);
   });
 
-  // AggregateRating tylko z prawdziwą oceną Google (5,0 i 6 opinii, decyzja Bartka 11.11 i 12.11, Search Console; widok Map bez logowania pokazuje 4);
-  // PROOF.google = null musi zdjąć pole, bo Google karze za ocenę bez pokrycia.
-  it("carries the Google rating from PROOF as aggregateRating, or none when it is null", () => {
-    const rating = PROOF.google;
-    if (rating === null) {
-      expect("aggregateRating" in organization).toBe(false);
-      return;
-    }
-    expect(serializeJsonLd(ORGANIZATION_SCHEMA)).toContain("AggregateRating");
-    expect(JSON.stringify(organization)).toContain(`"ratingValue":${rating.ratingValue}`);
-    expect(JSON.stringify(organization)).toContain(`"reviewCount":${rating.reviews}`);
+  it("links profiles that confirm the entity: LinkedIn and the Google Maps listing", () => {
+    expect(organization.sameAs).toEqual([LINKS.linkedinBartek, LINKS.googleProfile]);
+    expect(organization.contactPoint.email).toBe(LINKS.email);
+  });
+
+  it("points the founder at the person node instead of repeating the person", () => {
+    expect(organization.founder).toEqual({ "@id": PERSON_NODE["@id"] });
+    expect(PERSON_NODE.name).toBe("Bartłomiej Chudzik");
+    expect(PERSON_NODE.jobTitle).toBe("Założyciel");
+    expect(PERSON_NODE.sameAs).toEqual([LINKS.linkedinBartek]);
+  });
+
+  // Google (review-snippet): gdy oceniany sam kontroluje opinie o sobie, Organization/LocalBusiness
+  // nie kwalifikuje się do gwiazdek, a ocena w znacznikach musi być widoczna. Ocena z Map zostaje
+  // tekstem (PROOF.google), w JSON-LD jej nie powielamy.
+  it("never publishes AggregateRating or Review for the company itself", () => {
+    const json = serializeJsonLd(ORGANIZATION_SCHEMA);
+    expect(json).not.toContain("AggregateRating");
+    expect(json).not.toContain('"Review"');
+    expect(PROOF.google).not.toBeNull();
   });
 });
 
@@ -87,8 +104,8 @@ describe("serializeJsonLd", () => {
 });
 
 describe("ORGANIZATION_SCHEMA graph", () => {
-  it("contains the organization and the website nodes", () => {
+  it("contains the organization, the founder and the website nodes", () => {
     const types = ORGANIZATION_SCHEMA["@graph"].map((node) => node["@type"]);
-    expect(types).toEqual(["Organization", "WebSite"]);
+    expect(types).toEqual(["ProfessionalService", "Person", "WebSite"]);
   });
 });

@@ -3,8 +3,10 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { FormCta } from "@/components/pages/FormCta";
+import { JsonLd } from "@/components/pages/JsonLd";
 import styles from "@/components/pages/pages.module.css";
 import { BlogCard } from "@/components/sections/blog/BlogCard";
+import { generateBreadcrumbSchema } from "@/lib/schema";
 import { getPublishedPosts } from "@/lib/supabase";
 
 export const revalidate = 60;
@@ -39,6 +41,12 @@ export default async function BlogPage() {
 
   return (
     <>
+      <JsonLd
+        data={generateBreadcrumbSchema([
+          { name: "Strona główna", url: "https://www.lessmanual.ai" },
+          { name: "Blog", url: "https://www.lessmanual.ai/blog" },
+        ])}
+      />
       <SiteHeader />
       <main className={styles.main}>
         <div className={`lm-container ${styles.head}`}>

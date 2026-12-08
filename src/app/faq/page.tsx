@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Plus } from "@/components/site/Icons";
@@ -14,20 +15,11 @@ const TITLE = "Najczęstsze pytania o systemy AI dla firm";
 const DESCRIPTION =
   "Ile kosztuje system AI, co jeśli nie zadziała, co z danymi i RODO oraz ile zajmie uruchomienie. Odpowiedzi na pytania, które słyszymy od właścicieli firm.";
 
-export const metadata: Metadata = {
-  title: TITLE,
+export const metadata: Metadata = pageMetadata({
+  title: `${TITLE} | LessManual`,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-    title: `${TITLE} | LessManual`,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    siteName: "LessManual.ai",
-    locale: "pl_PL",
-    type: "website",
-  },
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   const faqSchema = generateFaqPageSchema(FAQ.items);

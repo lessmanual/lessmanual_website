@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -6,27 +7,18 @@ import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { FormCta } from "@/components/pages/FormCta";
 import { JsonLd } from "@/components/pages/JsonLd";
 import styles from "@/components/pages/pages.module.css";
-import { ABOUT, LINKS, META, SITE_URL } from "@/content/site";
+import { ABOUT, LINKS, SITE_URL } from "@/content/site";
 import { generateAboutPageSchema, generateBreadcrumbSchema } from "@/lib/schema";
 
 const PAGE_URL = `${SITE_URL}/o-nas`;
 const DESCRIPTION =
   "Partner technologiczny dla firm prowadzonych przez właściciela. Firmę prowadzi Bartłomiej Chudzik. Budujemy systemy AI i opiekujemy się nimi po wdrożeniu.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Kim jesteśmy | LessManual" },
+export const metadata: Metadata = pageMetadata({
+  title: "Kim jesteśmy | LessManual",
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-    title: "Kim jesteśmy | LessManual.ai",
-    description: META.ogDescription,
-    url: PAGE_URL,
-    siteName: "LessManual.ai",
-    locale: "pl_PL",
-    type: "website",
-  },
-};
+  path: "/o-nas",
+});
 
 export default function ONasPage() {
   const aboutSchema = generateAboutPageSchema({

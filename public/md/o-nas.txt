@@ -1,9 +1,9 @@
-# Kim jesteśmy | LessManual.ai
+# Kim jesteśmy | LessManual
 
-> LessManual to partner technologiczny dla firm prowadzonych przez właściciela. Firmę prowadzi Bartłomiej Chudzik. Budujemy systemy AI i opiekujemy się nimi po wdrożeniu.
+> Partner technologiczny dla firm prowadzonych przez właściciela. Firmę prowadzi Bartłomiej Chudzik. Budujemy systemy AI i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/o-nas
-> Updated: 2026-11-11 (edytowane ręcznie, nie generowane skryptem md:gen)
+> Generated: 2026-12-08T16:31:26.524Z
 
 ---
 
@@ -15,5 +15,10 @@ Firmę prowadzi Bartłomiej Chudzik. Od 2017 do 2025 roku pracował w transporci
 
 Część systemów budujemy dla dużych firm razem z partnerem wdrożeniowym. Nazw tych firm nie podajemy, bo obowiązuje nas poufność.
 
-- LinkedIn: https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197
-- [Umów rozmowę](https://www.lessmanual.ai/#formularz)
+[Bartłomiej Chudzik na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197)
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Formularz zajmuje około 2 minut.
+
+![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek.jpg&w=2048&q=75)

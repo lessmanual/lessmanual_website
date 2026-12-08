@@ -1,6 +1,6 @@
 import type { BlogPost } from "./supabase";
 import { normalizePublicProse } from "./public-prose";
-import { LINKS, META, PROOF, SITE_URL } from "@/content/site";
+import { LINKS, META, SITE_URL } from "@/content/site";
 
 type FAQItem = { q: string; a: string };
 type FAQCategory = { category: string; items: readonly FAQItem[] };
@@ -34,23 +34,14 @@ export function generateBlogPostSchema(post: BlogPost) {
     datePublished: post.published_at,
     dateModified: post.updated_at,
     wordCount: post.word_count || undefined,
-    author: {
-      "@type": "Person",
-      name: "Bartłomiej Chudzik",
-      url: "https://www.lessmanual.ai",
-      jobTitle: "Founder & CTO",
-    },
+    author: { ...PERSON_NODE },
     // Redaktor = człowiek z odpowiedzialnością redakcyjną za tekst (AI Act art. 50 ust. 4).
     editor: {
       "@type": "Person",
       name: "Bartłomiej Chudzik",
       url: "https://www.lessmanual.ai",
     },
-    publisher: {
-      "@type": "Organization",
-      name: "LessManual.ai",
-      url: "https://www.lessmanual.ai",
-    },
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "LessManual.ai", url: SITE_URL },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.lessmanual.ai/blog/${post.slug}`,
@@ -76,39 +67,70 @@ export function generateBreadcrumbSchema(
   };
 }
 
-// Opis, ocena i profile pochodzą z src/content/site.ts, więc nie rozjeżdżają się z tekstem strony
-// (ocena Google: PROOF.google).
+// Dane firmy w jednym miejscu: te same, które stoją w stopce, regulaminie i polityce prywatności
+// (stopka: home-v4.ts, klucz `dane`; regulamin § 1). Zmiana adresu = zmiana tu i tam.
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const PERSON_ID = `${SITE_URL}/#bartek`;
+
+const ORGANIZATION_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "ul. Długa 33",
+  addressLocality: "Cendrowice",
+  postalCode: "05-530",
+  addressRegion: "mazowieckie",
+  addressCountry: "PL",
+} as const;
+
+// Założyciel jako osobny węzeł z @id: firma, strona „Kim jesteśmy” i wpisy bloga wskazują tę samą osobę,
+// zamiast trzech niezależnych opisów, które mogłyby się rozjechać.
+export const PERSON_NODE = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: "Bartłomiej Chudzik",
+  givenName: "Bartłomiej",
+  familyName: "Chudzik",
+  jobTitle: "Założyciel",
+  image: `${SITE_URL}/bartek.jpg`,
+  url: `${SITE_URL}/o-nas`,
+  sameAs: [LINKS.linkedinBartek],
+  worksFor: { "@id": ORGANIZATION_ID },
+} as const;
+
+// Opis i profile pochodzą z src/content/site.ts, więc nie rozjeżdżają się z tekstem strony.
+// ProfessionalService (podtyp Organization): firma usługowa z adresem rejestrowym ze stopki.
+// NIE dodajemy tu AggregateRating. Google (review-snippet): gdy oceniany sam kontroluje opinie o sobie,
+// strony z danymi Organization/LocalBusiness „are ineligible for star review feature”, a ocena w znacznikach
+// musi być widoczna na stronie. Ocena 5,0 z wizytówki Google zostaje jako tekst w sekcji dowodów
+// (PROOF.google) i w llms.txt; w danych strukturalnych nic by nie dała, a groziłaby uwagą o nadużyciu znaczników.
 export const ORGANIZATION_NODE = {
-  "@type": "Organization",
-  "@id": `${SITE_URL}/#organization`,
+  "@type": "ProfessionalService",
+  "@id": ORGANIZATION_ID,
   name: "LessManual.ai",
+  legalName: "LessManual Bartłomiej Chudzik",
   url: SITE_URL,
   description: META.llmsSentence,
-  logo: "https://www.lessmanual.ai/logo-icon.png",
+  logo: `${SITE_URL}/logo-icon.png`,
+  image: `${SITE_URL}/logo-icon.png`,
   email: LINKS.email,
-  founder: {
-    "@type": "Person",
-    name: "Bartłomiej Chudzik",
-    sameAs: [LINKS.linkedinBartek],
+  // NIP jednoosobowej działalności (regulamin § 1). identifier z propertyID pozwala maszynom
+  // rozpoznać, że to NIP, a taxID jest standardowym polem schema.org.
+  taxID: "1231589909",
+  identifier: { "@type": "PropertyValue", propertyID: "NIP", value: "1231589909" },
+  address: ORGANIZATION_ADDRESS,
+  founder: { "@id": PERSON_ID },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    email: LINKS.email,
+    availableLanguage: "pl",
+    areaServed: "PL",
   },
-  sameAs: [LINKS.linkedinBartek],
+  sameAs: [LINKS.linkedinBartek, LINKS.googleProfile],
   areaServed: {
     "@type": "Country",
     name: "Polska",
   },
-  // AggregateRating tylko z odczytu profilu Google w dniu publikacji (TEKSTY v3, sekcja 0 i 8).
-  // Dopóki PROOF.google jest null, pola nie ma w danych strukturalnych.
-  ...(PROOF.google !== null
-    ? {
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: PROOF.google.ratingValue,
-          reviewCount: PROOF.google.reviews,
-          bestRating: 5,
-        },
-      }
-    : {}),
-};
+} as const;
 
 const WEBSITE_NODE = {
   "@type": "WebSite",
@@ -117,13 +139,13 @@ const WEBSITE_NODE = {
   url: SITE_URL,
   inLanguage: "pl-PL",
   publisher: {
-    "@id": `${SITE_URL}/#organization`,
+    "@id": ORGANIZATION_ID,
   },
-};
+} as const;
 
 export const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
-  "@graph": [ORGANIZATION_NODE, WEBSITE_NODE],
+  "@graph": [ORGANIZATION_NODE, PERSON_NODE, WEBSITE_NODE],
 };
 
 export function serializeJsonLd(value: unknown): string {
@@ -195,14 +217,6 @@ export function generateAboutPageSchema(page: {
     url: page.url,
     inLanguage: "pl-PL",
     about: { "@id": `${SITE_URL}/#organization` },
-    mainEntity: {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#bartek`,
-      name: "Bartłomiej Chudzik",
-      jobTitle: "Założyciel",
-      image: `${SITE_URL}/bartek.jpg`,
-      sameAs: [LINKS.linkedinBartek],
-      worksFor: { "@id": `${SITE_URL}/#organization` },
-    },
+    mainEntity: { ...PERSON_NODE },
   };
 }

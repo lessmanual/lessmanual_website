@@ -3,54 +3,56 @@
 > Ile kosztuje system AI, co jeśli nie zadziała, co z danymi i RODO oraz ile zajmie uruchomienie. Odpowiedzi na pytania, które słyszymy od właścicieli firm.
 
 > Source: https://www.lessmanual.ai/faq
-> Updated: 2026-11-11 (edytowane ręcznie, nie generowane skryptem md:gen)
+> Generated: 2026-12-08T16:31:26.555Z
 
 ---
 
 # Pytania o systemy AI, które słyszymy najczęściej
 
-## Ile kosztuje system AI dla mojej firmy?
+Ile kosztuje system AI dla mojej firmy?
 
 Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto, a dokładną cenę każdego etapu dostajesz przed startem. Jeśli nie wiesz, od czego zacząć, Mapa AI firmy kosztuje 6 900 zł netto i odliczamy ją w całości od pierwszego wdrożenia.
 
-## Moja firma jest specyficzna. Macie gotowe rozwiązanie?
+Moja firma jest specyficzna. Macie gotowe rozwiązanie?
 
 Nie sprzedajemy gotowców, bo każda firma pracuje na innych programach. Na pierwszej rozmowie pytamy o Twoje programy i procesy z nazwy, a system budujemy pod nie.
 
-## Co, jeśli system nie zadziała?
+Co, jeśli system nie zadziała?
 
 Efekt zapisujemy liczbą przed startem. Jeżeli odebrany system go nie daje, poprawiamy go na nasz koszt, aż zacznie działać tak, jak zapisaliśmy.
 
-## Czego ta obietnica nie obejmuje?
+Czego ta obietnica nie obejmuje?
 
 Nowych wymagań dodanych po akceptacji zakresu, bo to nowy etap z własną ceną. Opóźnień z powodu brakujących danych, dostępów albo decyzji po Twojej stronie. Opłat za narzędzia i modele AI, z których korzysta system: pokrywasz je Ty, a ich poziom znasz z oferty.
 
-## Co, jeśli zechcę zakończyć współpracę?
+Co, jeśli zechcę zakończyć współpracę?
 
-Dane i system są Twoje. Dostajesz pełną dokumentację i wszystkie dostępy, a do tego eksport danych. System możesz przekazać własnemu informatykowi.
+System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zakończysz opiekę, przekazujemy Ci całość: kod, dane, dostępy i dokumentację techniczną. Możesz go oddać własnemu informatykowi albo innej firmie.
 
-## Ile trwa uruchomienie pierwszego systemu?
+Ile trwa uruchomienie pierwszego systemu?
 
 Szybki pilot trwa dwa tygodnie. Mapę AI firmy oddajemy w ciągu 5 dni roboczych od ostatniej rozmowy. Termin wdrożenia zapisujemy w zakresie, osobno dla tego, co zależy od nas, i tego, co zależy od Ciebie.
 
-## Czy wdrożenie zakłóci bieżącą pracę?
+Czy wdrożenie zakłóci bieżącą pracę?
 
 Nie. Nowy system testujemy na nowych sprawach, a obecny sposób pracy działa bez zmian do odbioru.
 
-## Ile mojego czasu to zajmie?
+Ile mojego czasu to zajmie?
 
 Na start rozmowa i kilka przykładowych dokumentów. W trakcie wdrożenia krótkie spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał.
 
-## Czy AI nie popełni kosztownego błędu?
+Czy AI nie popełni kosztownego błędu?
 
 Tam, gdzie błąd kosztuje pieniądze, na przykład kary albo reklamacje, system przygotowuje decyzję, a zatwierdza ją człowiek. Takie miejsca ustalamy w zakresie przed startem.
 
-## Co z moimi danymi i RODO?
+Co z moimi danymi i RODO?
 
 Przed przekazaniem danych podpisujemy umowę powierzenia przetwarzania. Do pilota wystarczy ograniczona próbka spraw.
 
-## Czym różni się Mapa AI firmy od szybkiego pilota?
+Czym różni się Mapa AI firmy od szybkiego pilota?
 
 Mapa pokazuje całą firmę i daje plan systemów na kwartał i rok. Pilot sprawdza jeden system na próbce Twoich spraw. Jeśli nie wiesz, od czego zacząć, wybierz Mapę. Jeśli wiesz, ale chcesz najpierw zobaczyć efekt, wybierz pilota.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Formularz zajmuje około 2 minut.

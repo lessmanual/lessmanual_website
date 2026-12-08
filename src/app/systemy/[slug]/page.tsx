@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -38,20 +39,11 @@ export async function generateMetadata({
   const page = getSystemPage(slug);
   if (!page) return { title: "Nie znaleziono strony" };
 
-  return {
-    title: { absolute: page.metaTitle },
+  return pageMetadata({
+    title: page.metaTitle,
     description: page.metaDescription,
-    alternates: { canonical: page.url },
-    openGraph: {
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-      title: page.metaTitle,
-      description: page.metaDescription,
-      url: page.url,
-      siteName: "LessManual.ai",
-      locale: "pl_PL",
-      type: "website",
-    },
-  };
+    path: page.path,
+  });
 }
 
 export default async function SystemPageRoute({ params }: { params: Promise<Params> }) {
