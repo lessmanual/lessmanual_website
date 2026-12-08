@@ -16,6 +16,7 @@ import {
   ekranWynikuDrogi,
   odpowiedzDlaDrogi,
   zdecyduj,
+  type OdpowiedzKonfig,
   type PytanieKonfig,
   type Trasa,
   type TrasaZKalendarzem,
@@ -40,8 +41,8 @@ import { Bzyk, type BzykMood } from "@/components/site/Bzyk";
 import { ArrowRight } from "@/components/site/Icons";
 import styles from "./LeadForm.module.css";
 
+// Bez ekranu „start”: pierwsze pytanie widać od razu (uwaga Bartka 01.12, pusta karta z jednym przyciskiem).
 type Ekran =
-  | { rodzaj: "start" }
   | { rodzaj: "pytanie"; indeks: number }
   | { rodzaj: "kontakt" }
   | { rodzaj: "nie_teraz" }
@@ -52,6 +53,14 @@ type Odpowiedzi = Record<string, WybranaOdpowiedz>;
 type BledyKontaktu = Partial<Record<PoleKontaktu, string>>;
 
 const LICZBA_PYTAN = PYTANIA.length;
+/** Tyle widać zaznaczenie odpowiedzi jednokrotnej, zanim formularz sam przejdzie do następnego pytania. */
+const PAUZA_PO_WYBORZE_MS = 250;
+const KLAWISZE_STRZALEK = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+
+/** Odpowiedź jednokrotna przechodzi dalej sama, chyba że wymaga dopisania tekstu (wtedy jest „Dalej”). */
+function przechodziSama(pytanie: PytanieKonfig, odpowiedz: OdpowiedzKonfig): boolean {
+  return pytanie.typ === "single" && odpowiedz.pole === undefined;
+}
 const PUSTY_KONTAKT: SurowyKontakt = { imie: "", firma: "", strona: "", email: "", telefon: "" };
 
 function jestObiektem(wartosc: unknown): wartosc is Record<string, unknown> {
@@ -142,7 +151,7 @@ function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete,
 export function LeadForm() {
   const reduce = useReducedMotion() === true;
   const identyfikator = useId();
-  const [ekran, setEkran] = useState<Ekran>({ rodzaj: "start" });
+  const [ekran, setEkran] = useState<Ekran>({ rodzaj: "pytanie", indeks: 0 });
   const [odpowiedzi, setOdpowiedzi] = useState<Odpowiedzi>({});
   const [bladPytania, setBladPytania] = useState<string | null>(null);
   const [kontakt, setKontakt] = useState<SurowyKontakt>(PUSTY_KONTAKT);
@@ -161,17 +170,36 @@ export function LeadForm() {
   const [bladSerwera, setBladSerwera] = useState<string | null>(null);
   const [nastroj, setNastroj] = useState<BzykMood>("neutral");
   const startRef = useRef(0);
+  const rozpoczetoRef = useRef(false);
+  const przejscieRef = useRef<number | null>(null);
+  const strzalkaRef = useRef(false);
   const naglowekRef = useRef<HTMLHeadingElement | null>(null);
-  const pierwszyRenderRef = useRef(true);
+  const poprzedniKluczRef = useRef<string | null>(null);
+
+  // Czas wypełnienia (antyspam po stronie serwera) liczymy od montażu, a od pierwszej odpowiedzi, gdy ta padnie.
+  useEffect(() => {
+    startRef.current = Date.now();
+    return () => {
+      if (przejscieRef.current !== null) {
+        window.clearTimeout(przejscieRef.current);
+        // Zerujemy, bo ponowny montaż z tym samym ref (StrictMode, Fast Refresh) blokowałby kolejne wybory.
+        przejscieRef.current = null;
+      }
+    };
+  }, []);
 
   const kluczEkranu = ekran.rodzaj === "pytanie" ? `pytanie-${ekran.indeks}` : ekran.rodzaj;
   // Stały identyfikator kroku dla testów i pomiaru: id pytania albo nazwa ekranu (kontakt, droga, nie_teraz...).
   const idKroku = ekran.rodzaj === "pytanie" ? (PYTANIA[ekran.indeks]?.id ?? kluczEkranu) : ekran.rodzaj;
 
   // Po zmianie ekranu fokus trafia na nagłówek, żeby czytnik ekranu i klawiatura zaczęły od nowego kroku.
+  // Porównanie z poprzednim kluczem, nie flaga „pierwszy render”: od 01.12 pierwszy ekran ma nagłówek, a podwójny
+  // efekt w trybie StrictMode ustawiał na nim fokus przy montażu i przewijał stronę z hero do formularza.
   useEffect(() => {
-    if (pierwszyRenderRef.current) {
-      pierwszyRenderRef.current = false;
+    const poprzedni = poprzedniKluczRef.current;
+    poprzedniKluczRef.current = kluczEkranu;
+    // null = montaż: nie zabieramy fokusu stronie, która dopiero się wczytała.
+    if (poprzedni === null || poprzedni === kluczEkranu) {
       return;
     }
     naglowekRef.current?.focus();
@@ -263,19 +291,29 @@ export function LeadForm() {
   }
 
   function przejdzDo(nowy: Ekran) {
+    // Każda zmiana ekranu (też „Wstecz” w trakcie pauzy po wyborze) kasuje zaplanowane samodzielne przejście.
+    if (przejscieRef.current !== null) {
+      window.clearTimeout(przejscieRef.current);
+      przejscieRef.current = null;
+    }
     setNastroj("neutral");
     setBladPytania(null);
     setBladSerwera(null);
     setEkran(nowy);
   }
 
-  function zacznij() {
+  // Bez przycisku „Zaczynamy” start formularza to pierwsza odpowiedź (zdarzenie form_start zostaje dla GA4).
+  function oznaczStart() {
+    if (rozpoczetoRef.current) {
+      return;
+    }
+    rozpoczetoRef.current = true;
     startRef.current = Date.now();
     trackEvent("form_start");
-    przejdzDo({ rodzaj: "pytanie", indeks: 0 });
   }
 
   function wybierz(pytanie: PytanieKonfig, idOdpowiedzi: string) {
+    oznaczStart();
     setBladPytania(null);
     setNastroj("happy");
     setOdpowiedzi((poprzednie) => {
@@ -295,6 +333,7 @@ export function LeadForm() {
   }
 
   function ustawTekst(pytanie: PytanieKonfig, idOdpowiedzi: string, wartosc: string) {
+    oznaczStart();
     setBladPytania(null);
     setOdpowiedzi((poprzednie) => ({
       ...poprzednie,
@@ -310,11 +349,40 @@ export function LeadForm() {
 
   function dalej(indeks: number, zdarzenie: FormEvent) {
     zdarzenie.preventDefault();
+    przejdzPoPytaniu(indeks, odpowiedzi);
+  }
+
+  /**
+   * Klik (mysz, dotyk), Spacja albo Enter na odpowiedzi jednokrotnej: zaznacza i po krótkiej pauzie przechodzi dalej,
+   * jak klawisze działów w hero (uwaga Bartka 01.12). Strzałki tylko przesuwają zaznaczenie, żeby klawiaturą
+   * dało się przejrzeć odpowiedzi przed wyborem.
+   */
+  function wybierzIPrzejdz(indeks: number, pytanie: PytanieKonfig, odpowiedz: OdpowiedzKonfig) {
+    if (przejscieRef.current !== null) {
+      return;
+    }
+    wybierz(pytanie, odpowiedz.id);
+    if (!przechodziSama(pytanie, odpowiedz)) {
+      return;
+    }
+    // Stan odpowiedzi jeszcze się nie odświeżył, więc walidacja i decyzja dostają nowy komplet wprost.
+    const nowe: Odpowiedzi = { ...odpowiedzi, [pytanie.id]: { ids: [odpowiedz.id], teksty: {} } };
+    if (reduce) {
+      przejdzPoPytaniu(indeks, nowe);
+      return;
+    }
+    przejscieRef.current = window.setTimeout(() => {
+      przejscieRef.current = null;
+      przejdzPoPytaniu(indeks, nowe);
+    }, PAUZA_PO_WYBORZE_MS);
+  }
+
+  function przejdzPoPytaniu(indeks: number, komplet: Odpowiedzi) {
     const pytanie = PYTANIA[indeks];
     if (!pytanie) {
       return;
     }
-    const wybrane = odpowiedzi[pytanie.id];
+    const wybrane = komplet[pytanie.id];
     if (!wybrane || wybrane.ids.length === 0) {
       pokazBladPytania(
         pytanie.typ === "single" ? KOMUNIKATY.brakOdpowiedziSingle : KOMUNIKATY.brakOdpowiedziMulti,
@@ -337,7 +405,7 @@ export function LeadForm() {
       return;
     }
     // Decyzja po ostatnim pytaniu: odsiew nie dostaje kalendarza, reszta przechodzi do danych.
-    przejdzDo(zdecyduj(odpowiedzi).trasa === "odsiew" ? { rodzaj: "nie_teraz" } : { rodzaj: "kontakt" });
+    przejdzDo(zdecyduj(komplet).trasa === "odsiew" ? { rodzaj: "nie_teraz" } : { rodzaj: "kontakt" });
   }
 
   function wstecz() {
@@ -430,11 +498,11 @@ export function LeadForm() {
       return bladSerwera;
     }
     switch (ekran.rodzaj) {
-      case "start":
-        return START.bzyk;
       case "pytanie": {
         const pytanie = PYTANIA[ekran.indeks];
-        return bladPytania ?? pytanie?.bzyk ?? "";
+        // Pierwsze pytanie bez własnej kwestii dostaje powitanie: na ekranie zawsze najwyżej jeden dymek.
+        const powitanie = ekran.indeks === 0 ? START.bzyk : "";
+        return bladPytania ?? pytanie?.bzyk ?? powitanie;
       }
       case "kontakt":
         return Object.keys(bledyKontaktu).length > 0 || bladZgody ? KONTAKT.bzykBlad : KONTAKT.bzyk;
@@ -487,7 +555,11 @@ export function LeadForm() {
       return null;
     }
     const wybrane = odpowiedzi[pytanie.id];
-    const typWejscia = pytanie.typ === "single" ? "radio" : "checkbox";
+    const jednokrotne = pytanie.typ === "single";
+    // „Dalej” tylko tam, gdzie trzeba coś wpisać albo zaznaczyć kilka odpowiedzi; resztę przechodzi klik w odpowiedź.
+    const zDalej =
+      !jednokrotne ||
+      pytanie.odpowiedzi.some((odpowiedz) => wybrane?.ids.includes(odpowiedz.id) === true && odpowiedz.pole !== undefined);
     return (
       <form onSubmit={(zdarzenie) => dalej(indeks, zdarzenie)} noValidate>
         <fieldset className={styles.zestaw} data-blad={bladPytania !== null ? "tak" : undefined}>
@@ -495,7 +567,7 @@ export function LeadForm() {
             <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
               {pytanie.tekst}
             </h2>
-            {pytanie.typ === "multi" ? <span className={styles.podpowiedz}>Możesz zaznaczyć kilka.</span> : null}
+            {jednokrotne ? null : <span className={styles.podpowiedz}>Możesz zaznaczyć kilka.</span>}
           </legend>
           <div className={styles.opcje}>
             {pytanie.odpowiedzi.map((odpowiedz) => {
@@ -503,14 +575,42 @@ export function LeadForm() {
               const poleId = `${identyfikator}-${pytanie.id}-${odpowiedz.id}`;
               const zPolem = zaznaczona && odpowiedz.pole !== undefined;
               return (
-                <div key={odpowiedz.id} className={zPolem ? `${styles.opcjaWrap} ${styles.opcjaZPolem}` : styles.opcjaWrap}>
-                  <label className={styles.opcja}>
+                <div key={odpowiedz.id} className={styles.opcjaWrap}>
+                  <label className={styles.opcja} data-qa="odpowiedz">
+                    {/* Natywne radio i checkbox zostają dla czytników ekranu i klawiatury; na ekranie widać cały przycisk. */}
                     <input
-                      type={typWejscia}
+                      type={jednokrotne ? "radio" : "checkbox"}
                       name={`${identyfikator}-${pytanie.id}`}
                       checked={zaznaczona}
                       onChange={() => wybierz(pytanie, odpowiedz.id)}
-                      className={pytanie.typ === "single" ? styles.radio : styles.checkbox}
+                      onKeyDown={
+                        jednokrotne
+                          ? (zdarzenie) => {
+                              if (KLAWISZE_STRZALEK.has(zdarzenie.key)) {
+                                // Strzałka zaznacza sąsiednią odpowiedź i wywołuje na niej click: ten click nie przechodzi dalej.
+                                strzalkaRef.current = true;
+                                window.setTimeout(() => {
+                                  strzalkaRef.current = false;
+                                }, 0);
+                              } else if (zdarzenie.key === "Enter" || zdarzenie.key === " ") {
+                                // Spacja obsłużona tutaj, bo na już zaznaczonym radiu Chromium nie wywołuje click.
+                                zdarzenie.preventDefault();
+                                wybierzIPrzejdz(indeks, pytanie, odpowiedz);
+                              }
+                            }
+                          : undefined
+                      }
+                      onClick={
+                        jednokrotne
+                          ? () => {
+                              if (strzalkaRef.current) {
+                                return;
+                              }
+                              wybierzIPrzejdz(indeks, pytanie, odpowiedz);
+                            }
+                          : undefined
+                      }
+                      className={jednokrotne ? styles.ukryte : styles.checkbox}
                     />
                     <span>{odpowiedz.etykieta}</span>
                   </label>
@@ -535,12 +635,16 @@ export function LeadForm() {
             })}
           </div>
         </fieldset>
-        <div className={styles.akcje}>
-          <button type="submit" className="lm-btn lm-btn--primary">
-            Dalej <ArrowRight className="lm-btn__arrow" />
-          </button>
-          {indeks > 0 ? przyciskWstecz : null}
-        </div>
+        {indeks > 0 || zDalej ? (
+          <div className={styles.akcje}>
+            {indeks > 0 ? przyciskWstecz : null}
+            {zDalej ? (
+              <button type="submit" className={`lm-btn lm-btn--primary ${styles.naprzod}`}>
+                Dalej <ArrowRight className="lm-btn__arrow" />
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </form>
     );
   }
@@ -599,10 +703,10 @@ export function LeadForm() {
         {renderMarketing()}
         {pulapkaPole}
         <div className={styles.akcje}>
-          <button type="submit" className="lm-btn lm-btn--primary" aria-disabled={wysylanie}>
+          {przyciskWstecz}
+          <button type="submit" className={`lm-btn lm-btn--primary ${styles.naprzod}`} aria-disabled={wysylanie}>
             {wysylanie ? "Zapisuję…" : KONTAKT.przycisk} <ArrowRight className="lm-btn__arrow" />
           </button>
-          {przyciskWstecz}
         </div>
         {renderKlauzula(KONTAKT.klauzula)}
       </form>
@@ -687,10 +791,10 @@ export function LeadForm() {
         {renderMarketing()}
         {pulapkaPole}
         <div className={styles.akcje}>
-          <button type="submit" className="lm-btn lm-btn--primary" aria-disabled={wysylanie}>
+          {przyciskWstecz}
+          <button type="submit" className={`lm-btn lm-btn--primary ${styles.naprzod}`} aria-disabled={wysylanie}>
             {wysylanie ? "Zapisuję…" : NIE_TERAZ.przycisk} <ArrowRight className="lm-btn__arrow" />
           </button>
-          {przyciskWstecz}
         </div>
         {renderKlauzula(NIE_TERAZ.klauzula)}
       </form>
@@ -742,14 +846,6 @@ export function LeadForm() {
 
   function renderEkran() {
     switch (ekran.rodzaj) {
-      case "start":
-        return (
-          <div>
-            <button type="button" className="lm-btn lm-btn--primary" onClick={zacznij}>
-              {START.przycisk} <ArrowRight className="lm-btn__arrow" />
-            </button>
-          </div>
-        );
       case "pytanie":
         return renderPytanie(ekran.indeks);
       case "kontakt":
@@ -788,7 +884,8 @@ export function LeadForm() {
           </div>
         ) : null}
 
-        <div className={styles.kwestia}>
+        {/* Pytanie bez kwestii nie ma dymka, ale region aria-live zostaje w DOM, żeby czytnik ogłosił błąd. */}
+        <div className={kwestia === "" ? `${styles.kwestia} lm-sr` : styles.kwestia}>
           <m.div
             key={nastroj}
             className={styles.bzyk}

@@ -1,14 +1,39 @@
-/* Hero v4, mobile first (390), układ rozszerzony od 1024 px. Klucz i LED z szkicu s4, uproszczone do tokenów strony. */
+/* Hero v4, mobile first (390), układ rozszerzony od 1024 px. Klucz i ramka filmu z szkicu S4, uproszczone do tokenów strony.
+   Jeden krój (Inter) w całym hero; jedynym wyjątkiem jest akcent koloru w H1, jak w S4 (uwaga Bartka 01.12). */
 .hero {
   padding-block: 28px 48px;
 }
 
+/* Obszary siatki: telefon czyta po kolei (nagłówek, klawisze, film, przycisk z dowodem),
+   komputer stawia film w prawej kolumnie obok całej treści. */
 .grid {
   display: grid;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "glowa"
+    "klawisze"
+    "film"
+    "reszta";
+  gap: 0;
 }
 
-.copy {
+.glowa {
+  grid-area: glowa;
+  min-width: 0;
+}
+
+.klawiszeObszar {
+  grid-area: klawisze;
+  min-width: 0;
+}
+
+.filmObszar {
+  grid-area: film;
+  min-width: 0;
+}
+
+.reszta {
+  grid-area: reszta;
   min-width: 0;
 }
 
@@ -25,6 +50,15 @@
   letter-spacing: -0.02em;
   font-weight: 600;
   text-wrap: balance;
+}
+
+/* Akcent H1 z S4: kursywa szeryfowa w ciemnej miedzi. Kontrast #96521D na tle #F4EFE8 to 5,2:1. */
+.akcent {
+  font-family: var(--font-akcent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--copper-em);
 }
 
 .podtytul {
@@ -75,12 +109,12 @@
     0 4px 10px -6px rgb(70 40 15 / 0.16);
 }
 
+/* Pytanie w kroju strony (wcześniej wąski szeryf wyglądał jak wklejka z innej strony, uwaga Bartka 01.12). */
 .pytanieTekst {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 26px;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -92,13 +126,16 @@
   gap: 10px;
 }
 
+/* Klawisz z S4: ikona działu w wklęsłym kafelku u góry, nazwa na dole. */
 .klawisz {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: 104px;
-  padding: 14px;
-  padding-right: 44px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 112px;
+  padding: 12px;
   border: 0;
   border-radius: 18px;
   text-align: left;
@@ -116,10 +153,13 @@
     box-shadow 0.3s var(--ease-out);
 }
 
+/* Piąty klawisz na 390 na całą szerokość: ikona obok nazwy, żeby nie był dwa razy wyższy niż potrzeba. */
 .klawisz:last-child {
   grid-column: 1 / -1;
-  min-height: 76px;
+  min-height: 72px;
+  flex-direction: row;
   align-items: center;
+  justify-content: flex-start;
 }
 
 .klawisz:hover {
@@ -130,6 +170,7 @@
   transform: translateY(2px);
 }
 
+/* Wybrany klawisz: wciśnięty, z obwódką w kolorze oczu Bzyka (turkus = zaznaczenie i stan aktywny). */
 .klawisz[aria-pressed="true"] {
   transform: translateY(3px);
   background: linear-gradient(180deg, #f7e9da 0%, #f3e0cc 60%, #efd9c2 100%);
@@ -139,49 +180,39 @@
     0 6px 12px -6px #46280f4d;
 }
 
+.ikona {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #8a4a17;
+  background: linear-gradient(180deg, #ece3d8, #f7f2eb);
+  box-shadow:
+    inset 0 2px 5px rgb(90 55 20 / 0.16),
+    inset 0 -1px 0 #fff;
+  transition: box-shadow 0.3s var(--ease-out);
+}
+
+.ikona svg {
+  width: 24px;
+  height: 24px;
+}
+
+.klawisz[aria-pressed="true"] .ikona {
+  box-shadow:
+    inset 0 2px 5px rgb(90 55 20 / 0.16),
+    inset 0 -1px 0 #fff,
+    0 0 18px -2px rgb(63 208 194 / 0.7);
+}
+
 .etykieta {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance;
-}
-
-/* Pusty stan: obrys koła; wybór: koło patyny z ciemnym ptaszkiem (patyna tylko jako wypełnienie). */
-.kolo {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--line-control);
-  background: transparent;
-}
-
-.klawisz:last-child .kolo {
-  top: 50%;
-  margin-top: -12px;
-}
-
-.ptaszek {
-  opacity: 0;
-  color: var(--on-patina);
-}
-
-.klawisz[aria-pressed="true"] .kolo {
-  border-color: var(--patina);
-  background: var(--patina);
-}
-
-.klawisz[aria-pressed="true"] .ptaszek {
-  opacity: 1;
-}
-
-.klawisz[aria-pressed="true"] .kolo {
-  box-shadow: 0 0 12px rgb(63 208 194 / 0.75);
 }
 
 .klawisz:focus-visible {
@@ -198,6 +229,62 @@
   color: var(--ink-2);
 }
 
+/* ---------- Film Bartka (ramka 9:16 z S4) ----------
+   Telefon: mała miniatura z podpisem obok (jak „rolka-mini” w S4), pod klawiszami.
+   Komputer: pełna ramka w prawej kolumnie, podpis na dole ramki. */
+.film {
+  margin: 24px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ekran {
+  position: relative;
+  flex: none;
+  width: 96px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, #fbf4ea, #efe2d0 60%, #e6d4bd);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    0 22px 40px -28px rgb(70 40 15 / 0.55),
+    0 8px 18px -12px rgb(70 40 15 / 0.3);
+}
+
+/* Połysk szyby z S4 nad plakatem. */
+.ekran::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.32) 46%, transparent 55%);
+}
+
+.plakat {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.wideo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.podpisFilmu {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
 .cta {
   margin-top: 28px;
   display: grid;
@@ -211,7 +298,7 @@
   color: var(--ink-2);
 }
 
-/* Cytat w białej ramce w wyglądzie opinii Google: atrament, bez kursywy, cudzysłów w morskim. */
+/* Cytat w białej ramce w wyglądzie opinii Google: krój strony, bez kursywy, cudzysłów w morskim. */
 .cytat {
   position: relative;
   margin: 32px 0 0;
@@ -230,17 +317,19 @@
 
 .cytat p {
   position: relative;
-  font-family: var(--font-serif);
   font-style: normal;
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.3;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
   color: #1a1410;
 }
 
 .cytat p::before {
   content: "\201C";
   display: block;
+  font-family: var(--font-akcent);
+  font-style: italic;
   font-size: 56px;
   line-height: 0.7;
   height: 28px;
@@ -279,22 +368,35 @@
   color: var(--copper-strong);
 }
 
-.pasek {
-  margin-top: 20px;
-  font-size: 16px;
+/* Trzy duże liczby z dowodem (wcześniej mały szary pasek, uwaga Bartka 01.12). */
+.liczby {
+  margin: 24px 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 1px solid rgb(138 74 23 / 0.16);
+}
+
+.liczba {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.wartosc {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--copper-em);
+}
+
+.podpisLiczby {
+  font-size: 15px;
+  line-height: 1.3;
   color: var(--ink-2);
-}
-
-.rolka {
-  width: 64px;
-  aspect-ratio: 9 / 16;
-}
-
-.rolka video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 10px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -302,50 +404,6 @@
   .bzyk {
     transition: none;
     animation: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero {
-    padding-block: 48px 72px;
-  }
-
-  .grid {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 56px;
-    align-items: start;
-  }
-
-  .klawisze {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .klawisz {
-    min-height: 120px;
-    padding: 16px;
-    padding-right: 44px;
-    align-items: flex-end;
-    border-radius: 20px;
-  }
-
-  .klawisz:last-child {
-    grid-column: auto;
-    min-height: 120px;
-    align-items: flex-end;
-  }
-
-  .klawisz:last-child .kolo {
-    top: 12px;
-    margin-top: 0;
-  }
-
-  .cytat p {
-    font-size: 26px;
-  }
-
-  .rolka {
-    width: 280px;
   }
 }
 
@@ -364,11 +422,106 @@
   }
 
   .pytanieTekst {
-    font-size: clamp(30px, 3vw, 40px);
+    font-size: clamp(24px, 2.4vw, 30px);
   }
 
   .dymek {
     min-height: 1.4em;
     font-size: 16px;
+  }
+
+  .wartosc {
+    font-size: 48px;
+  }
+
+  .podpisLiczby {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 48px 72px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 23vw, 300px);
+    grid-template-areas:
+      "glowa film"
+      "klawisze film"
+      "reszta film";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 56px;
+  }
+
+  /* Ramka idzie z treścią przy przewijaniu hero, żeby film nie zostawał nad pustą kolumną. */
+  .filmObszar {
+    align-self: start;
+    position: sticky;
+    top: 112px;
+  }
+
+  .film {
+    position: relative;
+    display: block;
+    margin: 8px 0 0;
+  }
+
+  .ekran {
+    width: 100%;
+    border-radius: 28px;
+  }
+
+  /* Ciemny przechodzący dół pod podpisem: biały napis ma kontrast niezależnie od zdjęcia. */
+  .ekran::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 34%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgb(23 18 14 / 0.72));
+  }
+
+  .podpisFilmu {
+    position: absolute;
+    z-index: 4;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+    color: #fff;
+    font-size: 17px;
+    pointer-events: none;
+  }
+
+  .klawisze {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .klawisz,
+  .klawisz:last-child {
+    grid-column: auto;
+    min-height: 140px;
+    padding: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-radius: 20px;
+  }
+
+  .ikona {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .ikona svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cytat p {
+    font-size: 22px;
   }
 }

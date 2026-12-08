@@ -152,5 +152,9 @@ test.describe("pasek 1440", () => {
     await w.scrollIntoViewIfNeeded();
     await w.getByRole("button", { name: HOME_V4.cta.przycisk }).click();
     await expect(page.locator("#formularz-title")).toBeFocused();
+    // Fokus zostaje dla czytnika ekranu, ale nagłówek nie ma grubej ramki (uwaga Bartka 01.12).
+    expect(await page.locator("#formularz-title").evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
+    // Pierwsze pytanie widać od razu, bez ekranu „Zaczynamy”.
+    await expect(page.locator('[data-qa="krok-formularza"][data-krok="bol"]')).toBeVisible({ timeout: 15000 });
   });
 });

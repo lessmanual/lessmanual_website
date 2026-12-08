@@ -8,18 +8,23 @@ export type { DzialId } from "./home-v4-przyklady";
 
 export const DZIALY: readonly DzialId[] = ["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"];
 
-export type NrKarty = 0 | 1 | 2 | 3;
-
 export type Film = { src: string; poster: string; napisy: string | null };
 
 export type Wyroznienie =
   | { rodzaj: "liczba"; tekst: string } // podciąg `efekt`, miedź
   | { rodzaj: "wiersz"; tekst: string; ikona: "sluchawka" }; // Telefony: bez liczby (decyzja Bartka 12.11)
 
+// Zdjęcie profilowe autora opinii (Google albo LinkedIn). Pole jest opcjonalne, bo zdjęcie wstawiamy tylko za zgodą
+// albo gdy autor ma je publicznie w profilu; bez zdjęcia karta pokazuje inicjał (uwaga Bartka 01.12).
+export type ZdjecieOpinii = { src: string; alt: string };
+
 export type Opinia =
-  | { zrodlo: "google"; tekst: string; podpis: string }
-  | { zrodlo: "referencja"; tekst: string; podpis: string }
-  | { zrodlo: "linkedin"; oryginal: string; tlumaczenie: string; podpis: string };
+  | { zrodlo: "google"; tekst: string; podpis: string; zdjecie?: ZdjecieOpinii | null }
+  | { zrodlo: "referencja"; tekst: string; podpis: string; zdjecie?: ZdjecieOpinii | null }
+  | { zrodlo: "linkedin"; oryginal: string; tlumaczenie: string; podpis: string; zdjecie?: ZdjecieOpinii | null };
+
+// Liczba z dowodem pod hero: duża wartość i krótki podpis (uwaga Bartka 01.12: mały szary pasek ginął).
+export type LiczbaDowodu = { wartosc: string; podpis: string };
 
 export type KartaFilm = {
   rodzaj: "film";
@@ -44,7 +49,7 @@ export type KartaPrzyklad = {
 
 export type KartaOpinia = { rodzaj: "opinia"; opinia: Opinia };
 
-// Nagłówek, plakietka, linia i dymek karty 4 są wspólne i leżą w HOME_V4.dzialy.
+// Nagłówek, plakietka i linia zakładki Pomysły są wspólne i leżą w HOME_V4.dzialy.
 export type KartaPomysly = { rodzaj: "pomysly"; pomysly: readonly string[] };
 
 export type Karta = KartaFilm | KartaPrzyklad | KartaOpinia | KartaPomysly;
@@ -53,24 +58,20 @@ export type Dzial = {
   id: DzialId;
   nazwa: string;
   zakladka: string;
-  bzyk: string;
-  // Cztery karty; dział bez własnej opinii (Telefony przy wyłączonej referencji) ma trzy, bez pustego miejsca.
+  // Treść zakładek panelu: karta „film” daje zakładki Film i Jak działa, reszta po jednej. Dział bez własnej opinii
+  // (Telefony przy wyłączonej referencji) nie ma zakładki Opinia, bez pustego miejsca.
   karty:
     | readonly [KartaFilm, KartaPrzyklad, KartaOpinia, KartaPomysly]
     | readonly [KartaFilm, KartaPrzyklad, KartaPomysly];
 };
 
-export type KrokOsi = { nr: 0 | 1 | 2 | 3 | 4 | 5; naglowek: string; my: string; ty: string };
+export type KrokWspolpracy = { nr: 1 | 2 | 3; naglowek: string; my: string; ty: string; dopisek: string | null };
 
 // Klawisz w hero od razu przewija do kart działu (uwaga Bartka 30.11: jeden klik), więc dymek tylko potwierdza wybór.
 export function bzykPoWyborze(nazwaDzialu: string): string {
   return `Wybrany dział: ${nazwaDzialu}. Niżej są systemy, które w nim zbudowaliśmy.`;
 }
 
-// Etykieta dostępności karuzeli; kod podstawia numer karty.
-export function etykietaKarty(nr: number, liczba: number = 4): string {
-  return `${nr} z ${liczba}`;
-}
 
 export function inicjal(podpis: string): string {
   return podpis.trim().charAt(0).toLocaleUpperCase("pl-PL");
@@ -99,6 +100,8 @@ const NAV = {
 const HERO = {
   nadtytul: "Dla właścicieli firm, którzy wszystkiego pilnują sami",
   h1: "Mniej ręcznej pracy, więcej kontroli nad firmą.",
+  // Fragment H1 w kolorze miedzi, jak w szkicu S4. Musi być podciągiem `h1` (pilnuje home-v4.test.ts).
+  h1Akcent: "więcej kontroli",
   podtytul:
     "Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pilnujemy, więc nie spada to na Ciebie. Efekt zapisujemy liczbą.",
   pytanieBzyka: "Gdzie u Ciebie ucieka najwięcej czasu?",
@@ -115,10 +118,30 @@ const HERO = {
     ocena: 5,
     etykietaOceny: "Ocena 5 z 5",
   },
-  paskLiczb: "24+ firm · 31 wdrożeń · 5,0 w Google (6 opinii)",
-  // Miejsce na rolkę Bartka; null = bez miniatury.
-  rolka: null,
+  paskLiczb: "24+ firm · 31 wdrożeń · 5,0 w Google (4 opinie)",
+  // Te same liczby co w pasku, rozbite na trzy duże wartości (uwaga Bartka 01.12). Pasek zostaje źródłem,
+  // a home-v4.test.ts pilnuje, żeby liczby się z nim zgadzały.
+  liczby: [
+    { wartosc: "24+", podpis: "firm" },
+    { wartosc: "31", podpis: "wdrożeń" },
+    { wartosc: "5,0", podpis: "w Google (4 opinie)" },
+  ],
+  // Pionowy film Bartka w prawej kolumnie (wzór S4). Dziś bez pliku: ramka z plakatem i nieaktywnym play.
+  // Po nagraniu wystarczy wpisać ścieżkę, np. "/filmy/bartek-hero.mp4"; napisy (WebVTT) w `napisyFilmu`.
+  film: null,
+  napisyFilmu: null,
+  plakatFilmu: { src: "/bartek.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
+  podpisFilmu: "Bartek, 30 s",
+  odtworzFilm: "Odtwórz film",
 } as const;
+
+// Jawne typy pól filmu: bez nich `as const` zawęża je do `null` i gałąź z filmem staje się `never`.
+export const FILM_HERO: { film: string | null; napisy: string | null } = {
+  film: HERO.film,
+  napisy: HERO.napisyFilmu,
+};
+
+export const LICZBY_HERO: readonly LiczbaDowodu[] = HERO.liczby;
 
 const PRZEJSCIE = {
   zdanie:
@@ -128,37 +151,45 @@ const PRZEJSCIE = {
 const DZIALY_WSPOLNE = {
   h2: "Systemy, które już zbudowaliśmy, dział po dziale",
   lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Niżej są przykłady z wdrożeń i pomysły na podobne systemy u Ciebie.",
-  // Bez referencji Telefony mają trzy karty, więc zdanie „cztery karty” nie może zostać (pomija je flagi-tresci.json).
-  bzykWejscie: FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
-    ? "Każdy dział ma cztery karty. Przesuń je w bok albo kliknij strzałkę."
-    : "Przesuń karty w bok albo kliknij strzałkę.",
   etykiety: ["Problem", "Rozwiązanie", "Efekt"],
-  takToUNas: "Tak, to u nas",
   naglowekPomyslow: "Co możemy zbudować u Ciebie",
   plakietkaPomyslow: "Możliwe u Ciebie",
-  bzykPomyslow: "Jeśli coś tu pasuje do Twojej firmy, kliknij „Tak, to u nas”. Zaznaczę to w formularzu.",
   liniaPomyslow: "System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.",
   // Etykiety tylko dla czytników ekranu (przyciski bez tekstu na ekranie); nie ma ich w deku, bo nie są widoczne.
   dostepnosc: {
+    // Strzałki rzędu Opinii (OpinieRzad.tsx).
     poprzedniaKarta: "Poprzednia karta",
     nastepnaKarta: "Następna karta",
-    // Przycisk filmu na karcie 1; kod dopisuje „: <tytuł karty>”.
+    // Przycisk filmu; kod dopisuje „: <tytuł systemu>”.
     odtworzFilm: "Odtwórz film",
     // Pokój na rzucie; kod dopisuje „: <nazwa działu>”.
-    otworzPokoj: "Otwórz okno działu",
-    zamknijOkno: "Zamknij okno działu",
-    poprzedniDzial: "Poprzedni dział",
-    nastepnyDzial: "Następny dział",
+    otworzPokoj: "Otwórz dział",
   },
-  // Rzut firmy i okno pokoju (szkic S4, uwaga Bartka 30.11: klik w pokój otwiera okno z wyjaśnieniem).
+  // Rzut firmy (szkic S4). Przed kliknięciem jedyny dymek Bzyka w sekcji.
   rzut: {
     bzyk: "Kliknij pokój, a pokażę system, który w nim pracuje.",
-    // Podpis ramki filmu w oknie pokoju; kod dopisuje „: <nazwa działu>” (jak „Film: Sprzedaż” w szkicu S4).
+    // Podpis ramki filmu; kod dopisuje „: <nazwa działu>” (jak „Film: Sprzedaż” w szkicu S4).
     filmPodpis: "Film",
-    bzykOkna: "Przykład działania i pomysły na podobne systemy są w kartach działu.",
-    przyciskKarty: "Zobacz karty działu",
+  },
+  // Panel działu (uwaga Bartka 01.12): klik w pokój albo w dział w hero otwiera w miejscu rzutu jeden panel z zakładkami.
+  // Bzyk przy panelu ma jeden dymek, który zmienia się z zakładką i mówi, co kliknąć dalej.
+  panel: {
+    zakladki: { film: "Film", jak: "Jak działa", przyklad: "Przykład", opinia: "Opinia", pomysly: "Pomysły" },
+    bzyk: {
+      // Dziś żaden dział nie ma jeszcze filmu (ramka z nieaktywnym przyciskiem), więc dymek nie zachęca do oglądania.
+      filmBrak: "Film jeszcze montujemy. Kliknij Przykład, pokażę, jak to wygląda u klienta.",
+      film: "Obejrzyj film albo kliknij Przykład, pokażę, jak to wygląda u klienta.",
+      jak: "Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.",
+      przyklad: "Klikaj zakładki przykładu. Na końcu są pomysły na podobny system u Ciebie.",
+      opinia: "Tak o naszej pracy pisze klient. W Pomysłach jest to, co możemy zbudować u Ciebie.",
+      pomysly: "Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten dział w formularzu.",
+    },
+    innyDzial: "Inny dział",
+    chceTakiSystem: "Chcę taki system",
   },
 } as const;
+
+export type ZakladkaPanelu = keyof typeof DZIALY_WSPOLNE.panel.zakladki;
 
 // Pełny komplet kart Telefonów. Karta 3 to referencja Bartosza. Bez niej (flaga false) dział ma trzy karty:
 // opinia CreativeDanceRumia dotyczy innej usługi niż telefony, więc nie zastępuje referencji.
@@ -208,7 +239,6 @@ const TELEFONY = {
   id: "telefony",
   nazwa: NAZWY.telefony,
   zakladka: "Recepcja",
-  bzyk: "Recepcja i telefony. Przesuń w bok, żeby zobaczyć przykład rozmowy.",
   karty: FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
     ? TELEFONY_KARTY_PELNE
     : ([TELEFONY_KARTY_PELNE[0], TELEFONY_KARTY_PELNE[1], TELEFONY_KARTY_PELNE[3]] as const),
@@ -218,7 +248,6 @@ const MARKETING = {
   id: "marketing",
   nazwa: NAZWY.marketing,
   zakladka: "Marketing",
-  bzyk: "Marketing. Przesuń w bok, żeby zobaczyć plan wpisów do zatwierdzenia.",
   karty: [
     {
       rodzaj: "film",
@@ -246,7 +275,7 @@ const MARKETING = {
         zrodlo: "google",
         tekst:
           "Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same\".",
-        podpis: "Marcin Pietrasik · Lokalny przewodnik · 129 opinii · opinia w Google",
+        podpis: "Marcin Pietrasik · Lokalny przewodnik · 141 opinii · opinia w Google",
       },
     },
     {
@@ -266,7 +295,6 @@ const SPRZEDAZ = {
   id: "sprzedaz",
   nazwa: NAZWY.sprzedaz,
   zakladka: "Sprzedaż",
-  bzyk: "Sprzedaż. Przesuń w bok, żeby zobaczyć kartę firmy, którą dostaje handlowiec.",
   karty: [
     {
       rodzaj: "film",
@@ -313,11 +341,11 @@ const SPRZEDAZ = {
   ],
 } as const satisfies Dzial;
 
-const ZAMOWIENIA = {
+// Karta 3 Operacji to zdanie z opinii Pawła Muchewicza, której 01.12 nie ma na wizytówce Google (POKAZ_OPINIE_PAWLA).
+const ZAMOWIENIA_PELNE = {
   id: "zamowienia",
   nazwa: NAZWY.zamowienia,
   zakladka: "Operacje",
-  bzyk: "Operacje i zamówienia. Przesuń w bok, żeby zobaczyć zamówienie złożone z SMS-a.",
   karty: [
     {
       rodzaj: "film",
@@ -361,11 +389,18 @@ const ZAMOWIENIA = {
   ],
 } as const satisfies Dzial;
 
+// Bez opinii Pawła Operacje mają trzy karty, jak Telefony bez referencji: bez pustej karty opinii.
+const ZAMOWIENIA = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA
+  ? ZAMOWIENIA_PELNE
+  : ({
+      ...ZAMOWIENIA_PELNE,
+      karty: [ZAMOWIENIA_PELNE.karty[0], ZAMOWIENIA_PELNE.karty[1], ZAMOWIENIA_PELNE.karty[3]],
+    } as const satisfies Dzial);
+
 const LOGISTYKA = {
   id: "logistyka",
   nazwa: NAZWY.logistyka,
   zakladka: "Logistyka",
-  bzyk: "Logistyka i dokumenty. Przesuń w bok i wybierz dokument w przykładzie.",
   karty: [
     {
       rodzaj: "film",
@@ -413,81 +448,64 @@ const DZIALY_SEKCJA = {
   lista: { telefony: TELEFONY, marketing: MARKETING, sprzedaz: SPRZEDAZ, zamowienia: ZAMOWIENIA, logistyka: LOGISTYKA },
 } as const;
 
-const KROKI_OSI = [
-  { nr: 0, naglowek: "Skąd zaczynasz", my: "Po formularzu proponujemy Ci jedno z trzech wejść.", ty: "10 pytań, około 2 minut" },
+// Trzy kroki zamiast osi 0-5 (uwaga Bartka 01.12: oś z torami My/Ty, wejściami i pętlą była nieczytelna).
+// Teksty z dawnych kroków osi, scalone: krok 2 obejmuje budowę, testy i odbiór, krok 3 opiekę i kolejny system.
+const KROKI_WSPOLPRACY = [
   {
     nr: 1,
     naglowek: "Rozmowa i zakres na piśmie",
-    my: "Czytamy Twoje odpowiedzi przed rozmową. Potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.",
+    my: "Czytamy Twoje odpowiedzi przed rozmową, a potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.",
     ty: "Rozmowa i kilka przykładowych dokumentów",
+    dopisek: null,
   },
   {
     nr: 2,
     naglowek: "Pierwszy system",
-    my: "Budujemy możliwie prosty pierwszy etap i pokazujemy go w działaniu na Twoich sprawach.",
-    ty: "Dostępy i spotkanie raz w tygodniu",
+    my: "Budujemy możliwie prosty pierwszy etap i testujemy go na Twoich nowych sprawach, a stary sposób pracy działa do odbioru.",
+    ty: "Dostępy i spotkanie raz w tygodniu, na końcu odbiór",
+    dopisek: null,
   },
   {
     nr: 3,
-    naglowek: "Testy i odbiór",
-    my: "System pracuje na nowych sprawach, a stary sposób działa do odbioru. Efekt mierzymy tak, jak go zapisaliśmy.",
-    ty: "Sprawdzasz wyniki i potwierdzasz odbiór",
-  },
-  {
-    nr: 4,
-    naglowek: "Opieka co miesiąc",
-    my: "Pilnujemy systemu, usuwamy usterki, aktualizujemy go i co miesiąc wysyłamy raport.",
-    ty: "Zgłaszasz zmianę, resztą zajmujemy się my",
-  },
-  {
-    nr: 5,
-    naglowek: "Kolejny system",
-    my: "Co kwartał pokazujemy, co działa, i proponujemy następny system z ceną. Wchodzi pod tę samą opiekę.",
+    naglowek: "Opieka i kolejne systemy",
+    my: "Co miesiąc pilnujemy systemu i wysyłamy raport, a co kwartał proponujemy następny system z ceną.",
     ty: "Spotkanie raz na kwartał i decyzja",
+    dopisek: "Jedna opłata za opiekę, do trzech systemów",
   },
-] as const satisfies readonly [KrokOsi, KrokOsi, KrokOsi, KrokOsi, KrokOsi, KrokOsi];
+] as const satisfies readonly [KrokWspolpracy, KrokWspolpracy, KrokWspolpracy];
+
+// Film o współpracy (animacja trzech kroków, ok. 60 s) jeszcze nie istnieje: do tego czasu ramka z nieaktywnym play.
+const FILM_WSPOLPRACY: Film | null = null;
 
 const WSPOLPRACA = {
   h2: "Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym",
-  lead: "Na start wybierasz jeden proces. Budujemy system, a po odbiorze go przejmujemy i pilnujemy, żeby działał. Co kwartał siadamy razem i wybieramy następny. Ty decydujesz, technika i pilnowanie są po naszej stronie.",
-  etykietyTorow: ["My", "Ty"],
-  kroki: KROKI_OSI,
-  // Kafle prowadzą do formularza z zaznaczoną odpowiedzią pytania 6; słowo „droga” nie pada na stronie.
-  kafle: [
-    { droga: "A", tekst: "Wiem, co mnie najbardziej boli. Rozmowa z Bartkiem, 45 minut." },
-    {
-      droga: "B",
-      tekst:
-        "Nie wiem, od czego zacząć. Mapa AI firmy, czyli plan systemów na kwartał i rok w 5 dni roboczych od ostatniej rozmowy.",
-    },
-    {
-      droga: "C",
-      tekst:
-        "Najpierw chcę zobaczyć, że to działa. Szybki pilot, czyli dwa tygodnie budowy jednego procesu na próbce Twoich danych.",
-    },
+  lead: "Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.",
+  film: {
+    plik: FILM_WSPOLPRACY,
+    podpis: "Film: jak wygląda współpraca, ok. 60 s",
+    odtworz: "Odtwórz film: jak wygląda współpraca",
+  },
+  etykietaTy: "Ty",
+  kroki: KROKI_WSPOLPRACY,
+  // Jedyny link z zaznaczoną odpowiedzią „Nie wiem, od czego zacząć” po usunięciu kafli wejść (01.12).
+  mapaLink: "Nie wiesz, od czego zacząć? Zacznij od Mapy AI",
+  // Liczby z dawnego akapitu dowodu (bez „stan na”, uwaga Bartka 01.12).
+  dowod: [
+    { liczba: "7", podpis: "naszych systemów pracuje u jednego klienta od grudnia 2025" },
+    { liczba: "2", podpis: "kolejne systemy budujemy u tego samego klienta" },
+    { liczba: "8", podpis: "firm, dla których zbudowaliśmy co najmniej dwa systemy" },
   ],
-  strzalkaPowrotu: "Następny system, znowu krok 2",
-  polka: {
-    kafelki: ["System 1", "System 2", "System 3"],
-    podpisKafelka: "pod opieką",
-    klamra: "Jedna opłata za opiekę, do trzech systemów",
-  },
-  dowod: {
-    zdanie1:
-      "Pierwszy system u jednego z klientów ruszył w grudniu 2025. Dziś pracuje tam 7 naszych systemów, a 2 kolejne budujemy (stan na 11.11.2026).",
-    zdanie2: "Dla 8 firm zbudowaliśmy co najmniej dwa systemy.",
-  },
   ceny: {
     naglowek: "Ile to kosztuje",
-    // Pełne wiersze; etykietę przed dwukropkiem wycina podzielEtykiete (Task 5).
-    wiersze: [
-      "Rozmowa z Bartkiem: bez opłat.",
-      "Mapa AI firmy: 6 900 zł netto, w całości odliczana od pierwszego wdrożenia.",
-      "Szybki pilot: koszt podajemy na rozmowie i odliczamy go od wdrożenia tego systemu.",
-      "Wdrożenie: projekty zwykle od kilkunastu tysięcy zł netto. Cenę każdego etapu znasz przed startem. Płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze.",
-      "Opieka: stała kwota miesięczna z oferty, jedna dla maksymalnie trzech systemów. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty.",
+    kafle: [
+      { nazwa: "Rozmowa z Bartkiem", kwota: "0 zł", opis: "45 minut, bez opłat." },
+      { nazwa: "Mapa AI firmy", kwota: "6 900 zł netto", opis: "W całości odliczana od pierwszego wdrożenia." },
+      { nazwa: "Wdrożenie", kwota: "od kilkunastu tys. zł netto", opis: "Cenę każdego etapu znasz przed startem." },
+      { nazwa: "Opieka", kwota: "stała kwota miesięczna", opis: "Jedna dla maksymalnie trzech systemów." },
     ],
-    drobnyDruk: "Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
+    // Raty, koszty narzędzi i pilot są w pytaniu FAQ „Jak wygląda płatność?”; limit 4 firm stoi w wezwaniu końcowym.
+    drobnyDruk: "Raty, koszty narzędzi i modeli AI oraz szybki pilot:",
+    drobnyDrukLink: "Jak wygląda płatność?",
   },
   gwarancja: {
     naglowek: "Efekt zapisany przed startem",
@@ -500,26 +518,28 @@ const WSPOLPRACA = {
     tekst:
       "System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zakończysz opiekę, przekazujemy Ci całość: kod, dane, dostępy i dokumentację techniczną.",
   },
-  // Miniatura filmu Bartka przy H2; null = bez miniatury.
-  film: null,
 } as const;
 
-// Flagi z flagi-tresci.ts ukrywają twierdzenia niezweryfikowane: modele AI w regionach UE (akapit)
-// oraz alarmy (zdanie i ostatni wiersz, więc ikony w komponencie zostają w kolejności).
+// Trzy kafle z jednym zdaniem i linijka o chmurze zamiast trzech akapitów (uwaga 01.12: akapity i kafle mówiły to samo).
+// Zdanie o modelach AI w UE przeszło do FAQ (pytanie „modele-ai”), dalej pod flagą. Flaga alarmów dokłada czwarty kafel.
+const KAFEL_ALARMY = {
+  tytul: "Kopie zapasowe i alarmy",
+  tekst: "Gdy system przestaje działać, dostajemy alarm i zaczynamy naprawę.",
+} as const;
+
 const BEZPIECZENSTWO = {
   h2: "Serwery w Unii Europejskiej",
-  akapit1:
-    "Systemy stawiamy w centrach danych w Unii Europejskiej, zwykle we Frankfurcie, w chmurze Amazon Web Services albo Microsoft Azure. Jeśli pracujesz na Microsoft 365, system łączy się z Outlookiem i SharePointem i widzi tylko to, czego potrzebuje.",
-  // Decyzja Bartka 12.11: warunek startu każdego nowego systemu z danymi klientów. null = flaga wyłączona.
-  modeleUE: FLAGI_TRESCI.POKAZ_MODELE_AI_W_UE
-    ? "W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem."
-    : null,
-  akapit2: `Gdy system przetwarza dane osobowe, przed startem podpisujemy umowę powierzenia danych. Hasła trzymamy w sejfie haseł. Bazy danych mają kopie zapasowe.${
-    FLAGI_TRESCI.POKAZ_ZDANIE_O_ALARMACH ? " Gdy system przestaje działać, dostajemy alarm i zaczynamy naprawę." : ""
-  }`,
-  wiersze: FLAGI_TRESCI.POKAZ_ZDANIE_O_ALARMACH
-    ? ["Centra danych w UE", "Umowa powierzenia danych", "Hasła w sejfie haseł", "Kopie zapasowe i alarmy"]
-    : ["Centra danych w UE", "Umowa powierzenia danych", "Hasła w sejfie haseł"],
+  kafle: [
+    {
+      tytul: "Centra danych w UE",
+      tekst: "Systemy stawiamy w Unii Europejskiej, zwykle we Frankfurcie, w chmurze AWS albo Microsoft Azure.",
+    },
+    { tytul: "Umowa powierzenia danych", tekst: "Gdy system przetwarza dane osobowe, podpisujemy ją przed startem." },
+    { tytul: "Hasła w sejfie haseł", tekst: "Hasła trzymamy w sejfie, a bazy danych mają kopie zapasowe." },
+    ...(FLAGI_TRESCI.POKAZ_ZDANIE_O_ALARMACH ? [KAFEL_ALARMY] : []),
+  ],
+  chmura:
+    "Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.",
 } as const;
 
 // Kolejność kart w rzędzie z tekstów: Arek pierwszy (30.11), Paweł i CreativeDanceRumia nie stoją obok siebie.
@@ -536,13 +556,15 @@ const OPINIE_KARTY_PELNE = [
     zrodlo: "google",
     tekst:
       "Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same\". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.",
-    podpis: "Marcin Pietrasik · Lokalny przewodnik · 129 opinii · ★★★★★",
+    podpis: "Marcin Pietrasik · Lokalny przewodnik · 141 opinii · ★★★★★",
+    // Zdjęcie profilu z wizytówki Google (01.12): to logo firmy autora, nie twarz.
+    zdjecie: { src: "/images/opinie/marcin-pietrasik.jpg", alt: "Zdjęcie profilu Google: Marcin Pietrasik" },
   },
   {
     zrodlo: "google",
     tekst:
       "Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.",
-    podpis: "Dawid Kar · 1 opinia · ★★★★★",
+    podpis: "Dawid Kar · 2 opinie · ★★★★★",
   },
   {
     zrodlo: "google",
@@ -561,12 +583,14 @@ const OPINIE_KARTY_PELNE = [
     tekst:
       "Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę\" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.",
     podpis: "CreativeDanceRumia · 15 opinii · ★★★★★",
+    // Zdjęcie profilu z wizytówki Google (01.12): budynek studia z logo, nie twarz.
+    zdjecie: { src: "/images/opinie/creativedancerumia.jpg", alt: "Zdjęcie profilu Google: CreativeDanceRumia" },
   },
   {
     zrodlo: "google",
     tekst:
       "Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!",
-    podpis: "Maciej Osiecki · 7 opinii · ★★★★★",
+    podpis: "Maciej Osiecki · 8 opinii · ★★★★★",
   },
 ] as const satisfies readonly Opinia[];
 
@@ -574,25 +598,34 @@ const OPINIE_KARTY_PELNE = [
 // Arek pierwszy w obu wariantach (uwaga Bartka 30.11: polecenie z LinkedIna ma być widoczne bez klikania strzałek).
 const KOLEJNOSC_BEZ_REFERENCJI = ["Arek", "Marcin", "Dawid", "Paweł", "Maciej", "CreativeDanceRumia"];
 const imiePodpisu = (o: Opinia): string => o.podpis.split(/[ ,·]/)[0] ?? "";
-const OPINIE_KARTY: readonly Opinia[] = FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
+const OPINIE_Z_REFERENCJA: readonly Opinia[] = FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
   ? OPINIE_KARTY_PELNE
   : OPINIE_KARTY_PELNE.filter((o) => o.zrodlo !== "referencja").sort(
       (a, b) => KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(a)) - KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(b)),
     );
+// Opinii Pawła Muchewicza 01.12 nie ma na wizytówce Google (odczyt profilu: 4 opinie), więc bez potwierdzenia
+// nie może stać w rzędzie jako „Opinia Google”. Pozostała kolejność się nie zmienia.
+const OPINIE_KARTY: readonly Opinia[] = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA
+  ? OPINIE_Z_REFERENCJA
+  : OPINIE_Z_REFERENCJA.filter((o) => imiePodpisu(o) !== "Paweł");
 
 const OPINIE = {
   h2: "Co mówią firmy, dla których budujemy systemy",
-  tabliczka: "5,0 w Google · 6 opinii",
+  // 4 opinie: odczyt wizytówki Google 01.12 (5,0, autorzy Marcin, CreativeDanceRumia, Maciej, Dawid).
+  tabliczka: "5,0 w Google · 4 opinie",
   linkGoogle: "Zobacz w Google",
   linkLinkedin: "Zobacz na LinkedIn",
+  // Etykieta tłumaczenia zostaje w danych, bo plik tekstów (dział Sprzedaż) ma linię „Tłumaczenie: …”.
+  // Karta od 01.12 pokazuje najpierw polski tekst, a angielski oryginał pod przełącznikiem.
   etykietaTlumaczenia: "Tłumaczenie:",
+  przelacznikOryginalu: "Oryginał po angielsku",
   karty: OPINIE_KARTY,
 } as const;
 
 const FORMULARZ = {
   h2: "Umów rozmowę o systemie dla Twojej firmy",
   linia:
-    "10 pytań, około 2 minut. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.",
+    "6 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.",
   imie: "Bartłomiej Chudzik",
   rola: "Założyciel LessManual",
   opis: "Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.",
@@ -634,6 +667,22 @@ const FAQ = {
       q: "Ile mojego czasu to zajmie?",
       a: "Na start rozmowa i kilka przykładowych dokumentów. W trakcie budowy spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał, a sprawy techniczne prowadzimy my.",
     },
+    // Raty, koszty narzędzi i pilot przeniesione z karty kosztów Współpracy (uwaga Bartka 01.12: karta nieczytelna).
+    {
+      id: "platnosc",
+      q: "Jak wygląda płatność?",
+      a: "Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze. Opieka to stała kwota miesięczna z oferty. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty. Koszt szybkiego pilota podajemy na rozmowie i odliczamy go od wdrożenia.",
+    },
+    // Zdanie o modelach AI w UE przeniesione z akapitu Bezpieczeństwa (01.12); pytanie znika razem z flagą.
+    ...(FLAGI_TRESCI.POKAZ_MODELE_AI_W_UE
+      ? [
+          {
+            id: "modele-ai",
+            q: "Czy modele AI pracują na moich danych poza Unią Europejską?",
+            a: "W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem.",
+          },
+        ]
+      : []),
     {
       id: "obietnica",
       q: "Czego nie obejmuje obietnica efektu?",
@@ -695,3 +744,11 @@ export const HOME_V4 = {
   cta: CTA,
   stopka: STOPKA,
 } as const;
+
+// Opinia pokazywana w dziale (karta „Opinia”) albo null, gdy dział jej nie ma: Telefony bez referencji Bartosza,
+// Operacje bez opinii Pawła (flagi-tresci.ts). Widok działu zamiast pustej karty pomija wtedy zakładkę Opinia.
+export function opiniaDzialu(id: DzialId): Opinia | null {
+  const karty: readonly Karta[] = HOME_V4.dzialy.lista[id].karty;
+  for (const karta of karty) if (karta.rodzaj === "opinia") return karta.opinia;
+  return null;
+}

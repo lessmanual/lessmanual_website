@@ -33,10 +33,11 @@ function zgloszenie(zmiany: Parameters<typeof odpowiedziPodstawowe>[0] = {}): Zg
 }
 
 describe("summary", () => {
-  it("składa jedno zdanie jak wzór z FORMULARZ.md: rola, wielkość, ból, programy, powód, budżet, termin, droga", () => {
+  // Od 01.12 bez programów i powodu: tych pytań nie ma w formularzu, Bartek pyta o nie na rozmowie.
+  it("składa jedno zdanie jak wzór z FORMULARZ.md: rola, wielkość, ból, budżet, termin, droga", () => {
     const z = zgloszenie();
     expect(zbudujPodsumowanie(z, zdecyduj(z.odpowiedzi))).toBe(
-      "Właściciel, 31-100 osób, dokumenty i zamówienia, Subiekt, konkurencja już to robi, 15-25 tys. zł, start w 3 mies., droga A",
+      "Właściciel, 31-100 osób, dokumenty i zamówienia, 15-25 tys. zł, start w 3 mies., droga A",
     );
   });
 
@@ -50,12 +51,13 @@ describe("rekordy CRM", () => {
   const z = zgloszenie();
   const decyzja = zdecyduj(z.odpowiedzi);
 
-  it("firma dostaje przedział wielkości i źródło z pytania „Skąd o nas wiesz?”", () => {
+  // Pytanie „Skąd o nas wiesz?” wypadło 01.12, więc źródło to sam formularz (bez kanału).
+  it("firma dostaje przedział wielkości i źródło formularz_www", () => {
     expect(zbudujFirme(z)).toMatchObject({
       tenant_id: "lessmanual",
       name: "Kowalski Logistyka",
       size: "31-100",
-      source: "formularz_www:chatgpt",
+      source: "formularz_www",
     });
   });
 
@@ -77,10 +79,10 @@ describe("rekordy CRM", () => {
       title: "Kowalski Logistyka: droga A",
       stage: "formularz",
       product: "droga_A",
-      source: "formularz_www:chatgpt",
+      source: "formularz_www",
     });
     expect(szansa.metadata.odpowiedzi.budzet?.ids).toEqual(["15_25k"]);
-    expect(szansa.metadata.odpowiedzi.programy?.teksty).toEqual({ erp: "Subiekt" });
+    expect(szansa.metadata.odpowiedzi.bol?.ids).toEqual(["dokumenty", "zamowienia"]);
     expect(JSON.stringify(szansa.metadata)).not.toMatch(/\bip\b/i);
   });
 
@@ -133,12 +135,13 @@ describe("rekordy CRM", () => {
     const szansa = zbudujSzanse(odsiew, d, null, "k", "ua", TERAZ);
     expect(szansa.stage).toBe("formularz_odsiew");
     expect(szansa.title).toBe("ola@firma.pl: odsiew, prośba o przykłady");
-    expect(zrodloZgloszenia(odsiew.odpowiedzi)).toBe("formularz_www:chatgpt");
+    expect(zrodloZgloszenia(odsiew.odpowiedzi)).toBe("formularz_www");
   });
 });
 
 describe("źródło zgłoszenia", () => {
-  // CEO liczy udział kanałów po 20 zgłoszeniach, więc nowe odpowiedzi z pyt. 10 muszą mieć stałe źródła.
+  // CEO liczy udział kanałów po 20 zgłoszeniach, więc odpowiedzi pytania o źródło mają stałe źródła.
+  // Pytania nie ma w formularzu od 01.12; reguła zostaje na wypadek jego powrotu.
   it.each([
     ["social", "formularz_www:social"],
     ["mail_bartek", "formularz_www:mail_bartek"],
@@ -159,7 +162,7 @@ describe("mail do Bartka", () => {
     });
     expect(mail.temat).toBe("Formularz www: Kowalski Logistyka, droga A");
     expect(mail.tekst).toContain("deal_id: d1");
-    expect(mail.tekst).toContain("Subiekt");
+    expect(mail.tekst).toContain("Przepisywanie dokumentów i faktur");
   });
 
   // Gdy CRM nie przyjmie zapisu, mail jest jedynym śladem zgłoszenia: Bartek musi to zobaczyć w temacie.
@@ -169,7 +172,7 @@ describe("mail do Bartka", () => {
     expect(mail.temat).toBe("[BRAK ZAPISU W CRM] Formularz www: Kowalski Logistyka, droga A");
     expect(mail.tekst).toContain("ZAPIS DO CRM NIE POWIÓDŁ SIĘ");
     expect(mail.tekst).not.toContain("deal_id");
-    expect(mail.tekst).toContain("Subiekt");
+    expect(mail.tekst).toContain("Przepisywanie dokumentów i faktur");
   });
 
   it("mail „Nie teraz” ma stały temat z prośbą o przykłady", () => {
@@ -238,7 +241,8 @@ describe("nieudana wcześniejsza próba", () => {
     const z = zProba();
     const m = zbudujMetadata(z, zdecyduj(z.odpowiedzi), "ua", TERAZ);
     expect(m.znaczniki).toContain("wczesniejsza_proba_nieudana");
-    expect(m.wersja_formularza).toBe("2026-11-12-proba-nieudana");
+    // Wersja zmieniona 01.12 przy skróceniu do 6 pytań.
+    expect(m.wersja_formularza).toBe("2026-12-01-szesc-pytan");
   });
 
   it("mail do Bartka wypisuje znacznik, żeby zaczął rozmowę od tego, co nie zadziałało", () => {

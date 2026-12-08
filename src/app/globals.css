@@ -56,6 +56,15 @@
   --patina: #3FD0C2;
   --patina-hover: #2DBDAF;
   --on-patina: #0A0A0A;
+  /* Ciemna miedź akcentu z S4 (--em): akcent H1 i duże liczby. Kontrast na tle #F4EFE8 to 5,2:1. */
+  --copper-em: #96521D;
+
+  /* Jeden kolor głównego przycisku na całej stronie (uwaga Bartka 01.12): miedź jak w S4 i w nagłówku.
+     Turkus (oczy Bzyka) zostaje dla zaznaczeń i stanów aktywnych. Tekst #170D05 na #B87333 ma kontrast 5,05:1
+     (AA dla zwykłego tekstu), na hoverze #D9965A ponad 7:1. Każdy główny przycisk bierze kolor z tych tokenów. */
+  --cta: var(--copper);
+  --cta-hover: var(--copper-light);
+  --on-cta: #170D05;
   --sea: #00756F;
   --sea-hover: #005F5A;
   --success: #047857;
@@ -136,8 +145,12 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Jeden krój na całej stronie (uwaga Bartka 01.12: wąski szeryf obok Intera wyglądał jak wklejka).
+     --font-serif zostaje jako alias Intera, żeby style innych sekcji z var(--font-serif) przeszły na krój strony
+     bez zmian w ich plikach. Szeryf zostaje tylko jako akcent: kursywa w H1 (jak w S4) i znak cudzysłowu. */
+  --font-serif: var(--font-sans);
+  --font-akcent: var(--font-instrument-serif), Georgia, serif;
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.6;
@@ -253,7 +266,7 @@ summary:focus-visible {
 }
 
 .lm-accent {
-  font-family: var(--font-serif);
+  font-family: var(--font-akcent);
   font-style: italic;
   font-weight: 400;
   color: var(--copper);
@@ -302,12 +315,14 @@ summary:focus-visible {
 }
 
 .lm-btn--primary {
-  background: var(--patina);
-  color: var(--on-patina);
+  background: var(--cta);
+  color: var(--on-cta);
+  font-weight: 600;
+  box-shadow: inset 0 -1px 0 rgb(60 25 5 / 0.25);
 }
 
 .lm-btn--primary:hover {
-  background: var(--patina-hover);
+  background: var(--cta-hover);
 }
 
 .lm-btn--secondary {

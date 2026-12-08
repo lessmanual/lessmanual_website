@@ -137,7 +137,7 @@ export function KartaPrzyklad({ karta, dzial }: { karta: DaneKarty; dzial: Dzial
     const pasek = zakladkiRef.current;
     const zakladka = pasek?.querySelector<HTMLElement>(`[data-nr="${cel}"]`);
     if (!pasek || !zakladka) return;
-    // Fokus bez przewijania strony; pasek (na 390 przewijany w bok, position: relative) dosuwamy sam, jak w ZakladkiDzialow.
+    // Fokus bez przewijania strony; pasek (na 390 przewijany w bok, position: relative) dosuwamy sam, jak pasek zakładek panelu działu.
     zakladka.focus({ preventScroll: true });
     const lewa = zakladka.offsetLeft;
     const widac = lewa >= pasek.scrollLeft && lewa + zakladka.offsetWidth <= pasek.scrollLeft + pasek.clientWidth;

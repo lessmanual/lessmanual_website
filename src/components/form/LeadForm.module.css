@@ -78,14 +78,12 @@
   color: var(--ink);
 }
 
-.naglowek:focus {
-  outline: none;
-}
-
+/* Nagłówek dostaje fokus programowo przy zmianie kroku (czytnik ekranu zaczyna od pytania), ale bez ramki:
+   gruba czarna ramka wokół pytania męczyła oko (uwaga Bartka 01.12). Fokus z klawiatury widać na odpowiedziach
+   i przyciskach, bo nagłówek nie jest w kolejności Tab (tabIndex -1). */
+.naglowek:focus,
 .naglowek:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
-  border-radius: 4px;
+  outline: none;
 }
 
 .tekst {
@@ -119,16 +117,12 @@
   width: 100%;
 }
 
+/* Jedna kolumna równych przycisków na pełną szerokość karty (uwaga Bartka 01.12: dwie kolumny o różnej
+   wysokości męczyły oko). */
 .opcje {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
-}
-
-@media (min-width: 560px) {
-  .opcje {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 .opcjaWrap {
@@ -137,32 +131,41 @@
   gap: 8px;
 }
 
-.opcjaZPolem {
-  grid-column: 1 / -1;
-}
-
 .opcja {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
   min-height: 56px;
-  padding: 12px 16px;
+  padding: 12px 18px;
   font-size: 17px;
   line-height: 1.35;
   background: var(--surface);
   border-radius: var(--radius-sm);
   box-shadow: inset 0 0 0 1px var(--line-control);
   cursor: pointer;
-  transition: box-shadow 120ms var(--ease-out);
+  transition:
+    box-shadow 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
 }
 
-.opcja:hover {
-  box-shadow: inset 0 0 0 2px var(--ink);
+/* Tylko przy myszy: na telefonie hover „przykleja się” do ostatnio dotkniętej odpowiedzi na następnym pytaniu. */
+@media (hover: hover) {
+  .opcja:hover {
+    box-shadow: inset 0 0 0 2px var(--sea);
+  }
 }
 
+.opcja:active {
+  transform: scale(0.99);
+}
+
+/* Zaznaczenie w kolorze akcentu (turkus jak oczy Bzyka); tło to ten sam turkus rozjaśniony, bez nowego koloru. */
 .opcja:has(input:checked) {
-  box-shadow: inset 0 0 0 2px var(--ink);
-  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--sea);
+  background: color-mix(in srgb, var(--sea) 10%, var(--surface));
+  font-weight: 500;
 }
 
 .opcja:has(input:focus-visible) {
@@ -174,7 +177,17 @@
   box-shadow: inset 0 0 0 2px var(--danger);
 }
 
-.radio,
+/* Radio jest ukryte wizualnie, ale zostaje w drzewie dostępności i w kolejności klawiatury. */
+.ukryte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
 .checkbox {
   appearance: none;
   -webkit-appearance: none;
@@ -187,21 +200,18 @@
   cursor: pointer;
 }
 
-.radio {
-  border-radius: 50%;
-}
-
-.radio:checked {
-  background: var(--ink);
-  box-shadow: inset 0 0 0 4px var(--surface);
-}
-
 .checkbox {
   border-radius: 5px;
 }
 
-.checkbox:checked {
-  background-color: var(--ink);
+.opcja .checkbox {
+  border-color: var(--line-control);
+}
+
+.checkbox:checked,
+.opcja .checkbox:checked {
+  border-color: var(--sea);
+  background-color: var(--sea);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   background-position: center;
   background-size: 16px;
@@ -302,12 +312,17 @@
   border-color: var(--danger);
 }
 
+/* Wstecz po lewej, krok naprzód po prawej (uwaga Bartka 01.12: „Dalej” stał przed „Wstecz”). */
 .akcje {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-top: 20px;
+}
+
+.naprzod {
+  margin-left: auto;
 }
 
 .wstecz {
@@ -333,8 +348,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pasekWypelnienie {
+  .pasekWypelnienie,
+  .opcja {
     transition: none;
+  }
+
+  .opcja:active {
+    transform: none;
   }
 }
 

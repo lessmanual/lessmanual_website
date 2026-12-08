@@ -3,10 +3,12 @@ import { generateFaqPageSchema } from "@/lib/schema";
 import { HOME_V4 } from "./home-v4";
 
 describe("FAQPage z tekstów v4", () => {
-  it("FAQPage ma 7 pytań z tekstów v4 w tej samej kolejności co na stronie", () => {
+  // 01.12: pytania o płatność i o modele AI (to drugie pod flagą) dołączyły do FAQ, więc liczbę bierzemy z tekstów.
+  it("FAQPage ma wszystkie pytania z tekstów v4 w tej samej kolejności co na stronie", () => {
     const s = generateFaqPageSchema(HOME_V4.faq.pytania);
     expect(s.mainEntity.map((e) => e.name)).toEqual(HOME_V4.faq.pytania.map((p) => p.q));
-    expect(s.mainEntity).toHaveLength(7);
+    expect(s.mainEntity).toHaveLength(HOME_V4.faq.pytania.length);
+    expect(s.mainEntity.length).toBeGreaterThanOrEqual(8);
   });
 
   it("odpowiedzi w schemacie są 1:1 z widocznymi na stronie", () => {

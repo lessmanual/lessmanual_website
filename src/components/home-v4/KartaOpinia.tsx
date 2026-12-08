@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Star } from "@/components/site/Icons";
-import { HOME_V4, inicjal, type DzialId, type Opinia } from "@/content/home-v4";
+import { HOME_V4, inicjal, type DzialId, type Opinia, type ZdjecieOpinii } from "@/content/home-v4";
 import { LINKS } from "@/content/site";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./Karty.module.css";
@@ -124,15 +124,48 @@ function TekstOpinii({ children, lang }: { children: ReactNode; lang?: string })
   );
 }
 
+// Zdjęcie profilowe zamiast inicjału, gdy autor je ma (uwaga Bartka 01.12). Zwykły <img>, nie next/image:
+// plik ma 120 px, a optymalizacja Next dla tak małego obrazka nic nie daje. Alt z danych mówi, czyje to zdjęcie profilu.
+function Awatar({ autor, zdjecie }: { autor: string; zdjecie: ZdjecieOpinii | null }) {
+  if (zdjecie) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- mały plik 120 px, bez optymalizacji Next
+      <img
+        className={styles.awatar}
+        src={zdjecie.src}
+        alt={zdjecie.alt}
+        width={44}
+        height={44}
+        loading="lazy"
+        decoding="async"
+        data-qa="opinia-zdjecie"
+      />
+    );
+  }
+  return (
+    <span className={styles.inicjal} aria-hidden="true">
+      {inicjal(autor)}
+    </span>
+  );
+}
+
 // Gwiazdki tylko przy opinii Google: referencja i rekomendacja nie mają oceny w gwiazdkach.
-function Glowa({ podpis, zrodlo, gwiazdki }: { podpis: PodpisOpinii; zrodlo: string; gwiazdki: boolean }) {
+function Glowa({
+  podpis,
+  zrodlo,
+  gwiazdki,
+  zdjecie,
+}: {
+  podpis: PodpisOpinii;
+  zrodlo: string;
+  gwiazdki: boolean;
+  zdjecie: ZdjecieOpinii | null;
+}) {
   const meta = [podpis.rola, ...podpis.szczegoly].filter((c): c is string => c !== null).join(" · ");
   return (
     <>
       <figcaption className={styles.opiniaGlowa}>
-        <span className={styles.inicjal} aria-hidden="true">
-          {inicjal(podpis.autor)}
-        </span>
+        <Awatar autor={podpis.autor} zdjecie={zdjecie} />
         <span className={styles.kto}>
           <span className={styles.autor}>{podpis.autor}</span>
           {meta ? <span className={styles.meta}>{meta}</span> : null}
@@ -146,21 +179,55 @@ function Glowa({ podpis, zrodlo, gwiazdki }: { podpis: PodpisOpinii; zrodlo: str
   );
 }
 
+// Angielski oryginał rekomendacji pod polskim tekstem, rozwijany w miejscu (uwaga Bartka 01.12: ten sam tekst
+// dwa razy obok siebie). Link do LinkedIna jest w rozwiniętym oryginale, bo tam czytelnik sprawdza źródło.
+function OryginalRekomendacji({ oryginal, dzial }: { oryginal: string; dzial: Miejsce }) {
+  const id = useId();
+  const [otwarty, setOtwarty] = useState(false);
+  const { opinie } = HOME_V4;
+  return (
+    <div className={styles.oryginal}>
+      <button
+        type="button"
+        className={styles.przelacznikOryginalu}
+        data-qa="opinia-oryginal-przelacznik"
+        aria-expanded={otwarty}
+        aria-controls={id}
+        onClick={() => setOtwarty((o) => !o)}
+      >
+        {opinie.przelacznikOryginalu}
+      </button>
+      {/* data-rozwiniety: rząd Opinii pomija rozwiniętą kartę przy wyrównaniu wysokości, więc sąsiedzi nie rosną. */}
+      <div id={id} hidden={!otwarty} className={styles.oryginalTresc} data-rozwiniety={otwarty ? "tak" : "nie"}>
+        <p lang="en" data-qa="opinia-oryginal">
+          {oryginal}
+        </p>
+        <LinkOpinii href={LINKS.linkedinRecommendations} tekst={opinie.linkLinkedin} dzial={dzial} />
+      </div>
+    </div>
+  );
+}
+
 // Karta opinii w wyglądzie opinii Google (uwaga Bartka 30.11: szeryfowa „kursywa” czytała się jak ściana tekstu):
-// inicjał w kółku, imię, szczegóły, 5 gwiazdek, podpis źródła, zwykły bezszeryfowy tekst skrócony do 5 linii.
+// zdjęcie albo inicjał w kółku, imię, szczegóły, 5 gwiazdek, podpis źródła, tekst skrócony do 5 linii.
 // Referencja i rekomendacja z LinkedIna mają ten sam układ i krój, różnią się podpisem źródła.
-// Używana w karuzeli działu (karta 3) i w rzędzie Opinie; `dzial` trafia do zdarzenia review_click.
-// Tło i ramkę karty daje kontener (karuzela albo rząd), więc karta jest tylko treścią.
+// Używana w panelu działu (zakładka Opinia) i w rzędzie Opinie; `dzial` trafia do zdarzenia review_click.
+// W rzędzie Opinie link „Zobacz w Google” stoi raz, w tabliczce 5,0 nad rzędem (uwaga Bartka 01.12: dwa linki
+// pod każdą kartą), więc karta Google w rzędzie ma tylko „Czytaj dalej”. W panelu działu tabliczki nie ma, link zostaje.
+// Tło i ramkę karty daje kontener (panel działu albo rząd), więc karta jest tylko treścią.
 export function KartaOpinia({ opinia, dzial }: { opinia: Opinia; dzial: Miejsce }) {
   const { opinie } = HOME_V4;
+  const zdjecie = opinia.zdjecie ?? null;
   switch (opinia.zrodlo) {
     case "google": {
       const podpis = rozbierzPodpis(opinia.podpis, false);
       return (
         <figure className={styles.opinia} data-qa="opinia" data-zrodlo="google">
-          <Glowa podpis={podpis} zrodlo={NAPISY.opiniaGoogle} gwiazdki />
+          <Glowa podpis={podpis} zrodlo={NAPISY.opiniaGoogle} gwiazdki zdjecie={zdjecie} />
           <TekstOpinii>{opinia.tekst}</TekstOpinii>
-          <LinkOpinii href={LINKS.googleProfile} tekst={opinie.linkGoogle} dzial={dzial} />
+          {dzial === "opinie" ? null : (
+            <LinkOpinii href={LINKS.googleProfile} tekst={opinie.linkGoogle} dzial={dzial} />
+          )}
         </figure>
       );
     }
@@ -168,21 +235,19 @@ export function KartaOpinia({ opinia, dzial }: { opinia: Opinia; dzial: Miejsce 
       const podpis = rozbierzPodpis(opinia.podpis, true);
       return (
         <figure className={styles.opinia} data-qa="opinia" data-zrodlo="referencja">
-          <Glowa podpis={podpis} zrodlo={podpis.zrodlo ?? ""} gwiazdki={false} />
+          <Glowa podpis={podpis} zrodlo={podpis.zrodlo ?? ""} gwiazdki={false} zdjecie={zdjecie} />
           <TekstOpinii>{opinia.tekst}</TekstOpinii>
         </figure>
       );
     }
     case "linkedin": {
+      // Polski tekst na pierwszym planie, angielski oryginał pod przełącznikiem (uwaga Bartka 01.12).
       const podpis = rozbierzPodpis(opinia.podpis, true);
       return (
         <figure className={styles.opinia} data-qa="opinia" data-zrodlo="linkedin">
-          <Glowa podpis={podpis} zrodlo={podpis.zrodlo ?? ""} gwiazdki={false} />
-          <TekstOpinii lang="en">{opinia.oryginal}</TekstOpinii>
-          <p className={styles.tlumaczenie}>
-            <span className={styles.tlumaczenieEtykieta}>{opinie.etykietaTlumaczenia}</span> {opinia.tlumaczenie}
-          </p>
-          <LinkOpinii href={LINKS.linkedinRecommendations} tekst={opinie.linkLinkedin} dzial={dzial} />
+          <Glowa podpis={podpis} zrodlo={podpis.zrodlo ?? ""} gwiazdki={false} zdjecie={zdjecie} />
+          <TekstOpinii>{opinia.tlumaczenie}</TekstOpinii>
+          <OryginalRekomendacji oryginal={opinia.oryginal} dzial={dzial} />
         </figure>
       );
     }

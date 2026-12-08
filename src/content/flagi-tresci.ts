@@ -15,6 +15,9 @@ export const FLAGI_TRESCI: Readonly<Record<NazwaFlagiTresci, boolean>> = {
   // Zdanie o modelach AI w regionach UE, zawężone do systemów na AWS i Azure (decyzja Bartka 27.11): bezpośrednie
   // API modeli spoza UE w części systemów klientów wyklucza zdanie o wszystkich systemach. Nagłówek zostaje bez modeli.
   POKAZ_MODELE_AI_W_UE: true,
+  // Opinia Pawła Muchewicza: karta w rzędzie Opinie i karta 3 w Operacjach. Odczyt wizytówki Google 01.12 pokazuje
+  // 4 opinie bez niej, więc bez potwierdzenia nie stoi na stronie jako „Opinia Google”.
+  POKAZ_OPINIE_PAWLA: false,
 };
 
 export type UkrywanieTekstow = { pomijajLinie: readonly string[]; usunZdania: readonly string[] };

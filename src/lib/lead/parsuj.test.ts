@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { odczytajZnacznikiBota, parsujZgloszenie, sprawdzKontakt } from "./parsuj";
-import { KONTAKT_PRZYKLADOWY, odpowiedz, odpowiedziPodstawowe } from "./przyklady";
+import { KONTAKT_PRZYKLADOWY, ODPOWIEDZI_USUNIETYCH_PYTAN, odpowiedz, odpowiedziPodstawowe } from "./przyklady";
 
 function poprawneZgloszenie(zmiany: Record<string, unknown> = {}): Record<string, unknown> {
   return {
@@ -75,9 +75,17 @@ describe("parsujZgloszenie", () => {
     expect(parsujZgloszenie(poprawneZgloszenie({ odpowiedzi })).ok).toBe(false);
   });
 
-  it("przyjmuje nazwę programu księgowego bez dopisku, bo to pole opcjonalne", () => {
-    const odpowiedzi = odpowiedziPodstawowe({ programy: odpowiedz("erp") });
-    expect(parsujZgloszenie(poprawneZgloszenie({ odpowiedzi })).ok).toBe(true);
+  // Skrócenie do 6 pytań (01.12): serwer nie wymaga usuniętych pól, a karta otwarta przed wdrożeniem
+  // wyśle jeszcze 10 odpowiedzi. Takie zgłoszenie ma przejść, a do CRM trafiają tylko obecne pytania.
+  it("przyjmuje zgłoszenie z odpowiedziami na usunięte pytania i zapisuje tylko 6 obecnych", () => {
+    const odpowiedzi = { ...odpowiedziPodstawowe(), ...ODPOWIEDZI_USUNIETYCH_PYTAN };
+    const wynik = parsujZgloszenie(poprawneZgloszenie({ odpowiedzi }));
+    expect(wynik.ok).toBe(true);
+    if (wynik.ok) {
+      expect(Object.keys(wynik.wartosc.odpowiedzi).sort()).toEqual(
+        ["bol", "budzet", "etap", "rola", "termin", "wielkosc"],
+      );
+    }
   });
 
   it("odrzuca nieznany rodzaj zgłoszenia i nie-obiekt", () => {

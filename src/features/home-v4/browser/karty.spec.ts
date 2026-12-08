@@ -1,20 +1,34 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DZIALY, HOME_V4, type DzialId } from "../../../content/home-v4";
+import { DZIALY, HOME_V4, type DzialId, type ZakladkaPanelu } from "../../../content/home-v4";
 import { FLAGI_TRESCI } from "../../../content/flagi-tresci";
 import { LINKS } from "../../../content/site";
 
-const KARUZELA = '[data-qa="karuzela"]:visible';
+// Treść działu w zakładkach panelu (uwaga Bartka 01.12). Wcześniej te same treści były czterema kartami karuzeli;
+// testy treści zostały, zmienił się tylko sposób dojścia do nich (zakładka panelu zamiast strzałki karuzeli).
+const PANEL = '[data-qa="panel-dzialu"]:visible';
 
-// Dział zmieniamy kliknięciem zakładki (przez DOM, bez przewijania), kartę strzałką karuzeli.
-async function pokazKarte(page: Page, dzial: DzialId, nr: 1 | 2 | 3 | 4) {
-  await page.locator(`[data-qa="zakladka-dzialu"][data-dzial="${dzial}"]`).evaluate((el) => {
+// Dział otwieramy kliknięciem pokoju przez DOM (bez przewijania przez Playwright), zakładkę kliknięciem zakładki.
+async function pokazZakladke(page: Page, dzial: DzialId, zakladka: ZakladkaPanelu) {
+  await page.locator(`[data-qa="pokoj"][data-dzial="${dzial}"]`).first().evaluate((el) => {
     if (el instanceof HTMLElement) el.click();
   });
-  await expect(page.locator(KARUZELA)).toHaveAttribute("data-dzial", dzial);
-  for (let i = 1; i < nr; i++) await page.locator(`${KARUZELA} [data-karuzela-next]`).click();
-  const karta = page.locator(`${KARUZELA} [data-qa="karta"]:not([inert])`);
-  await expect(karta).toHaveAttribute("aria-label", `${nr} z ${HOME_V4.dzialy.lista[dzial].karty.length}`);
-  return karta;
+  await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", dzial);
+  await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="${zakladka}"]`).evaluate((el) => {
+    if (el instanceof HTMLElement) el.click();
+  });
+  const tresc = page.locator(`${PANEL} [data-qa="panel-tresc"]:visible`);
+  await expect(tresc).toHaveAttribute("data-zakladka", zakladka);
+  // Panel i zakładka wjeżdżają animacją (translateY); pomiary wymiarów dopiero po niej, bez animacji nieskończonych.
+  await page.locator(PANEL).evaluate((el) =>
+    Promise.all(
+      el
+        .getAnimations({ subtree: true })
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Number.POSITIVE_INFINITY)
+        // Przerwana animacja (np. skan przykładu zaczęty od nowa) odrzuca `finished`; dla pomiaru to też koniec ruchu.
+        .map((a) => a.finished.then(() => "koniec", () => "przerwana")),
+    ),
+  );
+  return tresc;
 }
 
 async function doDzialow(page: Page) {
@@ -29,37 +43,41 @@ for (const vp of [
   { width: 1440, height: 900 },
 ]) {
   const telefon = vp.width === 390;
-  test.describe(`karty ${vp.width}`, () => {
+  test.describe(`zakładki działu ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    test("karta 1 bez filmu to karta tekstowa: bez kafla filmu i przycisku odtwarzania", async ({ page }) => {
+    // Filmy od 14.12, do tego czasu bez martwego play (decyzja CTO 08.12): dział bez filmu nie ma zakładki Film,
+    // a rozwiązanie w skrócie jest w „Jak działa”.
+    test("dział bez filmu: brak zakładki Film i martwego play, panel otwiera się na Jak działa", async ({ page }) => {
       await doDzialow(page);
-      const karta = await pokazKarte(page, "telefony", 1);
-      await expect(karta.locator('[data-qa="film"]')).toHaveCount(0);
-      await expect(karta.locator('[data-qa="poster"]')).toHaveCount(0);
-      await expect(karta).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].tytul);
-      await expect(karta.locator('[data-qa="odtworz"]')).toHaveCount(0);
-      await expect(karta.locator("video")).toHaveCount(0);
-      await expect(karta).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].wyroznienie.tekst);
+      const tresc = await pokazZakladke(page, "telefony", "jak");
+      const karta = HOME_V4.dzialy.lista.telefony.karty[0];
+      await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="film"]`)).toHaveCount(0);
+      await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`).first()).toHaveAttribute("data-zakladka", "jak");
+      await expect(page.locator(`${PANEL} [data-qa="film-play"]`)).toHaveCount(0);
+      await expect(tresc.locator("video")).toHaveCount(0);
+      await expect(tresc).toContainText(karta.rozwiazanie);
     });
 
-    test("karta 1 bez filmu: tytuł przy lewej krawędzi karty (bez pustej kolumny po kaflu), liczba 56 px", async ({ page }) => {
+    test(`Jak działa: problem, rozwiązanie i efekt z jedną dużą liczbą (${telefon ? 56 : 64} px)`, async ({ page }) => {
       await doDzialow(page);
-      const karta = await pokazKarte(page, "marketing", 1);
-      const [k, t] = await Promise.all([
-        karta.evaluate((el) => el.getBoundingClientRect().toJSON()),
-        karta.locator("h3").evaluate((el) => el.getBoundingClientRect().toJSON()),
-      ]);
-      expect(t.left - k.left).toBeLessThanOrEqual(32);
-      const liczba = karta.locator('[data-qa="liczba"]');
+      const tresc = await pokazZakladke(page, "marketing", "jak");
+      const karta = HOME_V4.dzialy.lista.marketing.karty[0];
+      await expect(tresc).toContainText(karta.problem);
+      await expect(tresc).toContainText(karta.rozwiazanie);
+      const liczba = tresc.locator('[data-qa="liczba"]');
       await expect(liczba).toHaveText("2 906");
-      expect(await liczba.evaluate((el) => getComputedStyle(el).fontSize)).toBe("56px");
+      expect(await liczba.evaluate((el) => getComputedStyle(el).fontSize)).toBe(telefon ? "56px" : "64px");
+      // Telefony nie mają liczby (decyzja Bartka 12.11): słuchawka i krótki opis.
+      const telefony = await pokazZakladke(page, "telefony", "jak");
+      await expect(telefony.locator('[data-qa="liczba"]')).toHaveCount(0);
+      await expect(telefony).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].wyroznienie.tekst);
     });
 
     test(`Logistyka na 390 pokazuje PZ / Faktura / Zlecenie, na 1440 pełne nazwy`, async ({ page }) => {
       await doDzialow(page);
-      const karta = await pokazKarte(page, "logistyka", 2);
-      const napisy = await karta
+      const tresc = await pokazZakladke(page, "logistyka", "przyklad");
+      const napisy = await tresc
         .locator('[data-qa="zakladka-przykladu"]')
         .evaluateAll((els) => els.map((el) => (el instanceof HTMLElement ? el.innerText.trim() : "")));
       expect(napisy).toEqual(telefon ? ["PZ", "Faktura", "Zlecenie"] : ["Dokument przyjęcia", "Faktura", "Zlecenie transportowe"]);
@@ -67,30 +85,28 @@ for (const vp of [
 
     test("opinia Google ma link do wizytówki w nowym oknie i nie ma obrazka logo", async ({ page }) => {
       await doDzialow(page);
-      const karta = await pokazKarte(page, "marketing", 3);
-      await expect(karta.locator('[data-qa="opinia"]')).toHaveAttribute("data-zrodlo", "google");
-      const link = karta.locator('[data-qa="link-opinii"]');
+      const tresc = await pokazZakladke(page, "marketing", "opinia");
+      await expect(tresc.locator('[data-qa="opinia"]')).toHaveAttribute("data-zrodlo", "google");
+      const link = tresc.locator('[data-qa="link-opinii"]');
       await expect(link).toHaveAttribute("href", LINKS.googleProfile);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);
       await expect(link).toHaveText(HOME_V4.opinie.linkGoogle);
-      await expect(karta.locator("img, svg[data-logo]")).toHaveCount(0);
+      await expect(tresc.locator("img, svg[data-logo]")).toHaveCount(0);
     });
 
-    test("Telefony karta 3 to referencja bez linku (gdy referencja wyłączona: dział ma 3 karty i bez opinii), Sprzedaż karta 3 to LinkedIn z tłumaczeniem", async ({ page }) => {
+    test("Telefony: opinia to referencja bez linku (gdy referencja wyłączona: bez zakładki Opinia), Sprzedaż: LinkedIn z tłumaczeniem", async ({ page }) => {
       await doDzialow(page);
-      const telefony = await pokazKarte(page, "telefony", 3);
       if (FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA) {
+        const telefony = await pokazZakladke(page, "telefony", "opinia");
         await expect(telefony.locator('[data-qa="opinia"]')).toHaveAttribute("data-zrodlo", "referencja");
         await expect(telefony.locator('[data-qa="link-opinii"]')).toHaveCount(0);
       } else {
-        await expect(page.locator(`${KARUZELA} [data-qa="karta"]`)).toHaveCount(3);
-        await expect(page.locator(`${KARUZELA} [data-qa="opinia"]`)).toHaveCount(0);
-        await expect(page.locator(`${KARUZELA} [data-qa="kropka"]`)).toHaveCount(3);
-        await expect(telefony).toContainText(HOME_V4.dzialy.naglowekPomyslow);
-        await expect(page.locator(`${KARUZELA} [data-karuzela-next]`)).toHaveAttribute("aria-disabled", "true");
+        await pokazZakladke(page, "telefony", "jak");
+        await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`)).toHaveCount(3);
+        await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="opinia"]`)).toHaveCount(0);
       }
-      const sprzedaz = await pokazKarte(page, "sprzedaz", 3);
+      const sprzedaz = await pokazZakladke(page, "sprzedaz", "opinia");
       const opinia = HOME_V4.dzialy.lista.sprzedaz.karty[2].opinia;
       await expect(sprzedaz.locator('[data-qa="opinia"]')).toHaveAttribute("data-zrodlo", "linkedin");
       if (opinia.zrodlo === "linkedin") await expect(sprzedaz).toContainText(opinia.tlumaczenie);
@@ -100,16 +116,16 @@ for (const vp of [
     test("każda zakładka przykładu każdego działu mieści się bez uciętego tekstu", async ({ page }) => {
       await doDzialow(page);
       for (const dzial of DZIALY) {
-        const karta = await pokazKarte(page, dzial, 2);
+        const tresc = await pokazZakladke(page, dzial, "przyklad");
         const wysokosci = new Set<number>();
         for (const nr of [0, 1, 2]) {
-          const zakladka = karta.locator(`[data-qa="zakladka-przykladu"][data-nr="${nr}"]`);
+          const zakladka = tresc.locator(`[data-qa="zakladka-przykladu"][data-nr="${nr}"]`);
           await zakladka.evaluate((el) => {
             if (el instanceof HTMLElement) el.click();
           });
           await expect(zakladka).toHaveAttribute("aria-selected", "true");
-          // Kontener przewijany w bok (pasek zakładek na 390) nie ucina tekstu, tylko go przewija; pomijamy go.
-          const uciete = await karta.evaluate((root) =>
+          // Kontener przewijany w bok nie ucina tekstu, tylko go przewija; pomijamy go.
+          const uciete = await tresc.evaluate((root) =>
             [root, ...root.querySelectorAll("*")]
               .filter((el) => el instanceof HTMLElement && el.offsetParent !== null)
               .filter((el) => !["auto", "scroll"].includes(getComputedStyle(el).overflowX))
@@ -117,9 +133,9 @@ for (const vp of [
               .map((el) => `${el.tagName}.${el.className}: ${(el.textContent ?? "").slice(0, 40)}`),
           );
           expect(uciete, `${dzial} zakładka ${nr}`).toEqual([]);
-          wysokosci.add(await page.locator(`${KARUZELA} > [data-qa="tor"]`).evaluate((el) => Math.round(el.getBoundingClientRect().height)));
+          wysokosci.add(await tresc.evaluate((el) => Math.round(el.getBoundingClientRect().height)));
         }
-        // R12: wysokość może się zmienić przy zmianie działu (klik), ale nie przy zmianie zakładki przykładu.
+        // R12: zmiana zakładki przykładu nie zmienia wysokości (strona pod spodem nie skacze).
         expect([...wysokosci], dzial).toHaveLength(1);
       }
       const [szer, okno] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
@@ -129,8 +145,8 @@ for (const vp of [
     test("zakładki przykładu: wszystkie w całości w pasku (łamią się, bez przewijania), ≥ 44 px, Home/End, aria-controls wskazuje istniejący panel", async ({ page }) => {
       await doDzialow(page);
       for (const dzial of DZIALY) {
-        const karta = await pokazKarte(page, dzial, 2);
-        const boxy = await karta
+        const tresc = await pokazZakladke(page, dzial, "przyklad");
+        const boxy = await tresc
           .locator('[data-qa="zakladka-przykladu"]')
           .evaluateAll((els) =>
             els.map((el) => {
@@ -144,24 +160,24 @@ for (const vp of [
           expect(b.h).toBeGreaterThanOrEqual(44);
           expect(b.wPasku, dzial).toBe(true);
         }
-        const kontrolowane = await karta
+        const kontrolowane = await tresc
           .locator('[data-qa="zakladka-przykladu"]')
           .evaluateAll((els) => els.map((el) => document.getElementById(el.getAttribute("aria-controls") ?? "") !== null));
         expect(kontrolowane).toEqual([true, true, true]);
       }
-      const karta = await pokazKarte(page, "telefony", 2);
-      await karta.locator('[data-qa="zakladka-przykladu"][data-nr="0"]').focus();
+      const tresc = await pokazZakladke(page, "telefony", "przyklad");
+      await tresc.locator('[data-qa="zakladka-przykladu"][data-nr="0"]').focus();
       await page.keyboard.press("End");
-      await expect(karta.locator('[data-qa="zakladka-przykladu"][data-nr="2"]')).toHaveAttribute("aria-selected", "true");
-      await expect(karta.locator('[data-qa="zakladka-przykladu"][data-nr="2"]')).toBeFocused();
+      await expect(tresc.locator('[data-qa="zakladka-przykladu"][data-nr="2"]')).toHaveAttribute("aria-selected", "true");
+      await expect(tresc.locator('[data-qa="zakladka-przykladu"][data-nr="2"]')).toBeFocused();
       await page.keyboard.press("Home");
-      await expect(karta.locator('[data-qa="zakladka-przykladu"][data-nr="0"]')).toHaveAttribute("aria-selected", "true");
+      await expect(tresc.locator('[data-qa="zakladka-przykladu"][data-nr="0"]')).toHaveAttribute("aria-selected", "true");
       const [szer, okno] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
       expect(szer).toBeLessThanOrEqual(okno);
     });
 
     test("wczytanie: zero przesunięć układu w sekcji działów", async ({ page }) => {
-      // R12: bez stałej rezerwy wysokość daje treść kart z SSR; po hydratacji nic w sekcji nie może się przesunąć.
+      // Panele działów są w HTML ukryte, więc po hydratacji nic w sekcji nie może się przesunąć.
       await page.addInitScript(() => {
         const okno: Window & { przesuniecia?: number } = window;
         okno.przesuniecia = 0;
@@ -179,15 +195,16 @@ for (const vp of [
       expect(await page.evaluate(() => Number(Reflect.get(window, "przesuniecia") ?? 0))).toBe(0);
     });
 
-    test("karta 4: nagłówek, plakietka, 5 pomysłów i dymek z tekstów", async ({ page }) => {
+    test("Pomysły: nagłówek, plakietka, 5 pomysłów i linia z tekstów, bez drugiego Bzyka", async ({ page }) => {
       await doDzialow(page);
-      const karta = await pokazKarte(page, "zamowienia", 4);
+      const tresc = await pokazZakladke(page, "zamowienia", "pomysly");
       const { dzialy } = HOME_V4;
-      await expect(karta.locator("h3")).toHaveText(dzialy.naglowekPomyslow);
-      await expect(karta.locator("li")).toHaveCount(5);
-      await expect(karta).toContainText(dzialy.plakietkaPomyslow);
-      await expect(karta).toContainText(dzialy.bzykPomyslow);
-      await expect(karta).toContainText(dzialy.liniaPomyslow);
+      await expect(tresc.locator("h3")).toHaveText(dzialy.naglowekPomyslow);
+      await expect(tresc.locator("li")).toHaveCount(5);
+      await expect(tresc).toContainText(dzialy.plakietkaPomyslow);
+      await expect(tresc).toContainText(dzialy.liniaPomyslow);
+      // Uwaga Bartka 01.12: maks. jeden dymek Bzyka; wcześniej karta 4 miała własny.
+      await expect(tresc.locator("svg.bzyk, [data-qa='dymek-bzyka']")).toHaveCount(0);
     });
   });
 }

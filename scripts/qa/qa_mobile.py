@@ -3,7 +3,7 @@
 
 Po co: test „brak przewijania w bok” przepuścił w S4 olbrzymie pigułki w Recepcji na telefonie
 (uwaga 15 Bartka, 12.11.2026). Ten skrypt przechodzi przez każdy dział, każdą kartę przykładu
-(dziś zakładki, po przebudowie karuzela), każdy krok formularza i każdy ekran drogi, robi zrzut
+(panel działu z zakładkami), każdy krok formularza i każdy ekran drogi, robi zrzut
 i w każdym stanie sprawdza:
 
   poza-ekran      element wychodzi poza szerokość okna (także gdy strona ma overflow-x: hidden)
@@ -61,10 +61,11 @@ ROOMS = ["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"]
 SEL = {
     "hero_key": '[data-qa="hero-klawisz"][data-dzial="{room}"]',
     "room_root": "#dzialy",
-    "cards_root": '[data-qa="karuzela"]:not([hidden])',
-    "carousel_next": '[data-qa="karuzela"]:not([hidden]) [data-karuzela-next]',
-    "carousel_slide": '[aria-roledescription="slajd"], [aria-roledescription="slide"]',
-    "tabs": '[data-qa="karuzela"]:not([hidden]) [data-qa="karta"]:not([inert]) [data-qa="zakladka-przykladu"]',
+    # Panel działu (01.12) zastąpił karuzelę kart: zakładki Film, Jak działa, Przykład, Opinia, Pomysły.
+    "cards_root": '[data-qa="panel-dzialu"]:not([hidden])',
+    "panel_tabs": '[data-qa="panel-dzialu"]:not([hidden]) [data-qa="zakladka-panelu"]',
+    "panel_tab_przyklad": '[data-qa="panel-dzialu"]:not([hidden]) [data-qa="zakladka-panelu"][data-zakladka="przyklad"]',
+    "tabs": '[data-qa="panel-dzialu"]:not([hidden]) [data-qa="panel-tresc"]:not([hidden]) [data-qa="zakladka-przykladu"]',
     "plan_btn": '[data-qa="pokoj"]',
     "step": '[data-qa="krok-formularza"]',
     "form_root": "#formularz",
@@ -416,32 +417,23 @@ class Runner:
                 self.capture(f"01-sekcja-{i:02d}-{sel.strip('#.').split('.')[0].replace(' ', '')}", sel)
 
     def cards(self, prefix: str) -> None:
-        """Karty w dziale: karuzela (nowy układ) albo zakładki przykładu (S4)."""
+        """Panel działu: każda zakładka panelu (Film, Jak działa, Przykład, Opinia, Pomysły) klikana i sprawdzana."""
         p = self.page
-        nxt = p.locator(SEL["carousel_next"]).first
-        if nxt.count() and nxt.is_visible():
-            # Slajdy tylko aktywnej karuzeli: pozostałe działy mają ją ukrytą, ale też w HTML.
-            n = max(p.locator(f'{SEL["cards_root"]} {SEL["carousel_slide"]}').count(), 1)
-            for k in range(n):
-                self.capture(f"{prefix}-karta-{k + 1}", SEL["cards_root"])
-                if k < n - 1:
-                    nxt.click()
-            return
-        tabs = p.locator(SEL["tabs"])
+        tabs = p.locator(SEL["panel_tabs"])
+        tabs.first.wait_for(state="visible", timeout=5000)
         for k in range(tabs.count()):
             tabs.nth(k).click()
-            self.capture(f"{prefix}-karta-{k + 1}", SEL["cards_root"])
+            self.capture(f"{prefix}-zakladka-panelu-{k + 1}", SEL["cards_root"])
 
     def zakladki_przykladu(self, prefix: str) -> None:
-        """Karta 2 działu: każda zakładka przykładu (3 stany) klikana i sprawdzana osobno."""
+        """Zakładka Przykład działu: każda zakładka przykładu (3 stany) klikana i sprawdzana osobno."""
         p = self.page
-        nxt = p.locator(SEL["carousel_next"]).first
-        nxt.click()  # z karty 1 na kartę 2 (przykład)
+        p.locator(SEL["panel_tab_przyklad"]).click()
         tabs = p.locator(SEL["tabs"])
-        tabs.first.wait_for(state="visible", timeout=5000)  # karta 2 staje się aktywna po przewinięciu
+        tabs.first.wait_for(state="visible", timeout=5000)
         n = tabs.count()
         if n < 2:
-            raise RuntimeError(f"{prefix}: karta 2 ma {n} zakładek przykładu, oczekiwano co najmniej 2")
+            raise RuntimeError(f"{prefix}: zakładka Przykład ma {n} zakładek przykładu, oczekiwano co najmniej 2")
         for k in range(n):
             tabs.nth(k).click()
             self.capture(f"{prefix}-zakladka-{k + 1}", SEL["cards_root"])

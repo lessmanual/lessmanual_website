@@ -1,15 +1,9 @@
-import { DZIALY, HOME_V4 } from "@/content/home-v4";
-import { KartaOpinia } from "./KartaOpinia";
-import { KartaPomysly } from "./KartaPomysly";
-import { KartaPrzyklad } from "./KartaPrzyklad";
-import { KartaSystem } from "./KartaSystem";
-import { Karuzela } from "./Karuzela";
+import { HOME_V4 } from "@/content/home-v4";
 import { RzutFirmy } from "./RzutFirmy";
-import { DymekDzialow, ZakladkiDzialow } from "./ZakladkiDzialow";
 import styles from "./ModulDzialow.module.css";
 
-// Sekcja Działy: H2, lead, rzut firmy, zakładki, dymek i pięć karuzel. Wszystkie 5 × 4 kart są w HTML po SSR;
-// karuzele nieaktywnych działów mają `hidden` (indeksowanie, CLS 0).
+// Sekcja Działy: H2, lead i rzut firmy, w którym otwiera się panel działu (uwaga Bartka 01.12: jedno miejsce, jeden
+// sposób nawigacji). Panele wszystkich działów są w HTML po SSR (indeksowanie), ukryte do czasu wyboru działu.
 export function ModulDzialow() {
   const { dzialy } = HOME_V4;
   return (
@@ -20,29 +14,6 @@ export function ModulDzialow() {
         </h2>
         <p className={`lm-lead ${styles.lead}`}>{dzialy.lead}</p>
         <RzutFirmy />
-        <ZakladkiDzialow />
-        <DymekDzialow />
-        <div className={styles.karuzele}>
-          {DZIALY.map((id) => {
-            const karty = dzialy.lista[id].karty;
-            return (
-              <Karuzela key={id} dzial={id} rodzaje={karty.map((k) => k.rodzaj)}>
-                {karty.map((k) => {
-                  switch (k.rodzaj) {
-                    case "film":
-                      return <KartaSystem key="film" karta={k} etykiety={dzialy.etykiety} />;
-                    case "przyklad":
-                      return <KartaPrzyklad key="przyklad" karta={k} dzial={id} />;
-                    case "opinia":
-                      return <KartaOpinia key="opinia" opinia={k.opinia} dzial={id} />;
-                    case "pomysly":
-                      return <KartaPomysly key="pomysly" karta={k} />;
-                  }
-                })}
-              </Karuzela>
-            );
-          })}
-        </div>
       </div>
     </section>
   );

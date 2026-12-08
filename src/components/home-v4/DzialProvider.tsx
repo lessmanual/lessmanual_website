@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
-import type { DzialId, NrKarty } from "@/content/home-v4";
+import type { DzialId } from "@/content/home-v4";
 import { trackEvent } from "@/lib/analytics";
 import {
   dzialZHasha,
@@ -15,7 +15,8 @@ import {
 type Wartosc = {
   stan: StanDzialu;
   wybierz(dzial: DzialId, z: SposobZmiany): void;
-  ustawKarte(nr: NrKarty): void;
+  /** „Inny dział”: zamyka panel działu i wraca do rzutu. */
+  zamknij(): void;
   zaliczPrzejscie(): void;
 };
 
@@ -46,7 +47,7 @@ export function DzialProvider({ children }: { children: ReactNode }) {
     dispatch({ typ: "wybierz", dzial, z });
   }, []);
 
-  const ustawKarte = useCallback((nr: NrKarty) => dispatch({ typ: "karta", nr }), []);
+  const zamknij = useCallback(() => dispatch({ typ: "zamknij" }), []);
   const zaliczPrzejscie = useCallback(() => dispatch({ typ: "przejscie_zaliczone" }), []);
 
   useEffect(() => {
@@ -57,7 +58,7 @@ export function DzialProvider({ children }: { children: ReactNode }) {
       przewinDoDzialow();
     };
     // Linki `/#dzial-<id>` spoza modułu (stopka) są poza providerem. Gdy hash już jest ten sam (np. po zmianie
-    // działu zakładką), przeglądarka nie wywoła hashchange, więc klik obsługujemy sami. Z innych stron zostaje zwykły link.
+    // działu w rzucie), przeglądarka nie wywoła hashchange, więc klik obsługujemy sami. Z innych stron zostaje zwykły link.
     const naKliku = (zdarzenie: MouseEvent) => {
       if (zdarzenie.defaultPrevented || zdarzenie.button !== 0) return;
       if (zdarzenie.metaKey || zdarzenie.ctrlKey || zdarzenie.shiftKey || zdarzenie.altKey) return;
@@ -81,8 +82,8 @@ export function DzialProvider({ children }: { children: ReactNode }) {
   }, [wybierz]);
 
   const wartosc = useMemo(
-    () => ({ stan, wybierz, ustawKarte, zaliczPrzejscie }),
-    [stan, wybierz, ustawKarte, zaliczPrzejscie],
+    () => ({ stan, wybierz, zamknij, zaliczPrzejscie }),
+    [stan, wybierz, zamknij, zaliczPrzejscie],
   );
   return <Kontekst.Provider value={wartosc}>{children}</Kontekst.Provider>;
 }

@@ -175,16 +175,3 @@ export function srodekPokojuNaEkranie(k: Kamera, pokoj: Pokoj): { X: number; Y: 
 
 export const BZYK_SZEROKOSC = 84;
 export const BZYK_WYSOKOSC = Math.round((BZYK_SZEROKOSC * 182) / 240);
-
-/** Miejsce (lewy górny róg, px od lewego górnego rogu sceny) Bzyka zawieszonego przy etykiecie pokoju, jak w szkicu
- *  S4 (Bzyk podlatuje do wybranego pokoju). Etykieta stoi na trzonie lz × sin(KAT_X) × skala nad środkiem pokoju;
- *  Bzyk wisi na prawo od pigułki, na jej wysokości. Bez perspektywy, więc to przybliżenie rzędu kilku pikseli. */
-export function bzykPrzyPokoju(k: Kamera, pokoj: Pokoj, szer: number, wys: number): { x: number; y: number } {
-  const srodek = srodekPokojuNaEkranie(k, pokoj);
-  const trzon = pokoj.lz * Math.sin(rad(KAT_X)) * k.s;
-  const pigulkaY = wys / 2 + srodek.Y - trzon - 18;
-  return {
-    x: Math.round(szer / 2 + srodek.X + 64),
-    y: Math.round(pigulkaY - BZYK_WYSOKOSC / 2 - 10),
-  };
-}

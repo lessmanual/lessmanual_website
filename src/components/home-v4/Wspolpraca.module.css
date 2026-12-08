@@ -1,15 +1,10 @@
-/* Współpraca v4: oś kroków z dwoma torami (My gruby, miedź; Ty cienki, zegar) i półka systemów.
-   Telefon pierwszy (390): oś pionowa, rozszerzenie od 1100 px do osi poziomej. */
+/* Współpraca v4 po uwagach Bartka 01.12: film i trzy duże kroki (bez linii, strzałek i pętli), trzy liczby dowodu,
+   cztery równe kafle kosztu, dwa kafle obietnic. Telefon pierwszy (390): wszystko jedno pod drugim;
+   od 1100 px film obok kroków, liczby i kafle w rzędach. */
 .sekcja {
   padding-block: 56px 72px;
   border-top: 1px solid var(--line);
   scroll-margin-top: 72px;
-}
-
-.naglowek {
-  display: grid;
-  gap: 20px;
-  align-items: start;
 }
 
 .h2 {
@@ -26,341 +21,175 @@
   max-width: 62ch;
 }
 
-.film {
-  width: 100%;
-  max-width: 360px;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  background: var(--ink);
+/* ------------------------------------------------------------------ film i kroki */
+.filmIKroki {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+  align-items: start;
 }
 
-/* ------------------------------------------------------------------ oś (telefon) */
-.os {
-  margin-top: 36px;
+/* Ramka jak .ramka w oknie pokoju (szkic S4 .frame): ciepłe światło, połysk i obwódka. */
+.ramka {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 85% 110%, rgb(184 115 51 / 0.22), transparent 60%),
+    linear-gradient(160deg, #fbf4ea, #efe2d0 60%, #e6d4bd);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    inset 0 1px 0 #fff,
+    0 22px 40px -28px rgb(70 40 15 / 0.55);
+}
+
+.ramka::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.45) 46%, transparent 55%);
+}
+
+.poswiata {
+  position: absolute;
+  z-index: 0;
+  width: 70%;
+  aspect-ratio: 1;
+  left: -12%;
+  top: -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 210 / 0.95), transparent);
+}
+
+.play {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 44%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 35% 28%, #f2b67c, #c47a3a 55%, #9a5520);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 0 6px rgb(255 255 255 / 0.35),
+    0 14px 26px -10px rgb(138 74 23 / 0.7);
+  cursor: default;
+}
+
+.play svg {
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.podpisRamki {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  padding-top: 10px;
+  border-top: 2px solid rgb(138 74 23 / 0.14);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3d2d1f;
+}
+
+.wideo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .kroki {
-  position: relative;
   display: grid;
-  gap: 16px;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* Oś: 2 px, miedź; karty mają tło, więc linia widać tylko między nimi i łączy węzły. */
-.kroki::before {
-  content: "";
-  position: absolute;
-  left: 23px;
-  top: 28px;
-  bottom: 0;
-  width: 2px;
-  background: var(--copper);
 }
 
 .krok {
-  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
 }
 
-.wezel {
-  position: absolute;
-  z-index: 2;
-  left: 10px;
-  top: 14px;
+.numer {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid var(--line-control);
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink-2);
-  font: 700 15px/1 var(--font-sans);
-  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), color 0.35s var(--ease-out),
-    box-shadow 0.35s var(--ease-out);
-}
-
-.krok[data-zapalony="true"] .wezel {
-  border-color: var(--copper-strong);
-  background: var(--copper-strong);
+  background: var(--copper);
   color: #fff;
-  box-shadow: 0 0 0 4px rgb(184 115 51 / 0.22);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.karta {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 12px;
-  padding: 14px 16px 16px 54px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-}
-
-.krokNaglowek {
+.krokTytul {
   margin: 0;
-  font-size: 20px;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.tor {
-  display: block;
-  margin-bottom: 2px;
-  font: 700 15px/1.3 var(--font-sans);
-  letter-spacing: 0.02em;
-}
-
-.my {
-  padding-left: 12px;
-  border-left: 4px solid var(--copper);
-}
-
-.my p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.45;
-}
-
-.my .tor {
-  color: var(--copper-strong);
-}
-
-.ty {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 8px;
-  padding-left: 12px;
-  border-left: 1px solid var(--line-control);
-  color: var(--ink-2);
-}
-
-.ty .tor {
-  flex: 0 0 100%;
-  margin: 0;
-  color: var(--ink-2);
-}
-
-.ty p {
-  margin: 0;
-  flex: 1 1 0;
-  min-width: 0;
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.zegar {
-  flex: 0 0 auto;
-  color: var(--ink-2);
-}
-
-/* Kroki 0: trzy kafle jeden pod drugim, bez własnych przycisków. */
-.kafle {
-  display: grid;
-  gap: 8px;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.kafelKomorka {
-  display: block;
-}
-
-.kafel {
-  display: block;
-  min-height: 44px;
-  padding: 12px 14px;
-  border: 2px solid var(--line-control);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1.4;
-  text-decoration: none;
-  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
-}
-
-.kafel strong {
-  font-weight: 600;
-}
-
-.kafel:hover {
-  border-color: var(--copper-strong);
-  background: #fbf7f1;
-}
-
-.lacznik,
-.lacznikGora,
-.szynaTekst {
-  display: none;
-}
-
-/* Łuk powrotu: na telefonie wiersz pod osią, na komputerze łuk nad osią. */
-.luk {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 16px 0 0 54px;
-  color: var(--copper-strong);
-  font: 600 17px/1.3 var(--font-sans);
-}
-
-.lukIkona {
-  flex: 0 0 auto;
-}
-
-/* ------------------------------------------------------------------ półka systemów */
-.polka {
-  margin-top: 28px;
-  max-width: 560px;
-}
-
-.polkaKafelki {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.system {
-  display: grid;
-  gap: 4px;
-  padding: 12px 6px;
-  border: 2px dashed var(--line-control);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--ink-2);
-  transition: background-color 0.45s var(--ease-out), border-color 0.45s var(--ease-out), color 0.45s var(--ease-out);
-}
-
-.systemNazwa {
-  white-space: nowrap;
-  font: 600 17px/1.2 var(--font-sans);
-}
-
-.systemOpieka {
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 500 15px/1.2 var(--font-sans);
-}
-
-.kropka {
-  flex: 0 0 auto;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--ink-3);
-  border-radius: 50%;
-  transition: background-color 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
-}
-
-/* Patyna tylko jako wypełnienie z ciemnym znakiem (nigdy tekst na jasnym tle). */
-.system[data-pod-opieka="true"] {
-  border-style: solid;
-  border-color: var(--patina);
-  background: var(--patina);
-  color: var(--on-patina);
-}
-
-.system[data-pod-opieka="true"] .kropka {
-  border-color: var(--on-patina);
-  background: var(--on-patina);
-}
-
-/* Klamra obejmuje trzy kafelki i podpisuje wspólną opłatę. */
-.klamra {
-  height: 14px;
-  margin-top: 8px;
-  border: 2px solid var(--copper);
-  border-top: none;
-  border-radius: 0 0 14px 14px;
-}
-
-.klamraNapis {
-  margin: 8px 0 0;
-  color: var(--copper-strong);
-  font: 600 16px/1.35 var(--font-sans);
-  text-align: center;
-}
-
-/* ------------------------------------------------------------------ dowód i karty */
-.dowod {
-  max-width: 62ch;
-  margin: 48px 0 0;
-  padding-left: 16px;
-  border-left: 4px solid var(--copper);
-  font-size: 20px;
-  line-height: 1.45;
-  font-weight: 500;
-}
-
-.karty {
-  display: grid;
-  gap: 16px;
-  margin-top: 32px;
-}
-
-
-.kartaH3 {
-  margin: 0 0 12px;
   font-size: var(--fs-h3);
   line-height: 1.2;
   letter-spacing: -0.01em;
   font-weight: 600;
 }
 
-.kartaTekst {
-  margin: 0;
+.krokMy {
+  margin: 8px 0 0;
   font-size: 17px;
   line-height: 1.5;
 }
 
-.ceny {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cena {
-  display: grid;
-  gap: 2px;
-  padding-block: 10px;
-  border-top: 1px solid var(--line);
+.krokTy {
+  margin: 6px 0 0;
   font-size: 16px;
   line-height: 1.45;
+  color: var(--ink-2);
 }
 
-.cena:first-child {
-  border-top: none;
-  padding-top: 0;
-}
-
-.cena strong {
+.krokTy strong {
+  color: var(--ink);
   font-weight: 700;
 }
 
-.drobnyDruk {
-  margin: 12px 0 0;
-  color: var(--ink-2);
-  font-size: 15px;
-  line-height: 1.4;
+.dopisek {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(63 208 194 / 0.16);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 8px;
+  margin-top: 12px;
   color: var(--sea);
   font-weight: 600;
   text-decoration: underline;
@@ -371,297 +200,174 @@
   color: var(--sea-hover);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wezel,
-  .system,
-  .kropka,
-  .kafel {
-    transition: none;
-  }
+/* ------------------------------------------------------------------ liczby dowodu */
+.liczby {
+  display: grid;
+  gap: 16px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.kartaInfo {
+.liczbaKafel {
+  display: grid;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 4px solid var(--copper);
+}
+
+.liczba {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--copper-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.liczbaPodpis {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ koszty i obietnice */
+.kosztyH3 {
+  margin: 56px 0 0;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.koszty {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kafel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   padding: 22px 20px 24px;
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
-.lacznik path,
-.lacznikGora path,
-.szynaTekst path {
-  fill: none;
-  stroke: var(--copper);
-  stroke-width: 2;
+.kafelNazwa {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
-.lacznikGora .grot {
-  fill: var(--copper);
-  stroke: none;
+.kafelKwota {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.kafelOpis {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.drobnyDruk {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.45;
+  scroll-margin-top: 96px;
+}
+
+.linkWTekscie {
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.linkWTekscie:hover {
+  color: var(--sea-hover);
+}
+
+.obietnice {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.obietnicaH3 {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.obietnicaTekst {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.obietnice .link {
+  margin-top: auto;
 }
 
 @media (min-width: 768px) {
-  .kroki,
-  .polka {
-    max-width: 760px;
+  .liczby {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .koszty {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obietnice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-
-/* ------------------------------------------------------------------ oś (komputer) */
 @media (min-width: 1100px) {
   .sekcja {
     padding-block: 96px 112px;
   }
 
-  .naglowek {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 48px;
+  .filmIKroki {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 56px;
+    margin-top: 40px;
   }
 
-  /* Sześć kolumn wspólnych dla osi, łuku powrotu i półki (krok 0 szerszy na wachlarz kafli). */
-  .os {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr));
-    grid-template-rows: 64px auto auto;
-    column-gap: 28px;
-    margin-top: 56px;
+  /* Bez filmu (filmy od 14.12): jedna kolumna kroków, bez pustej lewej połowy. */
+  .filmIKroki[data-bez-filmu="tak"] {
+    grid-template-columns: minmax(0, 760px);
   }
 
-  /* Wiersze osi wspólne dla wszystkich kroków (subgrid): węzeł, nagłówek, tor My, tor Ty, potem kafle kroku 0.
-     Dzięki temu bloki My leżą w jednym wierszu, a bloki Ty w wierszu pod nim. */
-  .kroki {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    max-width: none;
-    grid-template-columns: subgrid;
-    grid-template-rows: 36px auto auto auto repeat(3, auto);
-    gap: 0 28px;
+  .krokTytul {
+    font-size: 24px;
   }
 
-  .kroki::before {
-    left: 0;
-    right: 0;
-    top: 17px;
-    bottom: auto;
-    width: auto;
-    height: 2px;
+  .liczby {
+    margin-top: 72px;
+    gap: 32px;
   }
 
-  /* Tor My: gruby miedziany pas przez całą szerokość, pod blokami My (wiersz 3). */
-  .kroki::after {
-    content: "";
-    grid-row: 3;
-    grid-column: 1 / -1;
-    border-top: 6px solid var(--copper);
-    border-radius: 3px 3px 0 0;
-    background: rgb(184 115 51 / 0.14);
+  .liczba {
+    font-size: 72px;
   }
 
-  .krok {
-    grid-row: 1 / span 7;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: subgrid;
-    gap: 0;
-    z-index: 1;
+  .koszty {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .wezel {
-    position: relative;
-    left: auto;
-    top: auto;
-    grid-row: 1;
-    width: 36px;
-    height: 36px;
-    font-size: 17px;
+  .kosztyH3 {
+    margin-top: 72px;
   }
-
-  /* Elementy karty stają się dziećmi kroku, żeby trafiły w wiersze osi. */
-  .karta {
-    display: contents;
-  }
-
-  .krokNaglowek {
-    grid-row: 2;
-    margin-top: 12px;
-    font-size: 18px;
-  }
-
-  .my {
-    grid-row: 3;
-    margin: 18px 0 14px;
-    padding: 14px;
-    border-left: none;
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    box-shadow: var(--shadow-card);
-  }
-
-  .my p {
-    font-size: 16px;
-  }
-
-  /* Tor Ty: cienki, jasny, niski; zegar i sam czas. */
-  .ty {
-    grid-row: 4;
-    align-self: start;
-    margin-top: 12px;
-    padding: 8px 12px;
-    border: 1px solid var(--line-control);
-    border-radius: 10px;
-    background: rgb(255 255 255 / 0.6);
-  }
-
-  .ty p {
-    font-size: 15px;
-    line-height: 1.35;
-  }
-
-  /* Etykiety torów widać tylko w kroku 0; w pozostałych kolumnach zostają dla czytników ekranu. */
-  .krok:not([data-nr="0"]) .tor {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
-@media (min-width: 1100px) {
-  /* Łuk z kroku 5 do kroku 2: końce nad węzłami (18 px od lewej krawędzi kolumny). */
-  .luk {
-    grid-row: 1;
-    grid-column: 3 / 7;
-    position: relative;
-    display: block;
-    height: 64px;
-    margin: 0 calc((100% - 84px) / 4 - 18px) 0 18px;
-  }
-
-  .lukIkona {
-    display: none;
-  }
-
-  .luk::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 40px;
-    border: 2px solid var(--copper);
-    border-bottom: none;
-    border-radius: 22px 22px 0 0;
-  }
-
-  .luk::after {
-    content: "";
-    position: absolute;
-    left: -7px;
-    bottom: 0;
-    border-inline: 7px solid transparent;
-    border-top: 9px solid var(--copper);
-  }
-
-  .lukNapis {
-    position: absolute;
-    top: 22px;
-    left: 50%;
-    padding-inline: 14px;
-    background: var(--bg);
-    white-space: nowrap;
-    transform: translate(-50%, -50%);
-  }
-
-  /* Krok 0: wachlarz A/B/C pod tekstem, scalony szyną z osią i strzałką do kroku 1. */
-  .krok[data-nr="0"] {
-    grid-template-columns: minmax(0, 1fr) 28px;
-  }
-
-  .krok[data-nr="0"] .wezel {
-    grid-area: 1 / 1;
-  }
-
-  .krok[data-nr="0"] .krokNaglowek {
-    grid-area: 2 / 1;
-  }
-
-  .krok[data-nr="0"] .my {
-    grid-area: 3 / 1;
-  }
-
-  .krok[data-nr="0"] .ty {
-    grid-area: 4 / 1;
-    margin-bottom: 8px;
-  }
-
-  .lacznikGora,
-  .szynaTekst,
-  .lacznik {
-    display: block;
-    width: 28px;
-    height: 100%;
-  }
-
-  .lacznikGora {
-    grid-area: 1 / 2;
-    height: 36px;
-    overflow: visible;
-  }
-
-  .szynaTekst {
-    grid-area: 2 / 2 / 5 / 3;
-  }
-
-  .kafle {
-    display: contents;
-  }
-
-  .kafelKomorka {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) 28px;
-  }
-
-  .kafel {
-    margin-block: 8px;
-  }
-
-  /* Półka pod kolumnami kroków 4 i 5: zapala się razem z krokiem 4. */
-  .polka {
-    grid-row: 3;
-    grid-column: 5 / 7;
-    max-width: none;
-    margin-top: 32px;
-  }
-
-  .system {
-    padding: 12px 6px;
-  }
-
-  .karty {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    align-items: start;
-    margin-top: 56px;
-  }
-
-  .kartaInfo {
-    padding: 28px 26px 30px;
-  }
-
-  .dowod {
-    margin-top: 64px;
-    font-size: 22px;
-  }
-}
-
-/* Jawna kolumna każdego kroku: auto-placement z podanym tylko wierszem układał kroki na sobie. */
-@media (min-width: 1100px) {
-  .krok[data-nr="0"] { grid-column: 1; }
-  .krok[data-nr="1"] { grid-column: 2; }
-  .krok[data-nr="2"] { grid-column: 3; }
-  .krok[data-nr="3"] { grid-column: 4; }
-  .krok[data-nr="4"] { grid-column: 5; }
-  .krok[data-nr="5"] { grid-column: 6; }
 }

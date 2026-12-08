@@ -71,4 +71,27 @@ test.describe("przejście, ograniczony ruch", () => {
     const pozycja = await page.locator(SEKCJA).evaluate((el) => getComputedStyle(el.firstElementChild ?? el).position);
     expect(pozycja).not.toBe("sticky");
   });
+  // Uwaga Bartka 01.12 („brak renderu 3D”): obiekt to wideo z renderem. Przy ograniczonym ruchu ma stać na plakacie.
+  test("render 3D: wideo z plakatem i źródłami, przy ograniczonym ruchu nie gra", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const wideo = page.locator(`${SEKCJA} video`);
+    await expect(wideo).toHaveAttribute("poster", "/wideo/obiekt-system-plakat.jpg");
+    await expect(wideo.locator("source")).toHaveCount(2);
+    await expect.poll(() => wideo.evaluate((el) => (el instanceof HTMLVideoElement ? el.paused : null))).toBe(true);
+  });
+});
+
+test.describe("przejście, render 3D z ruchem", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("wideo z renderem gra w pętli i nie przewija strony w bok", async ({ page }) => {
+    await page.goto("/");
+    const wideo = page.locator(`${SEKCJA} video`);
+    await expect(wideo).toBeAttached();
+    await expect.poll(() => wideo.evaluate((el) => (el instanceof HTMLVideoElement ? el.paused : null))).toBe(false);
+    expect(await wideo.evaluate((el) => (el instanceof HTMLVideoElement ? el.loop && el.muted : null))).toBe(true);
+    const szer = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    expect(szer[0]).toBeLessThanOrEqual(szer[1]);
+  });
 });

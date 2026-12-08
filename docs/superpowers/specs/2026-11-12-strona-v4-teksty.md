@@ -42,6 +42,8 @@ Miejsce: Hero → H1 · bez zmian (wybór Bartka 10.11) · długość 47 zn.
 
 Mniej ręcznej pracy, więcej kontroli nad firmą.
 
+Notatka: 01.12 „więcej kontroli” w kolorze miedzi i kursywą szeryfową, jak w szkicu S4. To jedyny szeryf na stronie (uwaga Bartka 01.12: jeden krój).
+
 Miejsce: Hero → podtytuł · limit 150 zn. · długość 141 zn.
 
 Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pilnujemy, więc nie spada to na Ciebie. Efekt zapisujemy liczbą.
@@ -70,7 +72,7 @@ Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limi
 
 Wybrany dział: Operacje i zamówienia. Niżej są systemy, które w nim zbudowaliśmy.
 
-Notatka: w kodzie zamiast „Operacje i zamówienia” wstawiamy nazwę wybranego działu. Znak zaznaczenia: ptaszek w kole patyny (decyzja 8).
+Notatka: w kodzie zamiast „Operacje i zamówienia” wstawiamy nazwę wybranego działu. Od 01.12 klawisze mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany klawisz jest wciśnięty z obwódką patyny.
 
 Miejsce: Hero → przycisk główny · limit 26 zn. · długość 23 zn.
 
@@ -90,11 +92,32 @@ Miejsce: Hero → podpis cytatu · limit 60 zn. · długość 42 zn.
 
 Marcin Pietrasik · opinia w Google · ★★★★★
 
-Notatka: zdanie 1:1 z opinii Marcina w `constants.ts`. Ciemny tekst bez kursywy, 22 px na telefonie (decyzja 8).
+Notatka: zdanie 1:1 z opinii Marcina w `constants.ts`. Ciemny tekst bez kursywy. Od 01.12 w kroju strony (Inter), nie w szeryfie.
 
 Miejsce: Hero → pasek liczb · bez zmian (decyzja Bartka) · długość 47 zn.
 
-24+ firm · 31 wdrożeń · 5,0 w Google (6 opinii)
+24+ firm · 31 wdrożeń · 5,0 w Google (4 opinie)
+
+Miejsce: Hero → trzy duże liczby pod cytatem (01.12, te same liczby co w pasku liczb) · limit 22 zn. na podpis
+
+- 24+
+- firm
+- 31
+- wdrożeń
+- 5,0
+- w Google (4 opinie)
+
+Notatka: 01.12 pasek liczb nie stoi już jako mały szary tekst. Na stronie są trzy duże liczby z podpisami pod nimi; pasek zostaje w danych jako źródło liczb.
+
+Miejsce: Hero → podpis ramki filmu Bartka (prawa kolumna, na 390 miniatura pod klawiszami) · limit 20 zn. · długość 12 zn.
+
+Bartek, 30 s
+
+Miejsce: Hero → etykieta przycisku odtwarzania dla czytnika ekranu · długość 13 zn.
+
+Odtwórz film
+
+Notatka: 01.12 ramka pionowego filmu 9:16 jak w S4, plakat ze zdjęciem Bartka. Dopóki filmu nie ma, play jest nieaktywny. Po nagraniu wystarczy wpisać ścieżkę pliku w `HOME_V4.hero.film`.
 
 ---
 
@@ -120,7 +143,7 @@ Miejsce: Działy → lead pod H2 · limit 160 zn. · długość 144 zn.
 
 Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Niżej są przykłady z wdrożeń i pomysły na podobne systemy u Ciebie.
 
-Miejsce: Działy → zakładki nad karuzelą · limit 12 zn. · najdłuższy punkt 10 zn.
+Miejsce: Działy → nazwy pokoi na rzucie firmy · limit 12 zn. · najdłuższy punkt 10 zn.
 
 - Recepcja
 - Marketing
@@ -128,65 +151,79 @@ Miejsce: Działy → zakładki nad karuzelą · limit 12 zn. · najdłuższy pun
 - Operacje
 - Logistyka
 
-Miejsce: Działy → dymek Bzyka przy rzucie firmy · limit 90 zn. · długość 53 zn. · 30.11
+Miejsce: Działy → dymek Bzyka przy rzucie firmy, przed kliknięciem pokoju · limit 90 zn. · długość 53 zn. · 30.11
 
 Kliknij pokój, a pokażę system, który w nim pracuje.
 
-Miejsce: Działy → okno pokoju → podpis ramki filmu, w kodzie „: <nazwa działu>” · limit 40 zn. · długość 4 zn. · 30.11
+Notatka: 01.12 (uwaga Bartka: „trochę w pokojach, a trochę pod spodem”) klik w pokój albo w dział w hero otwiera w miejscu rzutu jeden panel działu. Znikają okno pokoju, pigułki działów pod rzutem, karuzela kart ze strzałkami i kropkami oraz drugi dymek Bzyka. Panel ma nagłówek (nazwa działu, tytuł systemu i plakietka z karty systemu), przycisk „Inny dział”, jednego Bzyka z jednym dymkiem, pięć zakładek i przycisk „Chcę taki system”. Bez nowych liczb.
+
+Miejsce: Działy → panel działu → zakładki · limit 12 zn. · najdłuższy punkt 10 zn. · 01.12
+
+- Film
+- Jak działa
+- Przykład
+- Opinia
+- Pomysły
+
+Miejsce: Działy → panel działu → przycisk powrotu do rzutu · limit 16 zn. · długość 10 zn. · 01.12
+
+Inny dział
+
+Miejsce: Działy → panel działu → zakładka Film → podpis ramki filmu, w kodzie „: <nazwa działu>” · limit 40 zn. · długość 4 zn. · 30.11
 
 Film
 
-Miejsce: Działy → okno pokoju → dymek Bzyka · limit 90 zn. · długość 69 zn. · 30.11
+Notatka: obok ramki filmu stoi etykieta „Jak działa” i zdanie Rozwiązanie z karty systemu działu, żeby bez filmu też było wiadomo, co system robi.
 
-Przykład działania i pomysły na podobne systemy są w kartach działu.
+Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Film, gdy filmu jeszcze nie ma · limit 90 zn. · długość 75 zn. · 01.12
 
-Miejsce: Działy → okno pokoju → przycisk do kart działu · limit 22 zn. · długość 19 zn. · 30.11
+Film jeszcze montujemy. Kliknij Przykład, pokażę, jak to wygląda u klienta.
 
-Zobacz karty działu
+Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Film, gdy film jest · limit 90 zn. · długość 70 zn. · 01.12
 
-Notatka: 30.11 okno pokoju (szkic S4, uwaga Bartka) pokazuje tytuł, plakietkę, Problem, Rozwiązanie i Efekt z karty 1 działu, bez nowych liczb. Drugi przycisk to „Tak, to u nas”.
+Obejrzyj film albo kliknij Przykład, pokażę, jak to wygląda u klienta.
 
-Miejsce: Działy → dymek Bzyka przy pierwszym wejściu do działów · limit 90 zn. · długość 68 zn.
+Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Jak działa · limit 90 zn. · długość 80 zn. · 01.12
 
-Każdy dział ma cztery karty. Przesuń je w bok albo kliknij strzałkę.
+Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.
 
-Miejsce: Działy → etykieta dostępności karty (czytnik ekranu), w kodzie z numerem karty · limit 12 zn. · długość 5 zn.
+Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Przykład · limit 90 zn. · długość 74 zn. · 01.12
 
-1 z 4
+Klikaj zakładki przykładu. Na końcu są pomysły na podobny system u Ciebie.
 
-Miejsce: Działy → etykiety na karcie 1 · limit 12 zn. · najdłuższy punkt 11 zn.
+Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Opinia · limit 90 zn. · długość 82 zn. · 01.12
+
+Tak o naszej pracy pisze klient. W Pomysłach jest to, co możemy zbudować u Ciebie.
+
+Miejsce: Działy → panel działu → dymek Bzyka przy zakładce Pomysły · limit 90 zn. · długość 88 zn. · 01.12
+
+Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten dział w formularzu.
+
+Miejsce: Działy → etykiety w zakładce Jak działa · limit 12 zn. · najdłuższy punkt 11 zn.
 
 - Problem
 - Rozwiązanie
 - Efekt
 
-Miejsce: Działy → przycisk na każdej z 4 kart · limit 22 zn. · długość 13 zn.
+Miejsce: Działy → panel działu → przycisk pod każdą zakładką · limit 22 zn. · długość 16 zn. · 01.12
 
-Tak, to u nas
+Chcę taki system
 
-Notatka: przycisk zaznacza odpowiedzi działu w pytaniu 4 formularza (`bol`, mapowanie jak w S4: Telefony → telefony, Sprzedaż → szukanie_klientow i oferty, Zamówienia → zamowienia, Logistyka → dokumenty, Marketing → „Inne” z wpisanym „Marketing i treści”) i przewija do formularza. Wersja formularza się nie zmienia.
+Notatka: przycisk (wcześniej „Tak, to u nas”) zaznacza odpowiedzi działu w pytaniu o ból w formularzu (`bol`, mapowanie jak w S4: Telefony → telefony, Sprzedaż → szukanie_klientow i oferty, Zamówienia → zamowienia, Logistyka → dokumenty, Marketing → „Inne” z wpisanym „Marketing i treści”) i przewija do formularza.
 
-Miejsce: Działy → nagłówek karty 4 · limit 40 zn. · długość 27 zn.
+Miejsce: Działy → zakładka Pomysły → nagłówek · limit 40 zn. · długość 27 zn.
 
 Co możemy zbudować u Ciebie
 
-Miejsce: Działy → plakietka karty 4 · limit 60 zn. · długość 16 zn.
+Miejsce: Działy → zakładka Pomysły → plakietka · limit 60 zn. · długość 16 zn.
 
 Możliwe u Ciebie
 
-Miejsce: Działy → dymek Bzyka na karcie 4 · limit 90 zn. · długość 87 zn.
-
-Jeśli coś tu pasuje do Twojej firmy, kliknij „Tak, to u nas”. Zaznaczę to w formularzu.
-
-Miejsce: Działy → linia pod listą pomysłów na karcie 4 · limit 120 zn. · długość 94 zn.
+Miejsce: Działy → zakładka Pomysły → linia pod listą pomysłów · limit 120 zn. · długość 94 zn.
 
 System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
 
 ### 4.1 Telefony i recepcja
-
-Miejsce: Telefony → dymek Bzyka po zmianie działu · limit 90 zn. · długość 68 zn.
-
-Recepcja i telefony. Przesuń w bok, żeby zobaczyć przykład rozmowy.
 
 Miejsce: Telefony → karta 1 → tytuł nad filmem · limit 40 zn. · długość 24 zn.
 
@@ -262,10 +299,6 @@ Miejsce: Telefony → karta 4 → lista pomysłów · limit 70 zn. na punkt · n
 
 ### 4.2 Marketing
 
-Miejsce: Marketing → dymek Bzyka po zmianie działu · limit 90 zn. · długość 69 zn.
-
-Marketing. Przesuń w bok, żeby zobaczyć plan wpisów do zatwierdzenia.
-
 Miejsce: Marketing → karta 1 → tytuł nad filmem · limit 40 zn. · długość 24 zn.
 
 Treści sklepu pod Google
@@ -322,7 +355,7 @@ Miejsce: Marketing → karta 3 → fragment opinii w wyglądzie Google · 1:1, f
 
 Miejsce: Marketing → karta 3 → podpis · limit 70 zn. · długość 68 zn.
 
-Marcin Pietrasik · Lokalny przewodnik · 129 opinii · opinia w Google
+Marcin Pietrasik · Lokalny przewodnik · 141 opinii · opinia w Google
 
 Notatka: gwiazdki jako grafika obok podpisu. CMO brał na kartę ten sam fragment co hero („To, co wcześniej…”). Wziąłem wcześniejsze zdania tej samej opinii, żeby jedno zdanie nie stało dwa razy na pierwszych ekranach. Pełny tekst jest w sekcji Opinie.
 
@@ -335,10 +368,6 @@ Miejsce: Marketing → karta 4 → lista pomysłów · limit 70 zn. na punkt · 
 - raport co miesiąc o tym, które wpisy dały ruch i zapytania
 
 ### 4.3 Sprzedaż
-
-Miejsce: Sprzedaż → dymek Bzyka po zmianie działu · limit 90 zn. · długość 77 zn.
-
-Sprzedaż. Przesuń w bok, żeby zobaczyć kartę firmy, którą dostaje handlowiec.
 
 Miejsce: Sprzedaż → karta 1 → tytuł nad filmem · limit 40 zn. · długość 23 zn.
 
@@ -414,10 +443,6 @@ Miejsce: Sprzedaż → karta 4 → lista pomysłów · limit 70 zn. na punkt · 
 
 ### 4.4 Zamówienia i operacje
 
-Miejsce: Zamówienia → dymek Bzyka po zmianie działu · limit 90 zn. · długość 79 zn.
-
-Operacje i zamówienia. Przesuń w bok, żeby zobaczyć zamówienie złożone z SMS-a.
-
 Miejsce: Zamówienia → karta 1 → tytuł nad filmem · limit 40 zn. · długość 26 zn.
 
 Zamówienia z SMS-a i maila
@@ -474,7 +499,7 @@ Miejsce: Zamówienia → karta 3 → podpis · limit 70 zn. · długość 52 zn.
 
 Paweł Muchewicz · 3 opinie · ★★★★★ · opinia w Google
 
-Notatka: jedno zdanie zamiast pełnego tekstu, żeby karta działu nie powtarzała karty z rzędu Opinii (przegląd 12.11). Pełny tekst jest w sekcji Opinie.
+Notatka: jedno zdanie zamiast pełnego tekstu, żeby karta działu nie powtarzała karty z rzędu Opinii (przegląd 12.11). Pełny tekst jest w sekcji Opinie. Od 01.12 karta ukryta flagą `POKAZ_OPINIE_PAWLA` (opinii nie ma na wizytówce Google); Operacje mają wtedy trzy karty.
 
 Miejsce: Zamówienia → karta 4 → lista pomysłów · limit 70 zn. na punkt · najdłuższy punkt 70 zn.
 
@@ -485,10 +510,6 @@ Miejsce: Zamówienia → karta 4 → lista pomysłów · limit 70 zn. na punkt �
 - połączenie programów, które dziś się nie łączą, np. sklepu z fakturami
 
 ### 4.5 Logistyka i dokumenty
-
-Miejsce: Logistyka → dymek Bzyka po zmianie działu · limit 90 zn. · długość 70 zn.
-
-Logistyka i dokumenty. Przesuń w bok i wybierz dokument w przykładzie.
 
 Miejsce: Logistyka → karta 1 → tytuł nad filmem · limit 40 zn. · długość 28 zn.
 
@@ -566,58 +587,43 @@ Miejsce: Logistyka → karta 4 → lista pomysłów · limit 70 zn. na punkt · 
 
 ## 5. Współpraca
 
+Notatka: przebudowa 01.12.2026 po uwagach Bartka. Oś 0-5 z torami My/Ty, trzema wejściami, pętlą „znowu krok 2” i półką systemów zastąpił film i trzy kroki. Wejścia (rozmowa, Mapa AI, pilot) pokazuje wynik formularza. Akapit dowodu zamieniony na trzy liczby bez „stan na”. Karta cen to cztery kafle; raty, koszty narzędzi i pilot są w pytaniu FAQ „Jak wygląda płatność?”, limit 4 firm w wezwaniu końcowym.
+
 Miejsce: Współpraca → H2 · limit 70 zn. · długość 64 zn.
 
 Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym
 
-Miejsce: Współpraca → lead · limit 220 zn. · długość 211 zn.
+Miejsce: Współpraca → lead · limit 220 zn. · długość 149 zn.
 
-Na start wybierasz jeden proces. Budujemy system, a po odbiorze go przejmujemy i pilnujemy, żeby działał. Co kwartał siadamy razem i wybieramy następny. Ty decydujesz, technika i pilnowanie są po naszej stronie.
+Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.
 
-Miejsce: Współpraca → etykiety torów osi · limit 4 zn. · najdłuższy punkt 2 zn.
+### Film
 
-- My
-- Ty
+Miejsce: Współpraca → podpis ramki filmu · limit 50 zn. · długość 38 zn.
 
-### Krok 0
+Film: jak wygląda współpraca, ok. 60 s
 
-Miejsce: Współpraca → krok 0 → nagłówek · limit 30 zn. · długość 14 zn.
+Miejsce: Współpraca → etykieta przycisku play dla czytnika ekranu · limit 50 zn. · długość 36 zn.
 
-Skąd zaczynasz
+Odtwórz film: jak wygląda współpraca
 
-Miejsce: Współpraca → krok 0 → tor My · limit 120 zn. · długość 50 zn.
+Notatka: filmu jeszcze nie ma (animacja trzech kroków, plan w `materialy/cto/strona-2026-12-01-przeglad/PROPOZYCJE.md`). Do tego czasu ramka z nieaktywnym przyciskiem play.
 
-Po formularzu proponujemy Ci jedno z trzech wejść.
+### Trzy kroki
 
-Miejsce: Współpraca → krok 0 → tor Ty · limit 45 zn. · długość 23 zn.
+Miejsce: Współpraca → etykieta przy krótkim zdaniu klienta · limit 4 zn. · długość 2 zn.
 
-10 pytań, około 2 minut
-
-Miejsce: Współpraca → krok 0 → kafel A, nagłówek i zdanie · limit 90 zn. · długość 61 zn.
-
-Wiem, co mnie najbardziej boli. Rozmowa z Bartkiem, 45 minut.
-
-Miejsce: Współpraca → krok 0 → kafel B, nagłówek i zdanie · limit 120 zn. · długość 118 zn.
-
-Nie wiem, od czego zacząć. Mapa AI firmy, czyli plan systemów na kwartał i rok w 5 dni roboczych od ostatniej rozmowy.
-
-Miejsce: Współpraca → krok 0 → kafel C, nagłówek i zdanie · limit 120 zn. · długość 118 zn.
-
-Najpierw chcę zobaczyć, że to działa. Szybki pilot, czyli dwa tygodnie budowy jednego procesu na próbce Twoich danych.
-
-Notatka: kafle bez własnych przycisków, prowadzą do formularza z zaznaczoną odpowiedzią w pytaniu 6. Słowo „droga” nie pada (decyzja 3). Termin Mapy z `context/oferta.md`, sekcja 3.
-
-### Kroki 1-5
+Ty
 
 Miejsce: Współpraca → krok 1 → nagłówek · limit 30 zn. · długość 26 zn.
 
 Rozmowa i zakres na piśmie
 
-Miejsce: Współpraca → krok 1 → tor My · limit 120 zn. · długość 112 zn.
+Miejsce: Współpraca → krok 1 → zdanie o nas · limit 130 zn. · długość 113 zn.
 
-Czytamy Twoje odpowiedzi przed rozmową. Potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.
+Czytamy Twoje odpowiedzi przed rozmową, a potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.
 
-Miejsce: Współpraca → krok 1 → tor Ty · limit 45 zn. · długość 39 zn.
+Miejsce: Współpraca → krok 1 → Ty · limit 60 zn. · długość 39 zn.
 
 Rozmowa i kilka przykładowych dokumentów
 
@@ -625,145 +631,114 @@ Miejsce: Współpraca → krok 2 → nagłówek · limit 30 zn. · długość 15
 
 Pierwszy system
 
-Miejsce: Współpraca → krok 2 → tor My · limit 120 zn. · długość 86 zn.
+Miejsce: Współpraca → krok 2 → zdanie o nas · limit 130 zn. · długość 120 zn.
 
-Budujemy możliwie prosty pierwszy etap i pokazujemy go w działaniu na Twoich sprawach.
+Budujemy możliwie prosty pierwszy etap i testujemy go na Twoich nowych sprawach, a stary sposób pracy działa do odbioru.
 
-Miejsce: Współpraca → krok 2 → tor Ty · limit 45 zn. · długość 34 zn.
+Miejsce: Współpraca → krok 2 → Ty · limit 60 zn. · długość 51 zn.
 
-Dostępy i spotkanie raz w tygodniu
+Dostępy i spotkanie raz w tygodniu, na końcu odbiór
 
-Miejsce: Współpraca → krok 3 → nagłówek · limit 30 zn. · długość 14 zn.
+Miejsce: Współpraca → krok 3 → nagłówek · limit 30 zn. · długość 24 zn.
 
-Testy i odbiór
+Opieka i kolejne systemy
 
-Miejsce: Współpraca → krok 3 → tor My · limit 120 zn. · długość 108 zn.
+Miejsce: Współpraca → krok 3 → zdanie o nas · limit 130 zn. · długość 98 zn.
 
-System pracuje na nowych sprawach, a stary sposób działa do odbioru. Efekt mierzymy tak, jak go zapisaliśmy.
+Co miesiąc pilnujemy systemu i wysyłamy raport, a co kwartał proponujemy następny system z ceną.
 
-Miejsce: Współpraca → krok 3 → tor Ty · limit 45 zn. · długość 39 zn.
-
-Sprawdzasz wyniki i potwierdzasz odbiór
-
-Miejsce: Współpraca → krok 4 → nagłówek · limit 30 zn. · długość 17 zn.
-
-Opieka co miesiąc
-
-Miejsce: Współpraca → krok 4 → tor My · limit 120 zn. · długość 82 zn.
-
-Pilnujemy systemu, usuwamy usterki, aktualizujemy go i co miesiąc wysyłamy raport.
-
-Miejsce: Współpraca → krok 4 → tor Ty · limit 45 zn. · długość 41 zn.
-
-Zgłaszasz zmianę, resztą zajmujemy się my
-
-Miejsce: Współpraca → krok 5 → nagłówek · limit 30 zn. · długość 14 zn.
-
-Kolejny system
-
-Miejsce: Współpraca → krok 5 → tor My · limit 120 zn. · długość 99 zn.
-
-Co kwartał pokazujemy, co działa, i proponujemy następny system z ceną. Wchodzi pod tę samą opiekę.
-
-Miejsce: Współpraca → krok 5 → tor Ty · limit 45 zn. · długość 34 zn.
+Miejsce: Współpraca → krok 3 → Ty · limit 60 zn. · długość 34 zn.
 
 Spotkanie raz na kwartał i decyzja
 
-Miejsce: Współpraca → strzałka z kroku 5 do kroku 2 · limit 30 zn. · długość 29 zn.
-
-Następny system, znowu krok 2
-
-Notatka: zakres opieki z kroku 4 to pozycje pakietu Stabilna (`context/cennik-skuzaai.md`, sekcja 2, na który wskazuje `cennik-pln.md`, sekcja 4): monitoring i alerty, usuwanie usterek, aktualizacje, raport co miesiąc.
-
-### Półka systemów i klamra
-
-Miejsce: Współpraca → kafelki półki · limit 10 zn. · najdłuższy punkt 8 zn.
-
-- System 1
-- System 2
-- System 3
-
-Miejsce: Współpraca → podpis zapalonego kafelka · limit 12 zn. · długość 10 zn.
-
-pod opieką
-
-Miejsce: Współpraca → klamra przy półce · limit 50 zn. · długość 42 zn.
+Miejsce: Współpraca → krok 3 → dopisek · limit 50 zn. · długość 42 zn.
 
 Jedna opłata za opiekę, do trzech systemów
 
-### Dowód pod osią
+Miejsce: Współpraca → link pod krokami (formularz z zaznaczoną odpowiedzią „Nie wiem, od czego zacząć”) · limit 60 zn. · długość 46 zn.
 
-Miejsce: Współpraca → dowód, zdanie 1 · limit 160 zn. · długość 139 zn.
+Nie wiesz, od czego zacząć? Zacznij od Mapy AI
 
-Pierwszy system u jednego z klientów ruszył w grudniu 2025. Dziś pracuje tam 7 naszych systemów, a 2 kolejne budujemy (stan na 11.11.2026).
+### Trzy liczby
 
-Miejsce: Współpraca → dowód, zdanie 2 · limit 80 zn. · długość 48 zn.
+Miejsce: Współpraca → liczby dowodu
 
-Dla 8 firm zbudowaliśmy co najmniej dwa systemy.
+- 7
+- 2
+- 8
 
-Notatka: decyzja 3 mówi „9 systemów u jednego klienta od 12.2025”, a CSO pisał „uruchomiliśmy 9 systemów, 7 z nich pracuje”. Inwentarz liczy u tego klienta 10 uruchomionych (w. 1-10), z tego 7 w produkcji (w. 4-10), i 2 w budowie (w. 11-12). Liczba 9 to 7 działających plus 2 budowane, więc zapisałem ją w tym podziale. Zdanie „uruchomiliśmy 9” byłoby niezgodne ze źródłem.
+Miejsce: Współpraca → podpisy liczb · limit 70 zn.
 
-### Karta Ceny
+- naszych systemów pracuje u jednego klienta od grudnia 2025
+- kolejne systemy budujemy u tego samego klienta
+- firm, dla których zbudowaliśmy co najmniej dwa systemy
 
-Miejsce: Współpraca → karta Ceny → nagłówek · limit 30 zn. · długość 15 zn.
+Notatka: liczby z dawnego akapitu dowodu (pierwszy system u klienta w grudniu 2025, 7 pracuje, 2 w budowie; 8 firm z co najmniej dwoma systemami). Inwentarz i rozbicie liczby 9 w historii tego pliku sprzed 01.12.
+
+### Kafle kosztu
+
+Miejsce: Współpraca → nagłówek kafli kosztu · limit 30 zn. · długość 15 zn.
 
 Ile to kosztuje
 
-Miejsce: Współpraca → karta Ceny → wiersz rozmowy · limit 60 zn. · długość 30 zn.
+Miejsce: Współpraca → kafle kosztu → nazwy
 
-Rozmowa z Bartkiem: bez opłat.
+- Rozmowa z Bartkiem
+- Mapa AI firmy
+- Wdrożenie
+- Opieka
 
-Miejsce: Współpraca → karta Ceny → wiersz Mapy · limit 90 zn. · długość 75 zn.
+Miejsce: Współpraca → kafle kosztu → kwota lub hasło
 
-Mapa AI firmy: 6 900 zł netto, w całości odliczana od pierwszego wdrożenia.
+- 0 zł
+- 6 900 zł netto
+- od kilkunastu tys. zł netto
+- stała kwota miesięczna
 
-Miejsce: Współpraca → karta Ceny → wiersz pilota · limit 90 zn. · długość 82 zn.
+Miejsce: Współpraca → kafle kosztu → zdanie pod kwotą
 
-Szybki pilot: koszt podajemy na rozmowie i odliczamy go od wdrożenia tego systemu.
+- 45 minut, bez opłat.
+- W całości odliczana od pierwszego wdrożenia.
+- Cenę każdego etapu znasz przed startem.
+- Jedna dla maksymalnie trzech systemów.
 
-Miejsce: Współpraca → karta Ceny → wiersz wdrożenia · limit 200 zn. · długość 178 zn.
+Miejsce: Współpraca → drobny druk pod kaflami, przed linkiem do pytania o płatność
 
-Wdrożenie: projekty zwykle od kilkunastu tysięcy zł netto. Cenę każdego etapu znasz przed startem. Płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze.
+Raty, koszty narzędzi i modeli AI oraz szybki pilot:
 
-Miejsce: Współpraca → karta Ceny → wiersz opieki · limit 200 zn. · długość 154 zn.
+Miejsce: Współpraca → link w drobnym druku
 
-Opieka: stała kwota miesięczna z oferty, jedna dla maksymalnie trzech systemów. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty.
+Jak wygląda płatność?
 
-Miejsce: Współpraca → karta Ceny → drobny druk · limit 60 zn. · długość 49 zn.
+Notatka: jedyna cena usługi na stronie to Mapa AI firmy (`cennik-pln.md`, sekcja 6). „0 zł” to bezpłatna rozmowa. Wdrożenie hasłem „od kilkunastu tys. zł netto” zgodnie z `cennik-pln.md`, sekcja 6. Pilot bez kwoty.
 
-Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+### Kafle obietnic
 
-Notatka: jedyna kwota na stronie to Mapa AI firmy (`cennik-pln.md`, sekcja 6). Pilot bez kwoty. Płatność 35/35/30 z sekcji 5, opieka do trzech systemów z sekcji 4, limit 4 firm z `oferta.md`, sekcja 8. Dwukropki w tej karcie to etykiety wierszy, w kodzie pogrubiona nazwa i kwota obok.
-
-### Karta Gwarancja
-
-Miejsce: Współpraca → karta Gwarancja → nagłówek · limit 40 zn. · długość 28 zn.
+Miejsce: Współpraca → kafel Gwarancja → nagłówek · limit 40 zn. · długość 28 zn.
 
 Efekt zapisany przed startem
 
-Miejsce: Współpraca → karta Gwarancja → tekst · limit 220 zn. · długość 177 zn.
+Miejsce: Współpraca → kafel Gwarancja → tekst · limit 220 zn. · długość 177 zn.
 
 Zanim zaczniemy, zapisujemy liczbą, jaki efekt ma dawać system i jak go zmierzymy. Jeżeli odebrany system tego efektu nie daje, poprawiamy go na nasz koszt, aż zacznie go dawać.
 
-Miejsce: Współpraca → karta Gwarancja → link do pytania 7 w FAQ · limit 40 zn. · długość 31 zn.
+Miejsce: Współpraca → kafel Gwarancja → link do pytania o obietnicę w FAQ · limit 40 zn. · długość 31 zn.
 
 Czego ta obietnica nie obejmuje
 
-### Karta Dane i kod
-
-Miejsce: Współpraca → karta Dane i kod → nagłówek · limit 30 zn. · długość 10 zn.
+Miejsce: Współpraca → kafel Dane i kod → nagłówek · limit 30 zn. · długość 10 zn.
 
 Dane i kod
 
-Miejsce: Współpraca → karta Dane i kod → tekst · 1:1, zdanie Bartka · długość 162 zn.
+Miejsce: Współpraca → kafel Dane i kod → tekst · 1:1, zdanie Bartka · długość 162 zn.
 
 System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zakończysz opiekę, przekazujemy Ci całość: kod, dane, dostępy i dokumentację techniczną.
-
-Notatka: linia CSO o chmurze przechodzi do sekcji 6, żeby nie stała dwa razy. Film o współpracy (Bartek, 2-3 min) jako miniatura przy H2 tylko wtedy, gdy będzie nagrany; bez filmu miniatura znika.
 
 ---
 
 ## 6. Bezpieczeństwo i technologia
+
+Notatka: przebudowa 01.12.2026. Trzy akapity i kafle mówiły to samo, więc zostały kafle z jednym zdaniem i jedna linijka o chmurze. Zdanie o modelach AI w UE przeszło do FAQ (pytanie o modele AI), pod tą samą flagą.
 
 Miejsce: Bezpieczeństwo → H2 · limit 45 zn. · długość 27 zn. · bez modeli AI od 27.11 (zdanie o modelach zawężone)
 
@@ -771,26 +746,25 @@ Serwery w Unii Europejskiej
 
 Notatka: Bartek 12.11 zgodził się na „Twoje dane zostają w Unii Europejskiej”. Przegląd faktów: to zdanie obiecuje wszystkie dane, a agent głosowy korzysta z zewnętrznej platformy, której lokalizacji nie potwierdziliśmy, i część systemów stoi u klientów. Na start idzie wersja prawdziwa dziś. Na „Twoje dane zostają w Unii Europejskiej” zmieniamy, gdy CTO potwierdzi wszystkich dostawców nowych systemów w UE (jedna zmiana w treści).
 
-Miejsce: Bezpieczeństwo → akapit 1 · limit 260 zn. · długość 245 zn.
-
-Systemy stawiamy w centrach danych w Unii Europejskiej, zwykle we Frankfurcie, w chmurze Amazon Web Services albo Microsoft Azure. Jeśli pracujesz na Microsoft 365, system łączy się z Outlookiem i SharePointem i widzi tylko to, czego potrzebuje.
-
-Miejsce: Bezpieczeństwo → akapit 2 · limit 260 zn. · długość 218 zn.
-
-Gdy system przetwarza dane osobowe, przed startem podpisujemy umowę powierzenia danych. Hasła trzymamy w sejfie haseł. Bazy danych mają kopie zapasowe. Gdy system przestaje działać, dostajemy alarm i zaczynamy naprawę.
-
-Miejsce: Bezpieczeństwo → dwa zdania po akapicie 1 · limit 200 zn. · długość 192 zn. · decyzja Bartka 12.11, zawężenie do AWS i Azure 27.11
-
-W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem.
-
-Miejsce: Bezpieczeństwo → cztery wiersze z ikoną · limit 32 zn. na wiersz · najdłuższy punkt 24 zn.
+Miejsce: Bezpieczeństwo → tytuły kafli z ikoną · limit 32 zn. na tytuł
 
 - Centra danych w UE
 - Umowa powierzenia danych
 - Hasła w sejfie haseł
 - Kopie zapasowe i alarmy
 
-Notatka: CTO dał „w centrach danych we Frankfurcie”; dopisałem „w Unii Europejskiej, zwykle”, bo jeden system stoi w Warszawie, a 6 na infrastrukturze klientów. Microsoft Azure jako hosting ma dziś 0 systemów w produkcji i 2 w budowie z odbiorem 18.12 (decyzja 4 dopuszcza to brzmienie). Zdanie CTO o umowie powierzenia zawęziłem do systemów z danymi osobowymi, bo umowy są podpisane u trzech takich klientów. Zdanie o alarmach dopiero po podpięciu odbiorcy do trzech alarmów z karty K4 CTO. Bez logo dostawców, bez nazw modeli. Bartek 12.11: nowe systemy z danymi klientów używają tylko modeli AI w strefie danych UE; trzy obecne systemy z modelami spoza UE CTO przełącza w osobnym zadaniu, a ten warunek wchodzi do listy kontrolnej startu każdego nowego systemu.
+Miejsce: Bezpieczeństwo → zdanie w kafli · limit 120 zn. na zdanie
+
+- Systemy stawiamy w Unii Europejskiej, zwykle we Frankfurcie, w chmurze AWS albo Microsoft Azure.
+- Gdy system przetwarza dane osobowe, podpisujemy ją przed startem.
+- Hasła trzymamy w sejfie, a bazy danych mają kopie zapasowe.
+- Gdy system przestaje działać, dostajemy alarm i zaczynamy naprawę.
+
+Miejsce: Bezpieczeństwo → linijka pod kaflami · limit 170 zn. · długość 152 zn.
+
+Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
+
+Notatka: CTO dał „w centrach danych we Frankfurcie”; dopisałem „w Unii Europejskiej, zwykle”, bo jeden system stoi w Warszawie, a 6 na infrastrukturze klientów. Microsoft Azure jako hosting ma dziś 0 systemów w produkcji i 2 w budowie z odbiorem 18.12 (decyzja 4 dopuszcza to brzmienie). Zdanie CTO o umowie powierzenia zawęziłem do systemów z danymi osobowymi, bo umowy są podpisane u trzech takich klientów. Kafel o alarmach (czwarty) dopiero po podpięciu odbiorcy do trzech alarmów z karty K4 CTO. Bez logo dostawców, bez nazw modeli. Bartek 12.11: nowe systemy z danymi klientów używają tylko modeli AI w strefie danych UE; trzy obecne systemy z modelami spoza UE CTO przełącza w osobnym zadaniu, a ten warunek wchodzi do listy kontrolnej startu każdego nowego systemu.
 
 ---
 
@@ -804,7 +778,7 @@ Co mówią firmy, dla których budujemy systemy
 
 Miejsce: Opinie → tabliczka · limit 30 zn. · długość 23 zn.
 
-5,0 w Google · 6 opinii
+5,0 w Google · 4 opinie
 
 Miejsce: Opinie → link pod każdą kartą z Google · limit 20 zn. · długość 15 zn.
 
@@ -814,19 +788,27 @@ Miejsce: Opinie → link pod rekomendacją z LinkedIn · limit 20 zn. · długo�
 
 Zobacz na LinkedIn
 
+Miejsce: Opinie → przełącznik pod polskim tekstem rekomendacji z LinkedIn (01.12) · limit 25 zn. · długość 21 zn.
+
+Oryginał po angielsku
+
+Notatka: 01.12 karta rekomendacji pokazuje najpierw polskie tłumaczenie, a angielski oryginał rozwija się pod przełącznikiem; link „Zobacz na LinkedIn” jest w rozwiniętym oryginale. Link „Zobacz w Google” stoi raz, w tabliczce 5,0 nad rzędem, a nie pod każdą kartą Google w rzędzie (w karcie działu zostaje, bo tam tabliczki nie ma). Zdjęcia profilowe z wizytówki Google: Marcin Pietrasik i CreativeDanceRumia; reszta z inicjałem, Arek po swojej zgodzie.
+
 Kolejność kart w rzędzie (od 30.11): Arek, Marcin, Dawid, Paweł, Bartosz, CreativeDanceRumia, Maciej. Arek pierwszy na prośbę Bartka 30.11. Paweł i jego szkoła tańca nie stoją obok siebie (uwaga Bartka o „za dużo Pawła”). Wszystkie teksty 1:1 z `constants.ts`, bez poprawek pisowni.
+
+Notatka: 01.12 odczyt wizytówki Google pokazuje 5,0 i 4 opinie (Marcin Pietrasik, CreativeDanceRumia, Maciej Osiecki, Dawid Kar). Opinii Pawła Muchewicza tam nie ma, więc jego karta w rzędzie i karta 3 w Operacjach są ukryte flagą `POKAZ_OPINIE_PAWLA` (false), a tabliczka i dowód w hero mówią „4 opinie”. Liczby opinii autorów w podpisach z tego samego odczytu.
 
 Miejsce: Opinie → karta 1 (Google) · 1:1 · długość 390 zn.
 
 „Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.”
 
-Podpis: Marcin Pietrasik · Lokalny przewodnik · 129 opinii · ★★★★★
+Podpis: Marcin Pietrasik · Lokalny przewodnik · 141 opinii · ★★★★★
 
 Miejsce: Opinie → karta 2 (Google) · 1:1 · długość 266 zn.
 
 „Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.”
 
-Podpis: Dawid Kar · 1 opinia · ★★★★★
+Podpis: Dawid Kar · 2 opinie · ★★★★★
 
 Miejsce: Opinie → karta 3 (Google) · 1:1 · długość 281 zn.
 
@@ -850,7 +832,7 @@ Miejsce: Opinie → karta 6 (Google) · 1:1 · długość 184 zn.
 
 „Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!”
 
-Podpis: Maciej Osiecki · 7 opinii · ★★★★★
+Podpis: Maciej Osiecki · 8 opinii · ★★★★★
 
 Miejsce: Opinie → karta 7 (wygląd LinkedIn) · 1:1 z tłumaczeniem · długość 280 zn.
 
@@ -868,9 +850,9 @@ Miejsce: Formularz → H2 · bez zmian · długość 40 zn.
 
 Umów rozmowę o systemie dla Twojej firmy
 
-Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 119 zn.
+Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zmiana 01.12 (6 pytań zamiast 10)
 
-10 pytań, około 2 minut. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
+6 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
 
 Miejsce: Formularz → imię i rola pod zdjęciem · bez zmian · najdłuższy punkt 21 zn.
 
@@ -886,6 +868,28 @@ Miejsce: Formularz → opis przy zdjęciu, trzecia osoba (zamiennik) · limit 30
 Od 2017 do 2025 roku pracował w transporcie i logistyce, od dyspozytora po specjalistę. Każdą pierwszą rozmowę prowadzi sam i sam spisuje po niej zakres.
 
 Notatka: zamiast „Przez 8 lat” z S4, bo `context/profil.md` daje 2017-2025 z przerwą (Raben 2017-2018, Saint-Gobain 2020-2022, Mondi 2022-2025). Napis „Dane i kod są Twoje” pod opisem znika; ta treść jest w karcie Dane i kod.
+
+### Formularz po przeglądzie 01.12
+
+Notatka: decyzja Bartka 01.12 (`materialy/cto/strona-2026-12-01-przeglad/PROPOZYCJE.md`, część Formularz). Sześć pytań w kolejności: ból (prefill z kart działów), etap wdrażania AI (droga A/B/C), rola, wielkość firmy, budżet, termin. Usunięte pytania: kto podejmie decyzję, na jakich programach, co sprawia, że teraz, skąd o nas wiesz. Bez ekranu „Zaczynamy”; pierwsze pytanie widać od razu. Klik w odpowiedź jednokrotną przechodzi dalej, „Dalej” zostaje przy pytaniu wielokrotnym i przy odpowiedzi z polem do wpisania. Wersja formularza w CRM: `2026-12-01-szesc-pytan`. Zdjęcie Bartka obok imienia i opisu.
+
+Miejsce: Formularz → dymek Bzyka nad pierwszym pytaniem · limit 80 zn. · długość 72 zn.
+
+Cześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
+
+Miejsce: Formularz → dymek Bzyka przy pytaniu o etap · limit 70 zn. · długość 56 zn.
+
+Zaznacz to, co najbliżej prawdy. Nie ma złej odpowiedzi.
+
+Miejsce: Formularz → dymek Bzyka przy pytaniu o wielkość firmy · limit 70 zn. · długość 32 zn.
+
+Wystarczy liczba w przybliżeniu.
+
+Miejsce: Formularz → dymek Bzyka przy pytaniu o budżet · limit 70 zn. · długość 51 zn.
+
+Jeśli jeszcze nie wiesz, zaznacz ostatnią odpowiedź.
+
+Notatka: pytanie o rolę bez dymka; przy terminie zostaje „To ostatnie pytanie.” Usunięte dymki: „Od tej odpowiedzi zależy, jaką rozmowę zaproponujemy na końcu.” i pozostałe zdania o tym, po co pytamy.
 
 ### Pytanie 6, nowa odpowiedź
 
@@ -961,7 +965,23 @@ Miejsce: FAQ → odpowiedź 6 · limit 300 zn. · długość 205 zn.
 
 Na start rozmowa i kilka przykładowych dokumentów. W trakcie budowy spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał, a sprawy techniczne prowadzimy my.
 
-Miejsce: FAQ → pytanie 7 (cel linku z karty Gwarancja) · limit 70 zn. · długość 36 zn.
+Miejsce: FAQ → pytanie o płatność (cel linku z kafli kosztu Współpracy, dodane 01.12) · limit 70 zn.
+
+Jak wygląda płatność?
+
+Miejsce: FAQ → odpowiedź o płatności · limit 300 zn.
+
+Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze. Opieka to stała kwota miesięczna z oferty. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty. Koszt szybkiego pilota podajemy na rozmowie i odliczamy go od wdrożenia.
+
+Miejsce: FAQ → pytanie o modele AI (z akapitu Bezpieczeństwa, dodane 01.12, pod flagą modeli AI w UE) · limit 70 zn.
+
+Czy modele AI pracują na moich danych poza Unią Europejską?
+
+Miejsce: FAQ → odpowiedź o modelach AI · limit 200 zn. · decyzja Bartka 12.11, zawężenie do AWS i Azure 27.11
+
+W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem.
+
+Miejsce: FAQ → pytanie ostatnie (cel linku z karty Gwarancja) · limit 70 zn. · długość 36 zn.
 
 Czego nie obejmuje obietnica efektu?
 

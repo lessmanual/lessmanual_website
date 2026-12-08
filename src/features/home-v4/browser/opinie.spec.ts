@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HOME_V4 } from "../../../content/home-v4";
 import { FLAGI_TRESCI } from "../../../content/flagi-tresci";
+import { LINKS } from "../../../content/site";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 // Decyzja o cookies zapisana przed wejściem. Bez niej baner zasłania „Czytaj dalej” w drugiej karcie,
@@ -39,11 +40,15 @@ for (const vp of [
       await doRzedu(page);
       await expect(page.locator(`${SEKCJA} h2`)).toHaveText(HOME_V4.opinie.h2);
       const zrodla = await page.locator(KARTA).evaluateAll((els) => els.map((el) => el.getAttribute("data-zrodlo")));
-      expect(zrodla).toEqual(
-        FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
-          ? ["linkedin", "google", "google", "google", "referencja", "google", "google"]
-          : ["linkedin", "google", "google", "google", "google", "google"],
-      );
+      // Liczba kart Google zależy od flagi opinii Pawła (01.12: brak na wizytówce), referencja od flagi Bartosza.
+      const googleDoDawida = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA ? ["google", "google", "google"] : ["google", "google"];
+      expect(zrodla).toEqual([
+        "linkedin",
+        ...googleDoDawida,
+        ...(FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA ? ["referencja"] : []),
+        "google",
+        "google",
+      ]);
       expect(zrodla).toEqual(HOME_V4.opinie.karty.map((k) => k.zrodlo));
       // Kolejność z tekstów: pierwsza karta zaczyna się od tekstu pierwszej opinii.
       const pierwsza = HOME_V4.opinie.karty[0];
@@ -148,6 +153,50 @@ for (const vp of [
       await expect(czytaj).toHaveAttribute("aria-expanded", "false");
     });
 
+    // Uwaga Bartka 01.12: rekomendacja Arka pokazywała angielski oryginał i polskie tłumaczenie naraz.
+    test("rekomendacja z LinkedIna: najpierw polski tekst, oryginał po angielsku rozwija się pod przełącznikiem", async ({
+      page,
+    }) => {
+      await zDecyzjaOCookies(page);
+      await doRzedu(page);
+      const arek = HOME_V4.opinie.karty.find((o) => o.zrodlo === "linkedin");
+      if (arek?.zrodlo !== "linkedin") throw new Error("brak rekomendacji z LinkedIna w tekstach");
+      const karta = page.locator(`${KARTA}[data-zrodlo="linkedin"]`);
+      await expect(karta.locator('[data-qa="opinia-tekst"]')).toHaveText(arek.tlumaczenie);
+      const oryginal = karta.locator('[data-qa="opinia-oryginal"]');
+      await expect(oryginal).toBeHidden();
+      const przelacznik = karta.locator('[data-qa="opinia-oryginal-przelacznik"]');
+      await expect(przelacznik).toHaveText(HOME_V4.opinie.przelacznikOryginalu);
+      await przelacznik.click();
+      await expect(przelacznik).toHaveAttribute("aria-expanded", "true");
+      await expect(oryginal).toBeVisible();
+      await expect(oryginal).toHaveText(arek.oryginal);
+      await expect(oryginal).toHaveAttribute("lang", "en");
+    });
+
+    // Uwaga Bartka 01.12: każda karta miała „Czytaj dalej” i „Zobacz w Google”. Link do Google stoi raz, w tabliczce.
+    test("link do Google tylko raz, w tabliczce 5,0; karty Google w rzędzie bez linku", async ({ page }) => {
+      await doRzedu(page);
+      await expect(page.locator(`${SEKCJA} [data-qa="opinie-wizytowka"]`)).toHaveCount(1);
+      await expect(page.locator(`${SEKCJA} a[href="${LINKS.googleProfile}"]`)).toHaveCount(1);
+      await expect(page.locator(`${KARTA}[data-zrodlo="google"] [data-qa="link-opinii"]`)).toHaveCount(0);
+    });
+
+    test("zdjęcie profilowe zamiast inicjału tylko u autorów, którzy je mają w tekstach", async ({ page }) => {
+      await doRzedu(page);
+      const zeZdjeciem = HOME_V4.opinie.karty.map((o) => (o.zdjecie ? o.zdjecie.src : null));
+      const naStronie = await page
+        .locator(KARTA)
+        .evaluateAll((els) => els.map((el) => el.querySelector('[data-qa="opinia-zdjecie"]')?.getAttribute("src") ?? null));
+      expect(naStronie).toEqual(zeZdjeciem);
+      const rozmiar = await page
+        .locator(`${KARTA} [data-qa="opinia-zdjecie"]`)
+        .first()
+        .evaluate((el) => el.getBoundingClientRect().width);
+      expect(rozmiar).toBeGreaterThanOrEqual(40);
+      expect(rozmiar).toBeLessThanOrEqual(48);
+    });
+
     if (telefon) {
       test("390: rząd przewija się w bok w swoim kontenerze, karta ma 88% szerokości", async ({ page }) => {
         await doRzedu(page);
@@ -189,7 +238,23 @@ for (const vp of [
         );
         await expect(poprzednia).toHaveAttribute("aria-disabled", "false");
         // Na końcu strzałka jest aria-disabled, nie disabled, więc fokus nie ginie.
-        for (let i = 0; i < 6; i++) await nastepna.click();
+        // Kart jest tyle, ile opinii bez ukrytych flagą (POKAZ_OPINIE_PAWLA=false), więc rząd kończy się przed szóstym
+        // kliknięciem (było: sztywne 6 kliknięć). Klikamy, dopóki strzałka jest aktywna: aria-disabled na końcu rzędu to
+        // dla Playwrighta „not enabled”, więc click() na niej czekałby w nieskończoność. Po każdym kliknięciu czekamy,
+        // aż przewijanie się uspokoi, żeby kolejny klik liczył się od ustalonej pozycji (próba z click({ force }) bez
+        // czekania zostawiała rząd w miejscu; przyczyny nie ustalałem, bo ten przebieg jest stabilny).
+        for (let i = 0; i < 6 && (await nastepna.getAttribute("aria-disabled")) === "false"; i++) {
+          await nastepna.click();
+          let poprzedniaPozycja = -1;
+          await expect
+            .poll(async () => {
+              const teraz = await page.locator(RZAD).evaluate((el) => el.scrollLeft);
+              const spokoj = teraz === poprzedniaPozycja;
+              poprzedniaPozycja = teraz;
+              return spokoj;
+            })
+            .toBe(true);
+        }
         await expect(nastepna).toHaveAttribute("aria-disabled", "true");
         // toBeEnabled liczy aria-disabled jako wyłączenie, więc sprawdzamy brak natywnego atrybutu.
         expect(await nastepna.evaluate((el) => el.hasAttribute("disabled"))).toBe(false);

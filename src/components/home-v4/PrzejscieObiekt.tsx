@@ -6,11 +6,11 @@ import { HOME_V4 } from "@/content/home-v4";
 import { parametryObiektu, zapaloneSlowa } from "@/lib/home/ruch";
 import styles from "./PrzejscieObiekt.module.css";
 
-// Warunek z szkicu s4.js (DM): obrót przy przewijaniu tylko na dużym ekranie z myszą i bez ograniczonego ruchu.
+// Warunek z szkicu s4.js (DM): ruch zależny od przewijania (skala obiektu, światło, słowa) tylko na dużym ekranie
+// z myszą i bez ograniczonego ruchu. Nazwa „obrót” zostaje w data-tryb i w testach, mimo że obiekt już się nie obraca.
 const OBROT =
   "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const OGRANICZONY_RUCH = "(prefers-reduced-motion: reduce)";
-const PLASTRY = [-14, -12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12] as const;
 
 const przytnij01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -21,6 +21,7 @@ export function PrzejscieObiekt() {
   const [zapalone, setZapalone] = useState(slowa.length);
   const sekcjaRef = useRef<HTMLElement>(null);
   const obiektRef = useRef<HTMLDivElement>(null);
+  const wideoRef = useRef<HTMLVideoElement>(null);
   const zdaniRef = useRef<HTMLParagraphElement>(null);
   const wysokoscPrzedPasem = useRef(0);
   const zaliczone = stan.przejscieZaliczone;
@@ -41,6 +42,27 @@ export function PrzejscieObiekt() {
     });
   }, [zaliczone]);
 
+  // Ograniczony ruch: wideo się nie odtwarza, widać tylko plakat. Sam autoPlay tego nie wie, więc zatrzymujemy je
+  // po stronie klienta i reagujemy na zmianę ustawienia systemu w trakcie wizyty.
+  useEffect(() => {
+    const wideo = wideoRef.current;
+    if (!wideo) return;
+    const ograniczony = window.matchMedia(OGRANICZONY_RUCH);
+    const ustaw = () => {
+      if (ograniczony.matches) {
+        wideo.pause();
+        wideo.currentTime = 0;
+        return;
+      }
+      wideo.play().catch(() => {
+        // Przeglądarka może odmówić odtwarzania (np. oszczędzanie energii); zostaje wtedy plakat, bez błędu dla czytelnika.
+      });
+    };
+    ustaw();
+    ograniczony.addEventListener("change", ustaw);
+    return () => ograniczony.removeEventListener("change", ustaw);
+  }, []);
+
   useEffect(() => {
     const sekcja = sekcjaRef.current;
     const obiekt = obiektRef.current;
@@ -52,8 +74,6 @@ export function PrzejscieObiekt() {
 
     const ustawObiekt = (p: number) => {
       const o = parametryObiektu(p);
-      obiekt.style.setProperty("--rot", `${o.rot}deg`);
-      obiekt.style.setProperty("--sweep", String(o.sweep));
       obiekt.style.setProperty("--obj-s", String(o.skala));
       obiekt.style.setProperty("--glow-o", String(o.poswiataKrycie));
       obiekt.style.setProperty("--glow-s", String(o.poswiataSkala));
@@ -80,6 +100,23 @@ export function PrzejscieObiekt() {
       if (Math.abs(cel - cur) < 0.0008) cur = cel;
       zastosuj(cur);
       if (cur !== cel) raf = requestAnimationFrame(petla);
+    };
+    // Sekcja zalicza się, gdy jest już nad ekranem. Samo IntersectionObserver nie wystarcza: skok (kotwica, klawisz End,
+    // klik w hero) potrafi ominąć ją w jednej klatce, bez zmiany „widoczna / niewidoczna”, i obserwator nic nie zgłasza.
+    // Wtedy 230 svh pustej wysokości zostawało nad czytelnikiem; zdarzenie scroll łapie ten przypadek.
+    let zgloszone = false;
+    const zaliczJesliMinelo = (margines: number) => {
+      if (zgloszone || sekcja.getBoundingClientRect().bottom >= -margines) return;
+      zgloszone = true;
+      wysokoscPrzedPasem.current = sekcja.offsetHeight;
+      // Kotwiczenie wyłączone PRZED zmianą układu, inaczej przeglądarka skoryguje przewinięcie drugi raz.
+      document.documentElement.style.overflowAnchor = "none";
+      zaliczPrzejscie();
+    };
+    const naPrzewijaniu = () => {
+      // Margines jak w obserwatorze (200 px): sekcja tuż nad krawędzią jeszcze nie jest miniona.
+      if (!zaliczone) zaliczJesliMinelo(200);
+      poPrzewinieciu();
     };
     const poPrzewinieciu = () => {
       if (!aktywny || zaliczone || ograniczony.matches) return;
@@ -124,30 +161,26 @@ export function PrzejscieObiekt() {
 
     if (!zaliczone) {
       obserwator = new IntersectionObserver(
-        ([wpis]) => {
+        (wpisy) => {
+          // Przy kilku wpisach naraz liczy się ostatni, czyli aktualny.
+          const wpis = wpisy.at(-1);
           if (!wpis) return;
           aktywny = wpis.isIntersecting;
-          if (aktywny) {
-            poPrzewinieciu();
-          } else if (sekcja.getBoundingClientRect().bottom < 0) {
-            wysokoscPrzedPasem.current = sekcja.offsetHeight;
-            // Kotwiczenie wyłączone PRZED zmianą układu, inaczej przeglądarka skoryguje przewinięcie drugi raz.
-            document.documentElement.style.overflowAnchor = "none";
-            zaliczPrzejscie();
-          }
+          if (aktywny) poPrzewinieciu();
+          else zaliczJesliMinelo(0);
         },
         { rootMargin: "200px 0px" },
       );
       obserwator.observe(sekcja);
     }
-    window.addEventListener("scroll", poPrzewinieciu, { passive: true });
+    window.addEventListener("scroll", naPrzewijaniu, { passive: true });
     obrot.addEventListener("change", start);
     ograniczony.addEventListener("change", start);
     start();
 
     return () => {
       obserwator?.disconnect();
-      window.removeEventListener("scroll", poPrzewinieciu);
+      window.removeEventListener("scroll", naPrzewijaniu);
       obrot.removeEventListener("change", start);
       ograniczony.removeEventListener("change", start);
       if (raf) cancelAnimationFrame(raf);
@@ -185,22 +218,21 @@ export function PrzejscieObiekt() {
           <div className={styles.scena} aria-hidden="true">
             <div className={styles.obiekt} ref={obiektRef}>
               <div className={styles.poswiata} />
-              <div className={styles.podloga} />
-              <div className={styles.cien} />
-              <div className={styles.odbicie} />
-              <div className={styles.plyta}>
-                {PLASTRY.map((z) => (
-                  <i key={z} style={{ transform: `translateZ(${z}px)` }} />
-                ))}
-                <div className={styles.twarz}>
-                  <span className={`${styles.znacznik} ${styles.t1}`} />
-                  <span className={`${styles.znacznik} ${styles.t2}`} />
-                  <span className={`${styles.znacznik} ${styles.t3}`} />
-                  <span className={`${styles.znacznik} ${styles.t4}`} />
-                  <span className={styles.rdzen} />
-                  <span className={styles.blysk} />
-                </div>
-              </div>
+              {/* Render 3D w pętli; webm (VP9) jest mniejszy, mp4 (H.264) to zapas dla Safari. Plakat to pierwsza
+                  klatka: widać go przed wczytaniem i przy ograniczonym ruchu, gdy wideo się nie odtwarza. */}
+              <video
+                ref={wideoRef}
+                className={styles.render}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/wideo/obiekt-system-plakat.jpg"
+              >
+                <source src="/wideo/obiekt-system.webm" type="video/webm" />
+                <source src="/wideo/obiekt-system.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
         </div>

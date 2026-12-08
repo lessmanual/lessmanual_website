@@ -15,6 +15,15 @@
   --cam: cubic-bezier(0.65, 0, 0.35, 1);
   position: relative;
   margin-top: 24px;
+  /* Cel przewinięcia z klawiszy działów w hero (id dzialy-zakladki); html ma scroll-padding-top na nagłówek. */
+  scroll-margin-top: 16px;
+}
+
+/* Telefon: panel działu stoi w miejscu planu, więc plan i dymek „Kliknij pokój” znikają na czas panelu
+   (jedno miejsce, maks. jeden dymek Bzyka, uwaga Bartka 01.12). */
+.rzut[data-otwarty] .przewodnik,
+.rzut[data-otwarty] .mapka {
+  display: none;
 }
 
 /* Bzyk przewodnik przy rzucie (szkic S4: Bzyk nad planem z dymkiem). Na telefonie w rzędzie nad planem. */
@@ -114,7 +123,14 @@
     pointer-events: none;
   }
   .bzyk { width: 84px; }
-  .rzut[data-otwarty] .przewodnik { opacity: 0; transform: translateY(8px); }
+  /* Dymek przewodnika gaśnie, a Bzyk w locie przenosi się do dymka panelu; visibility, żeby dymek nie był „widoczny”
+     dla czytnika ani testów w czasie, gdy mówi już panel. */
+  .rzut[data-otwarty] .przewodnik { display: flex; opacity: 0; visibility: hidden; transform: translateY(8px); }
+  .przewodnik { transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), visibility 0.4s; }
+  /* 768-1099: panel pod sceną, w szerokości treści strony. */
+  .uklad > section {
+    margin: 16px max(16px, calc(50% - 660px)) 0;
+  }
   .scena {
     display: block;
     position: relative;
@@ -346,11 +362,33 @@
     position: absolute;
     left: 0;
     top: 0;
-    z-index: 4;
+    z-index: 6; /* nad panelem działu (z-index 5), bo ląduje przy jego dymku */
     pointer-events: none;
     transition: transform 1.2s var(--cam);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .bzykLot { transition: none; }
+}
+
+/* Od 1100 px panel działu stoi na scenie po prawej, a kamera przybliża pokój w wolnym miejscu po lewej (jak okno pokoju
+   w szkicu S4). Scena i panel leżą w jednej komórce siatki: dłuższa zakładka wydłuża komórkę zamiast wychodzić poza
+   sekcję, a scena zostaje u góry. Szerokość panelu musi się zgadzać z szerokoscOkna() w RzutFirmy.tsx. */
+@media (min-width: 1100px) {
+  .uklad {
+    display: grid;
+  }
+  .uklad > * {
+    grid-area: 1 / 1;
+  }
+  .scena {
+    align-self: start;
+  }
+  .uklad > section {
+    justify-self: end;
+    align-self: start;
+    width: min(720px, 52%);
+    margin: 24px max(16px, calc(50% - 660px)) 0 0;
+    backdrop-filter: blur(14px);
+  }
 }

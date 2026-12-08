@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REVIEWS } from "@/lib/constants";
-import { DZIALY, HOME_V4, bzykPoWyborze, etykietaKarty, inicjal, type DzialId } from "./home-v4";
+import { DZIALY, HOME_V4, bzykPoWyborze, inicjal, opiniaDzialu, type DzialId } from "./home-v4";
 import { PRZYKLADY } from "./home-v4-przyklady";
 import { FLAGI_TRESCI, ukrywaneTeksty } from "./flagi-tresci";
-import { EKRAN_PROBA_NIEUDANA, PYTANIA } from "./formularz";
+import { EKRAN_PROBA_NIEUDANA, PYTANIA, START } from "./formularz";
 
 const DECK = resolve(process.cwd(), "docs/superpowers/specs/2026-11-12-strona-v4-teksty.md");
 
@@ -63,7 +63,8 @@ function korpus(): Set<string> {
     ...wszystkieNapisy(PRZYKLADY),
     ...wszystkieNapisy(PYTANIA),
     ...wszystkieNapisy(EKRAN_PROBA_NIEUDANA),
-    etykietaKarty(1),
+    // Powitanie Bzyka nad pierwszym pytaniem (od 01.12 bez ekranu „Zaczynamy”).
+    ...wszystkieNapisy(START),
   ];
   for (const o of HOME_V4.opinie.karty) {
     if (o.zrodlo !== "linkedin") continue;
@@ -98,9 +99,10 @@ describe("teksty v4 1:1", () => {
     }
   });
 
-  it("jedyna kwota w treści to 6 900 zł netto", () => {
+  // Cennik: na stronie jawnie tylko Mapa AI. „0 zł” to kafel bezpłatnej rozmowy z Bartkiem (01.12), nie cena usługi.
+  it("jedyne kwoty w treści to 0 zł za rozmowę i 6 900 zł netto za Mapę AI", () => {
     const kwoty = wszystkieNapisy(HOME_V4).flatMap((s) => s.match(/\d[\d\s]*\s?zł/g) ?? []);
-    expect(kwoty).toEqual(["6 900 zł"]);
+    expect(kwoty).toEqual(["0 zł", "6 900 zł"]);
   });
 
   it("opinie w rzędzie w kolejności z tekstów, Arek pierwszy, bo polecenie z LinkedIna ma być widać bez strzałek (30.11)", () => {
@@ -108,7 +110,8 @@ describe("teksty v4 1:1", () => {
       "Arek",
       "Marcin",
       "Dawid",
-      "Paweł",
+      // Paweł za flagą POKAZ_OPINIE_PAWLA (01.12: opinii nie ma na wizytówce Google).
+      ...(FLAGI_TRESCI.POKAZ_OPINIE_PAWLA ? ["Paweł"] : []),
       ...(FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA ? ["Bartosz", "CreativeDanceRumia", "Maciej"] : ["Maciej", "CreativeDanceRumia"]),
     ]);
   });
@@ -139,7 +142,10 @@ describe("teksty v4 1:1", () => {
     for (const id of DZIALY) {
       const d = HOME_V4.dzialy.lista[id];
       expect(d.id).toBe(id);
-      const bezOpinii = id === "telefony" && !FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA;
+      // Operacje bez opinii Pawła: 01.12 nie ma jej na wizytówce Google (flaga POKAZ_OPINIE_PAWLA).
+      const bezOpinii =
+        (id === "telefony" && !FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA) ||
+        (id === "zamowienia" && !FLAGI_TRESCI.POKAZ_OPINIE_PAWLA);
       expect(d.karty.map((k) => k.rodzaj)).toEqual(
         bezOpinii ? ["film", "przyklad", "pomysly"] : ["film", "przyklad", "opinia", "pomysly"],
       );
@@ -163,14 +169,26 @@ describe("teksty v4 1:1", () => {
     ]);
   });
 
-  it("FAQ ma 7 pytań, a ostatnie to obietnica, bo karta Gwarancja linkuje do pytania 7", () => {
-    expect(HOME_V4.faq.pytania).toHaveLength(7);
-    expect(HOME_V4.faq.pytania[6].id).toBe("obietnica");
+  // 01.12: doszły pytania o płatność (z karty kosztów Współpracy) i o modele AI (z akapitu Bezpieczeństwa, pod flagą).
+  it("FAQ ma pytanie o płatność, o modele AI tylko przy fladze, a ostatnie to obietnica, do której linkuje karta Gwarancja", () => {
+    const id = HOME_V4.faq.pytania.map((p) => p.id);
+    expect(id).toHaveLength(FLAGI_TRESCI.POKAZ_MODELE_AI_W_UE ? 9 : 8);
+    expect(id).toContain("platnosc");
+    expect(id.includes("modele-ai")).toBe(FLAGI_TRESCI.POKAZ_MODELE_AI_W_UE);
+    expect(id.at(-1)).toBe("obietnica");
   });
 
-  it("oś ma 6 kroków od 0 do 5 i trzy kafle A, B, C", () => {
-    expect(HOME_V4.wspolpraca.kroki.map((k) => k.nr)).toEqual([0, 1, 2, 3, 4, 5]);
-    expect(HOME_V4.wspolpraca.kafle.map((k) => k.droga)).toEqual(["A", "B", "C"]);
+  // 01.12: oś 0-5 z trzema wejściami zastąpiły trzy kroki (uwaga Bartka: schemat był nieczytelny).
+  it("współpraca ma trzy kroki 1-3, a każdy ma zdanie o nas i krótkie „Ty”", () => {
+    expect(HOME_V4.wspolpraca.kroki.map((k) => k.nr)).toEqual([1, 2, 3]);
+    for (const k of HOME_V4.wspolpraca.kroki) {
+      expect(k.my.length).toBeGreaterThan(0);
+      expect(k.ty.length).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it("bez „stan na” w treści Współpracy, bo data przy dowodzie była zbędna (uwaga Bartka 01.12)", () => {
+    expect(JSON.stringify(HOME_V4.wspolpraca)).not.toMatch(/stan na/i);
   });
 
   it("pola cytatu w hero składają się na pełny podpis z deka", () => {
@@ -239,5 +257,37 @@ describe("przykłady działania na kartach 2", () => {
 
   it("żaden przykład nie ma kwoty, bo jedyna kwota na stronie to cena Mapy AI firmy", () => {
     expect(JSON.stringify(PRZYKLADY)).not.toMatch(/\d\s?(zł|PLN|EUR|€)/);
+  });
+});
+
+describe("hero 01.12: akcent H1 i duże liczby", () => {
+  it("akcent koloru jest fragmentem H1, bo komponent wycina go z H1 i bez dopasowania akcent by zniknął", () => {
+    expect(HOME_V4.hero.h1).toContain(HOME_V4.hero.h1Akcent);
+  });
+
+  it("trzy duże liczby to dokładnie liczby z paska, bo liczb dowodu nie wolno zmieniać przy zmianie wyglądu", () => {
+    const zLiczb = HOME_V4.hero.liczby.map((l) => `${l.wartosc} ${l.podpis}`).join(" · ");
+    expect(zLiczb).toBe(HOME_V4.hero.paskLiczb);
+  });
+});
+
+describe("opinia Pawła Muchewicza za flagą (01.12: brak na wizytówce Google)", () => {
+  it("przy fladze false Paweł nie stoi nigdzie na stronie głównej, bo nie wolno go podpisywać „Opinia Google”", () => {
+    if (FLAGI_TRESCI.POKAZ_OPINIE_PAWLA) return;
+    expect(JSON.stringify(HOME_V4)).not.toContain("Muchewicz");
+    expect(opiniaDzialu("zamowienia")).toBeNull();
+  });
+
+  it("opiniaDzialu zwraca opinię działu albo null, zgodnie z kartami działu", () => {
+    for (const id of DZIALY) {
+      const karta = HOME_V4.dzialy.lista[id].karty.find((k) => k.rodzaj === "opinia");
+      expect(opiniaDzialu(id)).toEqual(karta?.rodzaj === "opinia" ? karta.opinia : null);
+    }
+  });
+
+  it("tabliczka i pasek liczb mówią o tej samej liczbie opinii Google", () => {
+    const liczba = /(\d+) opini/.exec(HOME_V4.opinie.tabliczka)?.[1];
+    expect(liczba).toBeDefined();
+    expect(HOME_V4.hero.paskLiczb).toContain(`(${liczba} opini`);
   });
 });

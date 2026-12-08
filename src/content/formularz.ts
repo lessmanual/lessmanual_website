@@ -6,7 +6,8 @@
 // w CRM (metadata), więc po wdrożeniu nie zmieniamy ich bez migracji danych.
 // Poza FORMULARZ.md i TEKSTY v3 (sekcja 13) zostają tylko komunikaty techniczne (błędy pól, ładowanie).
 
-export const WERSJA_FORMULARZA = "2026-11-12-proba-nieudana";
+// Nowa wersja przy zmianie zestawu pytań: w CRM da się odróżnić zgłoszenia z 10 i z 6 pytań.
+export const WERSJA_FORMULARZA = "2026-12-01-szesc-pytan";
 
 export type Trasa = "A" | "B" | "C" | "duza_firma" | "odsiew";
 export type TrasaZKalendarzem = Exclude<Trasa, "odsiew">;
@@ -23,7 +24,7 @@ export type OdpowiedzKonfig = {
   /** Wersja do jednozdaniowego summary w CRM; brak = etykieta. */
   krotko?: string;
   pole?: PolePodrzedne;
-  /** Tylko pytanie o etap wdrażania AI (pyt. 6): do której drogi prowadzi odpowiedź. */
+  /** Tylko pytanie o etap wdrażania AI (`etap`): do której drogi prowadzi odpowiedź. */
   droga?: Extract<Trasa, "A" | "B" | "C">;
 };
 
@@ -31,60 +32,27 @@ export type PytanieKonfig = {
   id: string;
   typ: "single" | "multi";
   tekst: string;
-  bzyk: string;
+  /** Jedno zdanie, które pomaga odpowiedzieć; brak = przy tym pytaniu nie ma dymka. */
+  bzyk?: string;
   odpowiedzi: readonly OdpowiedzKonfig[];
 };
 
+// Bez ekranu powitania (uwaga Bartka 01.12: pusta karta z jednym przyciskiem „Zaczynamy”): pierwsze pytanie
+// widać od razu, a powitanie Bzyka stoi nad nim jako jedyny dymek pierwszego kroku.
 export const START = {
-  bzyk: "Cześć, jestem Bzyk. Mam 10 pytań o Twoją firmę, to zajmie około 2 minut.",
-  przycisk: "Zaczynamy",
+  bzyk: "Cześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.",
 } as const;
 
+// 6 pytań zamiast 10 (decyzja Bartka 01.12, PROPOZYCJE.md, część Formularz). Zostały pytania, z których liczymy
+// wynik (droga A/B/C, duża firma, odsiew, znaczniki), i pytanie o ból, które zaznacza prefill z kart działów.
+// Usunięte: „Kto podejmie decyzję”, „Na jakich programach”, „Co sprawia, że teraz”, „Skąd o nas wiesz”;
+// Bartek dopytuje o nie na rozmowie. Ból idzie pierwszy, bo klient z karty działu od razu widzi swój wybór.
+// Dymek Bzyka tylko tam, gdzie jedno zdanie pomaga odpowiedzieć; bez zdań o tym, co my zrobimy z odpowiedzią.
 export const PYTANIA: readonly PytanieKonfig[] = [
-  {
-    id: "rola",
-    typ: "single",
-    tekst: "Jaka jest Twoja rola w firmie?",
-    bzyk: "Pytam, żeby dopasować rozmowę do Twojej roli.",
-    odpowiedzi: [
-      { id: "wlasciciel", etykieta: "Właściciel albo prezes", krotko: "właściciel" },
-      { id: "wspolnik", etykieta: "Wspólnik albo członek zarządu", krotko: "wspólnik" },
-      { id: "dyrektor", etykieta: "Dyrektor albo kierownik działu", krotko: "dyrektor lub kierownik" },
-      { id: "zbieram_oferty", etykieta: "Zbieram oferty dla zarządu", krotko: "zbiera oferty dla zarządu" },
-      { id: "inna", etykieta: "Inna", pole: { etykieta: "Jaka to rola?", wymagane: true } },
-    ],
-  },
-  {
-    id: "wielkosc",
-    typ: "single",
-    tekst: "Ile osób pracuje w Twojej firmie?",
-    bzyk: "Pytam, żeby dobrać skalę pierwszego systemu.",
-    odpowiedzi: [
-      { id: "os_1_9", etykieta: "1-9", krotko: "1-9 osób" },
-      { id: "os_10_30", etykieta: "10-30", krotko: "10-30 osób" },
-      { id: "os_31_100", etykieta: "31-100", krotko: "31-100 osób" },
-      { id: "os_101_250", etykieta: "101-250", krotko: "101-250 osób" },
-      { id: "os_250_plus", etykieta: "Ponad 250", krotko: "ponad 250 osób" },
-    ],
-  },
-  {
-    id: "decyzja",
-    typ: "single",
-    tekst: "Kto podejmie decyzję o wdrożeniu?",
-    bzyk: "Pytam, bo od tego zależy, ile potrwa start.",
-    odpowiedzi: [
-      { id: "ja_sam", etykieta: "Decyduję ja", krotko: "decyduje sam" },
-      { id: "ze_wspolnikiem", etykieta: "Decyduję razem ze wspólnikiem", krotko: "decyduje ze wspólnikiem" },
-      { id: "zarzad_oferty", etykieta: "Zarząd po zebraniu ofert", krotko: "decyduje zarząd po zebraniu ofert" },
-      { id: "zakupy_przetarg", etykieta: "Dział zakupów albo przetarg", krotko: "decyduje dział zakupów lub przetarg" },
-      { id: "nie_wiem", etykieta: "Jeszcze nie wiem", krotko: "decydent nieznany" },
-    ],
-  },
   {
     id: "bol",
     typ: "multi",
     tekst: "Co dziś zabiera Wam najwięcej ręcznej pracy?",
-    bzyk: "Te odpowiedzi pomogą nam przygotować się do rozmowy.",
     odpowiedzi: [
       { id: "dokumenty", etykieta: "Przepisywanie dokumentów i faktur", krotko: "dokumenty" },
       { id: "maile", etykieta: "Maile i korespondencja", krotko: "maile" },
@@ -103,36 +71,11 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     ],
   },
   {
-    id: "programy",
-    typ: "multi",
-    tekst: "Na jakich programach pracujecie?",
-    bzyk: "Jeśli znasz nazwę programu, wpisz ją.",
-    odpowiedzi: [
-      { id: "google", etykieta: "Poczta i dokumenty Google", krotko: "Google" },
-      { id: "microsoft", etykieta: "Outlook i Microsoft 365", krotko: "Microsoft 365" },
-      { id: "excel", etykieta: "Excel albo arkusze", krotko: "Excel" },
-      {
-        id: "erp",
-        etykieta: "Program księgowy albo ERP",
-        krotko: "ERP",
-        pole: { etykieta: "Nazwa, np. Subiekt, enova365, Optima", wymagane: false },
-      },
-      { id: "crm", etykieta: "CRM", krotko: "CRM", pole: { etykieta: "Nazwa CRM", wymagane: false } },
-      {
-        id: "branzowy",
-        etykieta: "Program branżowy",
-        krotko: "program branżowy",
-        pole: { etykieta: "Nazwa programu", wymagane: false },
-      },
-      { id: "inne", etykieta: "Inne", pole: { etykieta: "Jakie?", wymagane: true } },
-    ],
-  },
-  {
     id: "etap",
     typ: "single",
     // Klient widzi same odpowiedzi; droga A/B/C jest tylko w logice i w CRM (FORMULARZ.md v3).
     tekst: "Na jakim etapie jest wdrażanie AI w Twojej firmie?",
-    bzyk: "Od tej odpowiedzi zależy, jaką rozmowę zaproponujemy na końcu.",
+    bzyk: "Zaznacz to, co najbliżej prawdy. Nie ma złej odpowiedzi.",
     odpowiedzi: [
       { id: "wiem_co_boli", etykieta: "Wiem, który proces chcę usprawnić jako pierwszy", droga: "A" },
       { id: "lista_pomyslow", etykieta: "Mam listę pomysłów albo własny plan wdrożenia", droga: "A" },
@@ -144,25 +87,35 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     ],
   },
   {
-    id: "powod",
+    id: "rola",
     typ: "single",
-    tekst: "Co sprawia, że szukasz rozwiązania właśnie teraz?",
-    bzyk: "Od tego zaczniemy rozmowę.",
+    tekst: "Jaka jest Twoja rola w firmie?",
     odpowiedzi: [
-      { id: "konkurencja", etykieta: "Konkurencja już to robi", krotko: "konkurencja już to robi" },
-      { id: "nie_nadazamy", etykieta: "Rośnie liczba spraw, a zespół nie nadąża", krotko: "zespół nie nadąża" },
-      { id: "odchodza", etykieta: "Ludzie odchodzą i zabierają wiedzę ze sobą", krotko: "ludzie odchodzą z wiedzą" },
-      { id: "pilnuje_osobiscie", etykieta: "Za dużo spraw muszę pilnować osobiście", krotko: "za dużo spraw pilnuje osobiście" },
-      { id: "zobaczylem_efekt", etykieta: "Widzę efekty AI w innej firmie", krotko: "widzi efekty AI w innej firmie" },
-      { id: "sprawdzic_co_da_ai", etykieta: "Chcę sprawdzić, co AI da mojej firmie", krotko: "chce sprawdzić, co da AI" },
-      { id: "inny", etykieta: "Inny powód", pole: { etykieta: "Jaki to powód?", wymagane: true } },
+      { id: "wlasciciel", etykieta: "Właściciel albo prezes", krotko: "właściciel" },
+      { id: "wspolnik", etykieta: "Wspólnik albo członek zarządu", krotko: "wspólnik" },
+      { id: "dyrektor", etykieta: "Dyrektor albo kierownik działu", krotko: "dyrektor lub kierownik" },
+      { id: "zbieram_oferty", etykieta: "Zbieram oferty dla zarządu", krotko: "zbiera oferty dla zarządu" },
+      { id: "inna", etykieta: "Inna", pole: { etykieta: "Jaka to rola?", wymagane: true } },
+    ],
+  },
+  {
+    id: "wielkosc",
+    typ: "single",
+    tekst: "Ile osób pracuje w Twojej firmie?",
+    bzyk: "Wystarczy liczba w przybliżeniu.",
+    odpowiedzi: [
+      { id: "os_1_9", etykieta: "1-9", krotko: "1-9 osób" },
+      { id: "os_10_30", etykieta: "10-30", krotko: "10-30 osób" },
+      { id: "os_31_100", etykieta: "31-100", krotko: "31-100 osób" },
+      { id: "os_101_250", etykieta: "101-250", krotko: "101-250 osób" },
+      { id: "os_250_plus", etykieta: "Ponad 250", krotko: "ponad 250 osób" },
     ],
   },
   {
     id: "budzet",
     typ: "single",
     tekst: "Jaki budżet netto planujesz na pierwszy system?",
-    bzyk: "Pytam, żeby zaproponować pierwszy krok w Twoim budżecie.",
+    bzyk: "Jeśli jeszcze nie wiesz, zaznacz ostatnią odpowiedź.",
     odpowiedzi: [
       { id: "do_5k", etykieta: "Do 5 tys. zł netto", krotko: "do 5 tys. zł" },
       { id: "5_15k", etykieta: "5-15 tys. zł netto", krotko: "5-15 tys. zł" },
@@ -176,7 +129,7 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     id: "termin",
     typ: "single",
     tekst: "Kiedy chcesz zacząć prace nad pierwszym systemem?",
-    bzyk: "Przyjmujemy maksymalnie 4 nowe firmy miesięcznie, dlatego pytam o termin.",
+    bzyk: "To ostatnie pytanie.",
     odpowiedzi: [
       { id: "w_tym_miesiacu", etykieta: "W tym miesiącu", krotko: "start w tym miesiącu" },
       { id: "3_miesiace", etykieta: "W ciągu 3 miesięcy", krotko: "start w 3 mies." },
@@ -184,27 +137,13 @@ export const PYTANIA: readonly PytanieKonfig[] = [
       { id: "rozgladam_sie", etykieta: "Na razie się rozglądam", krotko: "na razie się rozgląda" },
     ],
   },
-  {
-    id: "zrodlo",
-    typ: "single",
-    tekst: "Skąd o nas wiesz?",
-    bzyk: "To ostatnie pytanie.",
-    odpowiedzi: [
-      { id: "chatgpt", etykieta: "ChatGPT" },
-      { id: "gemini", etykieta: "Gemini" },
-      { id: "claude", etykieta: "Claude" },
-      { id: "perplexity", etykieta: "Perplexity" },
-      { id: "google", etykieta: "Google" },
-      { id: "polecenie", etykieta: "Polecenie", pole: { etykieta: "Od kogo?", wymagane: false } },
-      { id: "linkedin", etykieta: "LinkedIn" },
-      { id: "social", etykieta: "Facebook, Instagram albo YouTube" },
-      { id: "mail_bartek", etykieta: "Mail albo wiadomość od Bartka" },
-      { id: "inne", etykieta: "Inne", pole: { etykieta: "Skąd?", wymagane: true } },
-    ],
-  },
 ];
 
-/** Pytanie, z którego bierzemy źródło do `source` w CRM (`formularz_www:<id odpowiedzi>`). */
+/**
+ * Pytanie, z którego bierzemy źródło do `source` w CRM (`formularz_www:<id odpowiedzi>`). Od 01.12 nie ma go
+ * w PYTANIA (skrócenie do 6 pytań), więc nowe zgłoszenia mają samo `formularz_www`. Stała zostaje, żeby powrót
+ * pytania nie wymagał zmian w zapisie do CRM.
+ */
 export const PYTANIE_ZRODLO = "zrodlo";
 /** Pytanie wyznaczające drogę (odpowiedzi mają pole `droga`). */
 export const PYTANIE_DROGA = "etap";
@@ -212,7 +151,7 @@ export const PYTANIE_DROGA = "etap";
 export type DrogaWejscia = Extract<Trasa, "A" | "B" | "C">;
 
 /**
- * Wstępne zaznaczenie w pytaniu 6 (TEKSTY v3 sekcja 5): przyciski strony prowadzą na `/?droga=X#formularz`.
+ * Wstępne zaznaczenie w pytaniu o etap (TEKSTY v3 sekcja 5): przyciski strony prowadzą na `/?droga=X#formularz`.
  * Id odpowiedzi trzymamy tu, bo to jedyne miejsce, które zna treść pytań.
  */
 export const ODPOWIEDZ_DLA_DROGI: Readonly<Record<DrogaWejscia, string>> = {
@@ -221,7 +160,7 @@ export const ODPOWIEDZ_DLA_DROGI: Readonly<Record<DrogaWejscia, string>> = {
   C: "najpierw_zobaczyc",
 };
 
-/** Id odpowiedzi pytania 6 dla wartości parametru `droga`; nieznana wartość = null (brak zaznaczenia). */
+/** Id odpowiedzi pytania o etap dla wartości parametru `droga`; nieznana wartość = null (brak zaznaczenia). */
 export function odpowiedzDlaDrogi(wartosc: string | null): string | null {
   if (wartosc === "A" || wartosc === "B" || wartosc === "C") {
     return ODPOWIEDZ_DLA_DROGI[wartosc];
@@ -397,10 +336,9 @@ export const REGULY_ODSIEWU: readonly Regula[] = [
   { warunki: [{ pytanie: "budzet", odpowiedzi: ["do_5k"] }, { pytanie: "termin", odpowiedzi: ["rozgladam_sie"] }] },
 ];
 
-/** Duża firma: kalendarz otwarty, decyzja Bartka po 1. rozmowie. Wystarczy jedna reguła. */
+/** Duża firma: kalendarz otwarty, decyzja Bartka po 1. rozmowie. Wystarczy jedna reguła. Reguła z pytania „Kto podejmie decyzję” (zarząd, przetarg) wypadła z nim 01.12; zakupy przez zarząd łapie rola „Zbieram oferty dla zarządu”. */
 export const REGULY_DUZEJ_FIRMY: readonly Regula[] = [
   { warunki: [{ pytanie: "wielkosc", odpowiedzi: ["os_250_plus"] }] },
-  { warunki: [{ pytanie: "decyzja", odpowiedzi: ["zakupy_przetarg", "zarzad_oferty"] }] },
   { warunki: [{ pytanie: "rola", odpowiedzi: ["zbieram_oferty"] }] },
 ];
 
@@ -428,12 +366,12 @@ export const REGULY_ZNACZNIKOW: readonly { znacznik: Znacznik; reguly: readonly 
   },
 ];
 
-/** Osoba decyzyjna: rola ORAZ sposób decyzji (FORMULARZ.md sekcja 3). */
+/**
+ * Osoba decyzyjna: właściciel albo wspólnik. Do 01.12 reguła wymagała też odpowiedzi „Decyduję ja” albo
+ * „razem ze wspólnikiem”; tamto pytanie wypadło przy skróceniu formularza, o sposób decyzji Bartek pyta na rozmowie.
+ */
 export const REGULA_DECYDENTA: Regula = {
-  warunki: [
-    { pytanie: "rola", odpowiedzi: ["wlasciciel", "wspolnik"] },
-    { pytanie: "decyzja", odpowiedzi: ["ja_sam", "ze_wspolnikiem"] },
-  ],
+  warunki: [{ pytanie: "rola", odpowiedzi: ["wlasciciel", "wspolnik"] }],
 };
 
 // ---------------------------------------------------------------------------
@@ -464,7 +402,7 @@ function trasaZPytaniaDroga(odpowiedzi: OdpowiedziWybrane): Extract<Trasa, "A" |
 }
 
 /**
- * Kolejność: najpierw odsiew, potem duża firma, potem droga z odpowiedzi na pytanie 6 (etap wdrażania AI).
+ * Kolejność: najpierw odsiew, potem duża firma, potem droga z odpowiedzi na pytanie o etap wdrażania AI.
  * Odsiew idzie pierwszy, bo kalendarz Bartka ma chronić czas przed firmami spoza persony.
  */
 export function zdecyduj(odpowiedzi: OdpowiedziWybrane): Decyzja {

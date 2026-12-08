@@ -1,7 +1,6 @@
 /* Karty działu (Task 7), telefon najpierw. Na 390 cały tekst ≥ 16 px; patyna tylko jako wypełnienie z ciemnym znakiem,
    morska jako tekst (plakietki, etykiety, linki, cudzysłów), miedź na liczbie i odtwarzaczu (spec 5.3, CMO C1-C5). */
 
-.system,
 .przyklad,
 .opinia,
 .pomysly {
@@ -25,95 +24,161 @@
   color: var(--sea);
 }
 
-/* ---------- Karta 1: system ---------- */
-.system {
+/* ---------- Zakładki Film i Jak działa (dane z karty systemu działu) ---------- */
+/* Odstępy jak w pozostałych zakładkach panelu: 20/16 px na telefonie, 24/28 px od 768. */
+.filmUklad,
+.jak {
   display: grid;
-  grid-template-areas: "glowa" "film" "wiersze";
-  align-content: start;
-  padding-bottom: 24px;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px 16px;
+  overflow-wrap: anywhere;
 }
 
-/* Karta bez filmu: jedna kolumna tekstu, bez pustego obszaru po kaflu. */
-.bezFilmu {
-  grid-template-areas: "glowa" "wiersze";
-}
-
-.glowa {
-  grid-area: glowa;
-  display: grid;
-  gap: 6px;
-  padding: 20px 20px 14px;
-}
-
-/* 16 px od krawędzi karty z obu stron; zaokrąglenie wewnętrzne mniejsze o te 16 px (24 − 16). */
-.film {
-  grid-area: film;
+/* Ramka filmu jak .frame w szkicu S4: ciepłe światło, połysk i obwódka. Przy `film: null` tylko podpis i nieaktywny play. */
+.ramka {
   position: relative;
-  margin-inline: 16px;
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
+  border-radius: 18px;
   overflow: hidden;
-  background: #1a1410;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 85% 110%, rgb(184 115 51 / 0.22), transparent 60%),
+    linear-gradient(160deg, #fbf4ea, #efe2d0 60%, #e6d4bd);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    inset 0 1px 0 #fff,
+    0 22px 40px -28px rgb(70 40 15 / 0.55);
+}
+
+.ramka::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.45) 46%, transparent 55%);
+}
+
+.poswiata {
+  position: absolute;
+  z-index: 0;
+  width: 70%;
+  aspect-ratio: 1;
+  left: -12%;
+  top: -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 210 / 0.95), transparent);
+  animation: dryf 14s ease-in-out infinite alternate;
+}
+
+@keyframes dryf {
+  to {
+    transform: translate(24%, 18%);
+  }
+}
+
+.podpisRamki {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  padding-top: 10px;
+  border-top: 2px solid rgb(138 74 23 / 0.14);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3d2d1f;
 }
 
 .wideo {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.odtworz {
+/* Miedziany przycisk odtwarzania z szkicu S4 (.play): połysk z góry, ciepły cień. Nieaktywny, dopóki nie ma filmu. */
+.play {
   position: absolute;
-  inset: 0;
-  margin: auto;
+  z-index: 3;
+  left: 50%;
+  top: 44%;
   width: 64px;
   height: 64px;
-  display: grid;
-  place-items: center;
+  margin: -32px 0 0 -32px;
   border: 0;
   border-radius: 50%;
-  background: var(--copper);
+  display: grid;
+  place-items: center;
   color: #fff;
+  background: radial-gradient(circle at 35% 28%, #f2b67c, #c47a3a 55%, #9a5520);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 0 6px rgb(255 255 255 / 0.35),
+    0 14px 26px -10px rgb(138 74 23 / 0.7);
   cursor: pointer;
 }
 
-.odtworz:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
+.play[aria-disabled="true"] {
+  cursor: default;
 }
 
-.wiersze {
-  grid-area: wiersze;
+.play svg {
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.skrot {
   display: grid;
-  gap: 14px;
-  padding: 18px 20px 0;
+  gap: 4px;
+  align-content: start;
 }
 
-.wiersz {
-  display: grid;
-  gap: 2px;
-}
-
-.wiersz dt {
+.skrotEtykieta,
+.wiersz dt,
+.efektBlok dt {
   font-size: 16px;
   font-weight: 600;
   color: var(--sea);
 }
 
-.wiersz dd {
+.skrotTekst,
+.wiersz dd,
+.efektBlok dd {
+  margin: 0;
   font-size: 17px;
   line-height: 1.45;
   color: #1a1410;
 }
 
+.jak {
+  gap: 14px;
+}
+
+.wiersz,
+.efektBlok {
+  display: grid;
+  gap: 2px;
+}
+
 .liczba {
   display: block;
-  font-family: var(--font-serif);
   font-size: 56px;
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--copper);
-  margin-block: 4px 6px;
+  margin-block: 4px 8px;
 }
 
 .wyrozWiersz {
@@ -134,50 +199,54 @@
   display: block;
 }
 
-/* Film obok tekstu dopiero od 1024: przy 768 karta ma ok. 600 px i dwie kolumny robiły z tekstu wąski słupek. */
-@media (min-width: 1024px) {
-  .system {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "film glowa" "film wiersze";
-    grid-template-rows: auto 1fr;
-    padding-bottom: 16px;
+/* Od 768 px tekst obok ramki filmu, a w Jak działa efekt z liczbą w prawej kolumnie obok problemu i rozwiązania. */
+@media (min-width: 768px) {
+  .filmUklad,
+  .jak {
+    padding: 24px 28px;
   }
 
-  .film {
-    align-self: start;
-    margin: 16px 0 0 16px;
+  .filmUklad {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
   }
 
-  .bezFilmu {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "glowa" "wiersze";
-    grid-template-rows: auto;
-    padding-bottom: 24px;
+  .jak {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "problem efekt" "rozwiazanie efekt";
+    column-gap: 28px;
+    row-gap: 16px;
+    align-items: start;
   }
 
-  .bezFilmu .glowa {
-    padding: 24px 28px 8px 28px;
+  .problem {
+    grid-area: problem;
   }
 
-  .bezFilmu .wiersze {
-    padding: 8px 28px 8px 28px;
+  .rozwiazanie {
+    grid-area: rozwiazanie;
   }
 
-  .glowa {
-    padding: 24px 28px 8px 24px;
+  .efektBlok {
+    grid-area: efekt;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgb(184 115 51 / 0.07);
   }
 
-  .wiersze {
-    padding: 8px 28px 8px 24px;
-  }
-
-  .wiersz {
-    grid-template-columns: 8.5em minmax(0, 1fr);
-    gap: 12px;
+  .liczba {
+    font-size: 64px;
   }
 }
 
-/* ---------- Karta 2: przykład działania (demo z S4) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .poswiata {
+    animation: none;
+  }
+}
+
+/* ---------- Zakładka Przykład: przykład działania (demo z S4) ---------- */
 .przyklad {
   display: flex;
   flex-direction: column;
@@ -468,10 +537,10 @@
   }
 }
 
-/* ---------- Karta 3: opinia w wyglądzie opinii Google ---------- */
+/* ---------- Zakładka Opinia (i rząd Opinii): opinia w wyglądzie opinii Google ---------- */
 /* Uwaga Bartka 30.11: szeryf 22-26 px czytał się jak kursywa i ściana tekstu. Teraz jak w Google: inicjał w kółku,
    imię, szczegóły, gwiazdki z podpisem źródła, zwykły Inter 16-17 px skrócony do 5 linii z „Czytaj dalej”.
-   Tło i ramka karty pochodzą z kontenera (karuzela działu albo rząd Opinii). */
+   Tło i ramka karty pochodzą z kontenera (panel działu albo rząd Opinii). */
 .opinia {
   display: flex;
   flex-direction: column;
@@ -497,6 +566,75 @@
   color: #fff;
   font-size: 19px;
   font-weight: 600;
+}
+
+/* Zdjęcie profilowe w tym samym kółku 44 px co inicjał, więc karta ze zdjęciem i bez ma tę samą wysokość głowy. */
+.awatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-sunken);
+  box-shadow: 0 0 0 1px rgb(10 10 10 / 0.06);
+}
+
+/* Przełącznik oryginału rekomendacji: mały, pod polskim tekstem, cel dotyku 44 px. */
+.oryginal {
+  display: grid;
+  gap: 4px;
+  margin-top: -8px;
+}
+
+.przelacznikOryginalu {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 15px/1.2 var(--font-sans);
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.przelacznikOryginalu::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.przelacznikOryginalu[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.przelacznikOryginalu:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.oryginalTresc {
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 2px solid rgb(0 117 111 / 0.25);
+}
+
+.oryginalTresc p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.oryginalTresc[hidden] {
+  display: none;
 }
 
 .kto {
@@ -581,18 +719,6 @@
   outline-offset: 2px;
 }
 
-.tlumaczenie {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
-.tlumaczenieEtykieta {
-  font-weight: 600;
-  color: var(--sea);
-}
-
 .linkOpinii {
   display: inline-flex;
   align-items: center;
@@ -608,12 +734,12 @@
   text-underline-offset: 3px;
 }
 
-/* ---------- Karta 4: pomysły ---------- */
+/* ---------- Zakładka Pomysły ---------- */
 .pomysly {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 20px;
+  padding: 20px 16px;
 }
 
 .listaPomyslow {
@@ -649,23 +775,14 @@
   color: var(--ink-2);
 }
 
-.dymekPomyslow {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: auto;
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--ink-2);
-}
-
 @media (min-width: 768px) {
   .opinia {
     padding: 26px 28px;
   }
 
+  /* Te same odstępy co pozostałe zakładki panelu działu. */
   .pomysly {
-    padding: 32px 40px;
+    padding: 24px 28px;
   }
 
   .tekstOpinii {

@@ -21,18 +21,12 @@ import { SKRYPT_ZGODY_PRZED_MALOWANIEM } from "@/lib/consent";
 // tylko w H1 strony głównej, ale preload per strona nie działa: Turbopack (Next 16.2) wpisuje font
 // do manifestu wszystkich tras także po deklaracji w app/page.tsx (sprawdzone 11.11, manifest
 // next-font). Dlatego oba fonty mają preload tutaj; serif to 16 kB.
-// Strona v4 (12.11) używa Instrument Serif także prosto: cytaty, liczby w miedzi, poster filmu. Bez prostego kroju
-// przeglądarka brała kursywę (jedyny krój w rodzinie). Prosty krój musi być w TEJ SAMEJ rodzinie co kursywa: osobne
-// wywołanie localFont daje osobną nazwę rodziny, a wtedy tekst prosty albo pochylony dostaje zły krój.
-// instrument-serif-regular-pl.woff2 (14 kB) to jeden plik: pliki latin i latin-ext z Google Fonts (SIL OFL) złączone
-// fontTools (merge) i przycięte (subset) do znaków pliku kursywy plus polskie litery i cudzysłowy. Dwa osobne pliki
-// bez unicode-range działały tylko dzięki składaniu krojów w Chromium; jeden plik nie zależy od przeglądarki.
-// Koszt: preload działa na całe wywołanie, więc prosty krój też jest preloadowany.
+// Od 01.12 cała strona jest w Interze (uwaga Bartka: wąski szeryf w pytaniu Bzyka i cytatach wyglądał jak wklejka).
+// Instrument Serif zostaje tylko jako kursywa akcentu w H1 (jak w szkicu S4), więc prosty krój
+// (instrument-serif-regular-pl.woff2, 14 kB) wypadł z preloadu i z repozytorium. Gdyby prosty szeryf wrócił,
+// musi być w TEJ SAMEJ rodzinie co kursywa (jedno wywołanie localFont), inaczej tekst dostaje zły krój.
 const instrumentSerif = localFont({
-  src: [
-    { path: "./fonts/instrument-serif-italic-pl.woff2", weight: "400", style: "italic" },
-    { path: "./fonts/instrument-serif-regular-pl.woff2", weight: "400", style: "normal" },
-  ],
+  src: [{ path: "./fonts/instrument-serif-italic-pl.woff2", weight: "400", style: "italic" }],
   variable: "--font-instrument-serif",
   display: "swap",
   adjustFontFallback: "Times New Roman",

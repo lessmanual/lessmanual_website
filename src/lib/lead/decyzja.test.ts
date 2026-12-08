@@ -62,16 +62,13 @@ describe("duża firma", () => {
     expect(zdecyduj(odpowiedziPodstawowe({ wielkosc: odpowiedz("os_250_plus") })).trasa).toBe("duza_firma");
   });
 
-  it("decyzja przez dział zakupów albo przetarg oznacza dużą firmę", () => {
-    expect(zdecyduj(odpowiedziPodstawowe({ decyzja: odpowiedz("zakupy_przetarg") })).trasa).toBe("duza_firma");
-  });
-
   it("rola „Zbieram oferty dla zarządu” oznacza dużą firmę", () => {
     expect(zdecyduj(odpowiedziPodstawowe({ rola: odpowiedz("zbieram_oferty") })).trasa).toBe("duza_firma");
   });
 
-  it("decyzja „Zarząd po zebraniu ofert” oznacza dużą firmę", () => {
-    expect(zdecyduj(odpowiedziPodstawowe({ decyzja: odpowiedz("zarzad_oferty") })).trasa).toBe("duza_firma");
+  // Pytanie „Kto podejmie decyzję” wypadło 01.12: odpowiedź ze starej karty przeglądarki nie zmienia już drogi.
+  it("odpowiedź na usunięte pytanie o decyzję nie robi z firmy dużej firmy", () => {
+    expect(zdecyduj(odpowiedziPodstawowe({ decyzja: odpowiedz("zakupy_przetarg") })).trasa).toBe("A");
   });
 
   it("duża firma wygrywa z drogą B, bo kalendarz dużej firmy ma 45 minut jak droga A", () => {
@@ -154,18 +151,16 @@ describe("osoba decyzyjna", () => {
     expect(zdecyduj(odpowiedziPodstawowe()).decydent).toBe(true);
   });
 
-  it("wspólnik decydujący ze wspólnikiem jest decydentem", () => {
-    const decyzja = zdecyduj(
-      odpowiedziPodstawowe({ rola: odpowiedz("wspolnik"), decyzja: odpowiedz("ze_wspolnikiem") }),
-    );
-    expect(decyzja.decydent).toBe(true);
+  // Od 01.12 decydenta wyznacza sama rola: pytanie o sposób decyzji wypadło z formularza.
+  it("wspólnik jest decydentem", () => {
+    expect(zdecyduj(odpowiedziPodstawowe({ rola: odpowiedz("wspolnik") })).decydent).toBe(true);
   });
 
-  it("właściciel z decyzją „Jeszcze nie wiem” nie jest oznaczony jako decydent: reguła wymaga obu warunków", () => {
-    expect(zdecyduj(odpowiedziPodstawowe({ decyzja: odpowiedz("nie_wiem") })).decydent).toBe(false);
-  });
-
-  it("dyrektor nie jest decydentem nawet przy „Ja sam”", () => {
+  it("dyrektor nie jest decydentem", () => {
     expect(zdecyduj(odpowiedziPodstawowe({ rola: odpowiedz("dyrektor") })).decydent).toBe(false);
+  });
+
+  it("osoba zbierająca oferty nie jest decydentem", () => {
+    expect(zdecyduj(odpowiedziPodstawowe({ rola: odpowiedz("zbieram_oferty") })).decydent).toBe(false);
   });
 });

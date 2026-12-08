@@ -7,12 +7,14 @@ import {
 } from "./dzial-stan";
 
 describe("stan modułu działu", () => {
-  it("bez wyboru aktywny jest Telefony, bo to dział 1", () => {
-    expect(stanPoczatkowy("").aktywny).toBe("telefony");
+  it("bez wyboru aktywny jest Telefony, bo to dział 1, a panel jest zamknięty (widać rzut)", () => {
+    const s = stanPoczatkowy("");
+    expect([s.aktywny, s.panelOtwarty]).toEqual(["telefony", false]);
   });
 
-  it("kotwica #dzial-logistyka ustawia Logistykę", () => {
-    expect(stanPoczatkowy("#dzial-logistyka").aktywny).toBe("logistyka");
+  it("kotwica #dzial-logistyka ustawia Logistykę i otwiera jej panel, bo link prowadzi do konkretnego działu", () => {
+    const s = stanPoczatkowy("#dzial-logistyka");
+    expect([s.aktywny, s.panelOtwarty]).toEqual(["logistyka", true]);
   });
 
   it.each(["#dzial-", "#dzial-LOGISTYKA", "#dzial-xyz", "#dzialy", "#"])(
@@ -22,15 +24,21 @@ describe("stan modułu działu", () => {
     },
   );
 
-  it("zmiana działu wraca na kartę 1", () => {
-    const s = zmienStan({ ...stanPoczatkowy(""), karta: 3 }, { typ: "wybierz", dzial: "marketing", z: "zakladka" });
-    expect([s.aktywny, s.karta]).toEqual(["marketing", 0]);
+  // Uwaga Bartka 01.12: klik w pokój albo w dział w hero ma otworzyć panel działu w jednym miejscu.
+  it.each(["hero", "rzut", "kotwica"] as const)("wybór z %s otwiera panel", (z) => {
+    expect(zmienStan(stanPoczatkowy(""), { typ: "wybierz", dzial: "marketing", z }).panelOtwarty).toBe(true);
+  });
+
+  it("zamknij wraca do rzutu i zostawia aktywny dział", () => {
+    const otwarty = zmienStan(stanPoczatkowy(""), { typ: "wybierz", dzial: "sprzedaz", z: "rzut" });
+    const s = zmienStan(otwarty, { typ: "zamknij" });
+    expect([s.aktywny, s.panelOtwarty]).toEqual(["sprzedaz", false]);
   });
 
   it("wybór w hero zapamiętuje dział hero, inne źródła go nie ruszają", () => {
     const hero = zmienStan(stanPoczatkowy(""), { typ: "wybierz", dzial: "sprzedaz", z: "hero" });
     expect(hero.wybranyWHero).toBe("sprzedaz");
-    const potem = zmienStan(hero, { typ: "wybierz", dzial: "logistyka", z: "zakladka" });
+    const potem = zmienStan(hero, { typ: "wybierz", dzial: "logistyka", z: "rzut" });
     expect(potem.wybranyWHero).toBe("sprzedaz");
   });
 
@@ -43,7 +51,7 @@ describe("stan modułu działu", () => {
     expect(dwa.byloPierwszeWybranie).toBe(true);
   });
 
-  it("room_open tylko przy faktycznej zmianie działu", () => {
+  it("room_open przy zmianie działu i przy otwarciu panelu, nie przy ponownym kliku w otwarty dział", () => {
     const s = stanPoczatkowy("");
     expect(zdarzenieRoomOpen(s, s, "hero")).toBeNull();
     const po = zmienStan(s, { typ: "wybierz", dzial: "marketing", z: "rzut" });
@@ -51,25 +59,18 @@ describe("stan modułu działu", () => {
       nazwa: "room_open",
       params: { dzial: "marketing", z: "rzut" },
     });
+    // Telefony są aktywne od wejścia: otwarcie ich panelu też jest wejściem do pokoju.
+    const telefony = zmienStan(s, { typ: "wybierz", dzial: "telefony", z: "rzut" });
+    expect(zdarzenieRoomOpen(s, telefony, "rzut")?.params.dzial).toBe("telefony");
+    expect(zdarzenieRoomOpen(telefony, zmienStan(telefony, { typ: "wybierz", dzial: "telefony", z: "rzut" }), "rzut")).toBeNull();
   });
 
-  // Uwaga Bartka 30.11: jeden klik w hero ma od razu pokazać karty działu. Przejście z obiektem leży między hero
+  // Uwaga Bartka 30.11: jeden klik w hero ma od razu pokazać dział. Przejście z obiektem leży między hero
   // a działami i skraca się w czasie przewijania, więc wybór z hero je zalicza (pomija), a inne źródła nie.
-  it("wybór w hero zalicza przejście, bo klawisz od razu przewija do kart działu", () => {
+  it("wybór w hero zalicza przejście, bo klawisz od razu przewija do działów", () => {
     const s = stanPoczatkowy("");
     expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "hero" }).przejscieZaliczone).toBe(true);
     expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "rzut" }).przejscieZaliczone).toBe(false);
-    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "zakladka" }).przejscieZaliczone).toBe(false);
-  });
-
-  it("ponowny wybór tego samego działu nie cofa karty", () => {
-    const na3 = { ...stanPoczatkowy(""), karta: 3 as const };
-    const s = zmienStan(na3, { typ: "wybierz", dzial: "telefony", z: "zakladka" });
-    expect(s.karta).toBe(3);
-  });
-
-  it("akcja karta zmienia tylko kartę", () => {
-    const s = zmienStan(stanPoczatkowy(""), { typ: "karta", nr: 2 });
-    expect([s.aktywny, s.karta]).toEqual(["telefony", 2]);
+    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "kotwica" }).przejscieZaliczone).toBe(false);
   });
 });

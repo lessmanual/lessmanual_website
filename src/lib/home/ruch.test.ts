@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { katObrotu, kartaZPrzewiniecia, parametryObiektu, podzielEtykiete, zapaloneSlowa } from "./ruch";
+import { parametryObiektu, podzielEtykiete, zapaloneSlowa } from "./ruch";
 
 describe("zapaloneSlowa", () => {
   it.each([
@@ -22,26 +22,15 @@ describe("zapaloneSlowa", () => {
   });
 });
 
-describe("katObrotu i parametryObiektu", () => {
-  it("obrót idzie od -26 do 30 stopni i jest przycięty do 0..1", () => {
-    expect(katObrotu(0)).toBe(-26);
-    expect(katObrotu(1)).toBe(30);
-    expect(katObrotu(-3)).toBe(-26);
-    expect(katObrotu(7)).toBe(30);
+describe("parametryObiektu", () => {
+  it("skala i poświata na początku i końcu przewijania zgadzają się ze szkicem s4", () => {
+    expect(parametryObiektu(0)).toEqual({ skala: 0.94, poswiataKrycie: 0.7, poswiataSkala: 0.9 });
+    expect(parametryObiektu(1)).toEqual({ skala: 1.1, poswiataKrycie: 1.2, poswiataSkala: 1.15 });
   });
 
-  it("parametry obiektu na początku i końcu zgadzają się ze szkicem s4", () => {
-    expect(parametryObiektu(0)).toEqual({ rot: -26, sweep: -60, skala: 0.94, poswiataKrycie: 0.7, poswiataSkala: 0.9 });
-    expect(parametryObiektu(1)).toEqual({ rot: 30, sweep: 70, skala: 1.1, poswiataKrycie: 1.2, poswiataSkala: 1.15 });
-  });
-});
-
-describe("kartaZPrzewiniecia", () => {
-  it("zaokrągla do najbliższej karty i mieści się w 0..3", () => {
-    expect(kartaZPrzewiniecia(0, 343, 12)).toBe(0);
-    expect(kartaZPrzewiniecia(355 * 1.6, 343, 12)).toBe(2);
-    expect(kartaZPrzewiniecia(99999, 343, 12)).toBe(3);
-    expect(kartaZPrzewiniecia(-50, 343, 12)).toBe(0);
+  it("postęp poza 0..1 jest przycięty, więc obiekt nie wychodzi poza skalę końcową", () => {
+    expect(parametryObiektu(-3)).toEqual(parametryObiektu(0));
+    expect(parametryObiektu(7)).toEqual(parametryObiektu(1));
   });
 });
 

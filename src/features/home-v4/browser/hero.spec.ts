@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { bzykPoWyborze } from "../../../content/home-v4";
+import { bzykPoWyborze, HOME_V4 } from "../../../content/home-v4";
 
 const KLAWISZ = '[data-qa="hero-klawisz"]';
 
@@ -42,21 +42,22 @@ for (const vp of [
     });
 
     // Uwaga Bartka 30.11: wcześniej klawisz tylko zaznaczał, a do kart prowadził drugi klik „Pokaż”.
-    test("jeden klik w klawisz od razu przewija do kart wybranego działu, bez przycisku Pokaż", async ({ page }) => {
+    // Uwaga Bartka 01.12: klik w dział w hero otwiera ten sam panel działu co klik w pokój (zamiast karuzeli kart).
+    test("jeden klik w klawisz od razu przewija do panelu wybranego działu, bez przycisku Pokaż", async ({ page }) => {
       await page.goto("/");
       await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
       await expect(page.locator('[data-qa="hero-pokaz"]')).toHaveCount(0);
       await page.locator(`${KLAWISZ}[data-dzial="zamowienia"]`).click();
-      // Zawężone do paska działów: karty przykładów mają własne zakładki role="tab".
-      await expect(page.locator('#dzialy-zakladki [role="tab"][aria-selected="true"]')).toHaveText("Operacje");
-      await expect(page.locator('[data-qa="karuzela"]:visible')).toHaveAttribute("data-dzial", "zamowienia");
-      // Płynne przewijanie: czekamy, aż zakładki staną przy górnej krawędzi (pod nagłówkiem), nie tylko wejdą na ekran.
+      const panel = page.locator('[data-qa="panel-dzialu"]:visible');
+      await expect(panel).toHaveAttribute("data-dzial", "zamowienia");
+      await expect(panel.locator('[data-qa="panel-tytul"]')).toHaveText("Operacje i zamówienia");
+      // Płynne przewijanie: czekamy, aż rzut z panelem stanie przy górnej krawędzi (pod nagłówkiem).
       await expect
         .poll(() => page.locator("#dzialy-zakladki").evaluate((el) => Math.round(el.getBoundingClientRect().top)), {
           timeout: 8_000,
         })
         .toBeLessThan(140);
-      await expect(page.locator('[data-qa="karuzela"]:visible [data-qa="karta"]').first()).toBeInViewport();
+      await expect(panel.locator('[data-qa="panel-tytul"]')).toBeInViewport();
     });
 
     test("Bzyk w hero ma co najmniej 56 px i dymek z pytaniem", async ({ page }) => {
@@ -68,31 +69,79 @@ for (const vp of [
       expect(szerokosc).toBeGreaterThanOrEqual(telefon ? 56 : 80);
     });
 
-    test(`cytat: ${telefon ? 22 : 26} px, bez kursywy`, async ({ page }) => {
+    // Uwaga Bartka 01.12: pytanie Bzyka i cytat były w wąskim szeryfie, reszta w Interze. Teraz jeden krój;
+    // szeryf zostaje tylko jako kursywa akcentu w H1, jak w szkicu S4.
+    test("jeden krój: pytanie Bzyka i cytat w Interze, bez kursywy; szeryf tylko w akcencie H1", async ({ page }) => {
       await page.goto("/");
-      const styl = await page.locator('[data-qa="hero-cytat"] p').evaluate((el) => {
-        const s = getComputedStyle(el);
-        return { rozmiar: s.fontSize, styl: s.fontStyle };
-      });
-      expect(styl.rozmiar).toBe(telefon ? "22px" : "26px");
-      expect(styl.styl).toBe("normal");
+      for (const sel of ["#hero-pytanie", '[data-qa="hero-cytat"] p']) {
+        const s = await page.locator(sel).evaluate((el) => {
+          const c = getComputedStyle(el);
+          return { rodzina: c.fontFamily, styl: c.fontStyle };
+        });
+        expect(s.rodzina).not.toMatch(/instrument/i);
+        expect(s.styl).toBe("normal");
+      }
+      const akcent = page.locator("h1 em");
+      await expect(akcent).toHaveText(HOME_V4.hero.h1Akcent);
+      expect(await akcent.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/instrument/i);
+      // Akcent jest w kolorze miedzi (#96521D), nie w kolorze tekstu.
+      expect(await akcent.evaluate((el) => getComputedStyle(el).color)).toBe("rgb(150, 82, 29)");
     });
 
-    test("cytat stoi prosto: font-style normal i wczytany prosty krój Instrument Serif", async ({ page }) => {
-      // Wcześniej rodzina miała tylko kursywę, więc computed style mówił „normal”, a litery i tak były pochylone.
+    test("klawisze mają ikony działów, bez kółka do zaznaczania", async ({ page }) => {
       await page.goto("/");
-      const cytat = page.locator('[data-qa="hero-cytat"] p');
-      expect(await cytat.evaluate((el) => getComputedStyle(el).fontStyle)).toBe("normal");
-      await expect
-        .poll(() =>
-          page.evaluate(async () => {
-            await document.fonts.ready;
-            return [...document.fonts].some(
-              (f) => /instrument/i.test(f.family) && !/fallback/i.test(f.family) && f.style === "normal" && f.status === "loaded",
-            );
-          }),
-        )
-        .toBe(true);
+      await expect(page.locator(`${KLAWISZ} [data-qa="hero-klawisz-ikona"]`)).toHaveCount(5);
+      for (const ikona of await page.locator(`${KLAWISZ} [data-qa="hero-klawisz-ikona"]`).all()) {
+        await expect(ikona).toBeVisible();
+      }
+    });
+
+    test("trzy duże liczby z paska, każda co najmniej 32 px", async ({ page }) => {
+      await page.goto("/");
+      const liczby = page.locator('[data-qa="hero-liczby"] li');
+      await expect(liczby).toHaveCount(3);
+      const rozmiary = await liczby.evaluateAll((els) =>
+        els.map((el) => parseFloat(getComputedStyle(el.firstElementChild ?? el).fontSize)),
+      );
+      for (const r of rozmiary) expect(r).toBeGreaterThanOrEqual(32);
+      for (const l of HOME_V4.hero.liczby) await expect(page.locator('[data-qa="hero-liczby"]')).toContainText(l.wartosc);
+    });
+
+    test(`ramka filmu Bartka ${telefon ? "jako miniatura pod klawiszami" : "w prawej kolumnie obok treści"}, bez przycisku play`, async ({
+      page,
+    }) => {
+      await page.goto("/");
+      const film = page.locator('[data-qa="hero-film"]');
+      await expect(film).toBeVisible();
+      // Filmy od 14.12, do tego czasu bez martwego play (decyzja CTO 08.12): zdjęcie z podpisem „imię, rola”.
+      await expect(film).toContainText(HOME_V4.hero.plakatFilmu.alt);
+      await expect(film).not.toContainText(HOME_V4.hero.podpisFilmu);
+      await expect(film.locator("button")).toHaveCount(0);
+      await expect(film.locator("video")).toHaveCount(0);
+      const ramka = await film.boundingBox();
+      const h1 = await page.locator("h1").boundingBox();
+      const klawisze = await page.locator(KLAWISZ).last().boundingBox();
+      if (!ramka || !h1 || !klawisze) throw new Error("brak boundingBox");
+      if (telefon) {
+        expect(ramka.y).toBeGreaterThan(klawisze.y + klawisze.height - 1);
+      } else {
+        // Prawa kolumna: ramka zaczyna się na prawo od H1 i jest pionowa (9:16), widoczna bez przewijania.
+        expect(ramka.x).toBeGreaterThan(h1.x + h1.width - 1);
+        expect(ramka.height / ramka.width).toBeGreaterThan(1.6);
+        await expect(film).toBeInViewport();
+      }
+    });
+
+    // Uwaga Bartka 01.12: przyciski w treści były turkusowe, a w nagłówku miedziany. Jeden kolor z tokenu --cta.
+    test("wszystkie główne przyciski na stronie mają to samo tło co przycisk w nagłówku (miedź)", async ({ page }) => {
+      await page.goto("/");
+      const tla = await page
+        .locator(".lm-btn--primary:not([aria-disabled='true']):not([disabled])")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+      expect(tla.length).toBeGreaterThanOrEqual(2);
+      expect(new Set(tla)).toEqual(new Set(["rgb(184, 115, 51)"]));
+      const naglowek = page.locator(telefon ? '[data-qa="naglowek-umow"]' : 'nav[aria-label="Główna nawigacja"] a.lm-btn');
+      expect(await naglowek.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(184, 115, 51)");
     });
 
     test("bez przewijania w bok", async ({ page }) => {

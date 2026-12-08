@@ -5,6 +5,8 @@ import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent"
 
 const STOPKA = "footer";
 const logistyka = HOME_V4.stopka.dzialy.find((d) => d.dzial === "logistyka");
+// Link działu otwiera panel tego działu (uwaga Bartka 01.12: jedno miejsce na dział, bez pigułek działów).
+const PANEL = '[data-qa="panel-dzialu"]:visible';
 
 // Ważna decyzja o cookies: baner nie zasłania stopki podczas klikania.
 async function zDecyzjaOCookies(page: Page) {
@@ -39,28 +41,24 @@ for (const vp of [
       const link = page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" });
       await expect(link).toHaveAttribute("href", "/#dzial-logistyka");
       await link.click();
-      await expect(page.locator('[data-qa="zakladka-dzialu"][data-dzial="logistyka"]')).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
+      await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
       expect(zaladowania).toBe(1);
     });
 
-    test("ten sam link działu działa drugi raz po zmianie działu zakładką", async ({ page }) => {
+    test("ten sam link działu działa drugi raz po zmianie działu w rzucie", async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto("/");
       await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
       const link = page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" });
-      const zakladka = (dzial: string) => page.locator(`[data-qa="zakladka-dzialu"][data-dzial="${dzial}"]`);
       await link.click();
-      await expect(zakladka("logistyka")).toHaveAttribute("aria-selected", "true");
+      await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
       // Hash zostaje #dzial-logistyka, więc kolejny klik nie wywoła hashchange: obsługuje go klik.
-      await zakladka("marketing").evaluate((el) => {
+      await page.locator('[data-qa="pokoj"][data-dzial="marketing"]').first().evaluate((el) => {
         if (el instanceof HTMLElement) el.click();
       });
-      await expect(zakladka("marketing")).toHaveAttribute("aria-selected", "true");
+      await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "marketing");
       await link.click();
-      await expect(zakladka("logistyka")).toHaveAttribute("aria-selected", "true");
+      await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
       await expect(page).toHaveURL(/\/#dzial-logistyka$/);
     });
 
@@ -69,10 +67,7 @@ for (const vp of [
       await page.goto("/blog");
       await page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" }).click();
       await expect(page).toHaveURL(/\/#dzial-logistyka$/);
-      await expect(page.locator('[data-qa="zakladka-dzialu"][data-dzial="logistyka"]')).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
+      await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
     });
 
     test("kolumny, teksty 1:1, hrefy i zewnętrzne linki z noopener", async ({ page }) => {

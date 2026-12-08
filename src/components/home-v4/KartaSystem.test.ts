@@ -3,9 +3,10 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
 import { HOME_V4, type KartaFilm } from "@/content/home-v4";
-import { KartaSystem } from "./KartaSystem";
+import { FilmDzialu } from "./KartaSystem";
 
-// Dziś wszystkie karty mają film: null, więc przycisku nie ma na stronie i Playwright go nie sprawdzi; wariant z filmem testujemy tu.
+// Dziś żaden dział nie ma filmu, więc działający przycisk odtwarzania nie pojawia się na stronie i Playwright go nie
+// sprawdzi; wariant z filmem testujemy tu.
 const karta: KartaFilm = {
   ...HOME_V4.dzialy.lista.telefony.karty[0],
   film: { src: "/film.mp4", poster: "/poster.jpg", napisy: null },
@@ -21,7 +22,7 @@ function wyrenderuj(k: KartaFilm = karta): HTMLElement {
   const kontener = document.createElement("div");
   document.body.append(kontener);
   const root = createRoot(kontener);
-  act(() => root.render(createElement(KartaSystem, { karta: k, etykiety: HOME_V4.dzialy.etykiety })));
+  act(() => root.render(createElement(FilmDzialu, { karta: k, nazwaDzialu: HOME_V4.dzialy.lista.telefony.nazwa })));
   sprzatanie = () => {
     act(() => root.unmount());
     kontener.remove();
@@ -29,8 +30,8 @@ function wyrenderuj(k: KartaFilm = karta): HTMLElement {
   return kontener;
 }
 
-describe("KartaSystem z filmem", () => {
-  it("przycisk mówi, co zrobi, z tytułem karty", () => {
+describe("zakładka Film z filmem", () => {
+  it("przycisk mówi, co zrobi, z tytułem systemu", () => {
     const kontener = wyrenderuj();
     const przycisk = kontener.querySelector('[data-qa="odtworz"]');
     expect(przycisk?.getAttribute("aria-label")).toBe(`${HOME_V4.dzialy.dostepnosc.odtworzFilm}: ${karta.tytul}`);
@@ -48,21 +49,13 @@ describe("KartaSystem z filmem", () => {
   });
 });
 
-describe("KartaSystem bez filmu", () => {
-  const bezFilmu: KartaFilm = { ...karta, film: null };
-
-  it("nie ma kafla filmu, przycisku ani wideo, bo kafel z samym tytułem wyglądał jak zepsuty film", () => {
-    const kontener = wyrenderuj(bezFilmu);
-    expect(kontener.querySelector('[data-qa="film"]')).toBeNull();
-    expect(kontener.querySelector('[data-qa="poster"]')).toBeNull();
-    expect(kontener.querySelector('[data-qa="odtworz"]')).toBeNull();
+describe("zakładka Film bez filmu", () => {
+  it("nieaktywny play i podpis z nazwą działu, bo filmów działów jeszcze nie ma", () => {
+    const kontener = wyrenderuj(HOME_V4.dzialy.lista.telefony.karty[0]);
+    expect(kontener.querySelector('[data-qa="film-play"]')?.getAttribute("aria-disabled")).toBe("true");
     expect(kontener.querySelector("video")).toBeNull();
-  });
-
-  it("zostaje karta tekstowa: tytuł, plakietka, problem, rozwiązanie i efekt", () => {
-    const tekst = wyrenderuj(bezFilmu).textContent ?? "";
-    for (const fragment of [bezFilmu.tytul, bezFilmu.plakietka, bezFilmu.problem, bezFilmu.rozwiazanie, bezFilmu.efekt]) {
-      expect(tekst).toContain(fragment);
-    }
+    expect(kontener.textContent).toContain(`${HOME_V4.dzialy.rzut.filmPodpis}: ${HOME_V4.dzialy.lista.telefony.nazwa}`);
+    // Bez filmu też widać, co system robi: rozwiązanie z karty systemu obok ramki.
+    expect(kontener.textContent).toContain(HOME_V4.dzialy.lista.telefony.karty[0].rozwiazanie);
   });
 });

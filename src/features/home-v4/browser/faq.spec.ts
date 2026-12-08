@@ -29,10 +29,11 @@ for (const vp of [
       expect(faq[0].mainEntity.map((e: { name: string }) => e.name)).toEqual(HOME_V4.faq.pytania.map((p) => p.q));
     });
 
-    test("sekcja ma H2, 7 pytań w details, link powrotu do formularza", async ({ page }) => {
+    // 01.12: liczba pytań z tekstów, bo doszły pytania o płatność i o modele AI (pod flagą).
+    test("sekcja ma H2, wszystkie pytania z tekstów w details, link powrotu do formularza", async ({ page }) => {
       await page.goto("/");
       await expect(page.locator(`${SEKCJA} h2`)).toHaveText(HOME_V4.faq.h2);
-      await expect(page.locator(`${SEKCJA} details`)).toHaveCount(7);
+      await expect(page.locator(`${SEKCJA} details`)).toHaveCount(HOME_V4.faq.pytania.length);
       await expect(page.locator(`${SEKCJA} details#pytanie-obietnica`)).toBeAttached();
       await expect(page.locator(`${SEKCJA} a[href="#formularz"]`)).toHaveText(HOME_V4.faq.powrot);
     });
@@ -67,7 +68,8 @@ for (const vp of [
       await expect(page.locator("section#opinie")).toBeAttached();
       // Link otwiera nową kartę: blokujemy nawigację, zdarzenie leci z handlera kliknięcia.
       await page.evaluate(() => document.addEventListener("click", (e) => e.preventDefault(), { capture: true }));
-      const link = page.locator('section#opinie [data-zrodlo="google"] [data-qa="link-opinii"]').first();
+      // Od 01.12 link do Google w rzędzie stoi raz, w tabliczce 5,0 (uwaga Bartka: dwa linki pod każdą kartą).
+      const link = page.locator('section#opinie [data-qa="opinie-wizytowka"]');
       await link.scrollIntoViewIfNeeded();
       await link.click();
       expect((await zdarzenia(page)).filter((z) => z.nazwa === "review_click")).toEqual([

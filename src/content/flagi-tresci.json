@@ -1,6 +1,6 @@
 {
   "POKAZ_REFERENCJE_BARTOSZA": {
-    "pomijajLinie": ["Asystentka odbiera telefon", "Bartosz Łaskawiec, CEO Eighteen Studio", "Każdy dział ma cztery karty"],
+    "pomijajLinie": ["Asystentka odbiera telefon", "Bartosz Łaskawiec, CEO Eighteen Studio"],
     "usunZdania": []
   },
   "POKAZ_ZDANIE_O_ALARMACH": {
@@ -8,7 +8,11 @@
     "usunZdania": ["Gdy system przestaje działać, dostajemy alarm i zaczynamy naprawę."]
   },
   "POKAZ_MODELE_AI_W_UE": {
-    "pomijajLinie": ["W systemach na AWS i Azure używamy modeli AI"],
+    "pomijajLinie": ["W systemach na AWS i Azure używamy modeli AI", "Czy modele AI pracują na moich danych poza Unią Europejską?"],
+    "usunZdania": []
+  },
+  "POKAZ_OPINIE_PAWLA": {
+    "pomijajLinie": ["Paweł Muchewicz", "Pełen profesjonalizm i konkretne podejście do biznesu", "Dzięki wdrożeniom LessManual.ai zaoszczędziliśmy mnóstwo czasu", "Każdy dział ma cztery karty"],
     "usunZdania": []
   }
 }

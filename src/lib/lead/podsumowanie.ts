@@ -59,7 +59,7 @@ export function zbudujPodsumowanie(zgloszenie: Zgloszenie, decyzja: Decyzja): st
     const czesci = ["wielkosc", "budzet", "termin"].map((id) => krotkoPytania(id, odpowiedzi));
     return `${zWielkiejLitery(czesci.filter((c) => c.length > 0).join(", "))}, prośba o przykłady`;
   }
-  const czesci = ["rola", "wielkosc", "bol", "programy", "powod", "budzet", "termin"]
+  const czesci = ["rola", "wielkosc", "bol", "budzet", "termin"]
     .map((id) => krotkoPytania(id, odpowiedzi))
     .filter((czesc) => czesc.length > 0);
   return `${zWielkiejLitery(czesci.join(", "))}, ${ETYKIETY_TRAS[decyzja.trasa]}`;
