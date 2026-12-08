@@ -177,12 +177,12 @@ describe("rekordy CRM", () => {
     expect(zrodloZgloszenia(z2)).toBe("formularz_www");
   });
 
-  it("WCZEŚNIE, które wybrało przykłady, ląduje w formularz_odsiew z punktami w tytule", () => {
+  it("WCZEŚNIE, które wybrało przykłady, ląduje w etapie formularz (R1) z punktami w tytule", () => {
     const z2 = odsiew({ budzet: odpowiedz("do_7k") });
     const d = zdecyduj(z2.odpowiedzi);
     expect(d.trasa).toBe("wczesnie");
     const szansa = zbudujSzanse(z2, d, null, "k", "ua", TERAZ);
-    expect(szansa.stage).toBe("formularz_odsiew");
+    expect(szansa.stage).toBe("formularz");
     expect(szansa.title).toBe("ola@firma.pl: 77/100, wcześnie, prośba o przykłady");
   });
 });

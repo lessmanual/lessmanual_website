@@ -268,7 +268,8 @@ export function zbudujSzanse(
       contact_id: contactId,
       title: tytulSzansy(zgloszenie.email, { ...decyzja, trasa: "odsiew" }),
       product: produktDlaTrasy("odsiew"),
-      stage: "formularz_odsiew",
+      // R1: `formularz_odsiew` tylko dla SZUM. WCZEŚNIE, które wybrało przykłady, to nadal zgłoszenie z formularza.
+      stage: decyzja.trasa === "odsiew" ? "formularz_odsiew" : "formularz",
       source,
       next_step: "Wysłać przykłady (filmiki z systemami)",
       notes: null,
