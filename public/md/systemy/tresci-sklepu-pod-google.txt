@@ -3,7 +3,7 @@
 > Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 2 906 kliknięć z Google z artykułów z 2026.
 
 > Source: https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google
-> Generated: 2026-12-08T16:31:26.500Z
+> Generated: 2026-12-08T18:14:33.063Z
 
 ---
 
@@ -44,7 +44,7 @@ Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto. Cenę każdego
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
-Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 10 pytań, około 2 minut.
+Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 6 pytań, około 2 minut.
 
 ## Inne systemy
 

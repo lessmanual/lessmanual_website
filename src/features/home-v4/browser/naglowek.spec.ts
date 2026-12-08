@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 // uwaga Bartka 08.12: Systemy zamiast Działów.
-const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Blog"];
+const POZYCJE = ["Systemy", "Wszystkie systemy", "Współpraca", "Opinie", "Pytania", "Blog"];
 
 for (const vp of [
   { width: 390, height: 844 },
@@ -12,7 +12,7 @@ for (const vp of [
   test.describe(`nagłówek ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("ma pięć pozycji z Blogiem i przycisk Umów rozmowę", async ({ page }) => {
+    test("ma sześć pozycji z Blogiem i indeksem systemów i przycisk Umów rozmowę", async ({ page }) => {
       await page.goto("/");
       if (telefon) await otworzMenu(page);
       const lista = page.locator(

@@ -47,14 +47,18 @@ for (const vp of [
   test.describe(`zakładki działu ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    // Filmy od 14.12 (decyzja CTO 08.12): do tego czasu plakat z podpisem „Film wkrótce”, bez martwego play i bez <video>.
-    test("system bez filmu: plakat „Film wkrótce” zamiast martwego play, panel otwiera się na Przykładzie", async ({ page }) => {
+    // Filmy od 08.12 (tor CMO): film z plakatem i przyciskiem play, start po kliknięciu, bez wczytywania z góry.
+    test("system z filmem: plakat i play, wideo bez preload, napisy bez default, panel otwiera się na Przykładzie", async ({ page }) => {
       await doDzialow(page);
       await pokazZakladke(page, "telefony", "przyklad");
       await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`).first()).toHaveAttribute("data-zakladka", "przyklad");
-      await expect(page.locator(`${PANEL} [data-qa="film-play"]`)).toHaveCount(0);
-      await expect(page.locator(`${PANEL} [data-qa="film-ramka"] video`)).toHaveCount(0);
-      await expect(page.locator(`${PANEL} [data-qa="film-wkrotce"]`)).toHaveText(HOME_V4.dzialy.panel.filmWkrotce);
+      await expect(page.locator(`${PANEL} [data-qa="film-wkrotce"]`)).toHaveCount(0);
+      const wideo = page.locator(`${PANEL} [data-qa="film-ramka"] video`);
+      await expect(wideo).toHaveAttribute("src", "/wideo/systemy/recepcja/recepcja-169.mp4");
+      await expect(wideo).toHaveAttribute("poster", "/wideo/systemy/recepcja/recepcja-169.jpg");
+      await expect(wideo).toHaveAttribute("preload", "none");
+      expect(await wideo.locator("track").evaluate((el) => el.hasAttribute("default"))).toBe(false);
+      await expect(page.locator(`${PANEL} [data-qa="odtworz"]`)).toHaveCount(1);
     });
 
     test(`Trzy obrazki: Przed, System i Efekt z jedną dużą liczbą (${telefon ? 56 : 48} px)`, async ({ page }) => {

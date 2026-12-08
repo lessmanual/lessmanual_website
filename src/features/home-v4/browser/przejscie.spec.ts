@@ -71,13 +71,14 @@ test.describe("przejście, ograniczony ruch", () => {
     const pozycja = await page.locator(SEKCJA).evaluate((el) => getComputedStyle(el.firstElementChild ?? el).position);
     expect(pozycja).not.toBe("sticky");
   });
-  // Uwaga Bartka 01.12 („brak renderu 3D”): obiekt to wideo z renderem. Przy ograniczonym ruchu ma stać na plakacie.
-  test("render 3D: wideo z plakatem i źródłami, przy ograniczonym ruchu nie gra", async ({ page }) => {
+  // Render 3D v2 (08.12): przy ograniczonym ruchu stoi na plakacie (ostatnia klatka) i się nie odtwarza.
+  test("render 3D: wideo z plakatem v2 i źródłami, przy ograniczonym ruchu nie gra", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     const wideo = page.locator(`${SEKCJA} video`);
-    await expect(wideo).toHaveAttribute("poster", "/wideo/obiekt-system-plakat.jpg");
+    await expect(wideo).toHaveAttribute("poster", "/wideo/render-v2/plakat.jpg");
     await expect(wideo.locator("source")).toHaveCount(2);
+    await expect(page.locator('[data-qa="render-scena"]')).toHaveAttribute("data-render", "wideo");
     await expect.poll(() => wideo.evaluate((el) => (el instanceof HTMLVideoElement ? el.paused : null))).toBe(true);
   });
 });
@@ -85,13 +86,30 @@ test.describe("przejście, ograniczony ruch", () => {
 test.describe("przejście, render 3D z ruchem", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("wideo z renderem gra w pętli i nie przewija strony w bok", async ({ page }) => {
+  test("na komputerze z myszą klatki z sekwencji WebP rysują się na płótnie, a strona nie przewija się w bok", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === "chromium-mobile", "sekwencja tylko z myszą");
     await page.goto("/");
-    const wideo = page.locator(`${SEKCJA} video`);
-    await expect(wideo).toBeAttached();
-    await expect.poll(() => wideo.evaluate((el) => (el instanceof HTMLVideoElement ? el.paused : null))).toBe(false);
-    expect(await wideo.evaluate((el) => (el instanceof HTMLVideoElement ? el.loop && el.muted : null))).toBe(true);
+    const scena = page.locator('[data-qa="render-scena"]');
+    await expect(scena).toHaveAttribute("data-render", "sekwencja");
+    await scena.scrollIntoViewIfNeeded();
+    const plotno = page.locator('[data-qa="render-plotno"]');
+    await expect(plotno).toBeVisible();
+    const probka = () =>
+      plotno.evaluate((el) => {
+        if (!(el instanceof HTMLCanvasElement)) return "";
+        return el.toDataURL("image/png").length + ":" + el.toDataURL("image/png").slice(-64);
+      });
+    // Przewijanie w obrębie sekcji zmienia klatkę: po przewinięciu obraz na płótnie jest inny.
+    const pierwsza = await expect.poll(probka, { timeout: 8000 }).not.toBe("").then(probka);
+    await page.mouse.wheel(0, 500);
+    await expect.poll(probka, { timeout: 8000 }).not.toBe(pierwsza);
     const szer = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(szer[0]).toBeLessThanOrEqual(szer[1]);
+  });
+
+  test("tło sekcji i render mają ten sam kolor #FFFAF3, więc nie ma widocznej ramki", async ({ page }) => {
+    await page.goto("/");
+    const tlo = await page.locator('[data-qa="render-scena"]').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(tlo).toBe("rgb(255, 250, 243)");
   });
 });

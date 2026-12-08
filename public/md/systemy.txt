@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-08T16:31:26.374Z
+> Generated: 2026-12-08T18:14:29.707Z
 
 ---
 
@@ -56,7 +56,7 @@ Każda firma pracuje na innych programach, więc każdy system budujemy pod konk
 
 ## Umów rozmowę o systemie dla Twojej firmy
 
-Formularz ma 10 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem.
+Formularz ma 6 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 

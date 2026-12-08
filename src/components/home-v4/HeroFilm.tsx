@@ -59,6 +59,7 @@ export function HeroFilm({ film, tytul, etykietaPrzycisku }: Props) {
             alt=""
             fill
             sizes="(min-width: 1024px) 520px, (min-width: 601px) 640px, 1px"
+            loading="eager"
             className={`${styles.plakat} ${styles.plakatSzeroki}`}
           />
           <Image

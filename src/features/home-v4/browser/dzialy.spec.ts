@@ -76,13 +76,13 @@ for (const vp of [
       await expect(panel.locator('[data-qa="zakladka-panelu"][aria-selected="true"]')).toHaveText("Przykład");
       // Fokus na nazwie systemu: na telefonie kliknięty pokój znika razem z planem.
       await expect(panel.locator('[data-qa="panel-tytul"]')).toBeFocused();
-      // Stała góra: ramka filmu 16:9 z podpisem „Film wkrótce” (bez martwego play) i trzy obrazki Przed, System, Efekt.
+      // Stała góra: ramka filmu 16:9 z plakatem i przyciskiem play (film po kliknięciu) i trzy obrazki Przed, System, Efekt.
       const tresc = panel.locator('[data-qa="panel-tresc"]:visible');
       await expect(tresc).toHaveCount(1);
       const ramka = panel.locator('[data-qa="film-ramka"]');
       await expect(ramka).toBeVisible();
-      await expect(ramka).toContainText(dzialy.panel.filmWkrotce);
-      await expect(ramka.locator("button")).toHaveCount(0);
+      await expect(ramka).toHaveAttribute("data-film", "jest");
+      await expect(ramka.locator("button")).toHaveCount(1);
       const rozmiar = await ramka.evaluate((el) => el.getBoundingClientRect());
       expect(Math.abs(rozmiar.width / rozmiar.height - 16 / 9)).toBeLessThan(0.02);
       const obrazki = panel.locator('[data-qa="trzy-obrazki"]');

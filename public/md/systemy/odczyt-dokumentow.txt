@@ -3,7 +3,7 @@
 > Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 215 dokumentów w pół roku, każdy bez błędu przetwarzania.
 
 > Source: https://www.lessmanual.ai/systemy/odczyt-dokumentow
-> Generated: 2026-12-08T16:31:26.403Z
+> Generated: 2026-12-08T18:14:32.445Z
 
 ---
 
@@ -50,7 +50,7 @@ Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto. Cenę każdego
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
-Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 10 pytań, około 2 minut.
+Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 6 pytań, około 2 minut.
 
 ## Inne systemy
 

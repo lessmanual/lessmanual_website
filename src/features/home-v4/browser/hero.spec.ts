@@ -107,29 +107,39 @@ for (const vp of [
       for (const l of HOME_V4.hero.liczby) await expect(page.locator('[data-qa="hero-liczby"]')).toContainText(l.wartosc);
     });
 
-    test(`ramka filmu Bartka ${telefon ? "jako miniatura pod klawiszami" : "w prawej kolumnie obok treści"}, bez przycisku play`, async ({
+    test(`film hero z lektorem ${telefon ? "pod klawiszami, kadr 9:16" : "w prawej kolumnie obok treści, kadr 16:9"}: plakat, play, start po kliknięciu`, async ({
       page,
     }) => {
       await page.goto("/");
       const film = page.locator('[data-qa="hero-film"]');
       await expect(film).toBeVisible();
-      // Filmy od 14.12, do tego czasu bez martwego play (decyzja CTO 08.12): zdjęcie z podpisem „imię, rola”.
-      await expect(film).toContainText(HOME_V4.hero.plakatFilmu.alt);
-      await expect(film).not.toContainText(HOME_V4.hero.podpisFilmu);
-      await expect(film.locator("button")).toHaveCount(0);
-      await expect(film.locator("video")).toHaveCount(0);
-      const ramka = await film.boundingBox();
+      await expect(film).toHaveAttribute("data-film", "jest");
+      await expect(film).toContainText(HOME_V4.hero.podpisFilmu);
+      await expect(film.locator('[data-qa="hero-odtworz"]')).toHaveCount(1);
+      const wideo = film.locator("video");
+      await expect(wideo).toHaveAttribute("preload", "none");
+      // Wypalone napisy: ścieżka WebVTT bez default, żeby przeglądarka nie rysowała drugich.
+      const sciezka = wideo.locator("track");
+      await expect(sciezka).toHaveAttribute("kind", "captions");
+      expect(await sciezka.evaluate((el) => el.hasAttribute("default"))).toBe(false);
+      // Telefon do 600 px dostaje plik 9:16, reszta 16:9.
+      await expect(wideo).toHaveAttribute("src", telefon ? /hero-916\.mp4$/ : /hero-169\.mp4$/);
+      const ekran = await film.locator('[data-qa="hero-film-ekran"]').boundingBox();
       const h1 = await page.locator("h1").boundingBox();
       const klawisze = await page.locator(KLAWISZ).last().boundingBox();
-      if (!ramka || !h1 || !klawisze) throw new Error("brak boundingBox");
+      if (!ekran || !h1 || !klawisze) throw new Error("brak boundingBox");
       if (telefon) {
-        expect(ramka.y).toBeGreaterThan(klawisze.y + klawisze.height - 1);
+        expect(ekran.y).toBeGreaterThan(klawisze.y + klawisze.height - 1);
+        expect(ekran.height / ekran.width).toBeGreaterThan(1.6);
       } else {
-        // Prawa kolumna: ramka zaczyna się na prawo od H1 i jest pionowa (9:16), widoczna bez przewijania.
-        expect(ramka.x).toBeGreaterThan(h1.x + h1.width - 1);
-        expect(ramka.height / ramka.width).toBeGreaterThan(1.6);
+        // Prawa kolumna: ramka zaczyna się na prawo od H1 i ma proporcje 16:9.
+        expect(ekran.x).toBeGreaterThan(h1.x + h1.width - 1);
+        expect(Math.abs(ekran.width / ekran.height - 16 / 9)).toBeLessThan(0.03);
         await expect(film).toBeInViewport();
       }
+      await film.locator('[data-qa="hero-odtworz"]').click();
+      await expect(film.locator('[data-qa="hero-odtworz"]')).toHaveCount(0);
+      await expect(wideo).toHaveAttribute("controls", "");
     });
 
     // Uwaga Bartka 01.12: przyciski w treści były turkusowe, a w nagłówku miedziany. Jeden kolor z tokenu --cta.

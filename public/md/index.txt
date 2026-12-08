@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-08T16:31:26.331Z
+> Generated: 2026-12-08T18:14:27.195Z
 
 ---
 
@@ -15,13 +15,13 @@ Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pi
 
 Gdzie u Ciebie ucieka najwięcej czasu?
 
-Kliknij dział, a od razu pokażę systemy, które w nim zbudowaliśmy.
+Kliknij temat, a od razu pokażę system, który się tym zajmuje.
 
 Recepcja i telefonyMarketingSprzedażOperacje i zamówieniaLogistyka i dokumenty
 
-![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-916-plakat.jpg&w=2048&q=75)
 
-Bartłomiej Chudzik, założyciel LessManual
+Bartek, 30 s
 
 [Umów rozmowę z Bartkiem](https://www.lessmanual.ai/#formularz)
 
@@ -37,23 +37,27 @@ MMarcin Pietrasikopinia w Google
 
 Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
 
-## Systemy, które już zbudowaliśmy, dział po dziale
+## Systemy, które już pracują u naszych klientów
 
-Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Niżej są przykłady z wdrożeń i pomysły na podobne systemy u Ciebie.
+Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.
+
+1.  Kliknij pokój
+2.  Obejrzyj film
+3.  Zobacz przykład
 
 Kliknij pokój, a pokażę system, który w nim pracuje.
 
-Recepcja
+Recepcja: agent głosowy
 
-Marketing
+Marketing: treści pod Google
 
-Sprzedaż
+Sprzedaż: sygnały zakupu
 
-Operacje
+Operacje: zamówienia z SMS-a
 
-Logistyka
+Logistyka: dokumenty z maila
 
-RecepcjaMarketingSprzedażOperacjeLogistyka
+Recepcja: agent głosowyMarketing: treści pod GoogleSprzedaż: sygnały zakupuOperacje: zamówienia z SMS-aLogistyka: dokumenty z maila
 
 ### Recepcja i telefony
 
@@ -61,23 +65,25 @@ Agent głosowy w recepcji
 
 Zbudowany dla poradni medycznej, oddany we wrześniu 2026
 
-Inny dział
+Inny system
 
-Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.
+Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-Jak działaPrzykładOpiniaPomysły
+Przed
 
-Problem
+Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
 
-Telefon dzwoni, gdy wszyscy są zajęci albo jest po godzinach. Klient, który się nie dodzwonił, często wybiera numer kolejnej firmy.
+System
 
-Rozwiązanie
-
-Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie. Sprawy, których nie załatwi, przekazuje mailem do zespołu.
+Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie.
 
 Efekt
 
 Odbiera, umawia, przekazuje sprawę zespołowiTelefon jest odebrany także po godzinach, a zespół dostaje zapisaną sprawę do załatwienia.
+
+PrzykładOpiniaPomysły
+
+Pokaz koncepcji, dane wymyślone
 
 ### Rozmowa zamienia się w zgłoszenie
 
@@ -167,8 +173,6 @@ Numer przesyłki wysłany SMS
 
 W budowie dla sklepu internetowego
 
-Rozmowy w przykładzie są wymyślone
-
 BBartosz ŁaskawiecCEO Eighteen Studio
 
 Referencja
@@ -195,23 +199,25 @@ Treści sklepu pod Google
 
 Działa w sklepie z oświetleniem LED od grudnia 2025
 
-Inny dział
+Inny system
 
-Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.
+Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-Jak działaPrzykładOpiniaPomysły
+Przed
 
-Problem
+Poradniki ściągają klientów z Google, ale nikt nie ma czasu ich pisać i aktualizować.
 
-Poradniki i rankingi produktów ściągają klientów z Google, ale nikt w firmie nie ma czasu ich pisać i aktualizować.
+System
 
-Rozwiązanie
-
-Agent AI pisze poradniki i rankingi na danych Twojego sklepu. Ty zatwierdzasz plan, a wpisy wychodzą według harmonogramu.
+Agent AI pisze poradniki i rankingi na danych Twojego sklepu, a Ty zatwierdzasz plan.
 
 Efekt
 
 2 9062 906 kliknięć z Google z artykułów opublikowanych w 2026 roku (raport z 21.09.2026).
+
+PrzykładOpiniaPomysły
+
+Pokaz koncepcji, dane wymyślone
 
 ### Plan wpisów do zatwierdzenia
 
@@ -293,8 +299,6 @@ Po zatwierdzeniu, z nową datą
 
 Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
-Tematy w przykładzie są wymyślone
-
 MMarcin PietrasikLokalny przewodnik · 141 opinii · opinia w Google
 
 Opinia Google
@@ -315,7 +319,7 @@ Możliwe u Ciebie
 
 System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
 
-Chcę taki system
+Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
 
 ### Sprzedaż
 
@@ -323,23 +327,25 @@ Firmy z sygnałem zakupu
 
 Działa codziennie od 12.10.2026
 
-Inny dział
+Inny system
 
-Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.
+Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-Jak działaPrzykładOpiniaPomysły
+Przed
 
-Problem
+O inwestycji albo przetargu handlowcy dowiadują się za późno.
 
-O inwestycji albo przetargu handlowcy dowiadują się za późno, bo informacja jest tylko na czyjejś stronie internetowej.
+System
 
-Rozwiązanie
-
-Bot codziennie sprawdza rejestry i wiadomości o firmach z Twojego rynku. Handlowiec dostaje kartę firmy z oceną od 1 do 10 i powodem kontaktu.
+Bot codziennie sprawdza rejestry i wiadomości o firmach, a handlowiec dostaje kartę z oceną od 1 do 10 i powodem kontaktu.
 
 Efekt
 
 97,8%131 ze 134 sprawdzonych firm było trafnych, czyli 97,8%. Bot zebrał 403 leady (pomiar z 20.10.2026).
+
+PrzykładOpiniaPomysły
+
+Pokaz koncepcji, dane wymyślone
 
 ### Sygnał zakupu zamienia się w kartę firmy
 
@@ -425,8 +431,6 @@ Obserwować, wrócić w grudniu
 
 Działa codziennie u klienta pod NDA od 12.10.2026
 
-Firmy w przykładzie są wymyślone
-
 Podobny bot szuka przetargów i sygnałów zakupu dla zakładu recyklingu. W tygodniu 19-26.10.2026 znalazł 62 tematy.
 
 AArek SkuzaCEO and boards advisor on AI Powered Growth
@@ -453,7 +457,7 @@ Możliwe u Ciebie
 
 System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
 
-Chcę taki system
+Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
 
 ### Operacje i zamówienia
 
@@ -461,23 +465,25 @@ Zamówienia z SMS-a i maila
 
 Uruchomiony 15.10.2026
 
-Inny dział
+Inny system
 
-Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.
+Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-Jak działaPrzykładPomysły
+Przed
 
-Problem
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu.
 
-Klienci wciąż zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu. Gdy się pomyli, wyjaśniasz to Ty.
+System
 
-Rozwiązanie
-
-Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki. Gdy czegoś brakuje, dopytuje klienta.
+Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki.
 
 Efekt
 
 7-36 sekundW naszych testach bot odpowiadał na SMS w 7-36 sekund (15.10.2026).
+
+PrzykładPomysły
+
+Pokaz koncepcji, dane wymyślone
 
 ### Wiadomość klienta staje się zamówieniem
 
@@ -573,8 +579,6 @@ Dostawa
 
 Zbudowany dla hurtowni blach, przekazany 04.09.2026
 
-Klienci i produkty w przykładzie są wymyśleni
-
 ### Co możemy zbudować u Ciebie
 
 Możliwe u Ciebie
@@ -595,23 +599,25 @@ Dokumenty z maila do arkusza
 
 Działa w zakładzie recyklingu od kwietnia 2026
 
-Inny dział
+Inny system
 
-Tu masz problem i nasze rozwiązanie. W Przykładzie zobaczysz system w działaniu.
+Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-Jak działaPrzykładOpiniaPomysły
+Przed
 
-Problem
+Ktoś codziennie przepisuje pola z dokumentów do arkusza, a gdy ma urlop, dokumenty czekają.
 
-Ktoś codziennie przepisuje te same pola z dokumentów do arkusza. Gdy ta osoba ma urlop, dokumenty czekają.
+System
 
-Rozwiązanie
-
-Pracownik wysyła dokument mailem na jeden adres. Bot wpisuje dane do arkusza właściwego handlowca. Gdy czegoś brakuje, odpisuje, co uzupełnić.
+Pracownik wysyła dokument mailem, a bot wpisuje dane do arkusza właściwego handlowca.
 
 Efekt
 
 215215 dokumentów przyjęcia od kwietnia do października 2026, każdy przetworzony bez błędu.
+
+PrzykładOpiniaPomysły
+
+Pokaz koncepcji, dane wymyślone
 
 ### Dokument z maila trafia do arkusza
 
@@ -723,8 +729,6 @@ Brak w dokumencie. System nie zgaduje, tylko wysyła mail z prośbą o uzupełni
 
 Ten sam mechanizm, przykład możliwości
 
-Firmy i dane w przykładzie są wymyślone
-
 U klienta pod NDA system uporządkował 9 674 z 9 674 plików dokumentacji technicznej (lipiec 2026).
 
 DDawid Kar2 opinie · opinia w Google
@@ -747,7 +751,7 @@ Możliwe u Ciebie
 
 System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
 
-Chcę taki system
+Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
 
 ## Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym
 
@@ -782,7 +786,7 @@ Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, �
 
 [Nie wiesz, od czego zacząć? Zacznij od Mapy AI](https://www.lessmanual.ai/?droga=B#formularz)
 
--   7naszych systemów pracuje u jednego klienta od grudnia 2025
+-   9naszych systemów uruchomiliśmy u jednego klienta od grudnia 2025
 -   2kolejne systemy budujemy u tego samego klienta
 -   8firm, dla których zbudowaliśmy co najmniej dwa systemy
 
@@ -895,7 +899,7 @@ Efekt zapisujemy liczbą przed startem. Jeśli odebrany system go nie daje, popr
 
 Moja firma pracuje inaczej niż wszystkie. Macie gotowe rozwiązanie?
 
-Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system z kart działów powstał dla jednej firmy.
+Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system, który pokazujemy na stronie, powstał dla jednej firmy.
 
 Czy system nie narobi szkód w bieżącej pracy?
 
