@@ -3,7 +3,7 @@
 > Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 38 spraw w pierwszym tygodniu, 8 ofert w toku.
 
 > Source: https://www.lessmanual.ai/systemy/panel-firmy
-> Generated: 2026-12-08T18:14:32.882Z
+> Generated: 2026-12-08T18:54:04.732Z
 
 ---
 
@@ -38,13 +38,13 @@ Pokazuje konkretne sprawy z oceną handlowca, więc widać, co z nich wynikło.
 
 Ile kosztuje taki system?
 
-Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto. Cenę każdego etapu dostajesz przed startem.
+Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac.
 
 ## Jak zaczynamy
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
-Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 6 pytań, około 2 minut.
+Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.
 
 ## Inne systemy
 

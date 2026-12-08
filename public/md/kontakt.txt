@@ -1,15 +1,15 @@
 # Umów rozmowę | LessManual
 
-> Odpowiedz na 6 krótkich pytań o firmę i wybierz termin rozmowy z Bartkiem. Formularz zajmuje około 2 minut.
+> Odpowiedz na 7 krótkich pytań o firmę i wybierz termin rozmowy z Bartkiem. Formularz zajmuje około 2 minut.
 
 > Source: https://www.lessmanual.ai/kontakt
-> Generated: 2026-12-08T18:14:35.259Z
+> Generated: 2026-12-08T18:54:09.018Z
 
 ---
 
 # Umów rozmowę
 
-Pytanie 1 z 6
+Pytanie 1 z 7
 
 BzykCześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
 

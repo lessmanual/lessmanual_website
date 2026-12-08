@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-08T18:14:27.195Z
+> Generated: 2026-12-08T18:54:01.606Z
 
 ---
 
@@ -11,7 +11,7 @@ Dla właścicieli firm, którzy wszystkiego pilnują sami
 
 # Mniej ręcznej pracy, _więcej kontroli_ nad firmą.
 
-Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pilnujemy, więc nie spada to na Ciebie. Efekt zapisujemy liczbą.
+Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy. Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.
 
 Gdzie u Ciebie ucieka najwięcej czasu?
 
@@ -21,7 +21,7 @@ Recepcja i telefonyMarketingSprzedażOperacje i zamówieniaLogistyka i dokumenty
 
 ![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-916-plakat.jpg&w=2048&q=75)
 
-Bartek, 30 s
+Kim jesteśmy i jak zaczynamy, 40 s
 
 [Umów rozmowę z Bartkiem](https://www.lessmanual.ai/#formularz)
 
@@ -753,51 +753,56 @@ System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od 
 
 Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
 
+[Zobacz wszystkie systemy](https://www.lessmanual.ai/systemy)
+
 ## Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym
 
 Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.
 
-1.  1
+Film: jak wygląda współpraca, ok. 60 s**Film wkrótce**
 
-    ### Rozmowa i zakres na piśmie
+1Rozmowa i zakres na piśmie2Pierwszy system3Opieka i kolejne systemy
 
-    Czytamy Twoje odpowiedzi przed rozmową, a potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.
+### Rozmowa i zakres na piśmie
 
-    **Ty:** Rozmowa i kilka przykładowych dokumentów
+My
 
-2.  2
+Zakres na piśmie
 
-    ### Pierwszy system
+Czytamy Twoje odpowiedzi przed rozmową, a potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.
 
-    Budujemy możliwie prosty pierwszy etap i testujemy go na Twoich nowych sprawach, a stary sposób pracy działa do odbioru.
+Ty
 
-    **Ty:** Dostępy i spotkanie raz w tygodniu, na końcu odbiór
+Rozmowa i kilka przykładowych dokumentów
 
-3.  3
+### Pierwszy system
 
-    ### Opieka i kolejne systemy
+My
 
-    Co miesiąc pilnujemy systemu i wysyłamy raport, a co kwartał proponujemy następny system z ceną.
+BudowaTesty
 
-    **Ty:** Spotkanie raz na kwartał i decyzja
+Budujemy możliwie prosty pierwszy etap i testujemy go na Twoich nowych sprawach, a stary sposób pracy działa do odbioru.
 
-    Jedna opłata za opiekę, do trzech systemów
+Ty
 
+Dostępy i spotkanie raz w tygodniu, na końcu odbiór
 
-[Nie wiesz, od czego zacząć? Zacznij od Mapy AI](https://www.lessmanual.ai/?droga=B#formularz)
+### Opieka i kolejne systemy
 
--   9naszych systemów uruchomiliśmy u jednego klienta od grudnia 2025
--   2kolejne systemy budujemy u tego samego klienta
--   8firm, dla których zbudowaliśmy co najmniej dwa systemy
+My
 
-### Ile to kosztuje
+PilnowanieRaport
 
--   Rozmowa z Bartkiem**0 zł**45 minut, bez opłat.
--   Mapa AI firmy**6 900 zł netto**W całości odliczana od pierwszego wdrożenia.
--   Wdrożenie**od kilkunastu tys. zł netto**Cenę każdego etapu znasz przed startem.
--   Opieka**stała kwota miesięczna**Jedna dla maksymalnie trzech systemów.
+Co miesiąc pilnujemy systemu i wysyłamy raport, a co kwartał proponujemy następny system z ceną.
 
-Raty, koszty narzędzi i modeli AI oraz szybki pilot: [Jak wygląda płatność?](#pytanie-platnosc)
+Ty
+
+Spotkanie raz na kwartał i decyzja
+
+Jedna opłata za opiekę, do trzech systemów
+
+-   09systemów uruchomiliśmy u jednego klienta od grudnia 2025
+-   08firm, dla których zbudowaliśmy co najmniej dwa systemy
 
 ### Efekt zapisany przed startem
 
@@ -808,6 +813,8 @@ Zanim zaczniemy, zapisujemy liczbą, jaki efekt ma dawać system i jak go zmierz
 ### Dane i kod
 
 System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zakończysz opiekę, przekazujemy Ci całość: kod, dane, dostępy i dokumentację techniczną.
+
+[Nie wiesz, od czego zacząć? Zacznij od Mapy AI](https://www.lessmanual.ai/?droga=B#formularz)
 
 ## Serwery w Unii Europejskiej
 
@@ -830,6 +837,12 @@ Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 sys
 
 5,0 w Google · 4 opinie[Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
 
+-   ![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/images/opinie/marcin-pietrasik.jpg)Marcin PietrasikLokalny przewodnik · 141 opinii
+
+    Opinia Google
+
+    > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
+
 -   AArek SkuzaCEO and boards advisor on AI Powered Growth
 
     Rekomendacja na LinkedIn
@@ -841,12 +854,6 @@ Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 sys
     Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.
 
     [Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)
-
--   ![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/images/opinie/marcin-pietrasik.jpg)Marcin PietrasikLokalny przewodnik · 141 opinii
-
-    Opinia Google
-
-    > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
 
 -   DDawid Kar2 opinie
 
@@ -875,7 +882,9 @@ Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 sys
 
 ## Umów rozmowę o systemie dla Twojej firmy
 
-6 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
+7 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
+
+Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.
 
 ![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek.jpg&w=2048&q=75)
 

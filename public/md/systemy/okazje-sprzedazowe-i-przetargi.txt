@@ -3,7 +3,7 @@
 > Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 62 tematy w tydzień, 11 z 13 sygnałów trafnych.
 
 > Source: https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi
-> Generated: 2026-12-08T18:14:32.685Z
+> Generated: 2026-12-08T18:54:04.484Z
 
 ---
 
@@ -44,13 +44,13 @@ Handlowiec odrzuca sprawę i podaje powód. Na tej podstawie zawężamy wyszukiw
 
 Ile kosztuje taki system?
 
-Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto. Cenę każdego etapu dostajesz przed startem.
+Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac.
 
 ## Jak zaczynamy
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
-Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 6 pytań, około 2 minut.
+Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.
 
 ## Inne systemy
 

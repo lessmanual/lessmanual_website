@@ -3,7 +3,7 @@
 > Ile kosztuje system AI, co jeśli nie zadziała, co z danymi i RODO oraz ile zajmie uruchomienie. Odpowiedzi na pytania, które słyszymy od właścicieli firm.
 
 > Source: https://www.lessmanual.ai/faq
-> Generated: 2026-12-08T18:14:34.402Z
+> Generated: 2026-12-08T18:54:08.397Z
 
 ---
 
@@ -11,7 +11,7 @@
 
 Ile kosztuje system AI dla mojej firmy?
 
-Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto, a dokładną cenę każdego etapu dostajesz przed startem. Jeśli nie wiesz, od czego zacząć, Mapa AI firmy kosztuje 6 900 zł netto i odliczamy ją w całości od pierwszego wdrożenia.
+Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą odliczamy w całości od pierwszego wdrożenia.
 
 Moja firma jest specyficzna. Macie gotowe rozwiązanie?
 
