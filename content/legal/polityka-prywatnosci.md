@@ -50,7 +50,7 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 
 ### 4.2. Formularz „Umów rozmowę”
 
-1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail służbowy, telefon (opcjonalnie), odpowiedzi na 10 pytań o firmę (między innymi rola w firmie, wielkość firmy, kto decyduje o zakupie, co najbardziej przeszkadza w pracy, używane programy, budżet, termin startu, źródło informacji o nas) i teksty wpisane w polach „inne”. Do zgłoszenia dołączamy wersję formularza, czas wysłania i skrócony opis przeglądarki (user agent, do 120 znaków).
+1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail służbowy, telefon (opcjonalnie), odpowiedzi na 7 pytań o firmę (co najbardziej przeszkadza w pracy, rola w firmie, wielkość firmy, co musi się stać, żebyś zdecydował się na współpracę, planowany budżet na pierwszy system, termin startu oraz opis własnymi słowami, jak to dziś wygląda) i teksty wpisane w polach „inne”. Do zgłoszenia dołączamy wersję formularza, czas wysłania, skrócony opis przeglądarki (user agent, do 120 znaków) oraz nazwę kanału, z którego trafiłeś na stronę (na podstawie parametru utm_source w adresie albo strony odsyłającej; zapisujemy samą nazwę kanału, na przykład „linkedin”, bez pełnego adresu).
 2. Cel: odpowiedź na zgłoszenie, przygotowanie do rozmowy, umówienie rozmowy i przedstawienie zakresu z ceną.
 3. Podstawa:
    1. art. 6 ust. 1 lit. b RODO, czyli działania na Twoje żądanie przed zawarciem umowy, gdy umowę miałbyś zawrzeć Ty sam (na przykład jako przedsiębiorca prowadzący jednoosobową działalność),
@@ -170,9 +170,9 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
    1. rozmowa 45 minut o konkretnym procesie,
    2. rozmowa 30 minut o Mapie AI firmy,
    3. rozmowa 30 minut o szybkim pilocie,
-   4. pierwsza rozmowa 45 minut dla dużej firmy,
+   4. odpowiedź Bartka mailem w ciągu 1 dnia roboczego, bez kalendarza, dla dużej firmy (ponad 250 osób albo decyzja po stronie zarządu lub zakupów),
    5. ekran „Nie teraz” bez kalendarza.
-2. O wyborze decydują stałe reguły. Na przykład ekran „Nie teraz” pojawia się, gdy firma ma 1-9 osób i budżet do 5 tys. zł albo gdy budżet wynosi do 5 tys. zł i firma dopiero się rozgląda. Formularz zapisuje też, czy z odpowiedzi wynika, że decydujesz o zakupie.
+2. O wyborze decydują stałe reguły i punktacja odpowiedzi (rola, wielkość firmy, to, co musi się stać, budżet, termin i opis). Na przykład ekran „Nie teraz” pojawia się, gdy firma ma 1-9 osób i budżet do 15 tys. zł albo gdy budżet wynosi do 7 tys. zł i firma dopiero się rozgląda. Formularz zapisuje też punkty, ścieżkę i to, czy z odpowiedzi wynika, że decydujesz o zakupie.
 3. To jest ocena oparta na Twoich odpowiedziach, więc traktujemy ją jak profilowanie. Uważamy jednak, że nie jest to decyzja, o której mówi art. 22 RODO. Nie wywołuje skutków prawnych i nie wpływa na Ciebie w podobnie istotny sposób. Wybór dotyczy tylko rodzaju i długości pierwszej rozmowy.
 4. Każde zgłoszenie, także z ekranu „Nie teraz”, trafia do nas i czyta je człowiek. Jeśli uważasz, że formularz źle dobrał rozmowę, napisz na kontakt@lessmanual.ai. Przeczytamy Twoje odpowiedzi i odpowiemy bez udziału reguł formularza.
 5. Masz prawo sprzeciwu wobec tego profilowania (art. 21 RODO).
