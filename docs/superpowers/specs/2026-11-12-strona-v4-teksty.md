@@ -753,7 +753,7 @@ Oryginał po angielsku
 
 Notatka: 01.12 karta rekomendacji pokazuje najpierw polskie tłumaczenie, a angielski oryginał rozwija się pod przełącznikiem; link „Zobacz na LinkedIn” jest w rozwiniętym oryginale. Link „Zobacz w Google” stoi raz, w tabliczce 5,0 nad rzędem, a nie pod każdą kartą Google w rzędzie (w karcie działu zostaje, bo tam tabliczki nie ma). Zdjęcia profilowe z wizytówki Google: Marcin Pietrasik i CreativeDanceRumia; reszta z inicjałem, Arek po swojej zgodzie.
 
-Kolejność kart w rzędzie (od 30.11): Arek, Marcin, Dawid, Paweł, Bartosz, CreativeDanceRumia, Maciej. Arek pierwszy na prośbę Bartka 30.11. Paweł i jego szkoła tańca nie stoją obok siebie (uwaga Bartka o „za dużo Pawła”). Wszystkie teksty 1:1 z `constants.ts`, bez poprawek pisowni.
+Kolejność kart w rzędzie (od 08.12): Marcin, Arek, Dawid, Paweł, Bartosz, CreativeDanceRumia, Maciej. Marcin pierwszy z decyzji Bartka 08.12 (do 07.12 pierwszy był Arek, od 30.11). Paweł i jego szkoła tańca nie stoją obok siebie (uwaga Bartka o „za dużo Pawła”). Wszystkie teksty 1:1 z `constants.ts`, bez poprawek pisowni.
 
 Notatka: 01.12 odczyt wizytówki Google pokazuje 5,0 i 4 opinie (Marcin Pietrasik, CreativeDanceRumia, Maciej Osiecki, Dawid Kar). Opinii Pawła Muchewicza tam nie ma, więc jego karta w rzędzie i karta 3 w Operacjach są ukryte flagą `POKAZ_OPINIE_PAWLA` (false), a tabliczka i dowód w hero mówią „4 opinie”. Liczby opinii autorów w podpisach z tego samego odczytu.
 

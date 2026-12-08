@@ -107,10 +107,10 @@ describe("teksty v4 1:1", () => {
     expect(kwoty).toEqual([]);
   });
 
-  it("opinie w rzędzie w kolejności z tekstów, Arek pierwszy, bo polecenie z LinkedIna ma być widać bez strzałek (30.11)", () => {
+  it("opinie w rzędzie w kolejności z tekstów, Marcin pierwszy (decyzja Bartka 08.12), Arek drugi", () => {
     expect(HOME_V4.opinie.karty.map((o) => o.podpis.split(/[ ,·]/)[0])).toEqual([
-      "Arek",
       "Marcin",
+      "Arek",
       "Dawid",
       // Paweł za flagą POKAZ_OPINIE_PAWLA (01.12: opinii nie ma na wizytówce Google).
       ...(FLAGI_TRESCI.POKAZ_OPINIE_PAWLA ? ["Paweł"] : []),

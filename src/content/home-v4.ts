@@ -565,16 +565,9 @@ const BEZPIECZENSTWO = {
     "Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.",
 } as const;
 
-// Kolejność kart w rzędzie z tekstów: Arek pierwszy (30.11), Paweł i CreativeDanceRumia nie stoją obok siebie.
+// Kolejność kart w rzędzie z tekstów: opinia Marcina pierwsza (decyzja Bartka 08.12, zmiana z 30.11 gdzie pierwszy był Arek),
+// Paweł i CreativeDanceRumia nie stoją obok siebie.
 const OPINIE_KARTY_PELNE = [
-  {
-    zrodlo: "linkedin",
-    oryginal:
-      "Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.",
-    tlumaczenie:
-      "Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.",
-    podpis: "Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn",
-  },
   {
     zrodlo: "google",
     tekst:
@@ -582,6 +575,14 @@ const OPINIE_KARTY_PELNE = [
     podpis: "Marcin Pietrasik · Lokalny przewodnik · 141 opinii · ★★★★★",
     // Zdjęcie profilu z wizytówki Google (01.12): to logo firmy autora, nie twarz.
     zdjecie: { src: "/images/opinie/marcin-pietrasik.jpg", alt: "Zdjęcie profilu Google: Marcin Pietrasik" },
+  },
+  {
+    zrodlo: "linkedin",
+    oryginal:
+      "Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.",
+    tlumaczenie:
+      "Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.",
+    podpis: "Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn",
   },
   {
     zrodlo: "google",
@@ -618,8 +619,8 @@ const OPINIE_KARTY_PELNE = [
 ] as const satisfies readonly Opinia[];
 
 // Bez referencji (flaga false) Paweł i CreativeDanceRumia stanęliby obok siebie, więc Maciej wchodzi między nich.
-// Arek pierwszy w obu wariantach (uwaga Bartka 30.11: polecenie z LinkedIna ma być widoczne bez klikania strzałek).
-const KOLEJNOSC_BEZ_REFERENCJI = ["Arek", "Marcin", "Dawid", "Paweł", "Maciej", "CreativeDanceRumia"];
+// Marcin pierwszy w obu wariantach (decyzja Bartka 08.12), Arek drugi.
+const KOLEJNOSC_BEZ_REFERENCJI = ["Marcin", "Arek", "Dawid", "Paweł", "Maciej", "CreativeDanceRumia"];
 const imiePodpisu = (o: Opinia): string => o.podpis.split(/[ ,·]/)[0] ?? "";
 const OPINIE_Z_REFERENCJA: readonly Opinia[] = FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
   ? OPINIE_KARTY_PELNE

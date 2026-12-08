@@ -41,8 +41,9 @@ for (const vp of [
       await expect(page.locator(`${SEKCJA} h2`)).toHaveText(HOME_V4.opinie.h2);
       const zrodla = await page.locator(KARTA).evaluateAll((els) => els.map((el) => el.getAttribute("data-zrodlo")));
       // Liczba kart Google zależy od flagi opinii Pawła (01.12: brak na wizytówce), referencja od flagi Bartosza.
-      const googleDoDawida = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA ? ["google", "google", "google"] : ["google", "google"];
+      const googleDoDawida = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA ? ["google", "google"] : ["google"];
       expect(zrodla).toEqual([
+        "google",
         "linkedin",
         ...googleDoDawida,
         ...(FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA ? ["referencja"] : []),
