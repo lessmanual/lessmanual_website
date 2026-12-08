@@ -5,7 +5,7 @@ import styles from "./FormSection.module.css";
 
 // Koniec strony: formularz kwalifikujący. Teksty z HOME_V4.formularz (strona v4, sekcja formularza).
 export function FormSection() {
-  const { h2, linia, imie, rola, opis } = HOME_V4.formularz;
+  const { h2, linia, odpowiedz, imie, rola, opis } = HOME_V4.formularz;
   return (
     <section id="formularz" className="lm-section" aria-labelledby="formularz-title">
       <div className={`lm-container ${styles.grid}`}>
@@ -15,6 +15,7 @@ export function FormSection() {
             {h2}
           </h2>
           <p className="lm-lead">{linia}</p>
+          <p className="lm-small">{odpowiedz}</p>
           {/* Zdjęcie obok imienia i opisu (uwaga Bartka 01.12: bio stało bez twarzy). */}
           <div className={styles.osoba} data-qa="formularz-osoba">
             <Image

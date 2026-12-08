@@ -1,21 +1,40 @@
 import type { OdpowiedziZgloszenia, WybranaOdpowiedz } from "./typy";
 
-// Wspólne dane do testów: poprawny komplet odpowiedzi na 6 pytań (właściciel firmy 31-100 osób, droga A).
+// Wspólne dane do testów: poprawny komplet odpowiedzi na 7 pytań (właściciel firmy 31-100 osób, droga A).
 
 export function odpowiedz(...ids: string[]): WybranaOdpowiedz {
   return { ids, teksty: {} };
 }
+
+/** Odpowiedź na pytanie „Opisz w 1-2 zdaniach”: tekst leży w `teksty.opis`. */
+export function opis(tresc: string): WybranaOdpowiedz {
+  return { ids: ["opis"], teksty: { opis: tresc } };
+}
+
+// Cztery opisy z profili kontrolnych R1 (punkty za opis: 10, 7, 4, 0).
+/** Od 80 znaków, z liczbą i nazwą programu: 4 + 3 + 3 = 10 pkt. */
+export const OPIS_PELNY =
+  "Zamówienia przychodzą mailem i SMS-em, dwie osoby przepisują je do Subiektu, około 3 godzin dziennie.";
+/** Od 80 znaków i z liczbą, bez programu i dokumentu: 4 + 3 = 7 pkt. */
+export const OPIS_Z_LICZBA =
+  "Mamy mnóstwo powtarzalnej roboty, która codziennie zajmuje nam około 3 godziny pracy dwóch osób.";
+/** Od 80 znaków, bez liczb i programów: 4 pkt. */
+export const OPIS_DLUGI_BEZ_KONKRETU =
+  "Mamy dużo ręcznej roboty i chcielibyśmy to jakoś ogarnąć, bo ciągle brakuje nam czasu na ważne sprawy.";
+/** Poniżej 80 znaków, bez liczb i programów: 0 pkt. */
+export const OPIS_KROTKI = "Za dużo pracy ręcznej, chcemy to usprawnić.";
 
 export function odpowiedziPodstawowe(
   zmiany: Readonly<Record<string, WybranaOdpowiedz>> = {},
 ): OdpowiedziZgloszenia {
   return {
     bol: odpowiedz("dokumenty", "zamowienia"),
-    etap: odpowiedz("wiem_co_boli"),
     rola: odpowiedz("wlasciciel"),
     wielkosc: odpowiedz("os_31_100"),
-    budzet: odpowiedz("15_25k"),
+    etap: odpowiedz("rozmowa_i_zakres"),
+    budzet: odpowiedz("15_30k"),
     termin: odpowiedz("3_miesiace"),
+    opis: opis(OPIS_PELNY),
     ...zmiany,
   };
 }

@@ -1,26 +1,75 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DROGI, EKRAN_PROBA_NIEUDANA, KALENDARZ_ZGODA, KONTAKT, PYTANIA, START, WERSJA_FORMULARZA } from "../../../content/formularz";
+import {
+  DROGI,
+  EKRAN_DUZA_FIRMA,
+  EKRAN_PROBA_NIEUDANA,
+  EKRAN_WCZESNIE,
+  KALENDARZ_ZGODA,
+  KONTAKT,
+  PRZYKLADY_WCZESNIE,
+  PYTANIA,
+  NIE_TERAZ,
+  START,
+  WERSJA_FORMULARZA,
+} from "../../../content/formularz";
 import { HOME_V4 } from "../../../content/home-v4";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 const KROK = '[data-qa="krok-formularza"]';
 const DYMEK = '#formularz .lm-bubble[aria-live="polite"]';
+const LICZBA_PYTAN = PYTANIA.length;
 
-// Etykiety odpowiedzi do kliknięcia w kolejności pytań; żadna nie uruchamia odsiewu ani dużej firmy.
-const WYBORY: Readonly<Record<string, string>> = {
-  bol: "Przepisywanie dokumentów i faktur",
-  etap: "Próbowaliśmy, ale nie wyszło",
-  rola: "Właściciel albo prezes",
-  wielkosc: "10-30",
-  budzet: "15-25 tys. zł netto",
-  termin: "W ciągu 3 miesięcy",
+type Profil = Readonly<Record<string, string>>;
+
+const OPIS_PELNY = "Zamówienia przychodzą mailem i SMS-em, dwie osoby przepisują je do Subiektu, około 3 godzin dziennie.";
+
+// Profile z R1 (sekcja 3) jako id odpowiedzi; etykiety bierzemy z konfiguracji, żeby test nie dublował treści pytań.
+const ZDECYDOWANY: Profil = {
+  bol: "dokumenty",
+  rola: "wlasciciel",
+  wielkosc: "os_31_100",
+  etap: "rozmowa_i_zakres",
+  budzet: "15_30k",
+  termin: "3_miesiace",
+};
+const PROBA_NIEUDANA: Profil = { ...ZDECYDOWANY, etap: "proba_nieudana" };
+const WCZESNIE: Profil = {
+  bol: "dokumenty",
+  rola: "dyrektor",
+  wielkosc: "os_10_30",
+  etap: "nie_wiem_od_czego",
+  budzet: "nie_wiem",
+  termin: "pol_roku",
+};
+const DUZA_FIRMA: Profil = { ...ZDECYDOWANY, wielkosc: "os_250_plus" };
+const SZUM: Profil = {
+  bol: "dokumenty",
+  rola: "zbieram_oferty",
+  wielkosc: "os_10_30",
+  etap: "porownuje_oferty",
+  budzet: "do_7k",
+  termin: "rozgladam_sie",
 };
 
-type Zgloszenie = { wersja: string; odpowiedzi: Record<string, { ids: string[] }> };
+type Zgloszenie = {
+  wersja: string;
+  odpowiedzi: Record<string, { ids: string[] }>;
+  zrodlo?: { utm_source: string | null; referrer: string | null };
+};
 
 function jestZgloszeniem(x: unknown): x is Zgloszenie {
   if (typeof x !== "object" || x === null) return false;
   return "wersja" in x && typeof x.wersja === "string" && "odpowiedzi" in x && typeof x.odpowiedzi === "object";
+}
+
+function etykieta(pytanieId: string, odpowiedzId: string): string {
+  const odpowiedz = PYTANIA.find((p) => p.id === pytanieId)?.odpowiedzi.find((o) => o.id === odpowiedzId);
+  if (odpowiedz === undefined) throw new Error(`Brak odpowiedzi ${pytanieId}/${odpowiedzId}`);
+  return odpowiedz.etykieta;
+}
+
+function dokladnie(tekst: string): RegExp {
+  return new RegExp(`^\\s*${tekst.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`);
 }
 
 // Decyzja o cookies zapisana przed załadowaniem: baner zgody nie przykrywa przycisków pod obciążeniem całego zestawu.
@@ -37,7 +86,7 @@ async function zDecyzjaOCookies(page: Page) {
 }
 
 // Zapisu do CRM nie ma: żądanie przechwytujemy i zwracamy odpowiedź jak z serwera; Cal.com też nie ładuje się naprawdę.
-async function podstawSerwer(page: Page, trasa: "A" | "C"): Promise<unknown[]> {
+async function podstawSerwer(page: Page, trasa: string): Promise<unknown[]> {
   const wyslane: unknown[] = [];
   await page.route("**/api/formularz", async (route) => {
     wyslane.push(route.request().postDataJSON());
@@ -48,9 +97,9 @@ async function podstawSerwer(page: Page, trasa: "A" | "C"): Promise<unknown[]> {
 }
 
 // Od 01.12 nie ma ekranu „Zaczynamy”: pierwsze pytanie stoi od razu (formularz ładuje się osobnym kawałkiem JS).
-async function doPierwszegoPytania(page: Page) {
+async function doPierwszegoPytania(page: Page, adres = "/#formularz") {
   await zDecyzjaOCookies(page);
-  await page.goto("/#formularz");
+  await page.goto(adres);
   await expect(page.locator(`${KROK}[data-krok="${PYTANIA[0]?.id}"]`)).toBeVisible({ timeout: 15000 });
 }
 
@@ -68,20 +117,29 @@ async function wypelnijKontakt(page: Page) {
   await page.getByRole("button", { name: new RegExp(KONTAKT.przycisk) }).click();
 }
 
-// Wspólny przebieg myszą: klik w odpowiedź jednokrotną sam przechodzi dalej, „Dalej” tylko przy wielokrotnym wyborze.
-async function przejdzDoWyniku(page: Page, etap: string, trasa: "A" | "C") {
-  const wyslane = await podstawSerwer(page, trasa);
-  await doPierwszegoPytania(page);
+// Wspólny przebieg myszą: klik w odpowiedź jednokrotną sam przechodzi dalej, „Dalej” tylko przy wyborze wielokrotnym i opisie.
+async function odpowiedzNaPytania(page: Page, profil: Profil, opis = OPIS_PELNY) {
   for (const pytanie of PYTANIA) {
     // W obrębie bieżącego kroku: poprzedni krok nie może przejąć kliknięcia.
     const biezacy = krok(page, pytanie.id);
     await expect(biezacy).toBeVisible();
-    const wybor = pytanie.id === "etap" ? etap : WYBORY[pytanie.id];
-    await biezacy.locator("label", { hasText: new RegExp(`^\\s*${wybor}\\s*$`) }).first().click();
+    if (pytanie.typ === "tekst") {
+      await biezacy.getByLabel(pytanie.opis?.etykieta ?? "").fill(opis);
+      await biezacy.getByRole("button", { name: /Dalej/ }).click();
+      continue;
+    }
+    const wybor = etykieta(pytanie.id, profil[pytanie.id] ?? "");
+    await biezacy.locator("label", { hasText: dokladnie(wybor) }).first().click();
     if (pytanie.typ === "multi") {
       await biezacy.getByRole("button", { name: /Dalej/ }).click();
     }
   }
+}
+
+async function przejdzDoWyniku(page: Page, profil: Profil, trasa: string) {
+  const wyslane = await podstawSerwer(page, trasa);
+  await doPierwszegoPytania(page);
+  await odpowiedzNaPytania(page, profil);
   await wypelnijKontakt(page);
   return wyslane;
 }
@@ -112,13 +170,23 @@ for (const vp of [
       expect((zdjecie?.x ?? 0) + (zdjecie?.width ?? 0)).toBeLessThanOrEqual(imie?.x ?? 0);
     });
 
-    // Uwaga Bartka 01.12: pusta karta z jednym przyciskiem „Zaczynamy” zniknęła, licznik mówi o 6 pytaniach.
-    test("pierwsze pytanie widać od razu, z powitaniem Bzyka i licznikiem „Pytanie 1 z 6”", async ({ page }) => {
+    // Liczba pytań na stronie musi zgadzać się z formularzem (R1, decyzja Bartka 08.12): 7 pytań, odpowiedź w 1 dzień roboczy.
+    test("strona obiecuje tyle pytań, ile ma formularz, i odpowiedź w 1 dzień roboczy", async ({ page }) => {
+      await page.goto("/");
+      expect(LICZBA_PYTAN).toBe(7);
+      await expect(page.locator("#formularz")).toContainText(HOME_V4.formularz.linia);
+      await expect(page.locator("#formularz")).toContainText(HOME_V4.formularz.odpowiedz);
+      await expect(page.locator("#formularz")).toContainText("1 dnia roboczego");
+    });
+
+    test("pierwsze pytanie widać od razu, z powitaniem Bzyka i licznikiem „Pytanie 1 z 7”", async ({ page }) => {
       await doPierwszegoPytania(page);
-      expect(PYTANIA).toHaveLength(6);
       await expect(page.getByRole("button", { name: /Zaczynamy/ })).toHaveCount(0);
-      await expect(page.locator("#formularz")).toContainText("Pytanie 1 z 6");
-      await expect(page.getByRole("progressbar", { name: "Postęp formularza" })).toHaveAttribute("aria-valuemax", "6");
+      await expect(page.locator("#formularz")).toContainText(`Pytanie 1 z ${LICZBA_PYTAN}`);
+      await expect(page.getByRole("progressbar", { name: "Postęp formularza" })).toHaveAttribute(
+        "aria-valuemax",
+        String(LICZBA_PYTAN),
+      );
       await expect(page.locator(DYMEK)).toHaveText(new RegExp(START.bzyk));
       // Jedna kolumna równych przycisków: wszystkie odpowiedzi mają ten sam lewy brzeg i tę samą szerokość.
       const ramki = await krok(page, "bol").locator('[data-qa="odpowiedz"]').evaluateAll((el) =>
@@ -134,65 +202,146 @@ for (const vp of [
 
     test("klik w odpowiedź jednokrotną przechodzi do następnego pytania bez „Dalej”", async ({ page }) => {
       await doPierwszegoPytania(page);
-      await krok(page, "bol").locator("label", { hasText: WYBORY.bol }).click();
+      await krok(page, "bol").locator("label", { hasText: dokladnie(etykieta("bol", "dokumenty")) }).click();
       await krok(page, "bol").getByRole("button", { name: /Dalej/ }).click();
-      const etap = krok(page, "etap");
-      await expect(etap).toBeVisible();
+      const rola = krok(page, "rola");
+      await expect(rola).toBeVisible();
       // Przy pytaniu jednokrotnym nie ma „Dalej”, jest tylko „Wstecz”.
-      await expect(etap.getByRole("button", { name: /Dalej/ })).toHaveCount(0);
-      await expect(etap.getByRole("button", { name: /Wstecz/ })).toBeVisible();
-      await etap.locator("label", { hasText: "Nie wiem, od czego zacząć" }).click();
-      await expect(krok(page, "rola")).toBeVisible();
-      await expect(page.locator("#formularz")).toContainText("Pytanie 3 z 6");
+      await expect(rola.getByRole("button", { name: /Dalej/ })).toHaveCount(0);
+      await expect(rola.getByRole("button", { name: /Wstecz/ })).toBeVisible();
       // Odpowiedź z polem do wpisania nie przechodzi sama: pojawia się pole i „Dalej”.
-      await krok(page, "rola").locator("label", { hasText: /^\s*Inna\s*$/ }).click();
-      await expect(krok(page, "rola").getByLabel("Jaka to rola?")).toBeVisible();
-      await expect(krok(page, "rola").getByRole("button", { name: /Dalej/ })).toBeVisible();
-      // „Wstecz” wraca do etapu z zapamiętanym wyborem.
-      await krok(page, "rola").getByRole("button", { name: /Wstecz/ }).click();
-      await expect(krok(page, "etap").getByLabel("Nie wiem, od czego zacząć")).toBeChecked();
+      await rola.locator("label", { hasText: dokladnie("Inna") }).click();
+      await expect(rola.getByLabel("Jaka to rola?")).toBeVisible();
+      await expect(rola.getByRole("button", { name: /Dalej/ })).toBeVisible();
+      await rola.getByLabel("Jaka to rola?").fill("Kierownik zakupów");
+      await rola.getByRole("button", { name: /Dalej/ }).click();
+      await expect(krok(page, "wielkosc")).toBeVisible();
+      await expect(page.locator("#formularz")).toContainText(`Pytanie 3 z ${LICZBA_PYTAN}`);
+      // „Wstecz” wraca do roli z zapamiętanym wyborem.
+      await krok(page, "wielkosc").getByRole("button", { name: /Wstecz/ }).click();
+      await expect(krok(page, "rola").getByLabel("Inna")).toBeChecked();
     });
 
-    test("odpowiedź „Próbowaliśmy, ale nie wyszło” daje ekran pilota z własnym tekstem, kalendarzem 30 minut i nową wersją", async ({
-      page,
-    }) => {
-      const wyslane = await przejdzDoWyniku(page, "Próbowaliśmy, ale nie wyszło", "C");
-      await expect(page.locator(KROK)).toContainText(EKRAN_PROBA_NIEUDANA.tekst);
-      await expect(page.locator(DYMEK)).toContainText(EKRAN_PROBA_NIEUDANA.bzyk);
-      await page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) }).click();
-      await expect(page.locator(`${KROK} iframe`)).toHaveAttribute("src", /\/pilot-30min\?/);
-
-      expect(wyslane).toHaveLength(1);
-      const tresc = wyslane[0];
-      expect(jestZgloszeniem(tresc)).toBe(true);
-      if (!jestZgloszeniem(tresc)) return;
-      expect(tresc.wersja).toBe("2026-12-01-szesc-pytan");
-      expect(tresc.wersja).toBe(WERSJA_FORMULARZA);
-      expect(tresc.odpowiedzi.etap.ids).toEqual(["proba_nieudana"]);
-      // Wysyłamy tylko 6 obecnych pytań.
-      expect(Object.keys(tresc.odpowiedzi).sort()).toEqual(["bol", "budzet", "etap", "rola", "termin", "wielkosc"]);
+    // R1: pole „Opisz w 1-2 zdaniach” jest wymagane (min. 30 znaków) i ma przykład w polu.
+    test("opis wymaga 30 znaków, a przykład stoi w polu jako podpowiedź", async ({ page }) => {
+      await doPierwszegoPytania(page);
+      const bez = { ...ZDECYDOWANY };
+      for (const pytanie of PYTANIA.slice(0, -1)) {
+        const biezacy = krok(page, pytanie.id);
+        await expect(biezacy).toBeVisible();
+        await biezacy.locator("label", { hasText: dokladnie(etykieta(pytanie.id, bez[pytanie.id] ?? "")) }).first().click();
+        if (pytanie.typ === "multi") await biezacy.getByRole("button", { name: /Dalej/ }).click();
+      }
+      const opis = krok(page, "opis");
+      await expect(opis).toBeVisible();
+      const pole = opis.getByLabel("Jak to dziś wygląda");
+      await expect(pole).toHaveAttribute("placeholder", /Subiektu/);
+      await pole.fill("Za krótko");
+      await opis.getByRole("button", { name: /Dalej/ }).click();
+      await expect(page.locator(DYMEK)).toContainText("co najmniej 30 znaków");
+      await expect(opis).toBeVisible();
+      await pole.fill(OPIS_PELNY);
+      await opis.getByRole("button", { name: /Dalej/ }).click();
+      await expect(krok(page, "kontakt")).toBeVisible();
     });
 
-    // Kontrola negatywna: sąsiednia odpowiedź nie może dostać ekranu pilota po nieudanej próbie.
-    test("„Już coś wdrożyliśmy i chcemy iść dalej” zostaje przy ekranie drogi A i kalendarzu 45 minut", async ({ page }) => {
-      await przejdzDoWyniku(page, "Już coś wdrożyliśmy i chcemy iść dalej", "A");
+    test("ZDECYDOWANY z drogą A: ekran rozmowy 45 minut, kalendarz, wersja i źródło w zgłoszeniu", async ({ page }) => {
+      const wyslane = await podstawSerwer(page, "A");
+      await doPierwszegoPytania(page, "/?utm_source=linkedin#formularz");
+      await odpowiedzNaPytania(page, ZDECYDOWANY);
+      await wypelnijKontakt(page);
       await expect(page.locator(KROK)).toContainText(DROGI.A.tekst);
       await expect(page.locator(KROK)).not.toContainText(EKRAN_PROBA_NIEUDANA.tekst);
       await expect(page.locator(DYMEK)).toContainText(DROGI.A.bzyk);
       await page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) }).click();
       await expect(page.locator(`${KROK} iframe`)).toHaveAttribute("src", /\/45min\?/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+      expect(wyslane).toHaveLength(1);
+      const tresc = wyslane[0];
+      expect(jestZgloszeniem(tresc)).toBe(true);
+      if (!jestZgloszeniem(tresc)) return;
+      expect(tresc.wersja).toBe(WERSJA_FORMULARZA);
+      expect(Object.keys(tresc.odpowiedzi).sort()).toEqual(
+        ["bol", "budzet", "etap", "opis", "rola", "termin", "wielkosc"],
+      );
+      expect(tresc.zrodlo?.utm_source).toBe("linkedin");
+    });
+
+    test("odpowiedź „Próbowaliśmy już z kimś i nie wyszło” daje ekran pilota z własnym tekstem i kalendarzem 30 minut", async ({
+      page,
+    }) => {
+      const wyslane = await przejdzDoWyniku(page, PROBA_NIEUDANA, "C");
+      await expect(page.locator(KROK)).toContainText(EKRAN_PROBA_NIEUDANA.tekst);
+      await expect(page.locator(DYMEK)).toContainText(EKRAN_PROBA_NIEUDANA.bzyk);
+      await page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) }).click();
+      await expect(page.locator(`${KROK} iframe`)).toHaveAttribute("src", /\/pilot-30min\?/);
+      const tresc = wyslane[0];
+      expect(jestZgloszeniem(tresc) && tresc.odpowiedzi.etap?.ids).toEqual(["proba_nieudana"]);
+    });
+
+    test("WCZEŚNIE: dwa przyciski, Mapa AI otwiera dane i kalendarz 30 minut", async ({ page }) => {
+      const wyslane = await podstawSerwer(page, "wczesnie");
+      await doPierwszegoPytania(page);
+      await odpowiedzNaPytania(page, WCZESNIE);
+      await expect(krok(page, "wczesnie")).toBeVisible();
+      await expect(page.locator(KROK)).toContainText(EKRAN_WCZESNIE.tekst);
+      await expect(page.locator(DYMEK)).toContainText(EKRAN_WCZESNIE.bzyk);
+      await expect(page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskPrzyklady) })).toBeVisible();
+      await page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskMapa) }).click();
+      // „Wstecz” z danych wraca do wyboru, nie do ostatniego pytania.
+      await krok(page, "kontakt").getByRole("button", { name: /Wstecz/ }).click();
+      await expect(krok(page, "wczesnie")).toBeVisible();
+      await page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskMapa) }).click();
+      await wypelnijKontakt(page);
+      await page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) }).click();
+      await expect(page.locator(`${KROK} iframe`)).toHaveAttribute("src", /\/mapa-ai-30min\?/);
+      expect(wyslane).toHaveLength(1);
+    });
+
+    test("WCZEŚNIE: „Najpierw wyślij mi przykłady” prosi tylko o e-mail i zgodę", async ({ page }) => {
+      const wyslane = await podstawSerwer(page, "wczesnie");
+      await doPierwszegoPytania(page);
+      await odpowiedzNaPytania(page, WCZESNIE);
+      await page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskPrzyklady) }).click();
+      await expect(krok(page, "nie_teraz")).toBeVisible();
+      await expect(page.locator(KROK)).toContainText(PRZYKLADY_WCZESNIE.tekst);
+      await expect(page.locator(KROK)).not.toContainText(NIE_TERAZ.pomylka);
+      await page.getByRole("textbox", { name: NIE_TERAZ.poleEmail }).fill("test@testowa-firma.example");
+      await page.getByLabel(NIE_TERAZ.zgoda).check();
+      await page.getByRole("button", { name: new RegExp(NIE_TERAZ.przycisk) }).click();
+      await expect(krok(page, "odsiew_gotowe")).toBeVisible();
+      await expect(page.locator(DYMEK)).toContainText(PRZYKLADY_WCZESNIE.potwierdzenieBzyk);
+      const tresc = wyslane[0];
+      expect(typeof tresc === "object" && tresc !== null && "rodzaj" in tresc && tresc.rodzaj).toBe("odsiew");
+    });
+
+    test("DUŻA FIRMA: dane bez kalendarza i obietnica odpowiedzi mailem w 1 dzień roboczy", async ({ page }) => {
+      await przejdzDoWyniku(page, DUZA_FIRMA, "duza_firma");
+      await expect(krok(page, "duza_firma_gotowe")).toBeVisible();
+      await expect(page.locator(KROK)).toContainText(EKRAN_DUZA_FIRMA.tekst);
+      await expect(page.locator(DYMEK)).toContainText(EKRAN_DUZA_FIRMA.bzyk);
+      await expect(page.locator(`${KROK} iframe`)).toHaveCount(0);
+      await expect(page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) })).toHaveCount(0);
+    });
+
+    test("SZUM: ekran „Nie teraz” bez kalendarza, tylko e-mail na przykłady", async ({ page }) => {
+      await podstawSerwer(page, "odsiew");
+      await doPierwszegoPytania(page);
+      await odpowiedzNaPytania(page, SZUM);
+      await expect(krok(page, "nie_teraz")).toBeVisible();
+      await expect(page.locator(KROK)).toContainText(NIE_TERAZ.tekst);
+      await expect(page.locator(KROK)).toContainText(NIE_TERAZ.pomylka);
+      await page.getByRole("textbox", { name: NIE_TERAZ.poleEmail }).fill("test@testowa-firma.example");
+      await page.getByLabel(NIE_TERAZ.zgoda).check();
+      await page.getByRole("button", { name: new RegExp(NIE_TERAZ.przycisk) }).click();
+      await expect(krok(page, "odsiew_gotowe")).toBeVisible();
     });
 
     test("na ekranie danych „Wstecz” stoi po lewej, „Wybierz termin” po prawej", async ({ page }) => {
       await podstawSerwer(page, "A");
       await doPierwszegoPytania(page);
-      for (const pytanie of PYTANIA) {
-        const biezacy = krok(page, pytanie.id);
-        await expect(biezacy).toBeVisible();
-        await biezacy.locator("label", { hasText: new RegExp(`^\\s*${WYBORY[pytanie.id]}\\s*$`) }).first().click();
-        if (pytanie.typ === "multi") await biezacy.getByRole("button", { name: /Dalej/ }).click();
-      }
+      await odpowiedzNaPytania(page, ZDECYDOWANY);
       await expect(krok(page, "kontakt")).toBeVisible();
       const wstecz = await krok(page, "kontakt").getByRole("button", { name: /Wstecz/ }).boundingBox();
       const dalej = await krok(page, "kontakt").getByRole("button", { name: new RegExp(KONTAKT.przycisk) }).boundingBox();
@@ -225,7 +374,7 @@ test.describe("formularz z klawiatury 1440", () => {
     await page.keyboard.press("Enter");
 
     // Pytanie 2: fokus na nagłówku, bez widocznej ramki (uwaga Bartka 01.12).
-    const naglowek = krok(page, "etap").locator("h2");
+    const naglowek = krok(page, "rola").locator("h2");
     await expect(naglowek).toBeFocused();
     const obrys = await naglowek.evaluate((el) => {
       const s = getComputedStyle(el);
@@ -236,14 +385,14 @@ test.describe("formularz z klawiatury 1440", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.press("ArrowDown");
     await page.waitForTimeout(400);
-    await expect(krok(page, "etap")).toBeVisible();
-    await expect(krok(page, "etap").getByLabel("Mam listę pomysłów albo własny plan wdrożenia")).toBeChecked();
+    await expect(krok(page, "rola")).toBeVisible();
+    await expect(krok(page, "rola").getByLabel("Wspólnik albo członek zarządu")).toBeChecked();
     await page.keyboard.press("Enter");
 
     // Pytania 3-6: Tab do pierwszej odpowiedzi, strzałką na właściwą, Spacja wybiera i przechodzi dalej.
     for (const [id, przesuniecie] of [
-      ["rola", 0],
-      ["wielkosc", 1],
+      ["wielkosc", 2],
+      ["etap", 0],
       ["budzet", 2],
       ["termin", 1],
     ] as const) {
@@ -252,6 +401,13 @@ test.describe("formularz z klawiatury 1440", () => {
       for (let i = 0; i < przesuniecie; i += 1) await page.keyboard.press("ArrowDown");
       await page.keyboard.press("Space");
     }
+
+    // Opis: pole tekstowe, potem „Dalej” Enterem.
+    await expect(krok(page, "opis").locator("h2")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await page.keyboard.type(OPIS_PELNY);
+    await tabDo(page, /Dalej/);
+    await page.keyboard.press("Enter");
 
     // Dane kontaktowe: pola po kolei Tabem, zgoda Spacją, wysyłka Enterem.
     await expect(krok(page, "kontakt").locator("h2")).toBeFocused();

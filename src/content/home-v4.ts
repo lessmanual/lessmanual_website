@@ -648,7 +648,9 @@ const OPINIE = {
 const FORMULARZ = {
   h2: "Umów rozmowę o systemie dla Twojej firmy",
   linia:
-    "6 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.",
+    "7 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.",
+  // R1 (decyzja Bartka 08.12): obietnica czasu odpowiedzi stoi obok formularza, bo dotyczy też firm bez kalendarza.
+  odpowiedz: "Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.",
   imie: "Bartłomiej Chudzik",
   rola: "Założyciel LessManual",
   opis: "Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.",

@@ -11,8 +11,8 @@ import {
 } from "./formularz";
 
 describe("odpowiedzDlaDrogi", () => {
-  it("mapuje A, B, C na odpowiedzi pytania 6, bo przyciski strony wysyłają ?droga=X", () => {
-    expect(odpowiedzDlaDrogi("A")).toBe("wiem_co_boli");
+  it("mapuje A, B, C na odpowiedzi pytania o decyzję, bo przyciski strony wysyłają ?droga=X", () => {
+    expect(odpowiedzDlaDrogi("A")).toBe("rozmowa_i_zakres");
     expect(odpowiedzDlaDrogi("B")).toBe("nie_wiem_od_czego");
     expect(odpowiedzDlaDrogi("C")).toBe("najpierw_zobaczyc");
   });
@@ -33,11 +33,11 @@ describe("odpowiedzDlaDrogi", () => {
 });
 
 describe("odpowiedź o nieudanej próbie", () => {
-  it("stoi zaraz po „Już coś wdrożyliśmy i chcemy iść dalej”, bo to najbliższe jej etapy", () => {
+  it("stoi zaraz po „Chcę najpierw zobaczyć, że to działa”, bo to najbliższe jej etapy", () => {
     const odpowiedzi = znajdzPytanie(PYTANIE_DROGA)?.odpowiedzi ?? [];
     const ids = odpowiedzi.map((o) => o.id);
-    expect(ids[ids.indexOf("juz_wdrozylismy") + 1]).toBe("proba_nieudana");
-    expect(odpowiedzi.find((o) => o.id === "proba_nieudana")?.etykieta).toBe("Próbowaliśmy, ale nie wyszło");
+    expect(ids[ids.indexOf("najpierw_zobaczyc") + 1]).toBe("proba_nieudana");
+    expect(odpowiedzi.find((o) => o.id === "proba_nieudana")?.etykieta).toContain("Próbowaliśmy już z kimś i nie wyszło");
   });
 
   it("ekran wyniku ma własny dymek i tekst, a kalendarz to pilot 30 minut", () => {
@@ -47,9 +47,5 @@ describe("odpowiedź o nieudanej próbie", () => {
 
   it("zwykła droga C bez znacznika ma dotychczasowy ekran", () => {
     expect(ekranWynikuDrogi("C", [])).toBe(DROGI.C);
-  });
-
-  it("duża firma ze znacznikiem zostaje przy ekranie dużej firmy, bo kalendarz jest jak droga A", () => {
-    expect(ekranWynikuDrogi("duza_firma", ["wczesniejsza_proba_nieudana"])).toBe(DROGI.duza_firma);
   });
 });

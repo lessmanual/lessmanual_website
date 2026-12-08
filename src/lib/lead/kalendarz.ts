@@ -14,7 +14,7 @@ export function adresKalendarza(
 ): string {
   const parametry = ["embed=true"];
   if (osoba !== null) {
-    const opisTrasy = trasa === "duza_firma" ? "duża firma, droga A" : `droga ${trasa}`;
+    const opisTrasy = trasa === "wczesnie" ? "Mapa AI firmy" : `droga ${trasa}`;
     const notatka = `${opisTrasy}, ${osoba.firma}`.slice(0, 200);
     parametry.push(
       `name=${encodeURIComponent(osoba.imie)}`,

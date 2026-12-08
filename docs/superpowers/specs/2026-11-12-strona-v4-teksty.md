@@ -809,9 +809,13 @@ Miejsce: Formularz → H2 · bez zmian · długość 40 zn.
 
 Umów rozmowę o systemie dla Twojej firmy
 
-Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zmiana 01.12 (6 pytań zamiast 10)
+Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zmiana 08.12 (7 pytań, R1)
 
-6 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
+7 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
+
+Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · limit 80 zn. · długość 56 zn. · nowe 08.12 (R1)
+
+Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.
 
 Miejsce: Formularz → imię i rola pod zdjęciem · bez zmian · najdłuższy punkt 21 zn.
 
@@ -830,7 +834,7 @@ Notatka: zamiast „Przez 8 lat” z S4, bo `context/profil.md` daje 2017-2025 z
 
 ### Formularz po przeglądzie 01.12
 
-Notatka: decyzja Bartka 01.12 (`materialy/cto/strona-2026-12-01-przeglad/PROPOZYCJE.md`, część Formularz). Sześć pytań w kolejności: ból (prefill z kart działów), etap wdrażania AI (droga A/B/C), rola, wielkość firmy, budżet, termin. Usunięte pytania: kto podejmie decyzję, na jakich programach, co sprawia, że teraz, skąd o nas wiesz. Bez ekranu „Zaczynamy”; pierwsze pytanie widać od razu. Klik w odpowiedź jednokrotną przechodzi dalej, „Dalej” zostaje przy pytaniu wielokrotnym i przy odpowiedzi z polem do wpisania. Wersja formularza w CRM: `2026-12-01-szesc-pytan`. Zdjęcie Bartka obok imienia i opisu.
+Notatka: decyzja Bartka 01.12 (`materialy/cto/strona-2026-12-01-przeglad/PROPOZYCJE.md`, część Formularz). Sześć pytań w kolejności: ból (prefill z kart działów), etap wdrażania AI (droga A/B/C), rola, wielkość firmy, budżet, termin. Usunięte pytania: kto podejmie decyzję, na jakich programach, co sprawia, że teraz, skąd o nas wiesz. Bez ekranu „Zaczynamy”; pierwsze pytanie widać od razu. Klik w odpowiedź jednokrotną przechodzi dalej, „Dalej” zostaje przy pytaniu wielokrotnym i przy odpowiedzi z polem do wpisania. Wersja formularza w CRM: `2026-12-01-szesc-pytan`. Zdjęcie Bartka obok imienia i opisu. Zmiana 08.12 (R1): siedem pytań, nowe jest „Opisz w 1-2 zdaniach, jak to dziś wygląda” (min. 30 znaków); kolejność: ból, rola, wielkość, co musi się stać, budżet, termin, opis. Wersja formularza: `2026-12-08-siedem-pytan`.
 
 Miejsce: Formularz → dymek Bzyka nad pierwszym pytaniem · limit 80 zn. · długość 72 zn.
 
@@ -844,17 +848,17 @@ Miejsce: Formularz → dymek Bzyka przy pytaniu o wielkość firmy · limit 70 z
 
 Wystarczy liczba w przybliżeniu.
 
-Miejsce: Formularz → dymek Bzyka przy pytaniu o budżet · limit 70 zn. · długość 51 zn.
+Miejsce: Formularz → dymek Bzyka przy pytaniu o budżet · limit 110 zn. · długość 103 zn.
 
-Jeśli jeszcze nie wiesz, zaznacz ostatnią odpowiedź.
+Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Jeśli nie wiesz, zaznacz ostatnią odpowiedź.
 
 Notatka: pytanie o rolę bez dymka; przy terminie zostaje „To ostatnie pytanie.” Usunięte dymki: „Od tej odpowiedzi zależy, jaką rozmowę zaproponujemy na końcu.” i pozostałe zdania o tym, po co pytamy.
 
 ### Pytanie 6, nowa odpowiedź
 
-Miejsce: Formularz → pytanie 6 → nowa odpowiedź, po „Już coś wdrożyliśmy i chcemy iść dalej” · limit 50 zn. · długość 28 zn.
+Miejsce: Formularz → pytanie 6 → nowa odpowiedź, po „Już coś wdrożyliśmy i chcemy iść dalej” · limit 100 zn. · długość 93 zn.
 
-Próbowaliśmy, ale nie wyszło
+Próbowaliśmy już z kimś i nie wyszło, tym razem chcę zobaczyć wynik przed większym projektem
 
 Notatka: odpowiedź prowadzi do drogi C (szybki pilot), kalendarz 30 minut, znacznik w CRM `wczesniejsza_proba_nieudana` (decyzja 10). Dymek Bzyka przy pytaniu 6 bez zmian.
 

@@ -26,6 +26,8 @@ export type ZgloszeniePelne = {
   kontakt: DaneKontaktowe;
   /** Opcjonalna zgoda na e-mailowe informacje o systemach; brak pola w żądaniu = false. */
   zgodaMarketing: boolean;
+  /** Kanał wejścia (`utm_source` albo strona odsyłająca), już znormalizowany; null = brak danych. */
+  kanal: string | null;
 };
 
 export type ZgloszenieOdsiew = {
@@ -34,9 +36,11 @@ export type ZgloszenieOdsiew = {
   odpowiedzi: OdpowiedziZgloszenia;
   email: string;
   zgodaMarketing: boolean;
+  /** Kanał wejścia (`utm_source` albo strona odsyłająca), już znormalizowany; null = brak danych. */
+  kanal: string | null;
 };
 
-export type Zgloszenie= ZgloszeniePelne | ZgloszenieOdsiew;
+export type Zgloszenie = ZgloszeniePelne | ZgloszenieOdsiew;
 
 export type Wynik<T> = { ok: true; wartosc: T } | { ok: false; blad: string };
 

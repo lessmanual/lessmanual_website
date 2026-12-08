@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { WERSJA_FORMULARZA, slugKalendarza, zdecyduj } from "@/content/formularz";
+import { WERSJA_FORMULARZA, WERSJA_PROGOW, slugKalendarza, zdecyduj } from "@/content/formularz";
 import {
+  tytulSzansy,
   zbudujFirme,
   zbudujMetadata,
   zbudujInterakcje,
@@ -11,20 +12,26 @@ import {
 } from "./crm";
 import { adresKalendarza, terminZKomunikatu } from "./kalendarz";
 import { zajmijMiejsce, type StanLimitu } from "./limit";
-import { KONTAKT_PRZYKLADOWY, odpowiedz, odpowiedziPodstawowe } from "./przyklady";
+import { KONTAKT_PRZYKLADOWY, odpowiedz, odpowiedziPodstawowe, opis, OPIS_PELNY } from "./przyklady";
 import { parsujZgloszenie } from "./parsuj";
 import { zbudujMail, zbudujPodsumowanie } from "./podsumowanie";
 import type { Zgloszenie, ZgloszeniePelne } from "./typy";
 
 const TERAZ = "2026-11-11T10:15:00.000Z";
+const BEZ_CRM = { kontaktJuzWCrm: false } as const;
+const IDENTYFIKATORY = { companyId: "f1", contactId: "k1", dealId: "d1", interactionId: "i1" } as const;
 
-function zgloszenie(zmiany: Parameters<typeof odpowiedziPodstawowe>[0] = {}): ZgloszeniePelne {
+function zgloszenie(
+  zmiany: Parameters<typeof odpowiedziPodstawowe>[0] = {},
+  zrodlo?: { utm_source?: string; referrer?: string },
+): ZgloszeniePelne {
   const wynik = parsujZgloszenie({
     rodzaj: "zgloszenie",
-    wersja: "2026-11-11-v1",
+    wersja: WERSJA_FORMULARZA,
     zgoda: true,
     odpowiedzi: odpowiedziPodstawowe(zmiany),
     kontakt: { ...KONTAKT_PRZYKLADOWY },
+    ...(zrodlo === undefined ? {} : { zrodlo }),
   });
   if (!wynik.ok || wynik.wartosc.rodzaj !== "zgloszenie") {
     throw new Error("Przykładowe zgłoszenie powinno być poprawne");
@@ -32,18 +39,37 @@ function zgloszenie(zmiany: Parameters<typeof odpowiedziPodstawowe>[0] = {}): Zg
   return wynik.wartosc;
 }
 
+function odsiew(zmiany: Parameters<typeof odpowiedziPodstawowe>[0] = {}, zgodaMarketing = false): Zgloszenie {
+  return {
+    rodzaj: "odsiew",
+    wersja: WERSJA_FORMULARZA,
+    email: "ola@firma.pl",
+    zgodaMarketing,
+    kanal: null,
+    odpowiedzi: odpowiedziPodstawowe(zmiany),
+  };
+}
+
+const ODPOWIEDZI_SZUMU = { wielkosc: odpowiedz("os_1_9"), budzet: odpowiedz("do_7k") } as const;
+
 describe("summary", () => {
-  // Od 01.12 bez programów i powodu: tych pytań nie ma w formularzu, Bartek pyta o nie na rozmowie.
-  it("składa jedno zdanie jak wzór z FORMULARZ.md: rola, wielkość, ból, budżet, termin, droga", () => {
+  it("składa jedno zdanie: rola, wielkość, ból, budżet, termin, droga i opis klienta z pytania 7", () => {
     const z = zgloszenie();
     expect(zbudujPodsumowanie(z, zdecyduj(z.odpowiedzi))).toBe(
-      "Właściciel, 31-100 osób, dokumenty i zamówienia, 15-25 tys. zł, start w 3 mies., droga A",
+      `Właściciel, 31-100 osób, dokumenty i zamówienia, 15-30 tys. zł, start w 3 mies., droga A. Opis klienta: „${OPIS_PELNY}”`,
     );
   });
 
-  it("dla dużej firmy nazywa drogę wprost, żeby Bartek widział, skąd 45 minut", () => {
+  it("ucina opis klienta do 200 znaków, bo summary ma być jednym zdaniem", () => {
+    const z = zgloszenie({ opis: opis(`Zamówienia ${"x".repeat(300)}`) });
+    const summary = zbudujPodsumowanie(z, zdecyduj(z.odpowiedzi));
+    expect(summary).not.toContain("x".repeat(201));
+    expect(summary).toContain("Opis klienta: „Zamówienia xxx");
+  });
+
+  it("dla dużej firmy nazywa drogę wprost, żeby Bartek widział, że nie ma kalendarza", () => {
     const z = zgloszenie({ wielkosc: odpowiedz("os_250_plus") });
-    expect(zbudujPodsumowanie(z, zdecyduj(z.odpowiedzi))).toMatch(/duża firma, droga A$/);
+    expect(zbudujPodsumowanie(z, zdecyduj(z.odpowiedzi))).toMatch(/duża firma, bez kalendarza\./);
   });
 });
 
@@ -51,8 +77,7 @@ describe("rekordy CRM", () => {
   const z = zgloszenie();
   const decyzja = zdecyduj(z.odpowiedzi);
 
-  // Pytanie „Skąd o nas wiesz?” wypadło 01.12, więc źródło to sam formularz (bez kanału).
-  it("firma dostaje przedział wielkości i źródło formularz_www", () => {
+  it("firma dostaje przedział wielkości i źródło formularz_www, gdy nie znamy kanału", () => {
     expect(zbudujFirme(z)).toMatchObject({
       tenant_id: "lessmanual",
       name: "Kowalski Logistyka",
@@ -73,25 +98,44 @@ describe("rekordy CRM", () => {
     });
   });
 
-  it("szansa ma stage formularz, produkt z drogi i metadata bez IP z surowymi odpowiedziami", () => {
+  it("szansa ma tytuł z punktami i poziomem, stage formularz, produkt z drogi i metadata z oceną, bez IP", () => {
     const szansa = zbudujSzanse(z, decyzja, "firma-1", "kontakt-1", "Mozilla/5.0", TERAZ);
     expect(szansa).toMatchObject({
-      title: "Kowalski Logistyka: droga A",
+      title: "Kowalski Logistyka: 97/100, zdecydowany, droga A",
       stage: "formularz",
       product: "droga_A",
       source: "formularz_www",
     });
-    expect(szansa.metadata.odpowiedzi.budzet?.ids).toEqual(["15_25k"]);
+    expect(szansa.metadata.odpowiedzi.budzet?.ids).toEqual(["15_30k"]);
     expect(szansa.metadata.odpowiedzi.bol?.ids).toEqual(["dokumenty", "zamowienia"]);
+    expect(szansa.metadata.ocena).toEqual({
+      punkty: 97,
+      skladowe: { bol: 5, rola: 20, wielkosc: 15, etap: 15, budzet: 20, termin: 12, opis: 10 },
+      poziom: "zdecydowany",
+      reguly: [],
+      wersja_progow: WERSJA_PROGOW,
+    });
     expect(JSON.stringify(szansa.metadata)).not.toMatch(/\bip\b/i);
   });
 
-  it("duża firma dostaje tytuł, produkt i notatkę zgodne z decyzją Bartka z 10.11", () => {
+  it("duża firma: tytuł bez punktów, produkt droga_A i notatka o odpowiedzi mailem zamiast kalendarza", () => {
     const duza = zgloszenie({ wielkosc: odpowiedz("os_250_plus") });
     const szansa = zbudujSzanse(duza, zdecyduj(duza.odpowiedzi), null, "k", "ua", TERAZ);
-    expect(szansa.title).toBe("Kowalski Logistyka: duża firma, droga A");
+    expect(szansa.title).toBe("Kowalski Logistyka: duża firma, bez kalendarza");
     expect(szansa.product).toBe("droga_A");
-    expect(szansa.notes).toBe("duża firma, decyzja po 1. rozmowie");
+    expect(szansa.notes).toBe("duża firma, odpowiedź Bartka mailem bez kalendarza");
+    expect(szansa.next_step).toBe("Odpisać mailem w ciągu 1 dnia roboczego (bez kalendarza)");
+    expect(szansa.metadata.ocena.punkty).toBeNull();
+    expect(szansa.stage).toBe("formularz");
+  });
+
+  it("WCZEŚNIE dostaje stage formularz i produkt mapa_ai, bo Mapa to jego pierwszy krok", () => {
+    const wczesnie = zgloszenie({ budzet: odpowiedz("do_7k") });
+    const szansa = zbudujSzanse(wczesnie, zdecyduj(wczesnie.odpowiedzi), null, "k", "ua", TERAZ);
+    expect(szansa.product).toBe("mapa_ai");
+    expect(szansa.stage).toBe("formularz");
+    expect(szansa.title).toBe("Kowalski Logistyka: 77/100, wcześnie, Mapa AI firmy");
+    expect(szansa.metadata.ocena.reguly).toEqual(["sufit:budzet_do_7k"]);
   });
 
   it("droga B i C mapują się na produkty mapa_ai i pilot", () => {
@@ -119,77 +163,124 @@ describe("rekordy CRM", () => {
       summary: "podsumowanie",
       occurred_at: "2026-11-11T10:00:00.000Z",
     });
+    expect(interakcja.metadata.ocena.punkty).toBe(97);
   });
 
   it("zgłoszenie „Nie teraz” zapisuje adres e-mail jako nazwę kontaktu i etap formularz_odsiew", () => {
-    const odsiew: Zgloszenie = {
-      rodzaj: "odsiew",
-      wersja: "2026-11-11-v1",
-      email: "ola@firma.pl",
-      zgodaMarketing: false,
-      odpowiedzi: odpowiedziPodstawowe({ wielkosc: odpowiedz("os_1_9"), budzet: odpowiedz("do_5k") }),
-    };
-    const d = zdecyduj(odsiew.odpowiedzi);
+    const z2 = odsiew(ODPOWIEDZI_SZUMU);
+    const d = zdecyduj(z2.odpowiedzi);
     expect(d.trasa).toBe("odsiew");
-    expect(zbudujKontakt(odsiew, d, null).full_name).toBe("ola@firma.pl");
-    const szansa = zbudujSzanse(odsiew, d, null, "k", "ua", TERAZ);
+    expect(zbudujKontakt(z2, d, null).full_name).toBe("ola@firma.pl");
+    const szansa = zbudujSzanse(z2, d, null, "k", "ua", TERAZ);
     expect(szansa.stage).toBe("formularz_odsiew");
     expect(szansa.title).toBe("ola@firma.pl: odsiew, prośba o przykłady");
-    expect(zrodloZgloszenia(odsiew.odpowiedzi)).toBe("formularz_www");
+    expect(zrodloZgloszenia(z2)).toBe("formularz_www");
+  });
+
+  it("WCZEŚNIE, które wybrało przykłady, ląduje w formularz_odsiew z punktami w tytule", () => {
+    const z2 = odsiew({ budzet: odpowiedz("do_7k") });
+    const d = zdecyduj(z2.odpowiedzi);
+    expect(d.trasa).toBe("wczesnie");
+    const szansa = zbudujSzanse(z2, d, null, "k", "ua", TERAZ);
+    expect(szansa.stage).toBe("formularz_odsiew");
+    expect(szansa.title).toBe("ola@firma.pl: 77/100, wcześnie, prośba o przykłady");
+  });
+});
+
+describe("tytuł szansy", () => {
+  it("ma postać „[firma]: 77/100, zdecydowany, droga A” z R1", () => {
+    const z = zgloszenie({ termin: odpowiedz("w_tym_miesiacu") });
+    expect(tytulSzansy("Firma X", zdecyduj(z.odpowiedzi))).toBe("Firma X: 100/100, zdecydowany, droga A");
   });
 });
 
 describe("źródło zgłoszenia", () => {
-  // CEO liczy udział kanałów po 20 zgłoszeniach, więc odpowiedzi pytania o źródło mają stałe źródła.
-  // Pytania nie ma w formularzu od 01.12; reguła zostaje na wypadek jego powrotu.
+  // R1: kanał z utm_source albo strony odsyłającej, bez nowego pytania. CEO liczy udział kanałów po 20 zgłoszeniach.
   it.each([
-    ["social", "formularz_www:social"],
-    ["mail_bartek", "formularz_www:mail_bartek"],
-  ])("odpowiedź %s zapisuje source %s", (id, zrodlo) => {
-    expect(zrodloZgloszenia(odpowiedziPodstawowe({ zrodlo: odpowiedz(id) }))).toBe(zrodlo);
+    [{ utm_source: "newsletter" }, "formularz_www:newsletter"],
+    [{ referrer: "https://chatgpt.com/" }, "formularz_www:chatgpt.com"],
+    [{ referrer: "https://www.google.com/" }, "formularz_www:google"],
+    [{ utm_source: "linkedin", referrer: "https://www.google.com/" }, "formularz_www:linkedin"],
+    [{}, "formularz_www"],
+  ])("wejście %j zapisuje source %s w firmie i w szansie", (zrodlo, oczekiwane) => {
+    const z = zgloszenie({}, zrodlo);
+    expect(zrodloZgloszenia(z)).toBe(oczekiwane);
+    expect(zbudujFirme(z).source).toBe(oczekiwane);
+    expect(zbudujSzanse(z, zdecyduj(z.odpowiedzi), null, "k", "ua", TERAZ).source).toBe(oczekiwane);
+  });
+
+  it("surowe wartości z przeglądarki nie trafiają do CRM: serwer zapisuje tylko znormalizowany kanał", () => {
+    const z = zgloszenie({}, { utm_source: "Moj Kanał;DROP" });
+    expect(z.kanal).toBe("moj-kana-drop");
   });
 });
 
-describe("mail do Bartka", () => {
-  it("temat zawiera firmę i drogę, a treść identyfikatory rekordów CRM", () => {
-    const z = zgloszenie();
+describe("karta leada w mailu do Bartka (R1)", () => {
+  it("temat ma punkty, poziom, firmę, wielkość, budżet i termin, a treść wniosek, opis, rozbicie punktów i pytanie na otwarcie", () => {
+    const z = zgloszenie({ termin: odpowiedz("w_tym_miesiacu") });
     const d = zdecyduj(z.odpowiedzi);
-    const mail = zbudujMail(z, d, "podsumowanie", {
-      companyId: "f1",
-      contactId: "k1",
-      dealId: "d1",
-      interactionId: "i1",
-    });
-    expect(mail.temat).toBe("Formularz www: Kowalski Logistyka, droga A");
+    const mail = zbudujMail(z, d, "podsumowanie", IDENTYFIKATORY, BEZ_CRM);
+    expect(mail.temat).toBe("[100 ZDECYDOWANY] Kowalski Logistyka, 31-100 osób, 15-30 tys. zł, start w tym miesiącu");
+    expect(mail.tekst).toContain("Wniosek: rozmowa 45 min, droga A, priorytet.");
+    expect(mail.tekst).toContain(`Co napisał: „${OPIS_PELNY}”`);
+    expect(mail.tekst).toContain("Punkty (100/100): rola 20 · wielkość 15 · decyzja 15 · budżet 20 · termin 15 · opis 10 · ból 5");
+    expect(mail.tekst).toContain("Pytanie na otwarcie: „Napisałeś, że Zamówienia przychodzą mailem i SMS-em");
+    expect(mail.tekst).toContain("Przed rozmową: strona firmy, CRM, wcześniejsze maile (HR18).");
     expect(mail.tekst).toContain("deal_id: d1");
     expect(mail.tekst).toContain("Przepisywanie dokumentów i faktur");
+  });
+
+  it("sygnały: domena firmy, obecność w CRM i kanał wejścia", () => {
+    const z = zgloszenie({}, { referrer: "https://www.perplexity.ai/" });
+    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, { kontaktJuzWCrm: true });
+    expect(mail.tekst).toContain("Sygnały: e-mail w domenie firmy: tak · w CRM: tak · polecenie: brak danych · kanał: perplexity.ai");
+  });
+
+  it("adres z gmail.com to słabszy sygnał niż domena firmy", () => {
+    const wynik = parsujZgloszenie({
+      rodzaj: "zgloszenie",
+      wersja: WERSJA_FORMULARZA,
+      zgoda: true,
+      odpowiedzi: odpowiedziPodstawowe(),
+      kontakt: { ...KONTAKT_PRZYKLADOWY, email: "jan@gmail.com" },
+    });
+    if (!wynik.ok || wynik.wartosc.rodzaj !== "zgloszenie") throw new Error("Zgłoszenie powinno być poprawne");
+    const mail = zbudujMail(wynik.wartosc, zdecyduj(wynik.wartosc.odpowiedzi), "s", IDENTYFIKATORY, BEZ_CRM);
+    expect(mail.tekst).toContain("e-mail w domenie firmy: nie");
+  });
+
+  it("WCZEŚNIE: dopisek, żeby sprawdzić za 3 dni robocze, czy umówił Mapę", () => {
+    const z = zgloszenie({ budzet: odpowiedz("do_7k") });
+    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, BEZ_CRM);
+    expect(mail.temat).toBe("[77 WCZEŚNIE] Kowalski Logistyka, 31-100 osób, do 7 tys. zł, start w 3 mies.");
+    expect(mail.tekst).toContain("Sprawdź za 3 dni robocze, czy umówił Mapę.");
+    expect(mail.tekst).toContain("Reguły: sufit:budzet_do_7k");
+  });
+
+  it("DUŻA FIRMA: bez punktów i z poleceniem odpisania mailem w 1 dzień roboczy", () => {
+    const z = zgloszenie({ wielkosc: odpowiedz("os_250_plus") });
+    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, BEZ_CRM);
+    expect(mail.temat.startsWith("[DUŻA FIRMA] Kowalski Logistyka")).toBe(true);
+    expect(mail.tekst).toContain("Wniosek: DUŻA FIRMA: bez kalendarza. Odpisz mailem w ciągu 1 dnia roboczego.");
+    expect(mail.tekst).toContain("Punkty: nie liczone (zadziałała reguła twarda)");
   });
 
   // Gdy CRM nie przyjmie zapisu, mail jest jedynym śladem zgłoszenia: Bartek musi to zobaczyć w temacie.
   it("bez zapisu w CRM temat i treść mówią, że zgłoszenie trzeba dopisać ręcznie", () => {
     const z = zgloszenie();
-    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "podsumowanie", null);
-    expect(mail.temat).toBe("[BRAK ZAPISU W CRM] Formularz www: Kowalski Logistyka, droga A");
+    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "podsumowanie", null, BEZ_CRM);
+    expect(mail.temat.startsWith("[BRAK ZAPISU W CRM] [97 ZDECYDOWANY] Kowalski Logistyka")).toBe(true);
     expect(mail.tekst).toContain("ZAPIS DO CRM NIE POWIÓDŁ SIĘ");
     expect(mail.tekst).not.toContain("deal_id");
     expect(mail.tekst).toContain("Przepisywanie dokumentów i faktur");
   });
 
-  it("mail „Nie teraz” ma stały temat z prośbą o przykłady", () => {
-    const odsiew: Zgloszenie = {
-      rodzaj: "odsiew",
-      wersja: "v",
-      email: "ola@firma.pl",
-      zgodaMarketing: false,
-      odpowiedzi: odpowiedziPodstawowe(),
-    };
-    const mail = zbudujMail(odsiew, { trasa: "odsiew", znaczniki: [], decydent: false }, "s", {
-      companyId: null,
-      contactId: "k",
-      dealId: "d",
-      interactionId: "i",
-    });
-    expect(mail.temat).toBe("Formularz www: prośba o przykłady");
+  it("mail „Nie teraz” ma temat z poziomem SZUM i prośbą o przykłady, bez pytania na otwarcie", () => {
+    const z = odsiew(ODPOWIEDZI_SZUMU);
+    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, BEZ_CRM);
+    expect(mail.temat).toBe("[SZUM] Formularz www: prośba o przykłady");
+    expect(mail.tekst).toContain("Wniosek: SZUM");
+    expect(mail.tekst).not.toContain("Pytanie na otwarcie");
   });
 });
 
@@ -209,14 +300,7 @@ describe("zgody w CRM (treść-zgód.md § 5)", () => {
   });
 
   it("zaznaczona marketingowa ma udzielona=true, a na ekranie „Nie teraz” pierwsza zgoda to przyklady_jednorazowo", () => {
-    const odsiew: Zgloszenie = {
-      rodzaj: "odsiew",
-      wersja: "v",
-      email: "ola@firma.pl",
-      zgodaMarketing: true,
-      odpowiedzi: odpowiedziPodstawowe(),
-    };
-    const rodzaje = zbudujZgody(odsiew, TERAZ).map((wpis) => [wpis.rodzaj, wpis.udzielona]);
+    const rodzaje = zbudujZgody(odsiew({}, true), TERAZ).map((wpis) => [wpis.rodzaj, wpis.udzielona]);
     expect(rodzaje).toEqual([
       ["przyklady_jednorazowo", true],
       ["marketing_email", true],
@@ -226,42 +310,33 @@ describe("zgody w CRM (treść-zgód.md § 5)", () => {
 
 describe("nieudana wcześniejsza próba", () => {
   function zProba() {
-    const wynik = parsujZgloszenie({
-      rodzaj: "zgloszenie",
-      wersja: WERSJA_FORMULARZA,
-      zgoda: true,
-      odpowiedzi: odpowiedziPodstawowe({ etap: odpowiedz("proba_nieudana") }),
-      kontakt: { ...KONTAKT_PRZYKLADOWY },
-    });
-    if (!wynik.ok || wynik.wartosc.rodzaj !== "zgloszenie") throw new Error("Zgłoszenie powinno być poprawne");
-    return wynik.wartosc;
+    return zgloszenie({ etap: odpowiedz("proba_nieudana") });
   }
 
   it("metadata zgłoszenia niesie znacznik wczesniejsza_proba_nieudana i nową wersję formularza", () => {
     const z = zProba();
     const m = zbudujMetadata(z, zdecyduj(z.odpowiedzi), "ua", TERAZ);
     expect(m.znaczniki).toContain("wczesniejsza_proba_nieudana");
-    // Wersja zmieniona 01.12 przy skróceniu do 6 pytań.
-    expect(m.wersja_formularza).toBe("2026-12-01-szesc-pytan");
+    // Wersja zmieniona 08.12 przy przejściu na 7 pytań (R1).
+    expect(m.wersja_formularza).toBe("2026-12-08-siedem-pytan");
   });
 
   it("mail do Bartka wypisuje znacznik, żeby zaczął rozmowę od tego, co nie zadziałało", () => {
     const z = zProba();
-    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", { companyId: null, contactId: "k", dealId: "d", interactionId: "i" });
+    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, BEZ_CRM);
     expect(JSON.stringify(mail)).toContain("wczesniejsza_proba_nieudana");
   });
 });
 
 describe("kalendarz", () => {
   // FORMULARZ.md linia 167 (zatwierdzone przez Bartka): priorytet obowiązuje na każdej drodze, także B i C.
-  it("wybiera typ spotkania: A i duża firma 45min, B i C własne typy 30 min, każda z wariantem priorytetowym", () => {
+  it("wybiera typ spotkania: A 45min, B, WCZEŚNIE i C własne typy 30 min, każdy z wariantem priorytetowym", () => {
     expect(slugKalendarza("A", [])).toBe("45min");
-    expect(slugKalendarza("duza_firma", [])).toBe("45min");
     expect(slugKalendarza("A", ["priorytet"])).toBe("45min-priorytet");
-    expect(slugKalendarza("duza_firma", ["priorytet", "budzet_ponizej_S"])).toBe("45min-priorytet");
     expect(slugKalendarza("A", ["budzet_ponizej_S"])).toBe("45min");
     expect(slugKalendarza("B", ["priorytet"])).toBe("mapa-ai-30min-priorytet");
     expect(slugKalendarza("B", [])).toBe("mapa-ai-30min");
+    expect(slugKalendarza("wczesnie", [])).toBe("mapa-ai-30min");
     expect(slugKalendarza("C", ["priorytet"])).toBe("pilot-30min-priorytet");
     expect(slugKalendarza("C", [])).toBe("pilot-30min");
   });

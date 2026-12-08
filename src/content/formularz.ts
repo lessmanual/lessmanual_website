@@ -1,17 +1,23 @@
-// Formularz kwalifikujący: JEDYNY plik konfiguracyjny (pytania, odpowiedzi, kwestie Bzyka,
-// ekrany dróg, reguły odsiewu i kierowania). Źródło tekstów:
-// materialy/cso/strona-2026-11-10/FORMULARZ.md (szkic CSO z 10.11.2026).
+// Formularz kwalifikujący: JEDYNY plik konfiguracyjny (pytania, odpowiedzi, punkty, kwestie Bzyka,
+// ekrany dróg, reguły odsiewu i kierowania). Źródło: materialy/cto/strona-sprzedazowa-2026-12/R1-FORMULARZ-LEJEK.md
+// (CSO 08.12.2026, wszystkie 5 rekomendacji zatwierdził Bartek) oraz FORMULARZ.md z 10.11.2026.
 // Podmiana pytań albo reguł = edycja tylko tego pliku: komponent, walidacja po stronie serwera,
 // zapis do CRM i mail czytają wszystko stąd. Identyfikatory odpowiedzi (slug ASCII) są kluczami
 // w CRM (metadata), więc po wdrożeniu nie zmieniamy ich bez migracji danych.
-// Poza FORMULARZ.md i TEKSTY v3 (sekcja 13) zostają tylko komunikaty techniczne (błędy pól, ładowanie).
+// Poza R1 i TEKSTY v3 (sekcja 13) zostają tylko komunikaty techniczne (błędy pól, ładowanie).
 
-// Nowa wersja przy zmianie zestawu pytań: w CRM da się odróżnić zgłoszenia z 10 i z 6 pytań.
-export const WERSJA_FORMULARZA = "2026-12-01-szesc-pytan";
+// Nowa wersja przy zmianie zestawu pytań: w CRM da się odróżnić zgłoszenia z 10, 6 i 7 pytań.
+export const WERSJA_FORMULARZA = "2026-12-08-siedem-pytan";
+/** Wersja progów punktacji zapisywana w CRM; kalibracja po 20 prawdziwych zgłoszeniach (D-2026-11-10-02). */
+export const WERSJA_PROGOW = "2026-12-08-r1";
 
-export type Trasa = "A" | "B" | "C" | "duza_firma" | "odsiew";
-export type TrasaZKalendarzem = Exclude<Trasa, "odsiew">;
+export type TrasaZKalendarzem = "A" | "B" | "C" | "wczesnie";
+/** `wczesnie`: Mapa AI firmy 30 min (kalendarz jak droga B) albo przykłady mailem; `duza_firma`: bez kalendarza. */
+export type Trasa = TrasaZKalendarzem | "duza_firma" | "odsiew";
+export type DrogaWejscia = Extract<Trasa, "A" | "B" | "C">;
 export type Znacznik = "budzet_ponizej_S" | "priorytet" | "wczesniejsza_proba_nieudana";
+/** Poziom oceny z R1: ekrany ZDECYDOWANY, WCZEŚNIE, SZUM i DUŻA FIRMA. */
+export type Poziom = "zdecydowany" | "wczesnie" | "szum" | "duza_firma";
 
 export type PolePodrzedne = {
   etykieta: string;
@@ -24,16 +30,20 @@ export type OdpowiedzKonfig = {
   /** Wersja do jednozdaniowego summary w CRM; brak = etykieta. */
   krotko?: string;
   pole?: PolePodrzedne;
-  /** Tylko pytanie o etap wdrażania AI (`etap`): do której drogi prowadzi odpowiedź. */
-  droga?: Extract<Trasa, "A" | "B" | "C">;
+  /** Tylko pytanie o decyzję (`etap`): do której drogi prowadzi odpowiedź. */
+  droga?: DrogaWejscia;
+  /** Punkty z R1 za tę odpowiedź (pytania z jedną odpowiedzią). Pytania „multi” i „tekst” liczy `ocen`. */
+  punkty?: number;
 };
 
 export type PytanieKonfig = {
   id: string;
-  typ: "single" | "multi";
+  typ: "single" | "multi" | "tekst";
   tekst: string;
   /** Jedno zdanie, które pomaga odpowiedzieć; brak = przy tym pytaniu nie ma dymka. */
   bzyk?: string;
+  /** Tylko `typ: "tekst"`: granice długości, etykieta pola i przykład wstawiany do pola. */
+  opis?: { min: number; maks: number; przyklad: string; etykieta: string };
   odpowiedzi: readonly OdpowiedzKonfig[];
 };
 
@@ -43,10 +53,15 @@ export const START = {
   bzyk: "Cześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.",
 } as const;
 
-// 6 pytań zamiast 10 (decyzja Bartka 01.12, PROPOZYCJE.md, część Formularz). Zostały pytania, z których liczymy
-// wynik (droga A/B/C, duża firma, odsiew, znaczniki), i pytanie o ból, które zaznacza prefill z kart działów.
-// Usunięte: „Kto podejmie decyzję”, „Na jakich programach”, „Co sprawia, że teraz”, „Skąd o nas wiesz”;
-// Bartek dopytuje o nie na rozmowie. Ból idzie pierwszy, bo klient z karty działu od razu widzi swój wybór.
+/** Id pseudo-odpowiedzi pytania „tekst”: opis klienta leży w `teksty[ID_OPISU]`. */
+export const ID_OPISU = "opis";
+
+const PRZYKLAD_OPISU =
+  "Np. zamówienia przychodzą mailem i SMS-em, dwie osoby przepisują je do Subiektu, około 3 godzin dziennie.";
+
+// 7 pytań (R1, decyzja Bartka 08.12): ból, rola, wielkość, co musi się stać, budżet, termin, opis słowami klienta.
+// Ból idzie pierwszy, bo klient z karty działu od razu widzi swój wybór. Punkty przy odpowiedziach sumują się do 100
+// (ból 5, rola 20, wielkość 15, decyzja 15, budżet 20, termin 15, opis 10); liczy je `ocen`.
 // Dymek Bzyka tylko tam, gdzie jedno zdanie pomaga odpowiedzieć; bez zdań o tym, co my zrobimy z odpowiedzią.
 export const PYTANIA: readonly PytanieKonfig[] = [
   {
@@ -71,31 +86,15 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     ],
   },
   {
-    id: "etap",
-    typ: "single",
-    // Klient widzi same odpowiedzi; droga A/B/C jest tylko w logice i w CRM (FORMULARZ.md v3).
-    tekst: "Na jakim etapie jest wdrażanie AI w Twojej firmie?",
-    bzyk: "Zaznacz to, co najbliżej prawdy. Nie ma złej odpowiedzi.",
-    odpowiedzi: [
-      { id: "wiem_co_boli", etykieta: "Wiem, który proces chcę usprawnić jako pierwszy", droga: "A" },
-      { id: "lista_pomyslow", etykieta: "Mam listę pomysłów albo własny plan wdrożenia", droga: "A" },
-      { id: "juz_wdrozylismy", etykieta: "Już coś wdrożyliśmy i chcemy iść dalej", droga: "A" },
-      // Droga C, bo po nieudanej próbie zaczynamy od krótkiego pilota; znacznik w REGULY_ZNACZNIKOW.
-      { id: "proba_nieudana", etykieta: "Próbowaliśmy, ale nie wyszło", droga: "C" },
-      { id: "nie_wiem_od_czego", etykieta: "Nie wiem, od czego zacząć", droga: "B" },
-      { id: "najpierw_zobaczyc", etykieta: "Najpierw chcę zobaczyć, że to działa na moich danych", droga: "C" },
-    ],
-  },
-  {
     id: "rola",
     typ: "single",
     tekst: "Jaka jest Twoja rola w firmie?",
     odpowiedzi: [
-      { id: "wlasciciel", etykieta: "Właściciel albo prezes", krotko: "właściciel" },
-      { id: "wspolnik", etykieta: "Wspólnik albo członek zarządu", krotko: "wspólnik" },
-      { id: "dyrektor", etykieta: "Dyrektor albo kierownik działu", krotko: "dyrektor lub kierownik" },
-      { id: "zbieram_oferty", etykieta: "Zbieram oferty dla zarządu", krotko: "zbiera oferty dla zarządu" },
-      { id: "inna", etykieta: "Inna", pole: { etykieta: "Jaka to rola?", wymagane: true } },
+      { id: "wlasciciel", etykieta: "Właściciel albo prezes", krotko: "właściciel", punkty: 20 },
+      { id: "wspolnik", etykieta: "Wspólnik albo członek zarządu", krotko: "wspólnik", punkty: 18 },
+      { id: "dyrektor", etykieta: "Dyrektor albo kierownik działu", krotko: "dyrektor lub kierownik", punkty: 8 },
+      { id: "zbieram_oferty", etykieta: "Zbieram oferty dla zarządu", krotko: "zbiera oferty dla zarządu", punkty: 0 },
+      { id: "inna", etykieta: "Inna", pole: { etykieta: "Jaka to rola?", wymagane: true }, punkty: 4 },
     ],
   },
   {
@@ -104,63 +103,109 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     tekst: "Ile osób pracuje w Twojej firmie?",
     bzyk: "Wystarczy liczba w przybliżeniu.",
     odpowiedzi: [
-      { id: "os_1_9", etykieta: "1-9", krotko: "1-9 osób" },
-      { id: "os_10_30", etykieta: "10-30", krotko: "10-30 osób" },
-      { id: "os_31_100", etykieta: "31-100", krotko: "31-100 osób" },
-      { id: "os_101_250", etykieta: "101-250", krotko: "101-250 osób" },
-      { id: "os_250_plus", etykieta: "Ponad 250", krotko: "ponad 250 osób" },
+      { id: "os_1_9", etykieta: "1-9", krotko: "1-9 osób", punkty: 3 },
+      { id: "os_10_30", etykieta: "10-30", krotko: "10-30 osób", punkty: 15 },
+      { id: "os_31_100", etykieta: "31-100", krotko: "31-100 osób", punkty: 15 },
+      { id: "os_101_250", etykieta: "101-250", krotko: "101-250 osób", punkty: 10 },
+      { id: "os_250_plus", etykieta: "Ponad 250", krotko: "ponad 250 osób", punkty: 5 },
+    ],
+  },
+  {
+    id: "etap",
+    typ: "single",
+    // Klient widzi same odpowiedzi; droga A/B/C i proces decyzji są tylko w logice i w CRM (R1, pytanie 4).
+    tekst: "Co musi się stać, żebyś powiedział „robimy”?",
+    bzyk: "Zaznacz to, co najbliżej prawdy. Nie ma złej odpowiedzi.",
+    odpowiedzi: [
+      {
+        id: "rozmowa_i_zakres",
+        etykieta: "Wystarczy mi rozmowa i zakres na piśmie, decyduję sam albo ze wspólnikiem",
+        krotko: "wystarczy rozmowa i zakres na piśmie",
+        droga: "A",
+        punkty: 15,
+      },
+      {
+        id: "najpierw_zobaczyc",
+        etykieta: "Chcę najpierw zobaczyć, że to działa na moich danych",
+        krotko: "chce zobaczyć na swoich danych",
+        droga: "C",
+        punkty: 12,
+      },
+      // Droga C, bo po nieudanej próbie zaczynamy od krótkiego pilota; znacznik w REGULY_ZNACZNIKOW.
+      {
+        id: "proba_nieudana",
+        etykieta: "Próbowaliśmy już z kimś i nie wyszło, tym razem chcę zobaczyć wynik przed większym projektem",
+        krotko: "wcześniejsza próba nie wyszła",
+        droga: "C",
+        punkty: 12,
+      },
+      {
+        id: "nie_wiem_od_czego",
+        etykieta: "Nie wiem, od czego zacząć, potrzebuję planu",
+        krotko: "nie wie, od czego zacząć",
+        droga: "B",
+        punkty: 10,
+      },
+      {
+        id: "decyduje_zarzad",
+        etykieta: "Decyzję podejmuje zarząd albo dział zakupów",
+        krotko: "decyduje zarząd lub zakupy",
+        droga: "A",
+        punkty: 3,
+      },
+      { id: "porownuje_oferty", etykieta: "Porównuję kilka ofert", krotko: "porównuje oferty", droga: "A", punkty: 2 },
     ],
   },
   {
     id: "budzet",
     typ: "single",
-    tekst: "Jaki budżet netto planujesz na pierwszy system?",
-    bzyk: "Jeśli jeszcze nie wiesz, zaznacz ostatnią odpowiedź.",
+    tekst: "Ile planujesz wydać na pierwszy system?",
+    // Dosłowne zdanie zatwierdzone przez Bartka 08.12 (jedyna kotwica ceny w formularzu).
+    bzyk: "Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Jeśli nie wiesz, zaznacz ostatnią odpowiedź.",
     odpowiedzi: [
-      { id: "do_5k", etykieta: "Do 5 tys. zł netto", krotko: "do 5 tys. zł" },
-      { id: "5_15k", etykieta: "5-15 tys. zł netto", krotko: "5-15 tys. zł" },
-      { id: "15_25k", etykieta: "15-25 tys. zł netto", krotko: "15-25 tys. zł" },
-      { id: "25_50k", etykieta: "25-50 tys. zł netto", krotko: "25-50 tys. zł" },
-      { id: "ponad_50k", etykieta: "Ponad 50 tys. zł netto", krotko: "ponad 50 tys. zł" },
-      { id: "nie_wiem", etykieta: "Jeszcze nie wiem", krotko: "budżet nieznany" },
+      { id: "do_7k", etykieta: "Do 7 tys. zł netto", krotko: "do 7 tys. zł", punkty: 0 },
+      { id: "7_15k", etykieta: "7-15 tys. zł netto", krotko: "7-15 tys. zł", punkty: 8 },
+      { id: "15_30k", etykieta: "15-30 tys. zł netto", krotko: "15-30 tys. zł", punkty: 20 },
+      { id: "30_60k", etykieta: "30-60 tys. zł netto", krotko: "30-60 tys. zł", punkty: 20 },
+      { id: "ponad_60k", etykieta: "Ponad 60 tys. zł netto", krotko: "ponad 60 tys. zł", punkty: 20 },
+      { id: "nie_wiem", etykieta: "Jeszcze nie wiem", krotko: "budżet nieznany", punkty: 6 },
     ],
   },
   {
     id: "termin",
     typ: "single",
-    tekst: "Kiedy chcesz zacząć prace nad pierwszym systemem?",
-    bzyk: "To ostatnie pytanie.",
+    tekst: "Kiedy chcesz zacząć?",
     odpowiedzi: [
-      { id: "w_tym_miesiacu", etykieta: "W tym miesiącu", krotko: "start w tym miesiącu" },
-      { id: "3_miesiace", etykieta: "W ciągu 3 miesięcy", krotko: "start w 3 mies." },
-      { id: "pol_roku", etykieta: "W ciągu pół roku", krotko: "start w pół roku" },
-      { id: "rozgladam_sie", etykieta: "Na razie się rozglądam", krotko: "na razie się rozgląda" },
+      { id: "w_tym_miesiacu", etykieta: "W tym miesiącu", krotko: "start w tym miesiącu", punkty: 15 },
+      { id: "3_miesiace", etykieta: "W ciągu 3 miesięcy", krotko: "start w 3 mies.", punkty: 12 },
+      { id: "pol_roku", etykieta: "W ciągu pół roku", krotko: "start w pół roku", punkty: 5 },
+      { id: "rozgladam_sie", etykieta: "Na razie się rozglądam", krotko: "na razie się rozgląda", punkty: 0 },
     ],
+  },
+  {
+    id: "opis",
+    typ: "tekst",
+    tekst: "Opisz w 1-2 zdaniach, jak to dziś wygląda.",
+    bzyk: PRZYKLAD_OPISU,
+    opis: { min: 30, maks: 600, przyklad: PRZYKLAD_OPISU, etykieta: "Jak to dziś wygląda" },
+    odpowiedzi: [{ id: ID_OPISU, etykieta: "Opis słowami klienta" }],
   },
 ];
 
-/**
- * Pytanie, z którego bierzemy źródło do `source` w CRM (`formularz_www:<id odpowiedzi>`). Od 01.12 nie ma go
- * w PYTANIA (skrócenie do 6 pytań), więc nowe zgłoszenia mają samo `formularz_www`. Stała zostaje, żeby powrót
- * pytania nie wymagał zmian w zapisie do CRM.
- */
-export const PYTANIE_ZRODLO = "zrodlo";
 /** Pytanie wyznaczające drogę (odpowiedzi mają pole `droga`). */
 export const PYTANIE_DROGA = "etap";
 
-export type DrogaWejscia = Extract<Trasa, "A" | "B" | "C">;
-
 /**
- * Wstępne zaznaczenie w pytaniu o etap (TEKSTY v3 sekcja 5): przyciski strony prowadzą na `/?droga=X#formularz`.
+ * Wstępne zaznaczenie w pytaniu o decyzję (TEKSTY v3 sekcja 5): przyciski strony prowadzą na `/?droga=X#formularz`.
  * Id odpowiedzi trzymamy tu, bo to jedyne miejsce, które zna treść pytań.
  */
 export const ODPOWIEDZ_DLA_DROGI: Readonly<Record<DrogaWejscia, string>> = {
-  A: "wiem_co_boli",
+  A: "rozmowa_i_zakres",
   B: "nie_wiem_od_czego",
   C: "najpierw_zobaczyc",
 };
 
-/** Id odpowiedzi pytania o etap dla wartości parametru `droga`; nieznana wartość = null (brak zaznaczenia). */
+/** Id odpowiedzi pytania o decyzję dla wartości parametru `droga`; nieznana wartość = null (brak zaznaczenia). */
 export function odpowiedzDlaDrogi(wartosc: string | null): string | null {
   if (wartosc === "A" || wartosc === "B" || wartosc === "C") {
     return ODPOWIEDZ_DLA_DROGI[wartosc];
@@ -207,8 +252,8 @@ export const KALENDARZ_BAZA = "https://cal.com/bart%C5%82omiej-chudzik-2en6pt";
 
 /**
  * Jedyne miejsce ze slugami typów spotkań Cal.com (6 typów, wszystkie dają 200, stan 11.11).
- * Zgłoszenia ze znacznikiem `priorytet` („W tym miesiącu” i budżet od 15 tys. zł) dostają ukryty
- * typ priorytetowy na każdej drodze (FORMULARZ.md linia 167): termin od 1 dnia, okno 3 dni robocze.
+ * Zgłoszenia ze znacznikiem `priorytet` (ZDECYDOWANY, „W tym miesiącu” i budżet od 15 tys. zł) dostają ukryty
+ * typ priorytetowy: termin od 1 dnia, okno 3 dni robocze.
  */
 export const SLUGI_KALENDARZA = {
   rozmowa45: "45min",
@@ -223,45 +268,42 @@ export const SLUGI_KALENDARZA = {
 export function slugKalendarza(trasa: TrasaZKalendarzem, znaczniki: readonly Znacznik[]): string {
   switch (trasa) {
     case "A":
-    case "duza_firma":
       return znaczniki.includes("priorytet") ? SLUGI_KALENDARZA.priorytet45 : SLUGI_KALENDARZA.rozmowa45;
-    // FORMULARZ.md linia 167: „W tym miesiącu” + budżet od 15 tys. daje termin w 3 dni robocze na każdej drodze.
+    // WCZEŚNIE nie dostaje priorytetu (znacznik tylko przy poziomie ZDECYDOWANY), więc zawsze zwykła Mapa 30 min.
     case "B":
+    case "wczesnie":
       return znaczniki.includes("priorytet") ? SLUGI_KALENDARZA.mapaAi30Priorytet : SLUGI_KALENDARZA.mapaAi30;
     case "C":
       return znaczniki.includes("priorytet") ? SLUGI_KALENDARZA.pilot30Priorytet : SLUGI_KALENDARZA.pilot30;
   }
 }
 
+const PRZYGOTUJ_DOKUMENTY = "Na rozmowę przygotuj 2-3 przykładowe dokumenty albo zrzuty z procesu, który opisałeś.";
+
+const EKRAN_MAPA: EkranDrogi = {
+  bzyk: "Wybierz termin rozmowy o Mapie AI firmy, potrwa 30 minut.",
+  tytul: "Rozmowa o Mapie AI firmy, 30 minut",
+  tekst:
+    "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.",
+};
+
 export const DROGI: Readonly<Record<TrasaZKalendarzem, EkranDrogi>> = {
   A: {
     bzyk: "Wybierz termin rozmowy z Bartkiem, potrwa 45 minut.",
     tytul: "Rozmowa z Bartkiem, 45 minut",
-    tekst:
-      "Na rozmowie przejdziemy przez to, co boli najbardziej. Potem dostaniesz spisany zakres: etapy z ceną i efekt, który ma dawać system.",
+    tekst: `Na rozmowie przejdziemy przez to, co boli najbardziej. Potem dostaniesz spisany zakres: etapy z ceną i efekt, który ma dawać system. ${PRZYGOTUJ_DOKUMENTY}`,
   },
-  B: {
-    bzyk: "Wybierz termin rozmowy o Mapie AI firmy, potrwa 30 minut.",
-    tytul: "Rozmowa o Mapie AI firmy, 30 minut",
-    tekst:
-      "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.",
-  },
+  B: { ...EKRAN_MAPA, tekst: `${EKRAN_MAPA.tekst} ${PRZYGOTUJ_DOKUMENTY}` },
   C: {
     bzyk: "Wybierz termin rozmowy o pilocie, potrwa 30 minut.",
     tytul: "Rozmowa o pilocie, 30 minut",
-    tekst:
-      "W szybkim pilocie przez dwa tygodnie budujemy jeden proces na próbce Twoich danych i uruchamiamy go na naszej infrastrukturze. Szczegóły i koszt omówimy na rozmowie.",
+    tekst: `W szybkim pilocie przez dwa tygodnie budujemy jeden proces na próbce Twoich danych i uruchamiamy go na naszej infrastrukturze. Szczegóły i koszt omówimy na rozmowie. ${PRZYGOTUJ_DOKUMENTY}`,
   },
-  duza_firma: {
-    bzyk: "Wybierz termin pierwszej rozmowy z Bartkiem, potrwa 45 minut.",
-    tytul: "Rozmowa z Bartkiem, 45 minut",
-    // FORMULARZ.md: kalendarz „jak droga A”, więc ten sam tekst co przy drodze A.
-    tekst:
-      "Na rozmowie przejdziemy przez to, co boli najbardziej. Potem dostaniesz spisany zakres: etapy z ceną i efekt, który ma dawać system.",
-  },
+  // Po wyborze „Umów 30 minut o Mapie” na ekranie WCZEŚNIE: ta sama rozmowa co droga B, bez prośby o dokumenty.
+  wczesnie: EKRAN_MAPA,
 };
 
-/** Droga C po odpowiedzi „Próbowaliśmy, ale nie wyszło”: ten sam kalendarz pilota, inny dymek i tekst. */
+/** Droga C po odpowiedzi „Próbowaliśmy już z kimś i nie wyszło”: ten sam kalendarz pilota, inny dymek i tekst. */
 export const EKRAN_PROBA_NIEUDANA: EkranDrogi = {
   bzyk: "Wybierz termin rozmowy o pilocie, potrwa 30 minut.",
   tytul: DROGI.C.tytul,
@@ -274,9 +316,35 @@ export function ekranWynikuDrogi(trasa: TrasaZKalendarzem, znaczniki: readonly Z
   return trasa === "C" && znaczniki.includes("wczesniejsza_proba_nieudana") ? EKRAN_PROBA_NIEUDANA : DROGI[trasa];
 }
 
+/** Ekran WCZEŚNIE (R1): dwa przyciski, Mapa AI firmy 30 minut albo przykłady mailem. Bez kwoty (decyzja Bartka 08.12). */
+export const EKRAN_WCZESNIE = {
+  bzyk: "Na dziś proponuję spokojniejszy pierwszy krok.",
+  naglowek: "Spokojniejszy pierwszy krok",
+  tekst:
+    "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok, z ceną każdego etapu. Cenę Mapy podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.",
+  przyciskMapa: "Umów 30 minut o Mapie",
+  przyciskPrzyklady: "Najpierw wyślij mi przykłady",
+} as const;
+
+/** E-mail i zgoda jednorazowa po wyborze „Najpierw wyślij mi przykłady” na ekranie WCZEŚNIE. */
+export const PRZYKLADY_WCZESNIE = {
+  bzyk: "Dobrze, wyślemy Ci przykłady.",
+  naglowek: "Przykłady na maila",
+  tekst: "Zostaw maila, a wyślemy Ci krótkie filmiki z przykładami systemów.",
+  potwierdzenieBzyk: "Dzięki. Przykłady wyślemy na podany adres.",
+} as const;
+
+/** Ekran DUŻA FIRMA (R1): dane kontaktowe bez kalendarza, odpowiedź Bartka mailem w 1 dzień roboczy. */
+export const EKRAN_DUZA_FIRMA = {
+  bzyk: "Przy takiej decyzji pierwszą rozmowę ustalamy mailem.",
+  naglowek: "Odpiszemy mailem",
+  tekst: "Bartek przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego.",
+} as const;
+
 export const NIE_TERAZ = {
   bzyk: "Na dziś nie możemy Ci pomóc i wolimy to powiedzieć od razu.",
   naglowek: "Nie teraz",
+  // Bez kwoty (decyzja Bartka 08.12: bez cennika jawnego).
   tekst:
     "Nasze projekty zwykle wymagają większego budżetu na start. Zostaw maila, a wyślemy Ci krótkie filmiki z przykładami systemów.",
   poleEmail: "E-mail",
@@ -295,6 +363,8 @@ export const KOMUNIKATY = {
   brakOdpowiedziSingle: "Wybierz jedną odpowiedź.",
   brakOdpowiedziMulti: "Zaznacz przynajmniej jedną odpowiedź.",
   brakPola: "Dopisz, co masz na myśli.",
+  opisZaKrotki: "Napisz co najmniej 30 znaków, żebyśmy wiedzieli, o co chodzi.",
+  opisZaDlugi: "Skróć opis do 600 znaków.",
   wysylanie: "Wysyłam…",
   // TEKSTY v3, sekcja 13: jedna kwestia błędu dla każdej przyczyny (serwer, sieć, limit).
   bladWysylki: "Nie udało się wysłać odpowiedzi. Spróbuj jeszcze raz albo napisz na kontakt@lessmanual.ai.",
@@ -314,8 +384,22 @@ export const KALENDARZ_ZGODA = {
 } as const;
 
 // ---------------------------------------------------------------------------
-// Reguły jako dane
+// Punktacja i reguły (R1, sekcja 3). Prawdziwych zgłoszeń jeszcze nie ma, więc progi to HIPOTEZA do kalibracji.
 // ---------------------------------------------------------------------------
+
+/** Od tylu punktów zgłoszenie jest ZDECYDOWANE (R1: 65; przy pełnym tygodniu rozmów Bartek może podnieść do 75). */
+export const PROG_ZDECYDOWANY = 65;
+/** Od tylu punktów do progu ZDECYDOWANY zgłoszenie jest WCZEŚNIE; poniżej to SZUM. */
+export const PROG_WCZESNIE = 35;
+/** Opis od tej długości (znaki po przycięciu) dostaje punkty za konkret. */
+export const DLUGOSC_KONKRETNEGO_OPISU = 80;
+
+const PUNKTY_OPISU = { dlugosc: 4, liczba: 3, program: 3 } as const;
+
+// Nazwy programów i dokumentów, po których rozpoznajemy konkret w opisie (R1: „lista CTO”). To lista startowa
+// z persony klienta (Subiekt, enova365, Darsoft) i typowych dokumentów; do rozszerzania po pierwszych zgłoszeniach.
+const PROGRAMY_I_DOKUMENTY =
+  /(?<![\p{L}])(subiekt|enova|darsoft|comarch|optima|symfonia|excel|outlook|sharepoint|faktur\p{L}*|zam[oó]wien\p{L}*|oferty|ofert\p{L}*|wz|pz|cmr|sap|erp)(?![\p{L}])/iu;
 
 /** Odpowiedź na pytanie `pytanie` jest jedną z `odpowiedzi`. */
 export type Warunek = {
@@ -325,41 +409,85 @@ export type Warunek = {
 
 /** Reguła spełniona, gdy spełnione są wszystkie warunki (AND). Zbiór reguł działa jako OR. */
 export type Regula = {
+  /** Nazwa reguły zapisywana w CRM (`ocena.reguly`), żeby Bartek widział, co zadziałało. */
+  nazwa: string;
   warunki: readonly Warunek[];
   /** Tylko dla znaczników: reguła działa wyłącznie na tych drogach. Brak = każda droga. */
-  drogi?: readonly TrasaZKalendarzem[];
+  drogi?: readonly Trasa[];
 };
 
-/** Odsiew twardy (FORMULARZ.md sekcja 2): każda z reguł osobno odsiewa. */
+const BUDZET_DO_15K = ["do_7k", "7_15k"] as const;
+const BUDZET_OD_15K = ["15_30k", "30_60k", "ponad_60k"] as const;
+
+/** Odsiew twardy (R1, reguły, punkt 1): każda z reguł osobno odsyła na ekran SZUM, bez liczenia punktów. */
 export const REGULY_ODSIEWU: readonly Regula[] = [
-  { warunki: [{ pytanie: "wielkosc", odpowiedzi: ["os_1_9"] }, { pytanie: "budzet", odpowiedzi: ["do_5k"] }] },
-  { warunki: [{ pytanie: "budzet", odpowiedzi: ["do_5k"] }, { pytanie: "termin", odpowiedzi: ["rozgladam_sie"] }] },
-];
-
-/** Duża firma: kalendarz otwarty, decyzja Bartka po 1. rozmowie. Wystarczy jedna reguła. Reguła z pytania „Kto podejmie decyzję” (zarząd, przetarg) wypadła z nim 01.12; zakupy przez zarząd łapie rola „Zbieram oferty dla zarządu”. */
-export const REGULY_DUZEJ_FIRMY: readonly Regula[] = [
-  { warunki: [{ pytanie: "wielkosc", odpowiedzi: ["os_250_plus"] }] },
-  { warunki: [{ pytanie: "rola", odpowiedzi: ["zbieram_oferty"] }] },
-];
-
-/** Znaczniki dla Bartka (korekta po budżecie i kolejność w kalendarzu). */
-export const REGULY_ZNACZNIKOW: readonly { znacznik: Znacznik; reguly: readonly Regula[] }[] = [
   {
-    znacznik: "budzet_ponizej_S",
-    reguly: [{ drogi: ["A"], warunki: [{ pytanie: "budzet", odpowiedzi: ["5_15k"] }] }],
+    nazwa: "odsiew:1-9_osob_i_budzet_do_15k",
+    warunki: [
+      { pytanie: "wielkosc", odpowiedzi: ["os_1_9"] },
+      { pytanie: "budzet", odpowiedzi: BUDZET_DO_15K },
+    ],
   },
+  {
+    nazwa: "odsiew:budzet_do_7k_i_brak_pilnosci_lub_decyzji",
+    warunki: [
+      { pytanie: "budzet", odpowiedzi: ["do_7k"] },
+      { pytanie: "termin", odpowiedzi: ["rozgladam_sie"] },
+    ],
+  },
+  {
+    nazwa: "odsiew:budzet_do_7k_i_rola_bez_decyzji",
+    warunki: [
+      { pytanie: "budzet", odpowiedzi: ["do_7k"] },
+      { pytanie: "rola", odpowiedzi: ["zbieram_oferty", "inna"] },
+    ],
+  },
+  {
+    nazwa: "odsiew:zbieram_oferty_i_porownuje_oferty",
+    warunki: [
+      { pytanie: "rola", odpowiedzi: ["zbieram_oferty"] },
+      { pytanie: "etap", odpowiedzi: ["porownuje_oferty"] },
+    ],
+  },
+];
+
+/** Duża firma (R1, reguły, punkt 2): bez kalendarza, odpowiedź Bartka mailem w 1 dzień roboczy. Wystarczy jedna reguła. */
+export const REGULY_DUZEJ_FIRMY: readonly Regula[] = [
+  { nazwa: "duza_firma:ponad_250_osob", warunki: [{ pytanie: "wielkosc", odpowiedzi: ["os_250_plus"] }] },
+  { nazwa: "duza_firma:zbieram_oferty", warunki: [{ pytanie: "rola", odpowiedzi: ["zbieram_oferty"] }] },
+  { nazwa: "duza_firma:decyduje_zarzad", warunki: [{ pytanie: "etap", odpowiedzi: ["decyduje_zarzad"] }] },
+];
+
+/** Sufit WCZEŚNIE (R1, reguły, punkt 4): nawet przy 65 punktach i więcej zgłoszenie nie jest ZDECYDOWANE. */
+export const REGULY_SUFITU: readonly Regula[] = [
+  { nazwa: "sufit:rola_dyrektor_lub_inna", warunki: [{ pytanie: "rola", odpowiedzi: ["dyrektor", "inna"] }] },
+  { nazwa: "sufit:budzet_do_7k", warunki: [{ pytanie: "budzet", odpowiedzi: ["do_7k"] }] },
+  {
+    nazwa: "sufit:budzet_nieznany_i_termin_odlegly",
+    warunki: [
+      { pytanie: "budzet", odpowiedzi: ["nie_wiem"] },
+      { pytanie: "termin", odpowiedzi: ["pol_roku", "rozgladam_sie"] },
+    ],
+  },
+];
+
+/** Znaczniki dla Bartka (kolejność w kalendarzu i historia). */
+export const REGULY_ZNACZNIKOW: readonly { znacznik: Znacznik; reguly: readonly Regula[] }[] = [
   {
     // Bez ograniczenia drogi: duża firma po nieudanej próbie zostaje dużą firmą, ale Bartek ma znać historię.
     znacznik: "wczesniejsza_proba_nieudana",
-    reguly: [{ warunki: [{ pytanie: "etap", odpowiedzi: ["proba_nieudana"] }] }],
+    reguly: [{ nazwa: "znacznik:proba_nieudana", warunki: [{ pytanie: "etap", odpowiedzi: ["proba_nieudana"] }] }],
   },
   {
+    // R1, punkt 6: priorytet tylko przy poziomie ZDECYDOWANY (drogi A, B, C), start w tym miesiącu i budżet od 15 tys. zł.
     znacznik: "priorytet",
     reguly: [
       {
+        nazwa: "znacznik:priorytet",
+        drogi: ["A", "B", "C"],
         warunki: [
           { pytanie: "termin", odpowiedzi: ["w_tym_miesiacu"] },
-          { pytanie: "budzet", odpowiedzi: ["15_25k", "25_50k", "ponad_50k"] },
+          { pytanie: "budzet", odpowiedzi: BUDZET_OD_15K },
         ],
       },
     ],
@@ -367,10 +495,11 @@ export const REGULY_ZNACZNIKOW: readonly { znacznik: Znacznik; reguly: readonly 
 ];
 
 /**
- * Osoba decyzyjna: właściciel albo wspólnik. Do 01.12 reguła wymagała też odpowiedzi „Decyduję ja” albo
- * „razem ze wspólnikiem”; tamto pytanie wypadło przy skróceniu formularza, o sposób decyzji Bartek pyta na rozmowie.
+ * Osoba decyzyjna: właściciel albo wspólnik. Pytanie o sposób decyzji (R1, pytanie 4) daje punkty i drogę,
+ * ale o decydencie mówi sama rola.
  */
 export const REGULA_DECYDENTA: Regula = {
+  nazwa: "decydent:rola",
   warunki: [{ pytanie: "rola", odpowiedzi: ["wlasciciel", "wspolnik"] }],
 };
 
@@ -378,12 +507,26 @@ export const REGULA_DECYDENTA: Regula = {
 // Czysta funkcja decyzji
 // ---------------------------------------------------------------------------
 
-export type OdpowiedziWybrane = Readonly<Record<string, { readonly ids: readonly string[] }>>;
+export type OdpowiedziWybrane = Readonly<
+  Record<string, { readonly ids: readonly string[]; readonly teksty?: Readonly<Record<string, string>> }>
+>;
+
+/** Wynik oceny z R1. `punkty` i `skladowe` są null, gdy zadziałała reguła twarda (odsiew, duża firma): wtedy nie liczymy. */
+export type Ocena = {
+  poziom: Poziom;
+  punkty: number | null;
+  /** Punkty per pytanie (id pytania), do karty leada i `crm_deals.metadata.ocena.skladowe`. */
+  skladowe: Readonly<Record<string, number>> | null;
+  /** Nazwy reguł, które zadziałały (reguła twarda albo sufit); pusta lista przy czystym wyniku z punktów. */
+  reguly: readonly string[];
+  wersjaProgow: string;
+};
 
 export type Decyzja = {
   trasa: Trasa;
   znaczniki: readonly Znacznik[];
   decydent: boolean;
+  ocena: Ocena;
 };
 
 function spelniaRegule(odpowiedzi: OdpowiedziWybrane, regula: Regula): boolean {
@@ -393,7 +536,67 @@ function spelniaRegule(odpowiedzi: OdpowiedziWybrane, regula: Regula): boolean {
   });
 }
 
-function trasaZPytaniaDroga(odpowiedzi: OdpowiedziWybrane): Extract<Trasa, "A" | "B" | "C"> {
+function punktyOdpowiedzi(pytanieId: string, odpowiedzi: OdpowiedziWybrane): number {
+  const pytanie = PYTANIA.find((kandydat) => kandydat.id === pytanieId);
+  const wybrana = odpowiedzi[pytanieId]?.ids[0];
+  return pytanie?.odpowiedzi.find((odpowiedz) => odpowiedz.id === wybrana)?.punkty ?? 0;
+}
+
+/** Ból: 1-3 zaznaczenia 5 pkt, 4-5 zaznaczeń 2 pkt, 6 i więcej 0 pkt (szeroka lista bez konkretu to słaby sygnał). */
+function punktyZaBol(odpowiedzi: OdpowiedziWybrane): number {
+  const liczba = odpowiedzi.bol?.ids.length ?? 0;
+  if (liczba === 0) return 0;
+  if (liczba <= 3) return 5;
+  return liczba <= 5 ? 2 : 0;
+}
+
+/** Opis: od 80 znaków 4 pkt, liczba w opisie (godziny, osoby, sztuki) 3 pkt, nazwa programu albo dokumentu 3 pkt. */
+export function punktyZaOpis(opis: string): number {
+  const tekst = opis.trim();
+  return (
+    (tekst.length >= DLUGOSC_KONKRETNEGO_OPISU ? PUNKTY_OPISU.dlugosc : 0) +
+    (/\d/.test(tekst) ? PUNKTY_OPISU.liczba : 0) +
+    (PROGRAMY_I_DOKUMENTY.test(tekst) ? PUNKTY_OPISU.program : 0)
+  );
+}
+
+function wyliczSkladowe(odpowiedzi: OdpowiedziWybrane): Readonly<Record<string, number>> {
+  return {
+    bol: punktyZaBol(odpowiedzi),
+    rola: punktyOdpowiedzi("rola", odpowiedzi),
+    wielkosc: punktyOdpowiedzi("wielkosc", odpowiedzi),
+    etap: punktyOdpowiedzi("etap", odpowiedzi),
+    budzet: punktyOdpowiedzi("budzet", odpowiedzi),
+    termin: punktyOdpowiedzi("termin", odpowiedzi),
+    opis: punktyZaOpis(odpowiedzi.opis?.teksty?.[ID_OPISU] ?? ""),
+  };
+}
+
+function nazwyReguly(odpowiedzi: OdpowiedziWybrane, reguly: readonly Regula[]): readonly string[] {
+  return reguly.filter((regula) => spelniaRegule(odpowiedzi, regula)).map((regula) => regula.nazwa);
+}
+
+/** Ocena z R1: najpierw reguły twarde (odsiew, duża firma), potem punkty z progami i sufit WCZEŚNIE. */
+export function ocen(odpowiedzi: OdpowiedziWybrane): Ocena {
+  const odsiew = nazwyReguly(odpowiedzi, REGULY_ODSIEWU);
+  if (odsiew.length > 0) {
+    return { poziom: "szum", punkty: null, skladowe: null, reguly: odsiew, wersjaProgow: WERSJA_PROGOW };
+  }
+  const duza = nazwyReguly(odpowiedzi, REGULY_DUZEJ_FIRMY);
+  if (duza.length > 0) {
+    return { poziom: "duza_firma", punkty: null, skladowe: null, reguly: duza, wersjaProgow: WERSJA_PROGOW };
+  }
+  const skladowe = wyliczSkladowe(odpowiedzi);
+  const punkty = Object.values(skladowe).reduce((suma, wartosc) => suma + wartosc, 0);
+  const sufit = nazwyReguly(odpowiedzi, REGULY_SUFITU);
+  const poziom: Poziom =
+    punkty >= PROG_ZDECYDOWANY && sufit.length === 0 ? "zdecydowany" : punkty >= PROG_WCZESNIE ? "wczesnie" : "szum";
+  // Reguły sufitu zapisujemy tylko wtedy, gdy faktycznie obniżyły wynik (punkty dawały ZDECYDOWANY).
+  const reguly = punkty >= PROG_ZDECYDOWANY ? sufit : [];
+  return { poziom, punkty, skladowe, reguly, wersjaProgow: WERSJA_PROGOW };
+}
+
+function drogaZPytaniaEtap(odpowiedzi: OdpowiedziWybrane): DrogaWejscia {
   const wybrane = odpowiedzi[PYTANIE_DROGA]?.ids ?? [];
   const pytanie = PYTANIA.find((p) => p.id === PYTANIE_DROGA);
   const odpowiedz = pytanie?.odpowiedzi.find((o) => wybrane.includes(o.id));
@@ -402,28 +605,49 @@ function trasaZPytaniaDroga(odpowiedzi: OdpowiedziWybrane): Extract<Trasa, "A" |
 }
 
 /**
- * Kolejność: najpierw odsiew, potem duża firma, potem droga z odpowiedzi na pytanie o etap wdrażania AI.
- * Odsiew idzie pierwszy, bo kalendarz Bartka ma chronić czas przed firmami spoza persony.
+ * Kolejność z R1: reguły twarde i punkty (`ocen`), potem droga z odpowiedzi „Co musi się stać”.
+ * Budżet 7-15 tys. zł przy drodze A zmienia ją na C (rozmowa o pilocie 30 minut), bo klasa S zaczyna się od 15 500 zł;
+ * to zmiana drogi, więc zostawia znacznik `budzet_ponizej_S`.
  */
 export function zdecyduj(odpowiedzi: OdpowiedziWybrane): Decyzja {
+  const ocena = ocen(odpowiedzi);
   const decydent = spelniaRegule(odpowiedzi, REGULA_DECYDENTA);
 
-  if (REGULY_ODSIEWU.some((regula) => spelniaRegule(odpowiedzi, regula))) {
-    return { trasa: "odsiew", znaczniki: [], decydent };
+  if (ocena.poziom === "szum") {
+    return { trasa: "odsiew", znaczniki: [], decydent, ocena };
   }
 
-  const trasa: Trasa = REGULY_DUZEJ_FIRMY.some((regula) => spelniaRegule(odpowiedzi, regula))
-    ? "duza_firma"
-    : trasaZPytaniaDroga(odpowiedzi);
+  const znacznikiOgolne: Znacznik[] = [];
+  let trasa: Trasa;
+  if (ocena.poziom === "duza_firma") {
+    trasa = "duza_firma";
+  } else if (ocena.poziom === "wczesnie") {
+    trasa = "wczesnie";
+  } else {
+    const droga = drogaZPytaniaEtap(odpowiedzi);
+    const budzet7do15 = spelniaRegule(odpowiedzi, {
+      nazwa: "budzet_7_15k",
+      warunki: [{ pytanie: "budzet", odpowiedzi: ["7_15k"] }],
+    });
+    if (droga === "A" && budzet7do15) {
+      trasa = "C";
+      znacznikiOgolne.push("budzet_ponizej_S");
+    } else {
+      trasa = droga;
+    }
+  }
 
-  const znaczniki = REGULY_ZNACZNIKOW.filter(({ reguly }) =>
-    reguly.some((regula) => {
-      const drogaPasuje = regula.drogi === undefined || regula.drogi.includes(trasa);
-      return drogaPasuje && spelniaRegule(odpowiedzi, regula);
-    }),
-  ).map(({ znacznik }) => znacznik);
+  const znaczniki = [
+    ...znacznikiOgolne,
+    ...REGULY_ZNACZNIKOW.filter(({ reguly }) =>
+      reguly.some((regula) => {
+        const drogaPasuje = regula.drogi === undefined || regula.drogi.includes(trasa);
+        return drogaPasuje && spelniaRegule(odpowiedzi, regula);
+      }),
+    ).map(({ znacznik }) => znacznik),
+  ];
 
-  return { trasa, znaczniki, decydent };
+  return { trasa, znaczniki, decydent, ocena };
 }
 
 export function znajdzPytanie(id: string): PytanieKonfig | undefined {

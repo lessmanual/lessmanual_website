@@ -5,7 +5,7 @@ import { KONTAKT_PRZYKLADOWY, ODPOWIEDZI_USUNIETYCH_PYTAN, odpowiedz, odpowiedzi
 function poprawneZgloszenie(zmiany: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     rodzaj: "zgloszenie",
-    wersja: "2026-11-11-v1",
+    wersja: "2026-12-08-siedem-pytan",
     zgoda: true,
     odpowiedzi: odpowiedziPodstawowe(),
     kontakt: { ...KONTAKT_PRZYKLADOWY },
@@ -59,7 +59,7 @@ describe("parsujZgloszenie", () => {
   });
 
   it("odrzuca kilka odpowiedzi na pytanie jednokrotnego wyboru", () => {
-    const odpowiedzi = odpowiedziPodstawowe({ budzet: odpowiedz("5_15k", "15_25k") });
+    const odpowiedzi = odpowiedziPodstawowe({ budzet: odpowiedz("7_15k", "15_30k") });
     expect(parsujZgloszenie(poprawneZgloszenie({ odpowiedzi })).ok).toBe(false);
   });
 
@@ -75,15 +75,15 @@ describe("parsujZgloszenie", () => {
     expect(parsujZgloszenie(poprawneZgloszenie({ odpowiedzi })).ok).toBe(false);
   });
 
-  // Skrócenie do 6 pytań (01.12): serwer nie wymaga usuniętych pól, a karta otwarta przed wdrożeniem
+  // Skrócenie pytań (01.12): serwer nie wymaga usuniętych pól, a karta otwarta przed wdrożeniem
   // wyśle jeszcze 10 odpowiedzi. Takie zgłoszenie ma przejść, a do CRM trafiają tylko obecne pytania.
-  it("przyjmuje zgłoszenie z odpowiedziami na usunięte pytania i zapisuje tylko 6 obecnych", () => {
+  it("przyjmuje zgłoszenie z odpowiedziami na usunięte pytania i zapisuje tylko 7 obecnych", () => {
     const odpowiedzi = { ...odpowiedziPodstawowe(), ...ODPOWIEDZI_USUNIETYCH_PYTAN };
     const wynik = parsujZgloszenie(poprawneZgloszenie({ odpowiedzi }));
     expect(wynik.ok).toBe(true);
     if (wynik.ok) {
       expect(Object.keys(wynik.wartosc.odpowiedzi).sort()).toEqual(
-        ["bol", "budzet", "etap", "rola", "termin", "wielkosc"],
+        ["bol", "budzet", "etap", "opis", "rola", "termin", "wielkosc"],
       );
     }
   });
@@ -97,7 +97,7 @@ describe("parsujZgloszenie", () => {
   it("przyjmuje zgłoszenie „Nie teraz” z samym e-mailem i zgodą", () => {
     const wynik = parsujZgloszenie({
       rodzaj: "odsiew",
-      wersja: "2026-11-11-v1",
+      wersja: "2026-12-08-siedem-pytan",
       zgoda: true,
       email: "Ola@Firma.pl",
       odpowiedzi: odpowiedziPodstawowe(),
@@ -111,7 +111,7 @@ describe("parsujZgloszenie", () => {
   it("odrzuca „Nie teraz” bez zgody", () => {
     const wynik = parsujZgloszenie({
       rodzaj: "odsiew",
-      wersja: "2026-11-11-v1",
+      wersja: "2026-12-08-siedem-pytan",
       zgoda: false,
       email: "ola@firma.pl",
       odpowiedzi: odpowiedziPodstawowe(),

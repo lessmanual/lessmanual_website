@@ -1,4 +1,5 @@
-import { PYTANIA, type PytanieKonfig } from "@/content/formularz";
+import { ID_OPISU, PYTANIA, type PytanieKonfig } from "@/content/formularz";
+import { kanalZrodla } from "./zrodlo";
 import type {
   DaneKontaktowe,
   OdpowiedziZgloszenia,
@@ -16,6 +17,7 @@ export const LIMITY = {
   email: 254,
   telefon: 30,
   wersja: 40,
+  zrodlo: 200,
 } as const;
 
 // Bez `*`, `%`, `,` i nawiasów: te znaki mają znaczenie w filtrach PostgREST (ilike, in, or).
@@ -86,9 +88,30 @@ export function sprawdzKontakt(kontakt: SurowyKontakt): Partial<Record<PoleKonta
   return bledy;
 }
 
+/** Wspólna reguła długości opisu dla przeglądarki (komunikat przy polu) i serwera; null = opis poprawny. */
+export function sprawdzOpis(opis: string, granice: { min: number; maks: number }): "za_krotki" | "za_dlugi" | null {
+  const dlugosc = opis.trim().length;
+  if (dlugosc < granice.min) return "za_krotki";
+  return dlugosc > granice.maks ? "za_dlugi" : null;
+}
+
+/** Pytanie „tekst” (opis słowami klienta): jedna pseudo-odpowiedź, a treść leży w `teksty[ID_OPISU]`. */
+function parsujOpis(pytanie: PytanieKonfig, surowa: Record<string, unknown>): Wynik<WybranaOdpowiedz> {
+  const granice = pytanie.opis;
+  const surowyTeksty = jestObiektem(surowa.teksty) ? surowa.teksty : {};
+  const opis = tekst(surowyTeksty[ID_OPISU]);
+  if (granice === undefined || opis === null || sprawdzOpis(opis, granice) !== null) {
+    return { ok: false, blad: `Nieprawidłowy opis w pytaniu ${pytanie.id}.` };
+  }
+  return { ok: true, wartosc: { ids: [ID_OPISU], teksty: { [ID_OPISU]: opis } } };
+}
+
 function parsujOdpowiedzNaPytanie(pytanie: PytanieKonfig, surowa: unknown): Wynik<WybranaOdpowiedz> {
   if (!jestObiektem(surowa) || !Array.isArray(surowa.ids)) {
     return { ok: false, blad: `Brak odpowiedzi na pytanie ${pytanie.id}.` };
+  }
+  if (pytanie.typ === "tekst") {
+    return parsujOpis(pytanie, surowa);
   }
   const ids: string[] = [];
   for (const id of surowa.ids) {
@@ -175,6 +198,18 @@ function parsujKontakt(surowy: unknown): Wynik<DaneKontaktowe> {
   };
 }
 
+/** Pole `zrodlo` żądania: surowe `utm_source` i strona odsyłająca z przeglądarki; do CRM idzie tylko znormalizowany kanał. */
+function parsujKanal(surowe: unknown): string | null {
+  if (!jestObiektem(surowe)) {
+    return null;
+  }
+  const doLimitu = (wartosc: unknown): string | null => {
+    const wpis = tekst(wartosc);
+    return wpis !== null && wpis.length <= LIMITY.zrodlo ? wpis : null;
+  };
+  return kanalZrodla(doLimitu(surowe.utm_source), doLimitu(surowe.referrer));
+}
+
 /**
  * Parse, don't validate: z nieznanego JSON-a robimy typ, którego reszta kodu nie musi
  * już sprawdzać. Pole `zgoda` jest zgodą z art. 398 PKE na kontakt (albo na jednorazową wysyłkę
@@ -197,6 +232,7 @@ export function parsujZgloszenie(surowe: unknown): Wynik<Zgloszenie> {
     return odpowiedzi;
   }
   const zgodaMarketing = surowe.zgodaMarketing === true;
+  const kanal = parsujKanal(surowe.zrodlo);
 
   if (surowe.rodzaj === "odsiew") {
     const email = tekst(surowe.email);
@@ -205,7 +241,7 @@ export function parsujZgloszenie(surowe: unknown): Wynik<Zgloszenie> {
     }
     return {
       ok: true,
-      wartosc: { rodzaj: "odsiew", wersja, odpowiedzi: odpowiedzi.wartosc, email: email.toLowerCase(), zgodaMarketing },
+      wartosc: { rodzaj: "odsiew", wersja, odpowiedzi: odpowiedzi.wartosc, email: email.toLowerCase(), zgodaMarketing, kanal },
     };
   }
   if (surowe.rodzaj === "zgloszenie") {
@@ -215,7 +251,7 @@ export function parsujZgloszenie(surowe: unknown): Wynik<Zgloszenie> {
     }
     return {
       ok: true,
-      wartosc: { rodzaj: "zgloszenie", wersja, odpowiedzi: odpowiedzi.wartosc, kontakt: kontakt.wartosc, zgodaMarketing },
+      wartosc: { rodzaj: "zgloszenie", wersja, odpowiedzi: odpowiedzi.wartosc, kontakt: kontakt.wartosc, zgodaMarketing, kanal },
     };
   }
   return { ok: false, blad: "Nieznany rodzaj zgłoszenia." };

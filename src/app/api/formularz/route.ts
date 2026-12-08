@@ -49,6 +49,8 @@ function blad(status: number, komunikat: string, zMailto = false): Response {
 type ZapisCrm = {
   identyfikatory: IdentyfikatoryCrm;
   interakcja: InterakcjaDoZapisu;
+  /** Kontakt o tym adresie już był w CRM (sygnał do karty leada). */
+  kontaktJuzWCrm: boolean;
 };
 
 /**
@@ -88,7 +90,7 @@ async function zapiszWCrm(
     userAgent,
   );
   const interactionId = await wstaw(konfiguracja, "crm_interactions", interakcja);
-  return { identyfikatory: { companyId, contactId, dealId, interactionId }, interakcja };
+  return { identyfikatory: { companyId, contactId, dealId, interactionId }, interakcja, kontaktJuzWCrm: istniejacy !== null };
 }
 
 export async function POST(zadanie: Request): Promise<Response> {
@@ -136,8 +138,10 @@ export async function POST(zadanie: Request): Promise<Response> {
   }
   const zgloszenie = wynik.wartosc;
   const decyzja = zdecyduj(zgloszenie.odpowiedzi);
-  // Rodzaj zgłoszenia musi zgadzać się z regułami: „Nie teraz” tylko dla odsiewu i odwrotnie.
-  if ((zgloszenie.rodzaj === "odsiew") !== (decyzja.trasa === "odsiew")) {
+  // Rodzaj zgłoszenia musi zgadzać się z regułami: „Nie teraz” (sam e-mail) tylko dla SZUM i dla WCZEŚNIE, gdy klient
+  // wybrał przykłady zamiast Mapy; pełne zgłoszenie (dane i kalendarz) nigdy dla SZUM.
+  const tylkoEmail = zgloszenie.rodzaj === "odsiew";
+  if (tylkoEmail ? decyzja.trasa !== "odsiew" && decyzja.trasa !== "wczesnie" : decyzja.trasa === "odsiew") {
     return blad(422, "Odpowiedzi nie pasują do tego zgłoszenia. Zacznij formularz od nowa.");
   }
 
@@ -158,12 +162,12 @@ export async function POST(zadanie: Request): Promise<Response> {
     const kod = przyczyna instanceof BladCrm ? `${przyczyna.tabela} HTTP ${przyczyna.status}` : "błąd sieci";
     console.error(`[formularz] Zapis do CRM nie powiódł się: ${kod}`);
     // Zgłoszenie nie może zginąć: mail z odpowiedziami idzie mimo braku zapisu.
-    const mailAwaryjny = await wyslijMail(zbudujMail(zgloszenie, decyzja, podsumowanie, null), email);
+    const mailAwaryjny = await wyslijMail(zbudujMail(zgloszenie, decyzja, podsumowanie, null, { kontaktJuzWCrm: false }), email);
     console.info(`[formularz] Mail awaryjny bez zapisu w CRM: ${mailAwaryjny === null ? "nie" : "tak"}`);
     return blad(502, `Nie udało się zapisać zgłoszenia. Napisz na ${ADRES_AWARYJNY}`, true);
   }
 
-  const mailId = await wyslijMail(zbudujMail(zgloszenie, decyzja, podsumowanie, zapis.identyfikatory), email);
+  const mailId = await wyslijMail(zbudujMail(zgloszenie, decyzja, podsumowanie, zapis.identyfikatory, { kontaktJuzWCrm: zapis.kontaktJuzWCrm }), email);
   if (mailId !== null) {
     const zapisano = await zaktualizujMetadata(konfiguracja, "crm_interactions", zapis.identyfikatory.interactionId, {
       ...zapis.interakcja.metadata,

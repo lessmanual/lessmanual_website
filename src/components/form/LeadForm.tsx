@@ -3,11 +3,15 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import {
+  EKRAN_DUZA_FIRMA,
+  EKRAN_WCZESNIE,
+  ID_OPISU,
   KALENDARZ_ZGODA,
   KOMUNIKATY,
   KONTAKT,
   NIE_TERAZ,
   PO_WYSLANIU,
+  PRZYKLADY_WCZESNIE,
   PYTANIA,
   PYTANIE_DROGA,
   START,
@@ -29,7 +33,7 @@ import {
   zapiszZgodeCookies,
 } from "@/lib/consent";
 import { adresKalendarza, terminZKomunikatu } from "@/lib/lead/kalendarz";
-import { jestPoprawnymEmailem, sprawdzKontakt, type SurowyKontakt } from "@/lib/lead/parsuj";
+import { jestPoprawnymEmailem, sprawdzKontakt, sprawdzOpis, type SurowyKontakt } from "@/lib/lead/parsuj";
 import type { PoleKontaktu, WybranaOdpowiedz } from "@/lib/lead/typy";
 import {
   nasluchujPrefill,
@@ -46,10 +50,13 @@ type Ekran =
   | { rodzaj: "pytanie"; indeks: number }
   | { rodzaj: "kontakt" }
   | { rodzaj: "nie_teraz" }
+  | { rodzaj: "wczesnie" }
   | { rodzaj: "odsiew_gotowe" }
+  | { rodzaj: "duza_firma_gotowe" }
   | { rodzaj: "droga"; trasa: TrasaZKalendarzem };
 
 type Odpowiedzi = Record<string, WybranaOdpowiedz>;
+type ZrodloZgloszenia = { utm_source: string | null; referrer: string | null };
 type BledyKontaktu = Partial<Record<PoleKontaktu, string>>;
 
 const LICZBA_PYTAN = PYTANIA.length;
@@ -68,7 +75,7 @@ function jestObiektem(wartosc: unknown): wartosc is Record<string, unknown> {
 }
 
 function jestTrasaZKalendarzem(wartosc: unknown): wartosc is TrasaZKalendarzem {
-  return wartosc === "A" || wartosc === "B" || wartosc === "C" || wartosc === "duza_firma";
+  return wartosc === "A" || wartosc === "B" || wartosc === "C" || wartosc === "wczesnie";
 }
 
 type WynikWyslania =
@@ -97,7 +104,7 @@ async function wyslijZgloszenie(tresc: object): Promise<WynikWyslania> {
     });
     const json: unknown = await odpowiedz.json().catch(() => null);
     if (odpowiedz.ok && jestObiektem(json) && json.ok === true) {
-      if (jestTrasaZKalendarzem(json.route) || json.route === "odsiew") {
+      if (jestTrasaZKalendarzem(json.route) || json.route === "odsiew" || json.route === "duza_firma") {
         return { ok: true, trasa: json.route, rezerwacja: typeof json.rezerwacja === "string" ? json.rezerwacja : null };
       }
     }
@@ -175,6 +182,8 @@ export function LeadForm() {
   const strzalkaRef = useRef(false);
   const naglowekRef = useRef<HTMLHeadingElement | null>(null);
   const poprzedniKluczRef = useRef<string | null>(null);
+  // Źródło wejścia (R1): `utm_source` z adresu i strona odsyłająca, bez pytania w formularzu; do CRM idzie kanał.
+  const zrodloRef = useRef<ZrodloZgloszenia>({ utm_source: null, referrer: null });
 
   // Czas wypełnienia (antyspam po stronie serwera) liczymy od montażu, a od pierwszej odpowiedzi, gdy ta padnie.
   useEffect(() => {
@@ -205,7 +214,7 @@ export function LeadForm() {
     naglowekRef.current?.focus();
   }, [kluczEkranu]);
 
-  // Wstępne zaznaczenie pytania 6 z `?droga=A|B|C`, raz po zamontowaniu (bez useSearchParams, żeby
+  // Wstępne zaznaczenie pytania o decyzję z `?droga=A|B|C`, raz po zamontowaniu (bez useSearchParams, żeby
   // strona nie traciła statycznego renderu). Tylko raz: nasłuch hashchange nadpisywał własny wybór
   // użytkownika po kliknięciu dowolnej kotwicy (QA 11.11). Przyciski dróg to zwykłe <a>, które
   // przeładowują stronę, więc nowy parametr i tak trafia tutaj przy montowaniu.
@@ -215,6 +224,11 @@ export function LeadForm() {
       return;
     }
     setOdpowiedzi((poprzednie) => ({ ...poprzednie, [PYTANIE_DROGA]: { ids: [idOdpowiedzi], teksty: {} } }));
+  }, []);
+
+  useEffect(() => {
+    const utm = new URLSearchParams(window.location.search).get("utm_source");
+    zrodloRef.current = { utm_source: utm, referrer: document.referrer === "" ? null : document.referrer };
   }, []);
 
   // Prefill z kart działów („Tak, to u nas”): najpierw to, co kliknięto przed montażem formularza, potem nasłuch.
@@ -341,6 +355,15 @@ export function LeadForm() {
     }));
   }
 
+  function ustawOpis(pytanie: PytanieKonfig, wartosc: string) {
+    oznaczStart();
+    setBladPytania(null);
+    setOdpowiedzi((poprzednie) => ({
+      ...poprzednie,
+      [pytanie.id]: { ids: [ID_OPISU], teksty: { [ID_OPISU]: wartosc } },
+    }));
+  }
+
   function pokazBladPytania(komunikat: string) {
     setBladPytania(komunikat);
     setNastroj("surprised");
@@ -383,7 +406,13 @@ export function LeadForm() {
       return;
     }
     const wybrane = komplet[pytanie.id];
-    if (!wybrane || wybrane.ids.length === 0) {
+    if (pytanie.typ === "tekst" && pytanie.opis !== undefined) {
+      const blad = sprawdzOpis(wybrane?.teksty[ID_OPISU] ?? "", pytanie.opis);
+      if (blad !== null) {
+        pokazBladPytania(blad === "za_krotki" ? KOMUNIKATY.opisZaKrotki : KOMUNIKATY.opisZaDlugi);
+        return;
+      }
+    } else if (!wybrane || wybrane.ids.length === 0) {
       pokazBladPytania(
         pytanie.typ === "single" ? KOMUNIKATY.brakOdpowiedziSingle : KOMUNIKATY.brakOdpowiedziMulti,
       );
@@ -404,14 +433,22 @@ export function LeadForm() {
       przejdzDo({ rodzaj: "pytanie", indeks: indeks + 1 });
       return;
     }
-    // Decyzja po ostatnim pytaniu: odsiew nie dostaje kalendarza, reszta przechodzi do danych.
-    przejdzDo(zdecyduj(komplet).trasa === "odsiew" ? { rodzaj: "nie_teraz" } : { rodzaj: "kontakt" });
+    // Decyzja po ostatnim pytaniu (R1): SZUM kończy się przykładami, WCZEŚNIE daje wybór, reszta przechodzi do danych.
+    const trasa = zdecyduj(komplet).trasa;
+    przejdzDo(
+      trasa === "odsiew" ? { rodzaj: "nie_teraz" } : trasa === "wczesnie" ? { rodzaj: "wczesnie" } : { rodzaj: "kontakt" },
+    );
   }
 
   function wstecz() {
     if (ekran.rodzaj === "pytanie" && ekran.indeks > 0) {
       przejdzDo({ rodzaj: "pytanie", indeks: ekran.indeks - 1 });
     } else if (ekran.rodzaj === "kontakt" || ekran.rodzaj === "nie_teraz") {
+      // Na ścieżce WCZEŚNIE te ekrany otwiera przycisk z ekranu wyboru, więc „Wstecz” wraca tam.
+      przejdzDo(
+        zdecyduj(odpowiedzi).trasa === "wczesnie" ? { rodzaj: "wczesnie" } : { rodzaj: "pytanie", indeks: LICZBA_PYTAN - 1 },
+      );
+    } else if (ekran.rodzaj === "wczesnie") {
       przejdzDo({ rodzaj: "pytanie", indeks: LICZBA_PYTAN - 1 });
     }
   }
@@ -441,6 +478,7 @@ export function LeadForm() {
       zgodaMarketing,
       odpowiedzi,
       kontakt,
+      zrodlo: zrodloRef.current,
     });
     setWysylanie(false);
     if (wynik.ok && jestTrasaZKalendarzem(wynik.trasa)) {
@@ -448,6 +486,11 @@ export function LeadForm() {
       setRezerwacja(wynik.rezerwacja);
       terminWyslanyRef.current = false;
       przejdzDo({ rodzaj: "droga", trasa: wynik.trasa });
+      return;
+    }
+    if (wynik.ok && wynik.trasa === "duza_firma") {
+      trackEvent("form_submit", { route: "duza_firma" });
+      przejdzDo({ rodzaj: "duza_firma_gotowe" });
       return;
     }
     setNastroj("surprised");
@@ -478,6 +521,7 @@ export function LeadForm() {
       zgodaMarketing,
       odpowiedzi,
       email,
+      zrodlo: zrodloRef.current,
     });
     setWysylanie(false);
     if (wynik.ok) {
@@ -487,6 +531,14 @@ export function LeadForm() {
     }
     setNastroj("surprised");
     setBladSerwera(wynik.komunikat);
+  }
+
+  // Ekran „sam e-mail” ma dwa warianty: SZUM („Nie teraz”) i WCZEŚNIE po wyborze przykładów zamiast Mapy.
+  function tekstyOdsiewu() {
+    if (zdecyduj(odpowiedzi).trasa === "wczesnie") {
+      return { ...PRZYKLADY_WCZESNIE, pomylka: null };
+    }
+    return NIE_TERAZ;
   }
 
   // --- kwestia Bzyka (jedyny region aria-live; zmienia się razem z ekranem) ---
@@ -507,9 +559,13 @@ export function LeadForm() {
       case "kontakt":
         return Object.keys(bledyKontaktu).length > 0 || bladZgody ? KONTAKT.bzykBlad : KONTAKT.bzyk;
       case "nie_teraz":
-        return NIE_TERAZ.bzyk;
+        return tekstyOdsiewu().bzyk;
+      case "wczesnie":
+        return EKRAN_WCZESNIE.bzyk;
       case "odsiew_gotowe":
-        return NIE_TERAZ.potwierdzenieBzyk;
+        return tekstyOdsiewu().potwierdzenieBzyk;
+      case "duza_firma_gotowe":
+        return EKRAN_DUZA_FIRMA.bzyk;
       case "droga":
         return ekranWynikuDrogi(ekran.trasa, zdecyduj(odpowiedzi).znaczniki).bzyk;
     }
@@ -567,10 +623,27 @@ export function LeadForm() {
             <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
               {pytanie.tekst}
             </h2>
-            {jednokrotne ? null : <span className={styles.podpowiedz}>Możesz zaznaczyć kilka.</span>}
+            {pytanie.typ === "multi" ? <span className={styles.podpowiedz}>Możesz zaznaczyć kilka.</span> : null}
           </legend>
+          {pytanie.typ === "tekst" && pytanie.opis !== undefined ? (
+            <div className={styles.pole}>
+              <label htmlFor={`${identyfikator}-${pytanie.id}-opis`} className={styles.etykieta}>
+                {pytanie.opis.etykieta}
+              </label>
+              <textarea
+                id={`${identyfikator}-${pytanie.id}-opis`}
+                rows={4}
+                maxLength={pytanie.opis.maks}
+                placeholder={pytanie.opis.przyklad}
+                value={wybrane?.teksty[ID_OPISU] ?? ""}
+                aria-invalid={bladPytania !== null ? true : undefined}
+                className={styles.wejscie}
+                onChange={(zdarzenie) => ustawOpis(pytanie, zdarzenie.target.value)}
+              />
+            </div>
+          ) : null}
           <div className={styles.opcje}>
-            {pytanie.odpowiedzi.map((odpowiedz) => {
+            {(pytanie.typ === "tekst" ? [] : pytanie.odpowiedzi).map((odpowiedz) => {
               const zaznaczona = wybrane?.ids.includes(odpowiedz.id) === true;
               const poleId = `${identyfikator}-${pytanie.id}-${odpowiedz.id}`;
               const zPolem = zaznaczona && odpowiedz.pole !== undefined;
@@ -774,10 +847,10 @@ export function LeadForm() {
     return (
       <form onSubmit={wyslijOdsiew} noValidate>
         <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
-          {NIE_TERAZ.naglowek}
+          {tekstyOdsiewu().naglowek}
         </h2>
-        <p className={styles.tekst}>{NIE_TERAZ.tekst}</p>
-        <p className={styles.tekst}>{NIE_TERAZ.pomylka}</p>
+        <p className={styles.tekst}>{tekstyOdsiewu().tekst}</p>
+        {tekstyOdsiewu().pomylka === null ? null : <p className={styles.tekst}>{tekstyOdsiewu().pomylka}</p>}
         <PoleTekstowe
           id={`${identyfikator}-email-odsiew`}
           etykieta={NIE_TERAZ.poleEmail}
@@ -798,6 +871,26 @@ export function LeadForm() {
         </div>
         {renderKlauzula(NIE_TERAZ.klauzula)}
       </form>
+    );
+  }
+
+  function renderWczesnie() {
+    return (
+      <div>
+        <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
+          {EKRAN_WCZESNIE.naglowek}
+        </h2>
+        <p className={styles.tekst}>{EKRAN_WCZESNIE.tekst}</p>
+        <div className={styles.akcje}>
+          {przyciskWstecz}
+          <button type="button" className="lm-btn lm-btn--primary" onClick={() => przejdzDo({ rodzaj: "kontakt" })}>
+            {EKRAN_WCZESNIE.przyciskMapa} <ArrowRight className="lm-btn__arrow" />
+          </button>
+          <button type="button" className="lm-btn lm-btn--secondary" onClick={() => przejdzDo({ rodzaj: "nie_teraz" })}>
+            {EKRAN_WCZESNIE.przyciskPrzyklady}
+          </button>
+        </div>
+      </div>
     );
   }
 
@@ -852,11 +945,22 @@ export function LeadForm() {
         return renderKontakt();
       case "nie_teraz":
         return renderNieTeraz();
+      case "wczesnie":
+        return renderWczesnie();
       case "odsiew_gotowe":
         return (
           <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
-            {NIE_TERAZ.naglowek}
+            {tekstyOdsiewu().naglowek}
           </h2>
+        );
+      case "duza_firma_gotowe":
+        return (
+          <div>
+            <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
+              {EKRAN_DUZA_FIRMA.naglowek}
+            </h2>
+            <p className={styles.tekst}>{EKRAN_DUZA_FIRMA.tekst}</p>
+          </div>
         );
       case "droga":
         return renderDroga(ekran.trasa);

@@ -1,11 +1,10 @@
 import {
   PYTANIA,
-  PYTANIE_ZRODLO,
   WERSJA_ZGOD,
   type Decyzja,
+  type Ocena,
   type RodzajZgody,
   type Trasa,
-  type TrasaZKalendarzem,
 } from "@/content/formularz";
 import type { OdpowiedziZgloszenia, Zgloszenie, ZgloszeniePelne } from "./typy";
 
@@ -20,6 +19,8 @@ export type MetadataZgloszenia = {
   rodzaj: Zgloszenie["rodzaj"];
   droga: Trasa;
   znaczniki: readonly string[];
+  /** Ocena z R1: punkty, składowe per pytanie, poziom, reguła twarda albo sufit i wersja progów (kalibracja po 20 zgłoszeniach). */
+  ocena: MetadataOceny;
   odpowiedzi: Readonly<
     Record<string, { ids: readonly string[]; etykiety: readonly string[]; teksty: Readonly<Record<string, string>> }>
   >;
@@ -27,6 +28,24 @@ export type MetadataZgloszenia = {
   /** Dowód zgód (art. 7 ust. 1 RODO): treść-zgód.md § 5. */
   zgody: readonly ZgodaWpis[];
 };
+
+export type MetadataOceny = {
+  punkty: number | null;
+  skladowe: Readonly<Record<string, number>> | null;
+  poziom: Ocena["poziom"];
+  reguly: readonly string[];
+  wersja_progow: string;
+};
+
+export function zbudujMetadataOceny(ocena: Ocena): MetadataOceny {
+  return {
+    punkty: ocena.punkty,
+    skladowe: ocena.skladowe,
+    poziom: ocena.poziom,
+    reguly: ocena.reguly,
+    wersja_progow: ocena.wersjaProgow,
+  };
+}
 
 export type ZgodaWpis = {
   rodzaj: RodzajZgody;
@@ -103,16 +122,19 @@ function etykietaOdpowiedzi(pytanieId: string, odpowiedzi: OdpowiedziZgloszenia)
   return pytanie?.odpowiedzi.find((odpowiedz) => odpowiedz.id === id)?.etykieta ?? null;
 }
 
-/** Źródło do `source`: `formularz_www:<id odpowiedzi z pytania „Skąd o nas wiesz?”>`. */
-export function zrodloZgloszenia(odpowiedzi: OdpowiedziZgloszenia): string {
-  const id = odpowiedzi[PYTANIE_ZRODLO]?.ids[0];
-  return id === undefined ? "formularz_www" : `formularz_www:${id}`;
+/**
+ * Źródło do `source`: `formularz_www:<kanał>`. Kanał pochodzi z `utm_source` albo strony odsyłającej (R1), bez pytania
+ * w formularzu; bez danych zostaje samo `formularz_www`.
+ */
+export function zrodloZgloszenia(zgloszenie: Zgloszenie): string {
+  return zgloszenie.kanal === null ? "formularz_www" : `formularz_www:${zgloszenie.kanal}`;
 }
 
-const PRODUKTY: Readonly<Record<TrasaZKalendarzem, string>> = {
+const PRODUKTY: Readonly<Record<Exclude<Trasa, "odsiew">, string>> = {
   A: "droga_A",
   duza_firma: "droga_A",
   B: "mapa_ai",
+  wczesnie: "mapa_ai",
   C: "pilot",
 };
 
@@ -132,6 +154,7 @@ export function zbudujMetadata(
     rodzaj: zgloszenie.rodzaj,
     droga: decyzja.trasa,
     znaczniki: decyzja.znaczniki,
+    ocena: zbudujMetadataOceny(decyzja.ocena),
     odpowiedzi: Object.fromEntries(
       PYTANIA.map((pytanie) => {
         const wybrane = zgloszenie.odpowiedzi[pytanie.id];
@@ -152,7 +175,7 @@ export function zbudujFirme(zgloszenie: ZgloszeniePelne): FirmaDoZapisu {
     name: zgloszenie.kontakt.firma,
     website: zgloszenie.kontakt.strona,
     size: etykietaOdpowiedzi("wielkosc", zgloszenie.odpowiedzi),
-    source: zrodloZgloszenia(zgloszenie.odpowiedzi),
+    source: zrodloZgloszenia(zgloszenie),
   };
 }
 
@@ -197,6 +220,37 @@ export function zbudujKontakt(
   };
 }
 
+const NAZWY_POZIOMOW: Readonly<Record<Ocena["poziom"], string>> = {
+  zdecydowany: "zdecydowany",
+  wczesnie: "wcześnie",
+  szum: "odsiew",
+  duza_firma: "duża firma",
+};
+
+const OPISY_TRAS: Readonly<Record<Trasa, string>> = {
+  A: "droga A",
+  B: "droga B",
+  C: "droga C",
+  wczesnie: "Mapa AI firmy",
+  duza_firma: "bez kalendarza",
+  odsiew: "prośba o przykłady",
+};
+
+/** Tytuł szansy z R1: „[firma]: 82/100, zdecydowany, droga A”; bez punktów (reguła twarda) sam poziom i droga. */
+export function tytulSzansy(nazwa: string, decyzja: Decyzja): string {
+  const { punkty, poziom } = decyzja.ocena;
+  const wynik = punkty === null ? "" : `${punkty}/100, `;
+  return `${nazwa}: ${wynik}${NAZWY_POZIOMOW[poziom]}, ${OPISY_TRAS[decyzja.trasa]}`;
+}
+
+const NASTEPNE_KROKI: Readonly<Record<Exclude<Trasa, "odsiew">, string>> = {
+  A: NASTEPNY_KROK,
+  B: NASTEPNY_KROK,
+  C: NASTEPNY_KROK,
+  wczesnie: "Mapa AI firmy: rozmowa 30 min z kalendarza albo przykłady; sprawdzić za 3 dni robocze, czy umówił Mapę",
+  duza_firma: "Odpisać mailem w ciągu 1 dnia roboczego (bez kalendarza)",
+};
+
 export function zbudujSzanse(
   zgloszenie: Zgloszenie,
   decyzja: Decyzja,
@@ -206,13 +260,13 @@ export function zbudujSzanse(
   terazIso: string,
 ): SzansaDoZapisu {
   const metadata = zbudujMetadata(zgloszenie, decyzja, userAgent, terazIso);
-  const source = zrodloZgloszenia(zgloszenie.odpowiedzi);
+  const source = zrodloZgloszenia(zgloszenie);
   if (zgloszenie.rodzaj === "odsiew") {
     return {
       tenant_id: TENANT_ID,
       company_id: companyId,
       contact_id: contactId,
-      title: `${zgloszenie.email}: odsiew, prośba o przykłady`,
+      title: tytulSzansy(zgloszenie.email, { ...decyzja, trasa: "odsiew" }),
       product: produktDlaTrasy("odsiew"),
       stage: "formularz_odsiew",
       source,
@@ -221,17 +275,16 @@ export function zbudujSzanse(
       metadata,
     };
   }
-  const opisTrasy = decyzja.trasa === "duza_firma" ? "duża firma, droga A" : `droga ${decyzja.trasa}`;
   return {
     tenant_id: TENANT_ID,
     company_id: companyId,
     contact_id: contactId,
-    title: `${zgloszenie.kontakt.firma}: ${opisTrasy}`,
+    title: tytulSzansy(zgloszenie.kontakt.firma, decyzja),
     product: produktDlaTrasy(decyzja.trasa),
     stage: "formularz",
     source,
-    next_step: NASTEPNY_KROK,
-    notes: decyzja.trasa === "duza_firma" ? "duża firma, decyzja po 1. rozmowie" : null,
+    next_step: decyzja.trasa === "odsiew" ? NASTEPNY_KROK : NASTEPNE_KROKI[decyzja.trasa],
+    notes: decyzja.trasa === "duza_firma" ? "duża firma, odpowiedź Bartka mailem bez kalendarza" : null,
     metadata,
   };
 }

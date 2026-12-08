@@ -1,17 +1,29 @@
-import { PYTANIA, type Decyzja, type OdpowiedzKonfig, type PytanieKonfig, type Trasa } from "@/content/formularz";
+import {
+  ID_OPISU,
+  PYTANIA,
+  type Decyzja,
+  type OdpowiedzKonfig,
+  type Poziom,
+  type PytanieKonfig,
+  type Trasa,
+} from "@/content/formularz";
 import type { OdpowiedziZgloszenia, Zgloszenie } from "./typy";
 
 const ETYKIETY_TRAS: Readonly<Record<Trasa, string>> = {
   A: "droga A",
   B: "droga B (Mapa AI firmy)",
   C: "droga C (pilot)",
-  duza_firma: "duża firma, droga A",
+  wczesnie: "wcześnie (Mapa AI firmy albo przykłady)",
+  duza_firma: "duża firma, bez kalendarza",
   odsiew: "odsiew",
 };
 
 export function etykietaTrasy(trasa: Trasa): string {
   return ETYKIETY_TRAS[trasa];
 }
+
+/** Maks. długość opisu klienta w jednozdaniowym summary w CRM (R1: pierwsze 200 znaków). */
+const MAKS_OPIS_W_SUMMARY = 200;
 
 function odpowiedzKonfig(pytanie: PytanieKonfig, id: string): OdpowiedzKonfig | undefined {
   return pytanie.odpowiedzi.find((odpowiedz) => odpowiedz.id === id);
@@ -52,23 +64,42 @@ function zWielkiejLitery(wpis: string): string {
   return wpis.length === 0 ? wpis : wpis.charAt(0).toUpperCase() + wpis.slice(1);
 }
 
-/** Jedno zdanie do `crm_interactions.summary` (wzór: FORMULARZ.md sekcja 3). */
+/** Opis klienta słowami klienta (pytanie 7), w jednej linii; pusty, gdy go nie ma. */
+export function opisKlienta(odpowiedzi: OdpowiedziZgloszenia): string {
+  return (odpowiedzi.opis?.teksty[ID_OPISU] ?? "").replace(/\s+/g, " ").trim();
+}
+
+/** Skrót opisu do pytania otwierającego rozmowę: do `maks` znaków, ucięty na granicy słowa. */
+function skrotOpisu(opis: string, maks = 90): string {
+  if (opis.length <= maks) {
+    return opis.replace(/[.!?]+$/, "");
+  }
+  const uciety = opis.slice(0, maks);
+  return `${uciety.slice(0, Math.max(uciety.lastIndexOf(" "), 1))}…`;
+}
+
+/** Jedno zdanie do `crm_interactions.summary` (wzór: FORMULARZ.md sekcja 3) plus pierwsze 200 znaków opisu (R1). */
 export function zbudujPodsumowanie(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
   const { odpowiedzi } = zgloszenie;
+  const opis = opisKlienta(odpowiedzi).slice(0, MAKS_OPIS_W_SUMMARY);
+  const dopisek = opis.length > 0 ? ` Opis klienta: „${opis}”` : "";
   if (zgloszenie.rodzaj === "odsiew") {
     const czesci = ["wielkosc", "budzet", "termin"].map((id) => krotkoPytania(id, odpowiedzi));
-    return `${zWielkiejLitery(czesci.filter((c) => c.length > 0).join(", "))}, prośba o przykłady`;
+    return `${zWielkiejLitery(czesci.filter((c) => c.length > 0).join(", "))}, prośba o przykłady.${dopisek}`;
   }
   const czesci = ["rola", "wielkosc", "bol", "budzet", "termin"]
     .map((id) => krotkoPytania(id, odpowiedzi))
     .filter((czesc) => czesc.length > 0);
-  return `${zWielkiejLitery(czesci.join(", "))}, ${ETYKIETY_TRAS[decyzja.trasa]}`;
+  return `${zWielkiejLitery(czesci.join(", "))}, ${ETYKIETY_TRAS[decyzja.trasa]}.${dopisek}`;
 }
 
 /** Odpowiedzi do czytania przez człowieka (mail) i do `metadata` (etykiety obok id). */
 export function opiszOdpowiedzi(odpowiedzi: OdpowiedziZgloszenia): readonly { pytanie: string; odpowiedz: string }[] {
   return PYTANIA.map((pytanie) => {
     const wybrane = odpowiedzi[pytanie.id];
+    if (pytanie.typ === "tekst") {
+      return { pytanie: pytanie.tekst, odpowiedz: opisKlienta(odpowiedzi) };
+    }
     const opis = (wybrane?.ids ?? [])
       .map((id) => {
         const etykieta = odpowiedzKonfig(pytanie, id)?.etykieta ?? id;
@@ -92,25 +123,119 @@ export type TrescMaila = {
   tekst: string;
 };
 
-/** Mail do Bartka: ma wystarczyć do decyzji bez otwierania CRM. Bez HTML, żeby nic nie wstrzyknąć. */
+const NAZWY_POZIOMOW: Readonly<Record<Poziom, string>> = {
+  zdecydowany: "ZDECYDOWANY",
+  wczesnie: "WCZEŚNIE",
+  szum: "SZUM",
+  duza_firma: "DUŻA FIRMA",
+};
+
+// Etykiety składowych w kolejności z karty leada z R1.
+const SKLADOWE_W_KARCIE: readonly { id: string; etykieta: string }[] = [
+  { id: "rola", etykieta: "rola" },
+  { id: "wielkosc", etykieta: "wielkość" },
+  { id: "etap", etykieta: "decyzja" },
+  { id: "budzet", etykieta: "budżet" },
+  { id: "termin", etykieta: "termin" },
+  { id: "opis", etykieta: "opis" },
+  { id: "bol", etykieta: "ból" },
+];
+
+// Skrzynki prywatne: adres z takiej domeny to słabszy sygnał niż adres w domenie firmy (R1, sygnały dodatkowe).
+const DOMENY_PRYWATNE: ReadonlySet<string> = new Set([
+  "gmail.com",
+  "wp.pl",
+  "o2.pl",
+  "onet.pl",
+  "onet.eu",
+  "interia.pl",
+  "op.pl",
+  "poczta.fm",
+  "outlook.com",
+  "hotmail.com",
+  "icloud.com",
+  "yahoo.com",
+]);
+
+export function jestAdresemWDomenieFirmy(email: string): boolean {
+  const domena = email.split("@")[1]?.toLowerCase() ?? "";
+  return domena.length > 0 && !DOMENY_PRYWATNE.has(domena);
+}
+
+function wniosek(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
+  const { poziom } = decyzja.ocena;
+  if (poziom === "szum") {
+    return "SZUM: ekran „Nie teraz”, prośba o przykłady (filmiki z systemami).";
+  }
+  if (poziom === "duza_firma") {
+    return "DUŻA FIRMA: bez kalendarza. Odpisz mailem w ciągu 1 dnia roboczego.";
+  }
+  if (poziom === "wczesnie") {
+    return zgloszenie.rodzaj === "odsiew"
+      ? "WCZEŚNIE: wybrał przykłady zamiast Mapy AI firmy. Wyślij przykłady."
+      : "WCZEŚNIE: Mapa AI firmy, rozmowa 30 min. Sprawdź za 3 dni robocze, czy umówił Mapę.";
+  }
+  const czas = decyzja.trasa === "A" ? "45 min" : "30 min";
+  const priorytet = decyzja.znaczniki.includes("priorytet") ? ", priorytet" : "";
+  return `rozmowa ${czas}, ${etykietaTrasy(decyzja.trasa)}${priorytet}.`;
+}
+
+function temat(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
+  const { punkty, poziom } = decyzja.ocena;
+  const znacznik = punkty === null ? NAZWY_POZIOMOW[poziom] : `${punkty} ${NAZWY_POZIOMOW[poziom]}`;
+  if (zgloszenie.rodzaj === "odsiew") {
+    return `[${znacznik}] Formularz www: prośba o przykłady`;
+  }
+  const firma = zgloszenie.kontakt.firma.replace(/[\r\n]+/g, " ");
+  const czesci = ["wielkosc", "budzet", "termin"]
+    .map((id) => krotkoPytania(id, zgloszenie.odpowiedzi))
+    .filter((czesc) => czesc.length > 0);
+  return `[${znacznik}] ${[firma, ...czesci].join(", ")}`;
+}
+
+/** Wynik wywołania z kontekstem z zapisu do CRM, którego sam mail nie zna. */
+export type KontekstMaila = {
+  /** Czy kontakt o tym adresie już był w CRM (sygnał z R1: „w CRM”). */
+  kontaktJuzWCrm: boolean;
+};
+
+/**
+ * Mail do Bartka jako karta leada (R1): wniosek, opis słowami klienta, punkty, sygnały i pytanie na otwarcie rozmowy.
+ * Ma wystarczyć do decyzji bez otwierania CRM. Bez HTML, żeby nic nie wstrzyknąć.
+ */
 export function zbudujMail(
   zgloszenie: Zgloszenie,
   decyzja: Decyzja,
   podsumowanie: string,
   identyfikatory: IdentyfikatoryCrm | null,
+  kontekst: KontekstMaila,
 ): TrescMaila {
-  const wiersze: string[] = [podsumowanie, ""];
-  let temat: string;
+  const opis = opisKlienta(zgloszenie.odpowiedzi);
+  const email = zgloszenie.rodzaj === "odsiew" ? zgloszenie.email : zgloszenie.kontakt.email;
+  const wiersze: string[] = [`Wniosek: ${wniosek(zgloszenie, decyzja)}`, "", `Co napisał: „${opis}”`, ""];
+
+  const { punkty, skladowe, reguly } = decyzja.ocena;
+  if (punkty !== null && skladowe !== null) {
+    const rozbicie = SKLADOWE_W_KARCIE.map(({ id, etykieta }) => `${etykieta} ${skladowe[id] ?? 0}`).join(" · ");
+    wiersze.push(`Punkty (${punkty}/100): ${rozbicie}`);
+  } else {
+    wiersze.push("Punkty: nie liczone (zadziałała reguła twarda)");
+  }
+  if (reguly.length > 0) {
+    wiersze.push(`Reguły: ${reguly.join(", ")}`);
+  }
+  wiersze.push(
+    `Sygnały: e-mail w domenie firmy: ${jestAdresemWDomenieFirmy(email) ? "tak" : "nie"} · w CRM: ${
+      kontekst.kontaktJuzWCrm ? "tak" : "nie"
+    } · polecenie: brak danych · kanał: ${zgloszenie.kanal ?? "brak danych"}`,
+    `Znaczniki: ${decyzja.znaczniki.length > 0 ? decyzja.znaczniki.join(", ") : "brak"}`,
+    `Droga: ${etykietaTrasy(decyzja.trasa)}`,
+  );
 
   if (zgloszenie.rodzaj === "odsiew") {
-    temat = "Formularz www: prośba o przykłady";
-    wiersze.push("Ekran „Nie teraz”: wyślij przykłady (filmiki z systemami).", `E-mail: ${zgloszenie.email}`);
+    wiersze.push("", `E-mail: ${zgloszenie.email}`);
   } else {
-    const firma = zgloszenie.kontakt.firma.replace(/[\r\n]+/g, " ");
-    temat = `Formularz www: ${firma}, ${decyzja.trasa === "duza_firma" ? "duża firma" : `droga ${decyzja.trasa}`}`;
     wiersze.push(
-      `Droga: ${etykietaTrasy(decyzja.trasa)}`,
-      `Znaczniki: ${decyzja.znaczniki.length > 0 ? decyzja.znaczniki.join(", ") : "brak"}`,
       `Osoba decyzyjna: ${decyzja.decydent ? "tak" : "nie"}`,
       "",
       "Dane kontaktowe",
@@ -122,11 +247,19 @@ export function zbudujMail(
     );
   }
 
+  if (decyzja.ocena.poziom !== "szum" && opis.length > 0) {
+    wiersze.push(
+      "",
+      "Przed rozmową: strona firmy, CRM, wcześniejsze maile (HR18).",
+      `Pytanie na otwarcie: „Napisałeś, że ${skrotOpisu(opis)}. Ile godzin w tygodniu to dziś zabiera?”`,
+    );
+  }
+
   wiersze.push("", "Odpowiedzi");
   opiszOdpowiedzi(zgloszenie.odpowiedzi).forEach(({ pytanie, odpowiedz }, indeks) => {
     wiersze.push(`${indeks + 1}. ${pytanie} ${odpowiedz}`);
   });
-  wiersze.push("", "CRM");
+  wiersze.push("", `Podsumowanie: ${podsumowanie}`, "", "CRM");
   if (identyfikatory === null) {
     // Zapis do CRM się nie udał: mail jest jedynym śladem zgłoszenia, więc mówi to wprost.
     wiersze.push("ZAPIS DO CRM NIE POWIÓDŁ SIĘ. Dopisz zgłoszenie ręcznie z tego maila.");
@@ -138,6 +271,7 @@ export function zbudujMail(
       `interaction_id: ${identyfikatory.interactionId}`,
     );
   }
-  wiersze.push("", `Wersja formularza: ${zgloszenie.wersja}`);
-  return { temat: identyfikatory === null ? `[BRAK ZAPISU W CRM] ${temat}` : temat, tekst: wiersze.join("\n") };
+  wiersze.push("", `Wersja formularza: ${zgloszenie.wersja}, wersja progów: ${decyzja.ocena.wersjaProgow}`);
+  const tematMaila = temat(zgloszenie, decyzja);
+  return { temat: identyfikatory === null ? `[BRAK ZAPISU W CRM] ${tematMaila}` : tematMaila, tekst: wiersze.join("\n") };
 }
