@@ -96,7 +96,7 @@ for (const vp of [
       for (const d of s.dzialy) {
         await expect(stopka.getByRole("link", { name: d.label })).toHaveAttribute("href", `/#system-${d.dzial}`);
       }
-      const wsp = ["/#wejscie-mapa", "/#wejscie-pilot", "/#pytania", "/o-nas", "/blog"];
+      const wsp = ["/#wejscie-mapa", "/#pytania", "/o-nas", "/blog"];
       for (const [i, href] of wsp.entries()) {
         await expect(stopka.getByRole("link", { name: s.wspolpraca[i].label, exact: true })).toHaveAttribute("href", href);
       }

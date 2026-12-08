@@ -527,22 +527,9 @@ const WSPOLPRACA = {
   mapaLink: "Nie wiesz, od czego zacząć? Zacznij od Mapy AI",
   // Liczby z dawnego akapitu dowodu (bez „stan na”, uwaga Bartka 01.12).
   dowod: [
-    { liczba: "9", podpis: "naszych systemów uruchomiliśmy u jednego klienta od grudnia 2025" },
-    { liczba: "2", podpis: "kolejne systemy budujemy u tego samego klienta" },
+    { liczba: "9", podpis: "systemów uruchomiliśmy u jednego klienta od grudnia 2025" },
     { liczba: "8", podpis: "firm, dla których zbudowaliśmy co najmniej dwa systemy" },
   ],
-  ceny: {
-    naglowek: "Ile to kosztuje",
-    kafle: [
-      { nazwa: "Rozmowa z Bartkiem", kwota: "0 zł", opis: "45 minut, bez opłat." },
-      { nazwa: "Mapa AI firmy", kwota: "6 900 zł netto", opis: "W całości odliczana od pierwszego wdrożenia." },
-      { nazwa: "Wdrożenie", kwota: "od kilkunastu tys. zł netto", opis: "Cenę każdego etapu znasz przed startem." },
-      { nazwa: "Opieka", kwota: "stała kwota miesięczna", opis: "Jedna dla maksymalnie trzech systemów." },
-    ],
-    // Raty, koszty narzędzi i pilot są w pytaniu FAQ „Jak wygląda płatność?”; limit 4 firm stoi w wezwaniu końcowym.
-    drobnyDruk: "Raty, koszty narzędzi i modeli AI oraz szybki pilot:",
-    drobnyDrukLink: "Jak wygląda płatność?",
-  },
   gwarancja: {
     naglowek: "Efekt zapisany przed startem",
     tekst:
@@ -758,7 +745,6 @@ const STOPKA = {
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [
     { label: "Mapa AI firmy", href: "/#wejscie-mapa" },
-    { label: "Szybki pilot", href: "/#wejscie-pilot" },
     { label: "Pytania", href: "/#pytania" },
     { label: "Kim jesteśmy", href: "/o-nas" },
     { label: "Blog", href: "/blog" },

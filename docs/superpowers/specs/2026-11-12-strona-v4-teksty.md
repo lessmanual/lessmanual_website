@@ -46,7 +46,7 @@ Notatka: 01.12 „więcej kontroli” w kolorze miedzi i kursywą szeryfową, ja
 
 Miejsce: Hero → podtytuł · limit 150 zn. · długość 141 zn.
 
-Budujemy systemy AI szyte na miarę Twojej firmy, jeden po drugim, i sami ich pilnujemy, więc nie spada to na Ciebie. Efekt zapisujemy liczbą.
+Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy. Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.
 
 Notatka: wersja CSO miała dwukropek („…Twojej firmy: budujemy je…”); rozbiłem na dwa zdania.
 
@@ -111,7 +111,7 @@ Notatka: 01.12 pasek liczb nie stoi już jako mały szary tekst. Na stronie są 
 
 Miejsce: Hero → podpis ramki filmu Bartka (prawa kolumna, na 390 miniatura pod klawiszami) · limit 20 zn. · długość 12 zn.
 
-Bartek, 30 s
+Kim jesteśmy i jak zaczynamy, 40 s
 
 Miejsce: Hero → etykieta przycisku odtwarzania dla czytnika ekranu · długość 13 zn.
 
@@ -657,58 +657,19 @@ Miejsce: Współpraca → link pod krokami (formularz z zaznaczoną odpowiedzią
 
 Nie wiesz, od czego zacząć? Zacznij od Mapy AI
 
-### Trzy liczby
+### Dwie liczby
 
 Miejsce: Współpraca → liczby dowodu
 
 - 9
-- 2
 - 8
 
 Miejsce: Współpraca → podpisy liczb · limit 70 zn.
 
-- naszych systemów uruchomiliśmy u jednego klienta od grudnia 2025
-- kolejne systemy budujemy u tego samego klienta
+- systemów uruchomiliśmy u jednego klienta od grudnia 2025
 - firm, dla których zbudowaliśmy co najmniej dwa systemy
 
-Notatka: liczby z dawnego akapitu dowodu (pierwszy system u klienta w grudniu 2025, 7 pracuje, 2 w budowie; 8 firm z co najmniej dwoma systemami). Inwentarz i rozbicie liczby 9 w historii tego pliku sprzed 01.12.
-
-### Kafle kosztu
-
-Miejsce: Współpraca → nagłówek kafli kosztu · limit 30 zn. · długość 15 zn.
-
-Ile to kosztuje
-
-Miejsce: Współpraca → kafle kosztu → nazwy
-
-- Rozmowa z Bartkiem
-- Mapa AI firmy
-- Wdrożenie
-- Opieka
-
-Miejsce: Współpraca → kafle kosztu → kwota lub hasło
-
-- 0 zł
-- 6 900 zł netto
-- od kilkunastu tys. zł netto
-- stała kwota miesięczna
-
-Miejsce: Współpraca → kafle kosztu → zdanie pod kwotą
-
-- 45 minut, bez opłat.
-- W całości odliczana od pierwszego wdrożenia.
-- Cenę każdego etapu znasz przed startem.
-- Jedna dla maksymalnie trzech systemów.
-
-Miejsce: Współpraca → drobny druk pod kaflami, przed linkiem do pytania o płatność
-
-Raty, koszty narzędzi i modeli AI oraz szybki pilot:
-
-Miejsce: Współpraca → link w drobnym druku
-
-Jak wygląda płatność?
-
-Notatka: jedyna cena usługi na stronie to Mapa AI firmy (`cennik-pln.md`, sekcja 6). „0 zł” to bezpłatna rozmowa. Wdrożenie hasłem „od kilkunastu tys. zł netto” zgodnie z `cennik-pln.md`, sekcja 6. Pilot bez kwoty.
+Notatka: 08.12 decyzja Bartka: 9 to łącznie systemy u jednego klienta od grudnia 2025, bez osobnej liczby systemów w budowie (9+2 czytelnik doda). 8 firm z co najmniej dwoma systemami bez zmian. Kafli kosztu i kwot nie ma (decyzja Bartka 08.12: bez cennika jawnego).
 
 ### Kafle obietnic
 
@@ -1038,7 +999,6 @@ Miejsce: Stopka → kolumna Systemy (linki do paneli systemów, `/#system-<id>`,
 Miejsce: Stopka → kolumna Współpraca · limit 24 zn. · najdłuższy punkt 13 zn.
 
 - Mapa AI firmy
-- Szybki pilot
 - Pytania
 - Kim jesteśmy
 - Blog
@@ -1065,7 +1025,7 @@ Miejsce: Stopka → znaki towarowe · limit 90 zn. · długość 61 zn.
 
 Microsoft, Azure i AWS są znakami towarowymi ich właścicieli.
 
-Notatka: „Mapa AI firmy” i „Szybki pilot” prowadzą do kafli B i C w kroku 0 Współpracy, „Pytania” do FAQ, „Kim jesteśmy” do `/o-nas`, „Blog” do `/blog`. „Partner technologiczny” znika ze stopki (CSO: klienci nie używają tego słowa). Kolumna „Systemy” z S4 zamieniona na linki do działów, bo podstron systemów nie ma w nowym układzie. Zdanie o limicie 4 firm stoi przy cenach i na końcu strony, w stopce już nie.
+Notatka: „Mapa AI firmy” prowadzi do linku „Zacznij od Mapy AI” we Współpracy (08.12: „Szybki pilot” usunięty razem z cennikiem), „Pytania” do FAQ, „Kim jesteśmy” do `/o-nas`, „Blog” do `/blog`. „Partner technologiczny” znika ze stopki (CSO: klienci nie używają tego słowa). Kolumna „Systemy” z S4 zamieniona na linki do działów, bo podstron systemów nie ma w nowym układzie. Zdanie o limicie 4 firm stoi przy cenach i na końcu strony, w stopce już nie.
 
 ---
 

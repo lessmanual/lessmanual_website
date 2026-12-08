@@ -29,10 +29,4 @@ describe("public/llms.txt", () => {
       expect(llms).toContain(fragment);
     }
   });
-
-  it("podaje ceny z kafli Współpracy", () => {
-    for (const kafel of HOME_V4.wspolpraca.ceny.kafle) {
-      if (/\d/.test(kafel.kwota)) expect(llms).toContain(kafel.kwota.replace("od ", ""));
-    }
-  });
 });

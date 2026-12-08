@@ -5,7 +5,7 @@ import { DzialProvider } from "@/components/home-v4/DzialProvider";
 import { HeroV4 } from "@/components/home-v4/HeroV4";
 import { PrzejscieObiekt } from "@/components/home-v4/PrzejscieObiekt";
 import { ModulDzialow } from "@/components/home-v4/ModulDzialow";
-import { Wspolpraca } from "@/components/home-v4/Wspolpraca";
+import { WspolpracaSuwak } from "@/components/wspolpraca/WspolpracaSuwak";
 import { Bezpieczenstwo } from "@/components/home-v4/Bezpieczenstwo";
 import { OpinieRzad } from "@/components/home-v4/OpinieRzad";
 import { FaqV4 } from "@/components/home-v4/FaqV4";
@@ -62,7 +62,7 @@ export default function Home() {
           <HeroV4 />
           <PrzejscieObiekt />
           <ModulDzialow />
-          <Wspolpraca />
+          <WspolpracaSuwak />
           <Bezpieczenstwo />
           <OpinieRzad />
           <FormSection />

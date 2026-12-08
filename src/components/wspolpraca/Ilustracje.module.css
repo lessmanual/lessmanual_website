@@ -1,0 +1,119 @@
+.ilustracja {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Ruch tylko, gdy użytkownik go nie wyłączył. Bez niego obraz stoi w stanie końcowym. */
+@media (prefers-reduced-motion: no-preference) {
+  .babelek {
+    animation: pojaw 700ms var(--ease-out) both;
+  }
+  .opoznienie1 {
+    animation-delay: 350ms;
+  }
+  .opoznienie2 {
+    animation-delay: 700ms;
+  }
+  .oko {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mrugnij 5s ease-in-out infinite;
+  }
+  .puls {
+    stroke-dasharray: 120;
+    animation: puls 3s ease-in-out infinite;
+  }
+  .przeplyw {
+    stroke-dasharray: 6 7;
+    animation: plyn 1.6s linear infinite;
+  }
+}
+
+@keyframes pojaw {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes mrugnij {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes puls {
+  0% {
+    stroke-dashoffset: 120;
+  }
+  60%, 100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes plyn {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+/* Plakat filmu: ta sama ciepła ramka co w oknie działu, bez przycisku play (filmy dopiero od 14.12). */
+.plakat {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 85% 110%, rgb(184 115 51 / 0.22), transparent 60%),
+    linear-gradient(160deg, #fbf4ea, #efe2d0 60%, #e6d4bd);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    inset 0 1px 0 #fff,
+    0 22px 40px -28px rgb(70 40 15 / 0.55);
+}
+
+.poswiata {
+  position: absolute;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1;
+  left: -12%;
+  top: -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 210 / 0.95), transparent);
+}
+
+.plakatBzyk {
+  margin-top: -14px;
+  max-width: 34%;
+  height: auto;
+}
+
+.plakatPodpis {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding-top: 8px;
+  border-top: 2px solid rgb(138 74 23 / 0.14);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3d2d1f;
+}
+
+.wkrotce {
+  font-weight: 700;
+  color: var(--copper-strong);
+}

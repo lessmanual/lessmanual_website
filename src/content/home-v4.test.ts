@@ -100,10 +100,11 @@ describe("teksty v4 1:1", () => {
     }
   });
 
-  // Cennik: na stronie jawnie tylko Mapa AI. „0 zł” to kafel bezpłatnej rozmowy z Bartkiem (01.12), nie cena usługi.
-  it("jedyne kwoty w treści to 0 zł za rozmowę i 6 900 zł netto za Mapę AI", () => {
-    const kwoty = wszystkieNapisy(HOME_V4).flatMap((s) => s.match(/\d[\d\s]*\s?zł/g) ?? []);
-    expect(kwoty).toEqual(["0 zł", "6 900 zł"]);
+  // Decyzja Bartka 08.12: bez cennika jawnego. Kwot nie ma nigdzie w treści strony głównej (zdanie Bzyka przy budżecie
+  // w formularzu jest w formularz.ts i ma własny test).
+  it("w treści strony głównej nie ma żadnych kwot", () => {
+    const kwoty = wszystkieNapisy(HOME_V4).flatMap((s) => s.match(/\d[\d\s]*\s?(zł|PLN)/g) ?? []);
+    expect(kwoty).toEqual([]);
   });
 
   it("opinie w rzędzie w kolejności z tekstów, Arek pierwszy, bo polecenie z LinkedIna ma być widać bez strzałek (30.11)", () => {
