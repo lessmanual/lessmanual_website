@@ -12,13 +12,13 @@ export type StronaIndeksowana = { path: string; lastModified: string | null };
 
 export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
   { path: "", lastModified: "2026-12-08" },
-  { path: "/systemy", lastModified: "2026-11-27" },
-  ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: "2026-11-27" })),
+  { path: "/systemy", lastModified: "2026-12-08" },
+  ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: "2026-12-08" })),
   { path: "/o-nas", lastModified: "2026-11-11" },
-  { path: "/faq", lastModified: "2026-11-27" },
+  { path: "/faq", lastModified: "2026-12-08" },
   { path: "/kontakt", lastModified: "2026-12-08" },
   { path: "/blog", lastModified: null },
   { path: "/legal/regulamin", lastModified: "2026-11-30" },
-  { path: "/legal/polityka-prywatnosci", lastModified: "2026-11-30" },
+  { path: "/legal/polityka-prywatnosci", lastModified: "2026-12-08" },
   { path: "/legal/polityka-cookies", lastModified: "2026-11-30" },
 ];
