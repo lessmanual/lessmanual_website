@@ -185,8 +185,8 @@ export const PYTANIA: readonly PytanieKonfig[] = [
   {
     id: "opis",
     typ: "tekst",
-    tekst: "Opisz w 1-2 zdaniach, jak to dziś wygląda.",
-    bzyk: PRZYKLAD_OPISU,
+    tekst: "Opisz w 1-2 zdaniach, jak dziś wygląda ta ręczna praca.",
+    bzyk: "Pisz po swojemu, liczby i nazwy programów bardzo pomagają.",
     opis: { min: 30, maks: 600, przyklad: PRZYKLAD_OPISU, etykieta: "Jak to dziś wygląda" },
     odpowiedzi: [{ id: ID_OPISU, etykieta: "Opis słowami klienta" }],
   },
@@ -327,10 +327,10 @@ export function ekranWynikuDrogi(trasa: TrasaZKalendarzem, znaczniki: readonly Z
 
 /** Ekran WCZEŚNIE (R1): dwa przyciski, Mapa AI firmy 30 minut albo przykłady mailem. Bez kwoty (decyzja Bartka 08.12). */
 export const EKRAN_WCZESNIE = {
-  bzyk: "Na dziś proponuję spokojniejszy pierwszy krok.",
-  naglowek: "Spokojniejszy pierwszy krok",
+  bzyk: "Proponuję zacząć od planu, a system wybrać potem.",
+  naglowek: "Zacznij od Mapy AI firmy",
   tekst:
-    "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok, z ceną każdego etapu. Cenę Mapy podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.",
+    "Mapa AI firmy to plan systemów na kwartał i rok, ułożony w kolejności wdrażania, z efektem i ceną każdego etapu. Cenę Mapy dostajesz na piśmie po rozmowie i odliczamy ją w całości od pierwszego wdrożenia.",
   przyciskMapa: "Umów 30 minut o Mapie",
   przyciskPrzyklady: "Najpierw wyślij mi przykłady",
 } as const;
@@ -339,15 +339,15 @@ export const EKRAN_WCZESNIE = {
 export const PRZYKLADY_WCZESNIE = {
   bzyk: "Dobrze, wyślemy Ci przykłady.",
   naglowek: "Przykłady na maila",
-  tekst: "Zostaw maila, a wyślemy Ci krótkie filmiki z przykładami systemów.",
+  tekst: "Zostaw maila, a wyślemy Ci przykłady naszych systemów.",
   potwierdzenieBzyk: "Dzięki. Przykłady wyślemy na podany adres.",
 } as const;
 
 /** Ekran DUŻA FIRMA (R1): dane kontaktowe bez kalendarza, odpowiedź Bartka mailem w 1 dzień roboczy. */
 export const EKRAN_DUZA_FIRMA = {
-  bzyk: "Przy takiej decyzji pierwszą rozmowę ustalamy mailem.",
+  bzyk: "Gotowe, Twoje odpowiedzi są już u Bartka.",
   naglowek: "Bartek odpisze Ci osobiście",
-  tekst: "Bartek przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego.",
+  tekst: "Przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego. Mail przyjdzie z adresu kontakt@lessmanual.ai.",
 } as const;
 
 export const NIE_TERAZ = {

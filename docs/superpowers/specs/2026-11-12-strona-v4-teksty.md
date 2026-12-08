@@ -815,7 +815,7 @@ Umów rozmowę o systemie dla Twojej firmy
 
 Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zmiana 08.12 (7 pytań, R1)
 
-7 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.
+7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
 Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · limit 80 zn. · długość 56 zn. · nowe 08.12 (R1)
 

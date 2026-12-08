@@ -649,7 +649,7 @@ const OPINIE = {
 const FORMULARZ = {
   h2: "Umów rozmowę o systemie dla Twojej firmy",
   linia:
-    "7 krótkich pytań. Potem wybierasz termin rozmowy z Bartkiem, a po niej dostajesz na piśmie pierwszy krok z ceną.",
+    "7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.",
   // R1 (decyzja Bartka 08.12): obietnica czasu odpowiedzi stoi obok formularza, bo dotyczy też firm bez kalendarza.
   odpowiedz: "Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.",
   imie: "Bartłomiej Chudzik",
