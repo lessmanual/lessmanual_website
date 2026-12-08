@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Updated: 2026-11-11 (edytowane ręcznie, nie generowane skryptem md:gen)
+> Generated: 2026-12-08T16:31:26.374Z
 
 ---
 
@@ -11,9 +11,53 @@
 
 Każda firma pracuje na innych programach, więc każdy system budujemy pod konkretną firmę. Poniżej przykłady z naszych wdrożeń.
 
-- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow): Zakład recyklingu. 215 dokumentów wpisanych od kwietnia do października 2026, każdy bez błędu przetwarzania.
-- [System, który codziennie szuka okazji sprzedażowych](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi): Firma recyklingowa. W tygodniu od 19 do 26 października handlowcy dostali 62 tematy. W kolejnym tygodniu ocenili 11 z 13 sygnałów od firm jako trafne.
-- [Panel: wszystkie boty w jednym miejscu](https://www.lessmanual.ai/systemy/panel-firmy): Firma recyklingowa. W pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Ocenili 24 z nich, a przy 8 trwa już przygotowanie oferty.
-- [System, który pisze treści sklepu pod Google](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google): Sklep z oświetleniem LED. Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google. W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online.
+## Przykłady systemów
 
-[Umów rozmowę](https://www.lessmanual.ai/#formularz) (formularz ma 10 pytań i zajmuje około 2 minut)
+-   ### [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+
+    **Problem:** Ktoś w zakładzie codziennie przepisuje te same pola z dokumentów przyjęcia do arkusza.
+
+    **System:** Pracownik wysyła dokument przyjęcia mailem na jeden adres. Bot odczytuje go i wpisuje dane do arkusza właściwego handlowca. Gdy w dokumencie czegoś brakuje, odsyła mail z informacją, co uzupełnić.
+
+    **Efekt:** 215 dokumentów wpisanych od kwietnia do października 2026, każdy bez błędu przetwarzania. (Zakład recyklingu)
+
+    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+
+-   ### [System, który codziennie szuka okazji sprzedażowych](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+
+    **Problem:** Przetargi i informacje o zakupach w firmach są publiczne, ale rozproszone po wielu stronach. Handlowcy dowiadują się o nich za późno albo wcale.
+
+    **System:** Bot codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z rynku klienta, także z Niemiec i Czech. Trafne sprawy wysyła mailem handlowcom.
+
+    **Efekt:** W tygodniu od 19 do 26 października handlowcy dostali 62 tematy. W kolejnym tygodniu ocenili 11 z 13 sygnałów od firm jako trafne. (Firma recyklingowa)
+
+    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+
+-   ### [Panel: wszystkie boty w jednym miejscu](https://www.lessmanual.ai/systemy/panel-firmy)
+
+    **Problem:** W firmie pracuje kilka botów, każdy wysyła wyniki gdzie indziej, a właściciel nie widzi, co z nich wynika.
+
+    **System:** Jeden panel dla właściciela. Widać w nim, co zrobił każdy bot i które sprawy trafiły do handlowców. Przy każdym handlowcu widać sprawy, które czekają na jego ocenę.
+
+    **Efekt:** W pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Ocenili 24 z nich, a przy 8 trwa już przygotowanie oferty. (Firma recyklingowa)
+
+    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/panel-firmy)
+
+-   ### [System, który pisze treści sklepu pod Google](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+    **Problem:** Ruch z Google spada, a na pisanie poradników i rankingów produktów brakuje czasu.
+
+    **System:** Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu. Właściciel zatwierdza plan, a publikacja idzie według harmonogramu.
+
+    **Efekt:** Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google. W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online. (Sklep z oświetleniem LED)
+
+    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+
+## Umów rozmowę o systemie dla Twojej firmy
+
+Formularz ma 10 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem.
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Formularz zajmuje około 2 minut.

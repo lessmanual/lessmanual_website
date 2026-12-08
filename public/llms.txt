@@ -3,7 +3,8 @@
 > LessManual to partner technologiczny, który buduje systemy AI szyte na miarę polskich firm 10-100 osób prowadzonych przez właściciela, odpowiada za efekt spisany przed startem i opiekuje się systemami po wdrożeniu.
 
 Strona: https://www.lessmanual.ai/
-Firmę prowadzi Bartłomiej Chudzik. Systemy dla 24+ firm, 31 wdrożeń, ocena 5,0 w Google (6 opinii) (stan na 12.11.2026). Budujemy je etapami, a cenę każdego etapu podajemy przed startem.
+Firmę prowadzi Bartłomiej Chudzik (założyciel). Dane firmy: LessManual Bartłomiej Chudzik, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, NIP 1231589909. Kontakt: kontakt@lessmanual.ai.
+Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie). Budujemy systemy etapami, a cenę każdego etapu podajemy przed startem.
 
 ## Dla kogo
 
@@ -11,11 +12,13 @@ Firmę prowadzi Bartłomiej Chudzik. Systemy dla 24+ firm, 31 wdrożeń, ocena 5
 - Dla firm, w których ludzie ręcznie przepisują zamówienia, dokumenty albo maile i pracują na kilku programach, które się ze sobą nie łączą.
 - Nie dla firm, w których zakup musi przejść przez dział zakupów i przetarg, ani dla budżetu na start rzędu 2-3 tys. zł, ani dla kogoś, kto potrzebuje dyżuru technicznego przez całą dobę.
 
-## Trzy drogi wejścia
+## Co kosztuje (ceny netto)
 
-- Droga A, wiem, co mnie najbardziej boli: rozmowa z Bartkiem (45 minut), potem spisany zakres z efektem systemu i ceną każdego etapu. Rozmowa bez opłat. Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto.
-- Droga B, nie wiem, od czego zacząć: Mapa AI firmy, czyli plan systemów na kwartał i na rok, wynik w ciągu 5 dni roboczych od ostatniej rozmowy. Koszt: 6 900 zł netto, w całości odliczane od pierwszego wdrożenia.
-- Droga C, najpierw chcę zobaczyć, że to działa: szybki pilot, dwa tygodnie, jeden proces na próbce spraw klienta. Koszt podajemy na rozmowie i w całości odliczamy od wdrożenia tego systemu.
+- Rozmowa z Bartkiem: 0 zł, 45 minut.
+- Mapa AI firmy: 6 900 zł netto, w całości odliczana od pierwszego wdrożenia. Plan systemów na kwartał i na rok, wynik w ciągu 5 dni roboczych od ostatniej rozmowy.
+- Szybki pilot: dwa tygodnie, jeden proces na próbce spraw klienta. Koszt podajemy na rozmowie i odliczamy od wdrożenia tego systemu.
+- Wdrożenie: od kilkunastu tysięcy zł netto, cenę każdego etapu klient zna przed startem. Płatność: 35% przy zamówieniu, 35% po działającej demonstracji, 30% po odbiorze.
+- Opieka: stała kwota miesięczna, jedna dla maksymalnie trzech systemów. Koszty narzędzi i modeli AI klient pokrywa osobno.
 
 ## Przykłady systemów, które już pracują
 
@@ -26,27 +29,26 @@ Firmę prowadzi Bartłomiej Chudzik. Systemy dla 24+ firm, 31 wdrożeń, ocena 5
 
 ## Gwarancja efektu i wolność wyjścia
 
-- Efekt spisany przed startem: zapisujemy liczbą, jaki efekt ma dawać system i jak go zmierzymy. Jeżeli odebrany system tego efektu nie daje, poprawiamy go na nasz koszt, aż zacznie go dawać.
-- Dane i system należą do klienta: przy zakończeniu współpracy klient dostaje pełną dokumentację, wszystkie dostępy i eksport danych.
-- Nowy system testujemy na nowych sprawach, a obecny sposób pracy działa bez zmian do dnia odbioru.
+- Efekt spisany przed startem: zapisujemy liczbą, jaki efekt ma dawać system i jak go zmierzymy. Jeżeli odebrany system tego efektu nie daje, poprawiamy go na nasz koszt, aż zacznie go dawać. Obietnica nie obejmuje zmian zakresu po akceptacji, braku danych, dostępów lub decyzji po stronie klienta ani kosztów narzędzi i chmury.
+- Dane i kod: system działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli klient zakończy opiekę, przekazujemy kod, dane, dostępy i dokumentację techniczną.
+- Nowy system testujemy na nowych sprawach, a dotychczasowy sposób pracy działa bez zmian do odbioru.
 
 ## Najczęstsze pytania (skrót, pełne odpowiedzi: https://www.lessmanual.ai/faq)
 
-- Ile kosztuje system AI? Projekty zwykle zaczynają się od kilkunastu tysięcy zł netto, cenę każdego etapu klient zna przed startem. Mapa AI firmy: 6 900 zł netto, odliczana od pierwszego wdrożenia.
-- Co, jeśli system nie zadziała? Jeżeli odebrany system nie daje zapisanego efektu, poprawiamy go na nasz koszt, aż zacznie go dawać.
-- Czego obietnica nie obejmuje? Nowych wymagań po akceptacji zakresu, opóźnień z powodu brakujących danych lub decyzji klienta oraz opłat za narzędzia i modele AI.
-- Ile trwa uruchomienie? Szybki pilot dwa tygodnie, Mapa AI firmy do 5 dni roboczych od ostatniej rozmowy.
-- Czy wdrożenie zakłóci pracę? Nie, nowy system testujemy na nowych sprawach.
-- Co z danymi i RODO? Przed przekazaniem danych podpisujemy umowę powierzenia przetwarzania.
+- Czy cena rośnie przy każdym kolejnym systemie? Każdy system wyceniamy przed startem według tego samego cennika, a zmiana po akceptacji to nowy etap z własną ceną.
+- Skąd wiadomo, że to zadziała? Efekt zapisujemy liczbą przed startem, a szybki pilot pozwala zobaczyć wynik na próbce własnych danych.
+- Czy system zaszkodzi bieżącej pracy? Nie, testujemy go na nowych sprawach. Tam, gdzie błąd kosztuje, system przygotowuje decyzję, a zatwierdza ją człowiek.
+- Ile czasu to zajmie? Na start rozmowa i kilka przykładowych dokumentów, w trakcie budowy spotkanie raz w tygodniu, po odbiorze jedno spotkanie na kwartał.
 
-## Kontakt
+## Jak zacząć
 
-- Formularz (około 2 minuty, 10 pytań, potem wybór terminu rozmowy): https://www.lessmanual.ai/#formularz
+- Formularz (6 krótkich pytań, potem wybór terminu rozmowy): https://www.lessmanual.ai/#formularz
 - Email: kontakt@lessmanual.ai
 - Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
 ## Strony
 
+- [Strona główna](https://www.lessmanual.ai/)
 - [Systemy](https://www.lessmanual.ai/systemy)
 - [Odczyt dokumentów](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
 - [Okazje sprzedażowe i przetargi](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
@@ -59,3 +61,5 @@ Firmę prowadzi Bartłomiej Chudzik. Systemy dla 24+ firm, 31 wdrożeń, ocena 5
 - [Regulamin](https://www.lessmanual.ai/legal/regulamin)
 - [Polityka prywatności](https://www.lessmanual.ai/legal/polityka-prywatnosci)
 - [Polityka cookies](https://www.lessmanual.ai/legal/polityka-cookies)
+
+Strony główne i systemów mają też wersję markdown: żądanie z nagłówkiem `Accept: text/markdown`.
