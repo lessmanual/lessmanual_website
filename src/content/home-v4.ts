@@ -491,7 +491,8 @@ const WSPOLPRACA = {
   mapaLink: "Nie wiesz, od czego zacząć? Zacznij od Mapy AI",
   // Liczby z dawnego akapitu dowodu (bez „stan na”, uwaga Bartka 01.12).
   dowod: [
-    { liczba: "7", podpis: "naszych systemów pracuje u jednego klienta od grudnia 2025" },
+    // Decyzja Bartka 08.12: 9 systemów (było 7); brzmienie ze źródła.
+    { liczba: "9", podpis: "systemów uruchomiliśmy u jednego klienta od grudnia 2025" },
     { liczba: "2", podpis: "kolejne systemy budujemy u tego samego klienta" },
     { liczba: "8", podpis: "firm, dla których zbudowaliśmy co najmniej dwa systemy" },
   ],

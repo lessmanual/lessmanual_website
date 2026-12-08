@@ -1,0 +1,82 @@
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+
+.lead {
+  margin-top: 12px;
+  max-width: 62ch;
+}
+
+.link,
+.linkWTekscie {
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover,
+.linkWTekscie:hover {
+  color: var(--sea-hover);
+}
+
+.drobnyDruk {
+  margin-top: 16px;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.obietnice {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.obietnica {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.obietnicaIkona {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #e6faf7;
+  color: var(--sea);
+}
+
+.obietnicaH3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.obietnicaTekst {
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+
+.mapa {
+  margin-top: 28px;
+  font-size: var(--fs-body);
+}
+
+@media (min-width: 900px) {
+  .obietnice {
+    grid-template-columns: 1fr 1fr;
+  }
+}

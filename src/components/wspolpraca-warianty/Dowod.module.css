@@ -1,0 +1,210 @@
+.siatka,
+.liczniki {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.kolumna,
+.licznik {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.firma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+  min-height: 112px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fbf4ea;
+  box-shadow: inset 0 0 0 1px rgb(138 74 23 / 0.14);
+}
+
+.systemIkona {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--copper-strong);
+  box-shadow: 0 0 0 1.5px var(--copper);
+}
+
+.wBudowie {
+  background: transparent;
+  color: var(--ink-2);
+  box-shadow: none;
+  border: 2px dashed var(--copper-strong);
+}
+
+.firmaKropka {
+  width: 20px;
+  height: 20px;
+  margin: 12px 6px;
+  border-radius: 50%;
+  background: var(--patina);
+  box-shadow: 0 0 0 3px #e6faf7;
+}
+
+.podpisLiczby {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.liczba {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--copper-strong);
+}
+
+.podpis {
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* Dojście ikon po kolei: stan początkowy tylko przy dopuszczonym ruchu, a po wejściu w widok wszystko się pojawia. */
+@media (prefers-reduced-motion: no-preference) {
+  .siatka[data-widoczny="nie"] .systemIkona,
+  .siatka[data-widoczny="nie"] .firmaKropka {
+    opacity: 0;
+    transform: translateY(14px) scale(0.8);
+  }
+  .siatka[data-widoczny="tak"] .systemIkona,
+  .siatka[data-widoczny="tak"] .firmaKropka {
+    animation: dojscie 520ms var(--ease-out) both;
+  }
+  .siatka .systemIkona:nth-child(1),
+  .siatka .firmaKropka:nth-child(1) { animation-delay: 0ms; }
+  .siatka .systemIkona:nth-child(2),
+  .siatka .firmaKropka:nth-child(2) { animation-delay: 220ms; }
+  .siatka .systemIkona:nth-child(3),
+  .siatka .firmaKropka:nth-child(3) { animation-delay: 440ms; }
+  .siatka .systemIkona:nth-child(4),
+  .siatka .firmaKropka:nth-child(4) { animation-delay: 660ms; }
+  .siatka .systemIkona:nth-child(5),
+  .siatka .firmaKropka:nth-child(5) { animation-delay: 880ms; }
+  .siatka .systemIkona:nth-child(6),
+  .siatka .firmaKropka:nth-child(6) { animation-delay: 1100ms; }
+  .siatka .systemIkona:nth-child(7),
+  .siatka .firmaKropka:nth-child(7) { animation-delay: 1320ms; }
+  .siatka .systemIkona:nth-child(8) { animation-delay: 1540ms; }
+  .siatka .systemIkona:nth-child(9) { animation-delay: 1760ms; }
+  .siatka .firmaKropka:nth-child(8) { animation-delay: 1540ms; }
+  .siatka .firmaKropka:nth-child(9) { animation-delay: 1760ms; }
+  /* Systemy „w budowie” (druga kolumna) dochodzą dopiero po siedmiu pierwszych. */
+  .siatka li:nth-child(2) .systemIkona:nth-child(1) { animation-delay: 2000ms; }
+  .siatka li:nth-child(2) .systemIkona:nth-child(2) { animation-delay: 2220ms; }
+  .siatka li:nth-child(3) .firmaKropka { animation-delay: 600ms; }
+  .siatka[data-widoczny="tak"] .wBudowie {
+    animation: dojscie 520ms var(--ease-out) both, oddech 2.4s ease-in-out 4.4s infinite;
+  }
+}
+
+@keyframes dojscie {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.8);
+  }
+}
+@keyframes oddech {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Liczniki (B, C) */
+.licznik {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.licznik .kropki {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kropki i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--patina);
+}
+
+.licznik .podpis {
+  grid-column: 1 / -1;
+}
+
+.tylkoCzytnik {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.liczba {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .liczniki[data-widoczny="nie"] .kropki i {
+    transform: scale(0);
+  }
+  .liczniki[data-widoczny="tak"] .kropki i {
+    animation: dojscie 400ms var(--ease-out) both;
+  }
+  .liczniki .kropki i:nth-child(2) { animation-delay: 100ms; }
+  .liczniki .kropki i:nth-child(3) { animation-delay: 200ms; }
+  .liczniki .kropki i:nth-child(4) { animation-delay: 300ms; }
+  .liczniki .kropki i:nth-child(5) { animation-delay: 400ms; }
+  .liczniki .kropki i:nth-child(6) { animation-delay: 500ms; }
+  .liczniki .kropki i:nth-child(7) { animation-delay: 600ms; }
+  .liczniki .kropki i:nth-child(8) { animation-delay: 700ms; }
+  .liczniki .kropki i:nth-child(9) { animation-delay: 800ms; }
+}
+
+.ciemny .licznik {
+  background: #1d1611;
+  box-shadow: none;
+}
+.ciemny .liczba {
+  color: #fff;
+}
+.ciemny .podpis {
+  color: #e9ddcf;
+}
+
+@media (min-width: 900px) {
+  .siatka,
+  .liczniki {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .licznik {
+    grid-template-columns: 1fr;
+  }
+  .licznik .kropki {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

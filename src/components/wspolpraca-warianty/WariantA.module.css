@@ -1,0 +1,353 @@
+/* Wariant A: oś pozioma. Telefon pierwszy (390): etapy jeden pod drugim, każdy z własnymi torami „My” i „Ty”;
+   od 1000 px trzy kolumny z torami ciągnącymi się przez całą szerokość (subgrid wyrównuje wiersze). */
+.sekcja {
+  padding-block: 56px 72px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+
+.gora {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.film {
+  width: 100%;
+  max-width: 560px;
+}
+
+.os {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 40px;
+}
+
+.etap {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.karta {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding: 22px 16px 18px;
+  border-radius: var(--radius-xl);
+  background: #fbf4ea;
+  box-shadow: inset 0 0 0 1px rgb(138 74 23 / 0.14);
+  text-align: center;
+}
+
+.karta > svg {
+  max-width: 240px;
+}
+
+.numer {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.etapTytul {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Tor „My”: gruby, miedziany; pracy jest dużo, więc pasek zajmuje miejsce. */
+.my {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 18px 18px 20px;
+  border-radius: 16px;
+  background: var(--copper-strong);
+  color: #fff;
+}
+
+.myIkony {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.ikonaPracy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.myTekst {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* Tor „Ty”: cienki, turkusowy, z jednym punktem na etap. */
+.ty {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 30px 6px 0 6px;
+}
+
+.ty::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--patina);
+}
+
+.punkt {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--patina), inset 0 0 0 5px var(--sea);
+}
+
+.tyTekst {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dopisek {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.torEtykieta {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgb(255 255 255 / 0.2);
+  color: #fff;
+}
+
+.ty .torEtykieta {
+  background: #e6faf7;
+  color: var(--sea-hover);
+  box-shadow: inset 0 0 0 1px var(--sea);
+}
+
+.dowod {
+  margin-top: 56px;
+}
+
+.cenyH3 {
+  margin-top: 56px;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+
+/* Ścieżka czterech kafli ze strzałkami: telefon w pionie, strzałki w dół. */
+.sciezka {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  gap: 44px;
+}
+
+.kafel {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.kafelNazwa {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.kafelKwota {
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kafelOpis {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.strzalka {
+  position: absolute;
+  width: 32px;
+  height: 20px;
+  left: 50%;
+  bottom: -34px;
+  margin-left: -16px;
+  color: var(--copper-strong);
+  transform: rotate(90deg);
+}
+
+.kafel:last-child .strzalka {
+  display: none;
+}
+
+/* Rysowanie torów po wejściu w widok. Bez ruchu pasek stoi pełny. */
+@media (prefers-reduced-motion: no-preference) {
+  .os[data-widoczny="nie"] .my {
+    clip-path: inset(0 100% 0 -90px);
+  }
+  .os[data-widoczny="nie"] .ty::before {
+    transform: scaleX(0);
+  }
+  .os[data-widoczny="tak"] .my {
+    clip-path: inset(0 0 0 -90px);
+    transition: clip-path 800ms var(--ease-out);
+  }
+  .os[data-widoczny="tak"] .ty::before {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform 800ms var(--ease-out) 300ms;
+  }
+  .os .etap:nth-child(2) .my,
+  .os .etap:nth-child(2) .ty::before {
+    transition-delay: 500ms;
+  }
+  .os .etap:nth-child(3) .my,
+  .os .etap:nth-child(3) .ty::before {
+    transition-delay: 1000ms;
+  }
+}
+
+@media (min-width: 700px) {
+  .sciezka {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 44px;
+  }
+  .kafel:nth-child(odd) .strzalka {
+    transform: none;
+    left: auto;
+    right: -38px;
+    bottom: auto;
+    top: 50%;
+    margin: -10px 0 0;
+  }
+  .kafel:nth-child(2) .strzalka {
+    /* z prawego kafla pierwszego rzędu strzałka wraca w dół-lewo do drugiego rzędu */
+    transform: rotate(135deg);
+    left: 50%;
+    bottom: -36px;
+    margin-left: -16px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .gora {
+    grid-template-columns: 1fr minmax(0, 480px);
+    gap: 48px;
+  }
+
+  .os {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 0 0;
+    padding-left: 64px;
+    margin-top: 56px;
+  }
+
+  .etap {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    gap: 0;
+  }
+
+  .karta {
+    margin: 0 8px 22px;
+  }
+
+  .my {
+    border-radius: 0;
+    align-content: start;
+    min-height: 100%;
+    box-shadow: inset -2px 0 0 rgb(255 255 255 / 0.28);
+  }
+  .etap:first-child .my {
+    border-radius: 16px 0 0 16px;
+  }
+  .etap:last-child .my {
+    border-radius: 0 16px 16px 0;
+    box-shadow: none;
+  }
+
+  /* Etykieta toru stoi raz, po lewej od pierwszej kolumny; w pozostałych kolumnach ukryta. */
+  .etap:not(:first-child) .torEtykieta {
+    display: none;
+  }
+  .etap:first-child .torEtykieta {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 14px;
+    justify-self: auto;
+    background: var(--copper-strong);
+  }
+  .etap:first-child .ty .torEtykieta {
+    top: 0;
+    background: #e6faf7;
+    right: calc(100% + 10px);
+  }
+  .etap:not(:first-child) .punkt {
+    left: 6px;
+  }
+
+  .ty {
+    padding-top: 36px;
+    padding-right: 18px;
+  }
+
+  .sciezka {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 44px;
+  }
+  .kafel .strzalka,
+  .kafel:nth-child(odd) .strzalka,
+  .kafel:nth-child(2) .strzalka {
+    transform: none;
+    left: auto;
+    right: -38px;
+    bottom: auto;
+    top: 50%;
+    margin: -10px 0 0;
+  }
+}

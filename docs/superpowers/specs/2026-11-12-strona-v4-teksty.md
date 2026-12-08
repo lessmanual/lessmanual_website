@@ -663,17 +663,17 @@ Nie wiesz, od czego zacząć? Zacznij od Mapy AI
 
 Miejsce: Współpraca → liczby dowodu
 
-- 7
+- 9
 - 2
 - 8
 
 Miejsce: Współpraca → podpisy liczb · limit 70 zn.
 
-- naszych systemów pracuje u jednego klienta od grudnia 2025
+- systemów uruchomiliśmy u jednego klienta od grudnia 2025
 - kolejne systemy budujemy u tego samego klienta
 - firm, dla których zbudowaliśmy co najmniej dwa systemy
 
-Notatka: liczby z dawnego akapitu dowodu (pierwszy system u klienta w grudniu 2025, 7 pracuje, 2 w budowie; 8 firm z co najmniej dwoma systemami). Inwentarz i rozbicie liczby 9 w historii tego pliku sprzed 01.12.
+Notatka: liczby z dawnego akapitu dowodu (pierwszy system u klienta w grudniu 2025, od 08.12 decyzja Bartka: 9 uruchomionych, 2 w budowie; 8 firm z co najmniej dwoma systemami). Inwentarz i rozbicie liczby 9 w historii tego pliku sprzed 01.12.
 
 ### Kafle kosztu
 

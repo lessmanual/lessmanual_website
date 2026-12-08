@@ -1,0 +1,275 @@
+/* Wariant B: pionowa ścieżka. Telefon pierwszy (390): szyna po lewej, karty etapów po prawej;
+   od 1100 px lewa kolumna (nagłówek, film, legenda) przykleja się obok ścieżki. */
+.sekcja {
+  padding-block: 56px 72px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+
+.uklad {
+  display: grid;
+  gap: 40px;
+}
+
+.film {
+  margin-top: 28px;
+  width: 100%;
+}
+
+.legenda {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  gap: 10px;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.probkaMy {
+  flex: none;
+  width: 56px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--copper-strong);
+}
+
+.probkaTy {
+  flex: none;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--patina);
+}
+
+/* ------------------------------------------------------------------ ścieżka */
+.sciezka {
+  --postep: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: grid;
+  gap: 36px;
+}
+
+/* Szyna i jej dorysowywany postęp to pseudoelementy listy: <ol> może mieć dzieci tylko <li>. */
+.sciezka::before,
+.sciezka::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 22px;
+  bottom: 22px;
+  width: 6px;
+  border-radius: 3px;
+}
+
+.sciezka::before {
+  background: #e0d4c4;
+}
+
+.sciezka::after {
+  background: linear-gradient(var(--copper), var(--copper-strong));
+  transform-origin: top;
+  transform: scaleY(var(--postep));
+}
+
+.etap {
+  position: relative;
+  padding-left: 60px;
+}
+
+.wezel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.karta {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.naglowek {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+}
+
+.obraz {
+  max-width: 220px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #fbf4ea;
+  box-shadow: inset 0 0 0 1px rgb(138 74 23 / 0.14);
+}
+
+.tytul {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Szeroki „My”, wąski „Ty”: szerokość pokazuje, kto dźwiga ciężar. */
+.my {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px 18px;
+  border-radius: 14px;
+  background: var(--copper-strong);
+  color: #fff;
+}
+
+.etykietaMy,
+.etykietaTy {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.etykietaMy {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.etykietaTy {
+  background: #e6faf7;
+  color: var(--sea-hover);
+  box-shadow: inset 0 0 0 1px var(--sea);
+}
+
+.ikony {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.ikona {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.myTekst {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.ty {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 300px);
+  margin-left: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--patina);
+  background: #f4fffd;
+}
+
+.tyTekst {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.dopisek {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* Koszty etapu: kafle na ścieżce, tuż przy tym, czego dotyczą. */
+.ceny {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.cena {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fbf4ea;
+  border-left: 5px solid var(--copper);
+}
+
+.cenaNazwa {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.cenaKwota {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.cenaOpis {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+/* Etap zapala się, gdy linia do niego dojdzie (sterowane przewijaniem; bez ruchu wszystko od razu aktywne). */
+.pas {
+  margin-top: 64px;
+  padding-block: 48px;
+  background: #140f0b;
+}
+
+@media (min-width: 700px) {
+  .naglowek {
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+  }
+  .ceny {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .uklad {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .lewa {
+    position: sticky;
+    top: 96px;
+  }
+  .sciezka {
+    gap: 44px;
+  }
+}
