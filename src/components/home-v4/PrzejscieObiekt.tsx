@@ -3,14 +3,20 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useDzial } from "@/components/home-v4/DzialProvider";
 import { HOME_V4 } from "@/content/home-v4";
-import { parametryObiektu, zapaloneSlowa } from "@/lib/home/ruch";
+import { numerKlatki, zapaloneSlowa } from "@/lib/home/ruch";
 import styles from "./PrzejscieObiekt.module.css";
 
-// Warunek z szkicu s4.js (DM): ruch zależny od przewijania (skala obiektu, światło, słowa) tylko na dużym ekranie
+// Warunek z szkicu s4.js (DM): ruch zależny od przewijania (klatki renderu, słowa) tylko na dużym ekranie
 // z myszą i bez ograniczonego ruchu. Nazwa „obrót” zostaje w data-tryb i w testach, mimo że obiekt już się nie obraca.
 const OBROT =
   "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const OGRANICZONY_RUCH = "(prefers-reduced-motion: reduce)";
+
+// Render 3D v2 (08.12): 108 klatek WebP, co druga klatka filmu 7,2 s. Pliki f000..f107 w public/wideo/render-v2/sekwencja.
+const LICZBA_KLATEK = 108;
+const KLATKA = (i: number) => `/wideo/render-v2/sekwencja/f${String(i).padStart(3, "0")}.webp`;
+// Film kończy się, zanim skończy się przewijanie sekcji: ostatnie 20% przewijania trzyma gotową listę.
+const KONIEC_RENDERU = 0.8;
 
 const przytnij01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -20,7 +26,8 @@ export function PrzejscieObiekt() {
   // Serwer i brak JS: wszystkie słowa zapalone (tekst czytelny bez ruchu); efekt gasi je tylko tam, gdzie ruch działa.
   const [zapalone, setZapalone] = useState(slowa.length);
   const sekcjaRef = useRef<HTMLElement>(null);
-  const obiektRef = useRef<HTMLDivElement>(null);
+  const scenaRef = useRef<HTMLDivElement>(null);
+  const plotnoRef = useRef<HTMLCanvasElement>(null);
   const wideoRef = useRef<HTMLVideoElement>(null);
   const zdaniRef = useRef<HTMLParagraphElement>(null);
   const wysokoscPrzedPasem = useRef(0);
@@ -42,42 +49,70 @@ export function PrzejscieObiekt() {
     });
   }, [zaliczone]);
 
-  // Ograniczony ruch: wideo się nie odtwarza, widać tylko plakat. Sam autoPlay tego nie wie, więc zatrzymujemy je
-  // po stronie klienta i reagujemy na zmianę ustawienia systemu w trakcie wizyty.
+  // Telefon, dotyk i komputer bez myszy nie mają przewijania klatka po klatce (to tylko OBROT), więc render gra tam
+  // jako wideo: raz, po wejściu w kadr, bez pętli (nie jest zapętlony: klatka 0 to sam system, ostatnia to gotowa lista).
+  // Ograniczony ruch: wideo stoi na plakacie (ostatnia klatka) i się nie odtwarza.
   useEffect(() => {
     const wideo = wideoRef.current;
     if (!wideo) return;
     const ograniczony = window.matchMedia(OGRANICZONY_RUCH);
-    const ustaw = () => {
-      if (ograniczony.matches) {
-        wideo.pause();
-        wideo.currentTime = 0;
-        return;
-      }
-      wideo.play().catch(() => {
-        // Przeglądarka może odmówić odtwarzania (np. oszczędzanie energii); zostaje wtedy plakat, bez błędu dla czytelnika.
-      });
-    };
-    ustaw();
-    ograniczony.addEventListener("change", ustaw);
-    return () => ograniczony.removeEventListener("change", ustaw);
+    const obrot = window.matchMedia(OBROT);
+    let odtworzone = false;
+    const obserwator = new IntersectionObserver(
+      (wpisy) => {
+        const wpis = wpisy.at(-1);
+        if (!wpis?.isIntersecting || odtworzone || ograniczony.matches || obrot.matches) return;
+        odtworzone = true;
+        wideo.play().catch(() => {
+          // Przeglądarka może odmówić odtwarzania (np. oszczędzanie energii); zostaje wtedy plakat, bez błędu dla czytelnika.
+        });
+      },
+      { threshold: 0.4 },
+    );
+    obserwator.observe(wideo);
+    return () => obserwator.disconnect();
   }, []);
 
   useEffect(() => {
     const sekcja = sekcjaRef.current;
-    const obiekt = obiektRef.current;
+    const scena = scenaRef.current;
+    const plotno = plotnoRef.current;
     const zdanie = zdaniRef.current;
-    if (!sekcja || !obiekt || !zdanie) return;
+    if (!sekcja || !scena || !plotno || !zdanie) return;
+    const kontekst = plotno.getContext("2d");
     const liczba = slowa.length;
     const obrot = window.matchMedia(OBROT);
     const ograniczony = window.matchMedia(OGRANICZONY_RUCH);
 
-    const ustawObiekt = (p: number) => {
-      const o = parametryObiektu(p);
-      obiekt.style.setProperty("--obj-s", String(o.skala));
-      obiekt.style.setProperty("--glow-o", String(o.poswiataKrycie));
-      obiekt.style.setProperty("--glow-s", String(o.poswiataSkala));
+    // Klatki renderu wczytujemy dopiero, gdy sekcja jest blisko ekranu (1,8 MB; nie ścigają się z pierwszym ekranem).
+    // Po pierwszym przejściu wystarczy ostatnia klatka. Rysujemy najbliższą już wczytaną, wcześniejszą od żądanej,
+    // więc przy wolnym łączu render „zacina się” na klatce, a nie znika.
+    const klatki: HTMLImageElement[] = [];
+    let ostatniPostep = 0;
+    const rysujKlatke = (postep: number) => {
+      ostatniPostep = postep;
+      if (!kontekst || klatki.length === 0) return;
+      for (let i = numerKlatki(postep / KONIEC_RENDERU, LICZBA_KLATEK); i >= 0; i -= 1) {
+        const obraz = klatki[i];
+        if (obraz && obraz.complete && obraz.naturalWidth > 0) {
+          kontekst.drawImage(obraz, 0, 0, plotno.width, plotno.height);
+          return;
+        }
+      }
     };
+    const wczytajKlatki = () => {
+      if (klatki.length > 0) return;
+      const od = zaliczone ? LICZBA_KLATEK - 1 : 0;
+      for (let i = 0; i < LICZBA_KLATEK; i += 1) {
+        const obraz = new Image();
+        if (i >= od) {
+          obraz.addEventListener("load", () => rysujKlatke(ostatniPostep));
+          obraz.src = KLATKA(i);
+        }
+        klatki.push(obraz);
+      }
+    };
+    const ustawObiekt = (p: number) => rysujKlatke(p);
 
     let aktywny = false;
     let raf = 0;
@@ -151,7 +186,7 @@ export function PrzejscieObiekt() {
 
     let obserwator: IntersectionObserver | null = null;
     const start = () => {
-      obiekt.style.cssText = "";
+      scena.dataset.render = obrot.matches ? "sekwencja" : "wideo";
       if (ograniczony.matches) {
         setZapalone(liczba);
         return;
@@ -186,12 +221,23 @@ export function PrzejscieObiekt() {
       obserwator.observe(sekcja);
     }
     window.addEventListener("scroll", naPrzewijaniu, { passive: true });
+    // Render ładujemy z wyprzedzeniem, ale dopiero blisko sekcji.
+    const blisko = new IntersectionObserver(
+      (wpisy) => {
+        if (!wpisy.at(-1)?.isIntersecting || !obrot.matches) return;
+        wczytajKlatki();
+        rysujKlatke(ostatniPostep);
+      },
+      { rootMargin: "1500px 0px" },
+    );
+    blisko.observe(sekcja);
     obrot.addEventListener("change", start);
     ograniczony.addEventListener("change", start);
     start();
 
     return () => {
       obserwator?.disconnect();
+      blisko.disconnect();
       window.clearTimeout(czekaNaSpokoj);
       window.removeEventListener("scroll", naPrzewijaniu);
       obrot.removeEventListener("change", start);
@@ -208,7 +254,6 @@ export function PrzejscieObiekt() {
       data-tryb={zaliczone ? "pas" : "obrot"}
     >
       <div className={styles.sticky}>
-        <div className={styles.swiatlo} aria-hidden="true" />
         <div className={`lm-container ${styles.siatka}`}>
           <p className={styles.zdanie} ref={zdaniRef}>
             {slowa.map((slowo, i) => (
@@ -228,25 +273,24 @@ export function PrzejscieObiekt() {
               </span>
             ))}
           </p>
-          <div className={styles.scena} aria-hidden="true">
-            <div className={styles.obiekt} ref={obiektRef}>
-              <div className={styles.poswiata} />
-              {/* Render 3D w pętli; webm (VP9) jest mniejszy, mp4 (H.264) to zapas dla Safari. Plakat to pierwsza
-                  klatka: widać go przed wczytaniem i przy ograniczonym ruchu, gdy wideo się nie odtwarza. */}
-              <video
-                ref={wideoRef}
-                className={styles.render}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/wideo/obiekt-system-plakat.jpg"
-              >
-                <source src="/wideo/obiekt-system.webm" type="video/webm" />
-                <source src="/wideo/obiekt-system.mp4" type="video/mp4" />
-              </video>
-            </div>
+          {/* Render 3D v2 bez tekstu, 16:9, tło dokładnie #FFFAF3 jak sekcja, więc kadr zlewa się z tłem bez ramki.
+              Dwa tryby (data-render ustawia efekt): „sekwencja” = płótno z klatkami WebP sterowanymi przewijaniem
+              (komputer z myszą), „wideo” = wideo odtwarzane raz po wejściu w kadr (telefon, dotyk, brak JS).
+              Webm (VP9) jest mniejszy, mp4 (H.264) to zapas dla Safari. Plakat to ostatnia klatka (gotowa lista):
+              widać go przed wczytaniem i przy ograniczonym ruchu. */}
+          <div className={styles.scena} ref={scenaRef} aria-hidden="true" data-qa="render-scena">
+            <canvas ref={plotnoRef} className={styles.sekwencja} width={1200} height={675} data-qa="render-plotno" />
+            <video
+              ref={wideoRef}
+              className={styles.render}
+              muted
+              playsInline
+              preload="metadata"
+              poster="/wideo/render-v2/plakat.jpg"
+            >
+              <source src="/wideo/render-v2/przejscie.webm" type="video/webm" />
+              <source src="/wideo/render-v2/przejscie.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>

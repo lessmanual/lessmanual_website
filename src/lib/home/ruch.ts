@@ -1,5 +1,5 @@
 // Czyste funkcje ruchu strony v4 (przejście z obiektem, wiersze z etykietą).
-// Wzory z szkicu public/szkice/s4/s4.js (applySys), bez I/O.
+// Słowa z szkicu public/szkice/s4/s4.js (applySys), klatki renderu 3D od 08.12; bez I/O.
 const przytnij01 = (v: number) => Math.max(0, Math.min(1, v));
 
 /** Ile słów jest zapalonych przy postępie 0..1; zaokrąglamy w dół, więc ostatnie słowo gaśnie do końca przewijania. */
@@ -7,24 +7,12 @@ export function zapaloneSlowa(postep: number, liczbaSlow: number): number {
   return Math.floor(przytnij01(postep) * liczbaSlow);
 }
 
-export type ParametryObiektu = {
-  skala: number;
-  poswiataKrycie: number;
-  poswiataSkala: number;
-};
-
 /**
- * Wartości zmiennych CSS obiektu dla postępu 0..1 (te same współczynniki co w s4.js).
- * Obrotu i błysku nie ma od 01.12: obiekt to render 3D w pętli (wideo), a obrót płaskiego filmu wyglądał sztucznie.
+ * Numer klatki sekwencji (0..liczbaKlatek-1) dla postępu 0..1. Od 08.12 render 3D to 108 klatek WebP sterowanych
+ * przewijaniem; wcześniej obiekt skalował się z przewijania, a jego film grał w pętli.
  */
-export function parametryObiektu(postep: number): ParametryObiektu {
-  const p = przytnij01(postep);
-  const zaokraglij = (v: number, miejsca: number) => Number(v.toFixed(miejsca));
-  return {
-    skala: zaokraglij(0.94 + 0.16 * p, 3),
-    poswiataKrycie: zaokraglij(0.7 + 0.5 * p, 3),
-    poswiataSkala: zaokraglij(0.9 + 0.25 * p, 3),
-  };
+export function numerKlatki(postep: number, liczbaKlatek: number): number {
+  return Math.round(przytnij01(postep) * (liczbaKlatek - 1));
 }
 
 /** Dzieli wiersz „Etykieta: reszta” po pierwszym „: ”. */

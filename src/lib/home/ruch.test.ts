@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parametryObiektu, podzielEtykiete, zapaloneSlowa } from "./ruch";
+import { numerKlatki, podzielEtykiete, zapaloneSlowa } from "./ruch";
 
 describe("zapaloneSlowa", () => {
   it.each([
@@ -22,15 +22,25 @@ describe("zapaloneSlowa", () => {
   });
 });
 
-describe("parametryObiektu", () => {
-  it("skala i poświata na początku i końcu przewijania zgadzają się ze szkicem s4", () => {
-    expect(parametryObiektu(0)).toEqual({ skala: 0.94, poswiataKrycie: 0.7, poswiataSkala: 0.9 });
-    expect(parametryObiektu(1)).toEqual({ skala: 1.1, poswiataKrycie: 1.2, poswiataSkala: 1.15 });
+describe("numerKlatki", () => {
+  it("początek przewijania to pierwsza klatka, koniec to ostatnia (108 klatek: 0..107)", () => {
+    expect(numerKlatki(0, 108)).toBe(0);
+    expect(numerKlatki(1, 108)).toBe(107);
   });
 
-  it("postęp poza 0..1 jest przycięty, więc obiekt nie wychodzi poza skalę końcową", () => {
-    expect(parametryObiektu(-3)).toEqual(parametryObiektu(0));
-    expect(parametryObiektu(7)).toEqual(parametryObiektu(1));
+  it("postęp poza 0..1 jest przycięty, więc nie ma klatki spoza sekwencji", () => {
+    expect(numerKlatki(-3, 108)).toBe(0);
+    expect(numerKlatki(7, 108)).toBe(107);
+  });
+
+  it("środek przewijania wypada w środku sekwencji i numer nie maleje przy rosnącym postępie", () => {
+    expect(numerKlatki(0.5, 108)).toBe(54);
+    let poprzednia = 0;
+    for (let i = 0; i <= 100; i += 1) {
+      const n = numerKlatki(i / 100, 108);
+      expect(n).toBeGreaterThanOrEqual(poprzednia);
+      poprzednia = n;
+    }
   });
 });
 
