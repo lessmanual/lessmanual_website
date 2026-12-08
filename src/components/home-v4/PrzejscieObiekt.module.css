@@ -57,6 +57,14 @@
   margin-inline: auto;
   aspect-ratio: 16 / 9;
   background: #fffaf3;
+  /* Brzegi kadru wygasają do przezroczystości, bo tło strony (#F4EFE8) i gradient sekcji różnią się o 1-2 poziomy od
+     tła renderu; bez maski przy krawędziach widać blady prostokąt. Obiekt i lista leżą w środku kadru. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent);
+  mask-composite: intersect;
 }
 
 .sekwencja,
@@ -117,13 +125,13 @@
 
   .sys[data-tryb="obrot"] .siatka {
     height: 100svh;
-    padding-block: 84px 20px;
+    padding-block: 100px 20px;
     align-content: start;
     gap: 14px;
   }
 
   .sys[data-tryb="obrot"] .scena {
-    width: min(100%, calc((100svh - 290px) * 16 / 9));
+    width: min(100%, calc((100svh - 310px) * 16 / 9));
   }
 
   .sys[data-tryb="pas"] {
@@ -137,12 +145,12 @@
   }
 
   .sys[data-tryb="pas"] .siatka {
-    padding-block: 84px 20px;
+    padding-block: 100px 20px;
     align-content: start;
     gap: 14px;
   }
 
   .sys[data-tryb="pas"] .scena {
-    width: min(100%, calc((100svh - 290px) * 16 / 9));
+    width: min(100%, calc((100svh - 310px) * 16 / 9));
   }
 }
