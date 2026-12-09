@@ -10,8 +10,8 @@ for (const vp of [
     test("sekcje w kolejności z projektu", async ({ page }) => {
       await page.goto("/");
       const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
-      // Hero i przejście nie mają id sekcji; od działów w dół kolejność jest stała.
-      expect(ids).toEqual(["systemy", "wspolpraca", "bezpieczenstwo", "opinie", "formularz", "pytania", "wezwanie"]);
+      // Hero, pas z liczbami i sekcja „Gdzie ucieka czas” nie mają id; od Systemów w dół kolejność jest stała, a formularz kończy stronę (09.12).
+      expect(ids).toEqual(["systemy", "wspolpraca", "bezpieczenstwo", "opinie", "pytania", "formularz"]);
       const pierwsza = await page.locator("main > :first-child").evaluate((el) => el.getAttribute("aria-labelledby"));
       expect(pierwsza).toBe("hero-title");
     });

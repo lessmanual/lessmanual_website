@@ -44,13 +44,13 @@ Mniej ręcznej pracy, więcej kontroli nad firmą.
 
 Notatka: 01.12 „więcej kontroli” w kolorze miedzi i kursywą szeryfową, jak w szkicu S4. To jedyny szeryf na stronie (uwaga Bartka 01.12: jeden krój).
 
-Miejsce: Hero → podtytuł · limit 150 zn. · długość 141 zn.
+Miejsce: Hero → podtytuł · jedno zdanie · limit 150 zn. · długość 98 zn. · 09.12
 
-Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy. Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.
+Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy.
 
-Notatka: wersja CSO miała dwukropek („…Twojej firmy: budujemy je…”); rozbiłem na dwa zdania.
+Notatka: 09.12 hero ma jedno zdanie (uwaga Bartka: „za dużo tego”). Zdanie „Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.” wypadło z hero; zostaje we Współpracy i w pytaniach.
 
-Miejsce: Hero → pytanie Bzyka nad klawiszami · bez zmian · długość 38 zn.
+Miejsce: Trzecia sekcja po hero → H2 (dawne pytanie Bzyka nad klawiszami) · bez zmian · długość 38 zn.
 
 Gdzie u Ciebie ucieka najwięcej czasu?
 
@@ -64,15 +64,7 @@ Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 9 zn.
 
 Notatka: 30.11 nazwy Recepcja i Operacje wracają z szkicu S4 (uwaga Bartka). Przycisk „Pokaż” usunięty: klawisz od razu przewija do kart działu, jeden klik.
 
-Miejsce: Hero → dymek Bzyka pod klawiszami, przed wyborem · limit 90 zn. · długość 66 zn.
-
-Kliknij temat, a od razu pokażę system, który się tym zajmuje.
-
-Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 65 zn. · 09.12 (nazwy jednosłowne, najdłuższa Logistyka)
-
-Wybrane: Logistyka. Niżej pokazuję system, który się tym zajmuje.
-
-Notatka: w kodzie zamiast „Logistyka” wstawiamy nazwę wybranego działu. Od 01.12 klawisze mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany klawisz jest wciśnięty z obwódką patyny.
+Notatka: 09.12 dymki Bzyka pod kaflami („Kliknij temat…” i „Wybrane: …”) usunięte razem z Bzykiem w tej sekcji; jedyny Bzyk części „Systemy” stoi przy rzucie firmy. Od 01.12 kafle mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany kafel jest wciśnięty z obwódką patyny.
 
 Miejsce: Hero → przycisk główny · limit 26 zn. · długość 23 zn.
 
@@ -84,21 +76,13 @@ Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 
 Notatka: CSO pisał „45 minut”, ale po formularzu drogi B i C mają rozmowę 30-minutową (`FORMULARZ.md`, sekcja 2), więc czas rozmowy podajemy dopiero na ekranie wyniku.
 
-Miejsce: Hero → cytat w białej ramce opinii · limit 90 zn. · długość 77 zn.
-
-„To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.”
-
-Miejsce: Hero → podpis cytatu · limit 60 zn. · długość 42 zn.
-
-Marcin Pietrasik · opinia w Google · ★★★★★
-
-Notatka: zdanie 1:1 z opinii Marcina w `constants.ts`. Ciemny tekst bez kursywy. Od 01.12 w kroju strony (Inter), nie w szeryfie.
+Notatka: 09.12 cytat Marcina Pietrasika wypadł z hero (jest w rzędzie Opinii).
 
 Miejsce: Hero → pasek liczb · bez zmian (decyzja Bartka) · długość 47 zn.
 
 24+ firm · 31 wdrożeń · 5,0 w Google (4 opinie)
 
-Miejsce: Hero → trzy duże liczby pod cytatem (01.12, te same liczby co w pasku liczb) · limit 22 zn. na podpis
+Miejsce: Hero → trzy duże liczby w osobnym pasie pod hero (01.12, od 09.12 drugi ekran; te same liczby co w pasku liczb) · limit 22 zn. na podpis
 
 - 24+
 - firm
@@ -109,9 +93,7 @@ Miejsce: Hero → trzy duże liczby pod cytatem (01.12, te same liczby co w pask
 
 Notatka: 01.12 pasek liczb nie stoi już jako mały szary tekst. Na stronie są trzy duże liczby z podpisami pod nimi; pasek zostaje w danych jako źródło liczb.
 
-Miejsce: Hero → podpis ramki filmu Bartka (prawa kolumna, na 390 miniatura pod klawiszami) · limit 50 zn. · długość 44 zn.
-
-Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s
+Notatka: 09.12 podpis nad filmem hero („Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s”) usunięty; pod filmem zostaje zwinięte „Co mówi lektor”.
 
 Miejsce: Hero → etykieta przycisku odtwarzania dla czytnika ekranu · długość 13 zn.
 
@@ -123,7 +105,7 @@ Notatka: 01.12 ramka pionowego filmu 9:16 jak w S4, plakat ze zdjęciem Bartka. 
 
 ## 3. Przejście
 
-Miejsce: Przejście → zdanie między hero a systemami (zwykły tekst) · limit 120 zn. · długość 115 zn.
+Miejsce: Trzecia sekcja po hero → lead pod H2 (dawne zdanie przejścia) · limit 120 zn. · długość 115 zn.
 
 Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
 
@@ -892,7 +874,7 @@ Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zm
 
 Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · limit 80 zn. · długość 56 zn. · nowe 08.12 (R1)
 
-Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.
+Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
 Miejsce: Formularz → imię i rola pod zdjęciem · bez zmian · najdłuższy punkt 21 zn.
 
@@ -1029,9 +1011,7 @@ Miejsce: FAQ → odpowiedź 7 · limit 300 zn. · długość 261 zn.
 
 Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapisaliśmy. Zmiana zakresu po akceptacji to nowa wycena. Nie obejmuje skutków braku danych, dostępów albo decyzji po Twojej stronie w uzgodnionym terminie ani kosztów narzędzi i chmury.
 
-Miejsce: FAQ → link pod ostatnim pytaniem · limit 30 zn. · długość 18 zn.
-
-Wróć do formularza
+Notatka: 09.12 link „Wróć do formularza” pod ostatnim pytaniem usunięty, bo formularz stoi teraz pod pytaniami.
 
 Notatka: pytanie 7 dopisałem, bo karta Gwarancja ma link „Czego ta obietnica nie obejmuje”, a dodatek CSO nie miał pytania, do którego link prowadzi. Treść z granic gwarancji w `context/oferta.md`, sekcja 5. Odpowiedź 5 zaczyna się od zdania Bartka 1:1.
 
@@ -1043,23 +1023,7 @@ Miejsce: Pasek przyklejony na telefonie (po hero, znika przy formularzu) · limi
 
 Umów rozmowę z Bartkiem
 
-Miejsce: Wezwanie końcowe → H2 · limit 60 zn. · długość 40 zn.
-
-Czego w firmie musisz dziś pilnować sam?
-
-Miejsce: Wezwanie końcowe → tekst · limit 160 zn. · długość 101 zn.
-
-Od tego zaczniemy rozmowę z Bartkiem. Po niej dostajesz na piśmie propozycję pierwszego kroku z ceną.
-
-Miejsce: Wezwanie końcowe → przycisk · limit 26 zn. · długość 21 zn.
-
-Przejdź do formularza
-
-Miejsce: Wezwanie końcowe → drobny druk · limit 60 zn. · długość 49 zn.
-
-Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
-
-Notatka: CSO miał „Napisz, co…” i „zakres pierwszego systemu”. Formularz jest klikany, więc H2 jest pytaniem. Po rozmowie droga A dostaje zakres, a drogi B i C propozycję Mapy albo pilota, stąd „propozycję pierwszego kroku z ceną”.
+Notatka: 09.12 sekcja „Wezwanie końcowe” (H2, tekst, przycisk „Przejdź do formularza”, drobny druk) usunięta ze strony. Jej przycisk przewijał w górę przez pytania, a formularz stoi teraz jako ostatnia sekcja pod pytaniami. Zdanie o limicie firm („Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.”) przeniesione do zdania o czasie odpowiedzi w formularzu (sekcja 8).
 
 ---
 

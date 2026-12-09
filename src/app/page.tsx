@@ -3,13 +3,13 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { DzialProvider } from "@/components/home-v4/DzialProvider";
 import { HeroV4 } from "@/components/home-v4/HeroV4";
-import { PrzejscieZdanie } from "@/components/home-v4/PrzejscieZdanie";
+import { DowodLiczby } from "@/components/home-v4/DowodLiczby";
+import { GdzieUciekaCzas } from "@/components/home-v4/GdzieUciekaCzas";
 import { ModulDzialow } from "@/components/home-v4/ModulDzialow";
 import { WspolpracaSuwak } from "@/components/wspolpraca/WspolpracaSuwak";
 import { Bezpieczenstwo } from "@/components/home-v4/Bezpieczenstwo";
 import { OpinieRzad } from "@/components/home-v4/OpinieRzad";
 import { FaqV4 } from "@/components/home-v4/FaqV4";
-import { WezwanieKoncowe } from "@/components/home-v4/WezwanieKoncowe";
 import { PasekMobilny } from "@/components/home-v4/PasekMobilny";
 import { FormSection } from "@/components/home/FormSection";
 import { JsonLd } from "@/components/pages/JsonLd";
@@ -66,14 +66,15 @@ export default function Home() {
       <DzialProvider>
         <main>
           <HeroV4 />
-          <PrzejscieZdanie />
+          <DowodLiczby />
+          <GdzieUciekaCzas />
           <ModulDzialow />
           <WspolpracaSuwak />
           <Bezpieczenstwo />
           <OpinieRzad />
-          <FormSection />
           <FaqV4 />
-          <WezwanieKoncowe />
+          {/* Formularz stoi na końcu, pod pytaniami: kto doczytał, nie przewija w górę (09.12, wezwanie końcowe usunięte). */}
+          <FormSection />
         </main>
       </DzialProvider>
       <SiteFooter />

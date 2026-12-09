@@ -1,39 +1,27 @@
-/* Hero v4, mobile first (390), układ rozszerzony od 1024 px. Klucz i ramka filmu z szkicu S4, uproszczone do tokenów strony.
-   Jeden krój (Inter) w całym hero; jedynym wyjątkiem jest akcent koloru w H1, jak w S4 (uwaga Bartka 01.12). */
+/* Hero v4 (uwaga Bartka 09.12: „strasznie nasrane, za dużo tego”, wzór czystości wisegroup.pl). Hero to tylko nadtytuł, H1,
+   jedno zdanie, przycisk i film; dowód (liczby) i pytanie o czas to osobne sekcje pod spodem. Telefon najpierw (390),
+   od 1024 dwie kolumny: tekst po lewej, film po prawej, tak żeby przycisk był w pierwszym ekranie 1280 × 800.
+   Jeden krój (Inter); jedynym wyjątkiem jest akcent koloru w H1, jak w S4 (uwaga Bartka 01.12). */
 .hero {
-  padding-block: 28px 48px;
+  padding-block: 28px 56px;
 }
 
-/* Obszary siatki: telefon czyta po kolei (nagłówek, klawisze, film, przycisk z dowodem),
-   komputer stawia film w prawej kolumnie obok całej treści. */
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "glowa"
-    "klawisze"
-    "film"
-    "reszta";
-  gap: 0;
+    "tekst"
+    "film";
+  row-gap: 40px;
 }
 
-.glowa {
-  grid-area: glowa;
-  min-width: 0;
-}
-
-.klawiszeObszar {
-  grid-area: klawisze;
+.tekst {
+  grid-area: tekst;
   min-width: 0;
 }
 
 .filmObszar {
   grid-area: film;
-  min-width: 0;
-}
-
-.reszta {
-  grid-area: reszta;
   min-width: 0;
 }
 
@@ -63,205 +51,61 @@
 
 .podtytul {
   margin-top: 20px;
+  max-width: 34em;
+  text-wrap: pretty;
 }
 
-.pytanie {
+.cta {
   margin-top: 28px;
-}
-
-/* Bzyk jako przewodnik (szkic S4: 84 px z pytaniem w dużym dymku). Na 390 Bzyk 60 px, dymek obok, bez ściskania. */
-.przewodnik {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.bzyk {
-  flex: 0 0 auto;
-  width: 60px;
-  height: auto;
-  margin-bottom: 2px;
-  /* Poświata w kolorze oczu Bzyka: jedyny akcent patyny w tej części hero. */
-  filter: drop-shadow(0 8px 14px rgb(63 208 194 / 0.28)) drop-shadow(0 4px 6px rgb(70 40 15 / 0.18));
-  animation: unosi 3.6s ease-in-out infinite;
-}
-
-@keyframes unosi {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.dymekDuzy {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 12px 16px 14px;
-  border-radius: 20px 20px 20px 6px;
-  background: #fff;
-  box-shadow:
-    inset 0 0 0 1px rgb(138 74 23 / 0.08),
-    0 18px 34px -24px rgb(70 40 15 / 0.45),
-    0 4px 10px -6px rgb(70 40 15 / 0.16);
-}
-
-/* Pytanie w kroju strony (wcześniej wąski szeryf wyglądał jak wklejka z innej strony, uwaga Bartka 01.12). */
-.pytanieTekst {
-  font-weight: 600;
-  font-size: 21px;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.klawisze {
-  margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-/* Klawisz z S4: ikona działu w wklęsłym kafelku u góry, nazwa na dole. */
-.klawisz {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
   gap: 12px;
-  min-height: 112px;
-  padding: 12px;
-  border: 0;
-  border-radius: 18px;
-  text-align: left;
-  cursor: pointer;
-  color: var(--ink);
-  background: linear-gradient(180deg, #ffffff 0%, #f8f3ec 58%, #f0e9df 100%);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -3px 0 #78502817,
-    inset 0 0 0 1px #8a4a1f1a,
-    0 2px 0 #b0927466,
-    0 14px 22px -12px #46280f52;
-  transition:
-    transform 0.3s var(--ease-out),
-    box-shadow 0.3s var(--ease-out);
+  justify-items: start;
 }
 
-/* Piąty klawisz na 390 na całą szerokość: ikona obok nazwy, żeby nie był dwa razy wyższy niż potrzeba. */
-.klawisz:last-child {
-  grid-column: 1 / -1;
-  min-height: 72px;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.klawisz:hover {
-  transform: translateY(-2px);
-}
-
-.klawisz:active {
-  transform: translateY(2px);
-}
-
-/* Wybrany klawisz: wciśnięty, z obwódką w kolorze oczu Bzyka (turkus = zaznaczenie i stan aktywny). */
-.klawisz[aria-pressed="true"] {
-  transform: translateY(3px);
-  background: linear-gradient(180deg, #f7e9da 0%, #f3e0cc 60%, #efd9c2 100%);
-  box-shadow:
-    inset 0 0 0 2px var(--patina),
-    inset 0 9px 18px #8c501e24,
-    0 6px 12px -6px #46280f4d;
-}
-
-.ikona {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  color: #8a4a17;
-  background: linear-gradient(180deg, #ece3d8, #f7f2eb);
-  box-shadow:
-    inset 0 2px 5px rgb(90 55 20 / 0.16),
-    inset 0 -1px 0 #fff;
-  transition: box-shadow 0.3s var(--ease-out);
-}
-
-.ikona svg {
-  width: 24px;
-  height: 24px;
-}
-
-.klawisz[aria-pressed="true"] .ikona {
-  box-shadow:
-    inset 0 2px 5px rgb(90 55 20 / 0.16),
-    inset 0 -1px 0 #fff,
-    0 0 18px -2px rgb(63 208 194 / 0.7);
-}
-
-.etykieta {
+.linia {
   font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.klawisz:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
-/* Linia pod pytaniem w tym samym dymku: zmienia się po wyborze; dwie linie zarezerwowane, żeby klawisze nie skakały. */
-.dymek {
-  margin-top: 6px;
-  min-height: calc(2 * 1.4em);
-  font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
-/* ---------- Film Bartka (ramka 9:16 z S4) ----------
-   Telefon: mała miniatura z podpisem obok (jak „rolka-mini” w S4), pod klawiszami.
-   Komputer: pełna ramka w prawej kolumnie, podpis na dole ramki. */
+/* ---------- Film hero ----------
+   Film z lektorem: kadr 16:9, na telefonie do 600 px 9:16 (HeroFilm dobiera plik tym samym progiem). Napisy są wypalone
+   w obrazie. Poniżej 1024 film stoi pod tekstem i jest wyśrodkowany (margin-inline: auto). */
 .film {
-  margin: 24px 0 0;
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 640px;
 }
 
-.ekran {
+.ekranFilmu {
   position: relative;
-  flex: none;
-  width: 96px;
-  aspect-ratio: 9 / 16;
-  border-radius: 14px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(160deg, #fbf4ea, #efe2d0 60%, #e6d4bd);
+  background: #1a1410;
   box-shadow:
     inset 0 0 0 1px rgb(138 74 23 / 0.12),
     0 22px 40px -28px rgb(70 40 15 / 0.55),
     0 8px 18px -12px rgb(70 40 15 / 0.3);
 }
 
-/* Połysk szyby z S4 nad plakatem. */
-.ekran::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.32) 46%, transparent 55%);
+/* Zdjęcie zamiast filmu (gdy `FILM_HERO` = null): pionowa ramka ze zdjęciem i podpisem pod nią. */
+.ekran {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, #fbf4ea, #efe2d0 60%, #e6d4bd);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    0 22px 40px -28px rgb(70 40 15 / 0.55);
 }
 
 .plakat {
@@ -279,39 +123,12 @@
 }
 
 .podpisFilmu {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-/* Film z lektorem (08.12): kadr 16:9, a na telefonie do 600 px 9:16 (HeroFilm dobiera plik tym samym progiem).
-   Napisy są wypalone w obrazie, więc podpis stoi pod ramką, a nie na niej. */
-.film[data-film="jest"] {
-  display: block;
-}
-
-.ekranFilmu {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  aspect-ratio: 16 / 9;
-  border-radius: 18px;
-  overflow: hidden;
-  isolation: isolate;
-  background: #1a1410;
-  box-shadow:
-    inset 0 0 0 1px rgb(138 74 23 / 0.12),
-    0 22px 40px -28px rgb(70 40 15 / 0.55),
-    0 8px 18px -12px rgb(70 40 15 / 0.3);
-}
-
-.film[data-film="jest"] .podpisFilmu {
-  position: static;
   margin-top: 10px;
-  color: var(--ink-2);
+  text-align: center;
   font-size: 15px;
   font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-2);
 }
 
 .plakatPionowy {
@@ -351,9 +168,12 @@
 }
 
 @media (max-width: 600px) {
+  .film {
+    max-width: 260px;
+  }
+
   .ekranFilmu {
     aspect-ratio: 9 / 16;
-    max-width: 260px;
   }
 
   .plakatSzeroki {
@@ -365,282 +185,37 @@
   }
 }
 
-.cta {
-  margin-top: 28px;
-  display: grid;
-  gap: 10px;
-  justify-items: start;
-}
-
-.linia {
-  font-size: 16px;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-
-/* Cytat w białej ramce w wyglądzie opinii Google: krój strony, bez kursywy, cudzysłów w morskim. */
-.cytat {
-  position: relative;
-  margin: 32px 0 0;
-  padding: 20px 20px 16px;
-  background: #fff;
-  border-radius: var(--radius-lg);
-  /* Na ciepłej bazie #F4EFE8 sam pierścień 6% nie wystarcza: dodany miękki cień kontaktowy. */
-  box-shadow:
-    var(--shadow-card),
-    0 10px 24px -14px #46280f40;
-}
-
-.cytat blockquote {
-  margin: 0;
-}
-
-.cytat p {
-  position: relative;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: #1a1410;
-}
-
-.cytat p::before {
-  content: "\201C";
-  display: block;
-  font-family: var(--font-akcent);
-  font-style: italic;
-  font-size: 56px;
-  line-height: 0.7;
-  height: 28px;
-  color: var(--sea);
-}
-
-.autor {
-  margin-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  font-size: 16px;
-  color: var(--ink-2);
-}
-
-.inicjal {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--sea);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.imie {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.gwiazdki {
-  display: inline-flex;
-  color: var(--copper-strong);
-}
-
-/* Trzy duże liczby z dowodem (wcześniej mały szary pasek, uwaga Bartka 01.12). */
-.liczby {
-  margin: 24px 0 0;
-  padding: 20px 0 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  border-top: 1px solid rgb(138 74 23 / 0.16);
-}
-
-.liczba {
-  display: grid;
-  gap: 4px;
-  align-content: start;
-}
-
-.wartosc {
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--copper-em);
-}
-
-.podpisLiczby {
-  font-size: 15px;
-  line-height: 1.3;
-  color: var(--ink-2);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .klawisz,
-  .bzyk {
-    transition: none;
-    animation: none;
-  }
-}
-
 @media (min-width: 768px) {
-  .przewodnik {
-    gap: 14px;
+  .hero {
+    padding-block: 40px 72px;
   }
 
-  .bzyk {
-    width: 84px;
-  }
-
-  .dymekDuzy {
-    padding: 14px 24px 16px;
-    max-width: 40em;
-  }
-
-  .pytanieTekst {
-    font-size: clamp(24px, 2.4vw, 30px);
-  }
-
-  .dymek {
-    min-height: 1.4em;
-    font-size: 16px;
-  }
-
-  .wartosc {
-    font-size: 48px;
-  }
-
-  .podpisLiczby {
-    font-size: 16px;
+  .grid {
+    row-gap: 48px;
   }
 }
 
+/* Od 1024: dwie kolumny, tekst i film wyśrodkowane względem siebie w pionie. Tekst ma ok. 56% szerokości, film 44%, więc
+   przy 1280 × 800 H1 w czterech liniach, jedno zdanie i przycisk mieszczą się w pierwszym ekranie z powietrzem. */
 @media (min-width: 1024px) {
   .hero {
-    padding-block: 48px 72px;
+    padding-block: 32px 64px;
   }
 
-  /* Od 1024 (uwaga Bartka 09.12): górny rząd to tekst po lewej i duży film po prawej (kolumny po 50%, film w pionie
-     na środku tekstu). Pod nim na całą szerokość Bzyk z pięcioma klawiszami, potem przycisk, cytat i liczby.
-     Wąska kolumna obok całej treści dawała kafle po 130 px, w których nazwy łamały się na trzy linie. */
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "glowa film"
-      "klawisze klawisze"
-      "reszta reszta";
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: "tekst film";
     column-gap: 56px;
+    align-items: center;
   }
 
-  /* Tekst i film wyśrodkowane względem siebie w pionie, niższy z nich nie przykleja się do góry rzędu. */
-  .glowa,
-  .filmObszar {
-    align-self: center;
-  }
-
-  /* Cytat i liczby obok siebie pod przyciskiem, żeby nie rozciągać cytatu na całą szerokość. */
-  .reszta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 56px;
-    align-items: start;
-  }
-
-  .cta {
-    grid-column: 1 / -1;
-  }
-
-  .cytat {
-    margin-top: 32px;
-  }
-
-  .liczby {
-    margin-top: 32px;
+  /* H1 mniejszy niż globalne 60-72 px: w kolumnie ~600 px większy rozbijał się na pięć linii i spychał przycisk poniżej
+     pierwszego ekranu. 64 px przy 1440, 59 px przy 1280. */
+  .h1 {
+    font-size: clamp(44px, 4.6vw, 64px);
   }
 
   .film {
-    position: relative;
-    display: block;
-    margin: 0;
-  }
-
-  /* Film z lektorem: podpis „Obejrzyj: …” stoi nad ramką, żeby było jasne, że to film do włączenia. */
-  .film[data-film="jest"] {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .film[data-film="jest"] .podpisFilmu {
-    order: -1;
-    margin: 0 0 12px;
-    color: var(--ink);
-    font-size: 17px;
-    font-weight: 600;
-  }
-
-  .film[data-film="jest"] .ekranFilmu {
     max-width: none;
-  }
-
-  .ekran {
-    width: 100%;
-    border-radius: 28px;
-  }
-
-  /* Ciemny przechodzący dół pod podpisem: biały napis ma kontrast niezależnie od zdjęcia. */
-  .ekran::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 34%;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(180deg, transparent, rgb(23 18 14 / 0.72));
-  }
-
-  .podpisFilmu {
-    position: absolute;
-    z-index: 4;
-    left: 22px;
-    right: 22px;
-    bottom: 22px;
-    color: #fff;
-    font-size: 17px;
-    pointer-events: none;
-  }
-
-  .klawisze {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .klawisz,
-  .klawisz:last-child {
-    grid-column: auto;
-    min-height: 140px;
-    padding: 14px;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    border-radius: 20px;
-  }
-
-  .ikona {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-  }
-
-  .ikona svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .cytat p {
-    font-size: 22px;
   }
 }

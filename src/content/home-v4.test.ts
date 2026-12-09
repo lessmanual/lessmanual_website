@@ -2,16 +2,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REVIEWS } from "@/lib/constants";
-import { DZIALY, FILM_HERO, HOME_V4, bzykPoWyborze, inicjal, opiniaDzialu, type DzialId } from "./home-v4";
+import { DZIALY, FILM_HERO, HOME_V4, inicjal, opiniaDzialu, type DzialId } from "./home-v4";
 import { PRZYKLADY } from "./home-v4-przyklady";
 import { FLAGI_TRESCI, ukrywaneTeksty } from "./flagi-tresci";
 import { EKRAN_PROBA_NIEUDANA, PYTANIA, START } from "./formularz";
+import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 
 const DECK = resolve(process.cwd(), "docs/superpowers/specs/2026-11-12-strona-v4-teksty.md");
-
-// Sprawdza go osobny test, bo w kodzie nazwa działu jest podstawiana.
-// uwaga Bartka 08.12: Systemy zamiast Działów.
-const DYMEK_Z_NAZWA = "Wybrane: Logistyka. Niżej pokazuję system, który się tym zajmuje.";
 
 // Cudzysłowy zdejmujemy po obu stronach: dane trzymają tekst bez cudzysłowu zewnętrznego, bo dodaje go wygląd karty.
 const norm = (s: string): string => s.replace(/[„”“]/g, "").replace(/\s+/g, " ").trim();
@@ -77,20 +74,14 @@ function korpus(): Set<string> {
 
 describe("teksty v4 1:1", () => {
   it("każdy tekst z „Miejsce:” w sekcjach 1-11 jest w module treści, bo tekst zmieniamy tylko przez plik tekstów", () => {
-    const pomijane = new Set([DYMEK_Z_NAZWA].map(norm));
     const k = korpus();
     const brakujace = bezUkrytych(wyciagnijTeksty(readFileSync(DECK, "utf8")))
-      .filter((t) => !pomijane.has(norm(t)))
       .filter((t) => !k.has(norm(t)));
     expect(brakujace).toEqual([]);
   });
 
   it("strażnik naprawdę czyta teksty, bo pusty wynik przepuściłby każdy brak", () => {
     expect(wyciagnijTeksty(readFileSync(DECK, "utf8")).length).toBeGreaterThan(250);
-  });
-
-  it("najdłuższa nazwa działu daje dymek z tekstów", () => {
-    expect(bzykPoWyborze("Logistyka")).toBe(DYMEK_Z_NAZWA);
   });
 
   it("liczba w efekcie jest fragmentem efektu, bo karta ma jedną liczbę i musi się zgadzać z tekstem", () => {
@@ -154,7 +145,7 @@ describe("teksty v4 1:1", () => {
 
   it("wyróżnienia kart 1 są z tekstów (TEKSTY-PANELI-V2), bo to jedyne miejsce liczby albo ikony na karcie", () => {
     const l = HOME_V4.dzialy.lista;
-    expect(DZIALY.map((id) => l[id].karty[0].wyroznienie)).toEqual([
+    expect(DZIALY.map((id) => bezTwardychSpacji(l[id].karty[0].wyroznienie))).toEqual([
       { rodzaj: "wiersz", tekst: "Odbiera i umawia, także wieczorem", ikona: "sluchawka" },
       { rodzaj: "wiersz", tekst: "Nic nie wychodzi bez Twojego „ok”", ikona: "pioro" },
       { rodzaj: "wiersz", tekst: "Powód kontaktu przy każdej firmie", ikona: "lupa" },
@@ -171,7 +162,7 @@ describe("teksty v4 1:1", () => {
 
   // CSO 08.12: filmy pokazują ofertę z rozszerzeniami, więc warunki stoją w panelu systemu, dosłownie z SCENARIUSZE-V2.md (sekcja 6).
   it("osiem warunków z SCENARIUSZE-V2 stoi dosłownie w panelach właściwych systemów", () => {
-    const l = HOME_V4.dzialy.lista;
+    const l = bezTwardychSpacji(HOME_V4.dzialy.lista);
     expect(l.logistyka.karty[0].warunki).toEqual([
       "Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
       "Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.",
@@ -192,10 +183,10 @@ describe("teksty v4 1:1", () => {
 
   // Decyzja Bartka 09.12: systemy działają u klientów, dane są zmienione dla poufności; nic nie ma brzmieć jak demo.
   it("sekcja systemów mówi wprost, że systemy działają u klientów na zmienionych danych, a plakietka nie mówi „koncepcja”", () => {
-    expect(HOME_V4.dzialy.potwierdzenie).toBe(
+    expect(bezTwardychSpacji(HOME_V4.dzialy.potwierdzenie)).toBe(
       "Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.",
     );
-    expect(HOME_V4.dzialy.plakietkaPokazu).toBe("Działa u klientów, dane przykładowe");
+    expect(norm(HOME_V4.dzialy.plakietkaPokazu)).toBe("Działa u klientów, dane przykładowe");
     const tekst = JSON.stringify([HOME_V4.dzialy, PRZYKLADY]);
     // „demonstracji” z warunków płatności jest poza sekcją systemów, więc tu zakaz jest bezwzględny.
     expect(tekst).not.toMatch(/koncepcj|wymyślon|demo/i);
@@ -228,11 +219,6 @@ describe("teksty v4 1:1", () => {
 
   it("bez „stan na” w treści Współpracy, bo data przy dowodzie była zbędna (uwaga Bartka 01.12)", () => {
     expect(JSON.stringify(HOME_V4.wspolpraca)).not.toMatch(/stan na/i);
-  });
-
-  it("pola cytatu w hero składają się na pełny podpis z deka", () => {
-    const { autor, zrodlo, ocena, podpis } = HOME_V4.hero.cytat;
-    expect(podpis).toBe(`${autor} · ${zrodlo} · ${"★".repeat(ocena)}`);
   });
 
   it("inicjał to pierwsza wielka litera podpisu", () => {

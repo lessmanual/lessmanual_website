@@ -84,12 +84,6 @@ export type Dzial = {
 
 export type KrokWspolpracy = { nr: 1 | 2 | 3; naglowek: string; my: string; ty: string; dopisek: string | null };
 
-// Klawisz w hero od razu przewija do panelu systemu (uwaga Bartka 30.11: jeden klik), więc dymek tylko potwierdza wybór.
-export function bzykPoWyborze(nazwaDzialu: string): string {
-  return `Wybrane: ${nazwaDzialu}. Niżej pokazuję system, który się tym zajmuje.`;
-}
-
-
 export function inicjal(podpis: string): string {
   return podpis.trim().charAt(0).toLocaleUpperCase("pl-PL");
 }
@@ -123,22 +117,12 @@ const HERO = {
   h1: "Mniej ręcznej pracy, więcej kontroli nad firmą.",
   // Fragment H1 w kolorze miedzi, jak w szkicu S4. Musi być podciągiem `h1` (pilnuje home-v4.test.ts).
   h1Akcent: "więcej kontroli",
-  podtytul:
-    "Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy. Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.",
-  pytanieBzyka: "Gdzie u Ciebie ucieka najwięcej czasu?",
+  podtytul: "Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy.",
+  // Nagłówek trzeciej sekcji po hero: kafle działów odpowiadają na to pytanie (Bzyk i dymek zniknęły 09.12, hero miało „za dużo tego”).
+  pytanie: "Gdzie u Ciebie ucieka najwięcej czasu?",
   klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
-  bzykPrzedWyborem: "Kliknij temat, a od razu pokażę system, który się tym zajmuje.",
   przyciskGlowny: "Umów rozmowę z Bartkiem",
   liniaPodPrzyciskiem: "Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.",
-  cytat: {
-    tekst: "To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.",
-    // `podpis` to pełna linia z deka (pilnuje jej home-v4.test.ts); komponent renderuje z pól niżej.
-    podpis: "Marcin Pietrasik · opinia w Google · ★★★★★",
-    autor: "Marcin Pietrasik",
-    zrodlo: "opinia w Google",
-    ocena: 5,
-    etykietaOceny: "Ocena 5 z 5",
-  },
   paskLiczb: "24+ firm · 31 wdrożeń · 5,0 w Google (4 opinie)",
   // Te same liczby co w pasku, rozbite na trzy duże wartości (uwaga Bartka 01.12). Pasek zostaje źródłem,
   // a home-v4.test.ts pilnuje, żeby liczby się z nim zgadzały.
@@ -156,7 +140,6 @@ const HERO = {
     napisy: "/wideo/hero/hero-v2.vtt",
   },
   plakatFilmu: { src: "/bartek.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
-  podpisFilmu: "Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s",
   odtworzFilm: "Odtwórz film",
 } as const;
 
@@ -694,6 +677,8 @@ const OPINIE = {
   // Karta od 01.12 pokazuje najpierw polski tekst, a angielski oryginał pod przełącznikiem.
   etykietaTlumaczenia: "Tłumaczenie:",
   przelacznikOryginalu: "Oryginał po angielsku",
+  // Etykieta gwiazdek dla czytnika ekranu (wszystkie opinie na stronie mają 5 gwiazdek).
+  etykietaOceny: "Ocena 5 z 5",
   karty: OPINIE_KARTY,
 } as const;
 
@@ -702,7 +687,8 @@ const FORMULARZ = {
   linia:
     "7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.",
   // R1 (decyzja Bartka 08.12): obietnica czasu odpowiedzi stoi obok formularza, bo dotyczy też firm bez kalendarza.
-  odpowiedz: "Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.",
+  // Zdanie o limicie firm przeniesione z usuniętego wezwania końcowego (09.12): to jedyne miejsce strony głównej z tym faktem.
+  odpowiedz: "Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
   imie: "Bartłomiej Chudzik",
   rola: "Założyciel LessManual",
   opis: "Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.",
@@ -766,15 +752,10 @@ const FAQ = {
       a: "Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapisaliśmy. Zmiana zakresu po akceptacji to nowa wycena. Nie obejmuje skutków braku danych, dostępów albo decyzji po Twojej stronie w uzgodnionym terminie ani kosztów narzędzi i chmury.",
     },
   ],
-  powrot: "Wróć do formularza",
 } as const;
 
 const CTA = {
   pasek: "Umów rozmowę z Bartkiem",
-  h2: "Czego w firmie musisz dziś pilnować sam?",
-  tekst: "Od tego zaczniemy rozmowę z Bartkiem. Po niej dostajesz na piśmie propozycję pierwszego kroku z ceną.",
-  przycisk: "Przejdź do formularza",
-  drobnyDruk: "Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
 } as const;
 
 const STOPKA = {

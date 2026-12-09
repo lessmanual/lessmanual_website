@@ -70,7 +70,7 @@ export function LinkOpinii({
 
 export function Gwiazdki({ rozmiar = 18 }: { rozmiar?: number }) {
   return (
-    <span className={styles.gwiazdki} role="img" aria-label={HOME_V4.hero.cytat.etykietaOceny}>
+    <span className={styles.gwiazdki} role="img" aria-label={HOME_V4.opinie.etykietaOceny}>
       {[0, 1, 2, 3, 4].map((i) => (
         <Star key={i} size={rozmiar} />
       ))}

@@ -97,8 +97,6 @@ describe("wpis wideo w sitemap", () => {
     const hero = FILMY.find((f) => f.id === "hero");
     expect(hero).toBeDefined();
     if (hero === undefined) return;
-    // Widoczny podpis dodaje „Obejrzyj:” i zaczyna nazwę od małej litery; nazwa i czas zgadzają się ze schemą.
-    expect(HOME_V4.hero.podpisFilmu.toLowerCase()).toBe(`obejrzyj: ${hero.nazwa.toLowerCase()}, 40 s`);
     expect(videoObjectSchema(hero).name).toBe("Kim jesteśmy i jak zaczynamy");
     expect(wideoDoSitemapy(hero).title).toBe("Kim jesteśmy i jak zaczynamy");
   });
