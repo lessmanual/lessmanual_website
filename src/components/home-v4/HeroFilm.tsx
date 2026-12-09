@@ -4,6 +4,7 @@ import { Play } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { FilmHero } from "@/content/home-v4";
+import { nazwaPliku, useWideoPomiar } from "@/lib/use-wideo-pomiar";
 import styles from "./HeroV4.module.css";
 
 // Telefon dostaje kadr 9:16, reszta 16:9. Ten sam próg jest w HeroV4.module.css (ramka zmienia proporcje).
@@ -35,6 +36,7 @@ export function HeroFilm({ film, tytul, etykietaPrzycisku }: Props) {
   );
   const pionowo = zamrozony ?? pionowoTeraz;
   const zrodlo = pionowo ? film.pionowy : film.szeroki;
+  useWideoPomiar(wideoRef, { film: "hero", wersja: nazwaPliku(zrodlo.src) });
 
   return (
     <div className={styles.ekranFilmu} data-qa="hero-film-ekran">

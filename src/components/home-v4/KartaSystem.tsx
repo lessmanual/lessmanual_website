@@ -3,6 +3,7 @@
 import { CircleAlert, Phone, Play } from "lucide-react";
 import { useRef, useState } from "react";
 import { HOME_V4, type DzialId, type Film, type KartaFilm } from "@/content/home-v4";
+import { nazwaPliku, useWideoPomiar } from "@/lib/use-wideo-pomiar";
 import { IkonaSystemu } from "./ikony-systemow";
 import styles from "./Karty.module.css";
 
@@ -14,8 +15,9 @@ function filmKarty(karta: KartaFilm): Film | null {
 // Film 16:9: preload="none", start dopiero kliknięciem. Komponent dostaje film już sprawdzony (nie null).
 // `film.poster` to plakat 16:9, `film.napisy` to plik WebVTT bez `default`: napisy są wypalone w obrazie, więc ścieżka służy
 // czytnikom ekranu i wyszukiwarkom, a przeglądarka nie rysuje drugich napisów na pierwszych.
-function Wideo({ film, tytul }: { film: Film; tytul: string }) {
+function Wideo({ film, tytul, dzial }: { film: Film; tytul: string; dzial: DzialId }) {
   const wideoRef = useRef<HTMLVideoElement>(null);
+  useWideoPomiar(wideoRef, { film: `system_${dzial}`, wersja: nazwaPliku(film.src) });
   const [gra, setGra] = useState(false);
 
   return (
@@ -73,7 +75,7 @@ export function FilmSystemu({ karta, dzial }: { karta: KartaFilm; dzial: DzialId
           </p>
         </>
       ) : (
-        <Wideo film={film} tytul={karta.tytul} />
+        <Wideo film={film} tytul={karta.tytul} dzial={dzial} />
       )}
     </div>
   );
