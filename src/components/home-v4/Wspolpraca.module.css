@@ -10,6 +10,8 @@
   text-underline-offset: 3px;
 }
 
-.link:hover {
-  color: var(--sea-hover);
+@media (hover: hover) {
+  .link:hover {
+    color: var(--sea-hover);
+  }
 }

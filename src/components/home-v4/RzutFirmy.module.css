@@ -270,7 +270,9 @@
   opacity: 0.55;
   transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
 }
-.pokoj:hover .lampa { opacity: 0.85; }
+@media (hover: hover) {
+  .pokoj:hover .lampa { opacity: 0.85; }
+}
 .pokoj[data-aktywny="true"] .lampa { opacity: 1; transform: translateZ(1px) scale(1.12); }
 .slonce {
   position: absolute;
@@ -349,8 +351,10 @@
 
 /* Hover i fokus pokoju (s4 .room3.is-hover): obwódka patyny i uniesiona etykieta mówią, że pokój da się kliknąć. */
 .pokoj:focus { outline: none; }
-.pokoj:hover .podloga {
-  box-shadow: var(--floor-sh), inset 0 0 0 3px rgb(63 208 194 / 0.6), inset 0 0 30px rgb(63 208 194 / 0.18);
+@media (hover: hover) {
+  .pokoj:hover .podloga {
+    box-shadow: var(--floor-sh), inset 0 0 0 3px rgb(63 208 194 / 0.6), inset 0 0 30px rgb(63 208 194 / 0.18);
+  }
 }
 .pokoj:focus-visible .podloga {
   box-shadow: var(--floor-sh), inset 0 0 0 5px var(--focus), inset 0 0 30px rgb(63 208 194 / 0.25);
