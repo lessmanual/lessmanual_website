@@ -498,7 +498,7 @@ const LOGISTYKA = {
       opinia: {
         zrodlo: "google",
         tekst: "Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow.",
-        podpis: "Dawid Kar · 2 opinie · ★★★★★ · opinia w Google",
+        podpis: "Dawid Kar · ★★★★★ · opinia w Google",
       },
     },
     {
@@ -623,7 +623,7 @@ const OPINIE_KARTY_PELNE = [
     zrodlo: "google",
     tekst:
       "Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.",
-    podpis: "Dawid Kar · 2 opinie · ★★★★★",
+    podpis: "Dawid Kar · ★★★★★",
   },
   {
     zrodlo: "google",
@@ -761,7 +761,7 @@ const CTA = {
 
 const STOPKA = {
   zdanie: "LessManual buduje systemy AI szyte na miarę firm od 10 do 100 osób i opiekuje się nimi po wdrożeniu.",
-  naglowki: { dzialy: "Systemy", wspolpraca: "Współpraca", kontakt: "Kontakt" },
+  naglowki: { dzialy: "Działy", systemy: "Systemy", wspolpraca: "Współpraca", kontakt: "Kontakt" },
   // Pole `dzial` buduje link `/#system-<id>` (stary `/#dzial-<id>` dalej działa), który działa też spoza strony głównej.
   dzialy: [
     { label: NAZWY.telefony, dzial: "telefony" },
@@ -770,13 +770,13 @@ const STOPKA = {
     { label: NAZWY.zamowienia, dzial: "zamowienia" },
     { label: NAZWY.logistyka, dzial: "logistyka" },
   ] as const satisfies readonly { label: string; dzial: DzialId }[],
-  // Podstrony systemów (R2-SEO P0-1): indeks i cztery opisy, linkowane z każdej strony przez stopkę.
+  // Podstrony systemów (R2-SEO P0-1): cztery opisy i indeks na końcu, linkowane z każdej strony przez stopkę.
   podstrony: [
-    { label: "Wszystkie systemy", href: "/systemy" },
     { label: "Odczyt dokumentów", href: "/systemy/odczyt-dokumentow" },
     { label: "Okazje i przetargi", href: "/systemy/okazje-sprzedazowe-i-przetargi" },
     { label: "Panel firmy", href: "/systemy/panel-firmy" },
     { label: "Treści sklepu pod Google", href: "/systemy/tresci-sklepu-pod-google" },
+    { label: "Wszystkie systemy", href: "/systemy" },
   ],
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [

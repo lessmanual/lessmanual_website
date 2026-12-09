@@ -32,8 +32,9 @@
 }
 
 .chmura {
-  max-width: 70ch;
-  margin: 20px 0 0;
+  max-width: 60ch;
+  margin: 20px auto 0;
+  text-align: center;
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink-2);
