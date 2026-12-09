@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T16:16:54.474Z
+> Generated: 2026-12-09T20:44:03.681Z
 
 ---
 
@@ -17,7 +17,7 @@ Gdzie u Ciebie ucieka najwięcej czasu?
 
 Kliknij temat, a od razu pokażę system, który się tym zajmuje.
 
-Recepcja i telefonyMarketingSprzedażZamówienia i obsługa klientaDokumenty i maile
+RecepcjaMarketingSprzedażOperacjeLogistyka
 
 ![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-916-plakat.jpg&w=2048&q=75)
 
@@ -53,19 +53,19 @@ Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane kl
 
 Kliknij pokój, a pokażę system, który w nim pracuje.
 
-Recepcja: agent głosowy
+Recepcja
 
-Marketing: treści pod Google
+Marketing
 
-Sprzedaż: sygnały zakupu
+Sprzedaż
 
-Operacje: zamówienia z SMS-a
+Operacje
 
-Logistyka: dokumenty z maila
+Logistyka
 
-Recepcja: agent głosowyMarketing: treści pod GoogleSprzedaż: sygnały zakupuOperacje: zamówienia z SMS-aLogistyka: dokumenty z maila
+RecepcjaMarketingSprzedażOperacjeLogistyka
 
-### Recepcja i telefony
+### Recepcja
 
 Agent głosowy w recepcji
 
@@ -502,7 +502,7 @@ System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od 
 
 Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
 
-### Zamówienia i obsługa klienta
+### Operacje
 
 Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
@@ -647,7 +647,7 @@ System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od 
 
 Chcę taki system
 
-### Dokumenty i maile
+### Logistyka
 
 Dokumenty i maile bez przepisywania
 

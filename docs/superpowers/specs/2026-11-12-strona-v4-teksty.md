@@ -54,13 +54,13 @@ Miejsce: Hero → pytanie Bzyka nad klawiszami · bez zmian · długość 38 zn.
 
 Gdzie u Ciebie ucieka najwięcej czasu?
 
-Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 28 zn. · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 9 zn. · 09.12 21:39 (jedno słowo)
 
-- Recepcja i telefony
+- Recepcja
 - Marketing
 - Sprzedaż
-- Zamówienia i obsługa klienta
-- Dokumenty i maile
+- Operacje
+- Logistyka
 
 Notatka: 30.11 nazwy Recepcja i Operacje wracają z szkicu S4 (uwaga Bartka). Przycisk „Pokaż” usunięty: klawisz od razu przewija do kart działu, jeden klik.
 
@@ -68,11 +68,11 @@ Miejsce: Hero → dymek Bzyka pod klawiszami, przed wyborem · limit 90 zn. · d
 
 Kliknij temat, a od razu pokażę system, który się tym zajmuje.
 
-Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 91 zn. · 09.12 (nazwa Zamówienia i obsługa klienta)
+Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 65 zn. · 09.12 (nazwy jednosłowne, najdłuższa Logistyka)
 
-Wybrane: Zamówienia i obsługa klienta. Niżej pokazuję system, który się tym zajmuje.
+Wybrane: Logistyka. Niżej pokazuję system, który się tym zajmuje.
 
-Notatka: w kodzie zamiast „Zamówienia i obsługa klienta” wstawiamy nazwę wybranego działu. Od 01.12 klawisze mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany klawisz jest wciśnięty z obwódką patyny.
+Notatka: w kodzie zamiast „Logistyka” wstawiamy nazwę wybranego działu. Od 01.12 klawisze mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany klawisz jest wciśnięty z obwódką patyny.
 
 Miejsce: Hero → przycisk główny · limit 26 zn. · długość 23 zn.
 
@@ -157,13 +157,13 @@ Miejsce: Systemy → link pod rzutem firmy, do /systemy · limit 30 zn. · dług
 
 Zobacz wszystkie systemy
 
-Miejsce: Systemy → pokoje na rzucie firmy, nazwa działu i system · najdłuższy punkt 39 zn. · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Systemy → pokoje na rzucie firmy, same nazwy działów jak w hero · najdłuższy punkt 9 zn. · 09.12 21:39 (uwaga Bartka: jedno słowo)
 
-- Recepcja: agent głosowy
-- Marketing: treści pod Google
-- Sprzedaż: sygnały zakupu
-- Operacje: zamówienia z SMS-a
-- Logistyka: dokumenty z maila
+- Recepcja
+- Marketing
+- Sprzedaż
+- Operacje
+- Logistyka
 
 Miejsce: Systemy → dymek Bzyka przy rzucie firmy, przed kliknięciem pokoju · limit 90 zn. · długość 53 zn. · 30.11
 
@@ -1071,11 +1071,11 @@ LessManual buduje systemy AI szyte na miarę firm od 10 do 100 osób i opiekuje 
 
 Miejsce: Stopka → kolumna Systemy (linki do paneli systemów, `/#system-<id>`, stare `/#dzial-<id>` dalej działa) · limit 24 zn. · najdłuższy punkt 21 zn.
 
-- Recepcja i telefony
+- Recepcja
 - Marketing
 - Sprzedaż
-- Zamówienia i obsługa klienta
-- Dokumenty i maile
+- Operacje
+- Logistyka
 
 Miejsce: Stopka → kolumna Współpraca · limit 24 zn. · najdłuższy punkt 13 zn.
 

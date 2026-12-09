@@ -88,7 +88,7 @@ for (const vp of [
       await page.locator(`${KLAWISZ}[data-dzial="zamowienia"]`).click();
       const panel = page.locator('[data-qa="panel-dzialu"]:visible');
       await expect(panel).toHaveAttribute("data-dzial", "zamowienia");
-      await expect(panel.locator('[data-qa="panel-tytul"]')).toHaveText("Zamówienia i obsługa klienta");
+      await expect(panel.locator('[data-qa="panel-tytul"]')).toHaveText("Operacje");
       // Płynne przewijanie: czekamy, aż rzut z panelem stanie przy górnej krawędzi (pod nagłówkiem).
       await expect
         .poll(() => page.locator("#dzialy-zakladki").evaluate((el) => Math.round(el.getBoundingClientRect().top)), {

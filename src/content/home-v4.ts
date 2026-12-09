@@ -75,8 +75,6 @@ export type Karta = KartaFilm | KartaPrzyklad | KartaOpinia | KartaPomysly;
 export type Dzial = {
   id: DzialId;
   nazwa: string;
-  // Podpis pokoju na rzucie: nazwa działu i system (uwaga Bartka 08.12), np. „Recepcja: agent głosowy”.
-  zakladka: string;
   // Treść panelu: karta „film” daje film i trzy obrazki u góry, reszta po jednej zakładce. System bez własnej opinii
   // (Telefony przy wyłączonej referencji) nie ma zakładki Opinia, bez pustego miejsca.
   karty:
@@ -96,14 +94,16 @@ export function inicjal(podpis: string): string {
   return podpis.trim().charAt(0).toLocaleUpperCase("pl-PL");
 }
 
+// Nazwa działu to jedno słowo i wszędzie to samo: kafle w hero, podpisy pokoi na rzucie, nagłówek panelu, aria-label,
+// dymek Bzyka i stopka (uwaga Bartka 09.12 21:39: same słowa, jak w pokojach). Rzut nie ma własnego pola z podpisem,
+// bo dwa teksty tego samego działu już raz się rozjechały. Opis systemu (np. „agent głosowy”) jest w tytułach paneli.
+// Klucze techniczne `telefony`, `zamowienia` i `logistyka` zostają.
 const NAZWY = {
-  // Nazwy z szkicu S4 (uwaga Bartka 30.11); klucze techniczne `telefony` i `zamowienia` zostają.
-  telefony: "Recepcja i telefony",
+  telefony: "Recepcja",
   marketing: "Marketing",
   sprzedaz: "Sprzedaż",
-  // 09.12 (TEKSTY-PANELI-V2): klucze techniczne `zamowienia` i `logistyka` zostają, zmienia się tylko tekst.
-  zamowienia: "Zamówienia i obsługa klienta",
-  logistyka: "Dokumenty i maile",
+  zamowienia: "Operacje",
+  logistyka: "Logistyka",
 } as const;
 
 const NAV = {
@@ -206,7 +206,7 @@ const DZIALY_WSPOLNE = {
     nastepnaKarta: "Następna karta",
     // Przycisk filmu; kod dopisuje „: <tytuł systemu>”.
     odtworzFilm: "Odtwórz film",
-    // Pokój na rzucie; kod dopisuje „: <nazwa systemu>”.
+    // Pokój na rzucie; kod dopisuje „: <nazwa działu>”.
     otworzPokoj: "Otwórz system",
   },
   // Rzut firmy (szkic S4). Przed kliknięciem jedyny dymek Bzyka w sekcji.
@@ -299,7 +299,6 @@ const TELEFONY_KARTY_PELNE = [
 const TELEFONY = {
   id: "telefony",
   nazwa: NAZWY.telefony,
-  zakladka: "Recepcja: agent głosowy",
   karty: FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
     ? TELEFONY_KARTY_PELNE
     : ([TELEFONY_KARTY_PELNE[0], TELEFONY_KARTY_PELNE[1], TELEFONY_KARTY_PELNE[3]] as const),
@@ -308,7 +307,6 @@ const TELEFONY = {
 const MARKETING = {
   id: "marketing",
   nazwa: NAZWY.marketing,
-  zakladka: "Marketing: treści pod Google",
   karty: [
     {
       rodzaj: "film",
@@ -360,7 +358,6 @@ const MARKETING = {
 const SPRZEDAZ = {
   id: "sprzedaz",
   nazwa: NAZWY.sprzedaz,
-  zakladka: "Sprzedaż: sygnały zakupu",
   karty: [
     {
       rodzaj: "film",
@@ -420,7 +417,6 @@ const SPRZEDAZ = {
 const ZAMOWIENIA_PELNE = {
   id: "zamowienia",
   nazwa: NAZWY.zamowienia,
-  zakladka: "Operacje: zamówienia z SMS-a",
   karty: [
     {
       rodzaj: "film",
@@ -480,7 +476,6 @@ const ZAMOWIENIA = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA
 const LOGISTYKA = {
   id: "logistyka",
   nazwa: NAZWY.logistyka,
-  zakladka: "Logistyka: dokumenty z maila",
   karty: [
     {
       rodzaj: "film",

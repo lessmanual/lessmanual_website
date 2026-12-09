@@ -119,7 +119,7 @@ function widocznyPokoj(dzial: DzialId): HTMLElement | null {
   return [...pokoje].find((el) => el.getClientRects().length > 0) ?? null;
 }
 
-// Kolejność pokoi w DOM = kolejność Tab: jak klawisze w hero (Recepcja i telefony pierwsza), a nie jak w tablicy planu
+// Kolejność pokoi w DOM = kolejność Tab: jak klawisze w hero (Recepcja pierwsza), a nie jak w tablicy planu
 // (QA 08.12: w rzucie fokus zaczynał od Marketingu). Pokoje leżą na jednej podłodze obok siebie, więc kolejność w DOM
 // nie zmienia ich widoku.
 const POKOJE = [...PLAN].sort((a, b) => DZIALY.indexOf(a.id) - DZIALY.indexOf(b.id));
@@ -360,7 +360,7 @@ export function RzutFirmy() {
                     onPointerLeave={() => wyjscie(p.id)}
                   >
                     <i />
-                    {dzialy.lista[p.id].zakladka}
+                    {dzialy.lista[p.id].nazwa}
                   </span>
                   {/* Trzon do podłogi: lz × sin(56°) jak calc() w s4.css, razy skala, bo etykieta jest powiększona. */}
                   <span className={styles.trzon} style={{ height: px(Math.round(p.lz * Math.sin(rad(KAT_X)) * kamera.s)) }} />
@@ -390,7 +390,7 @@ export function RzutFirmy() {
             }}
             onClick={() => otworz(p.id)}
           >
-            <span className={styles.mapkaNazwa}>{dzialy.lista[p.id].zakladka}</span>
+            <span className={styles.mapkaNazwa}>{dzialy.lista[p.id].nazwa}</span>
           </button>
         ))}
       </div>

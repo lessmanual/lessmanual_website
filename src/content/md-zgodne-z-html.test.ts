@@ -20,10 +20,10 @@ describe("public/md/index.txt jest zgodne z tym, co widzi człowiek", () => {
     expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.panel.bzyk.przyklad);
   });
 
-  // Uwaga Bartka 09.12: podpisy pokoi wróciły do starych nazw, podpis filmu hero dostał „Obejrzyj:”, a animację 3D
+  // Uwaga Bartka 09.12: podpisy pokoi to same nazwy działów (jedno słowo), podpis filmu hero dostał „Obejrzyj:”, a animację 3D
   // zastąpiło zwykłe zdanie przejścia. Teksty ze źródła (home-v4.ts), żeby test nie rozjechał się z treścią.
   it("zawiera aktualne podpisy pokoi, podpis filmu hero i zdanie przejścia", () => {
-    for (const id of DZIALY) expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.lista[id].zakladka);
+    for (const id of DZIALY) expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.lista[id].nazwa);
     expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.hero.podpisFilmu);
     expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.przejscie.zdanie);
   });
@@ -34,6 +34,13 @@ describe("public/md/index.txt jest zgodne z tym, co widzi człowiek", () => {
       "Sprzedaż: klienci z powodem do rozmowy",
       "Zamówienia: z SMS-a i maila do programu",
       "Dokumenty i maile: bez przepisywania",
+      "Recepcja: agent głosowy",
+      "Marketing: treści pod Google",
+      "Sprzedaż: sygnały zakupu",
+      "Operacje: zamówienia z SMS-a",
+      "Logistyka: dokumenty z maila",
+      "Recepcja i telefony",
+      "Zamówienia i obsługa klienta",
     ]) {
       expect(MD_STRONY_GLOWNEJ).not.toContain(stary);
     }

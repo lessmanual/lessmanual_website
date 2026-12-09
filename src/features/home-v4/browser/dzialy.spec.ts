@@ -101,10 +101,10 @@ for (const vp of [
       await bezPrzewijaniaWBok(page);
     });
 
-    test("pokoje na rzucie mają podpis z nazwą systemu, np. „Recepcja: agent głosowy”", async ({ page }) => {
+    test("pokoje na rzucie mają podpis z samą nazwą działu, np. „Recepcja”", async ({ page }) => {
       await doDzialow(page);
       await expect(pokoj(page, "telefony")).toHaveAttribute("aria-label", `${dzialy.dostepnosc.otworzPokoj}: ${dzialy.lista.telefony.nazwa}`);
-      await expect(page.locator(`[data-qa="rzut"]`)).toContainText("Recepcja: agent głosowy");
+      await expect(page.locator(`[data-qa="rzut"]`)).toContainText("Recepcja");
     });
 
     test("każdy przykład ma plakietkę „Działa u klientów, dane przykładowe”", async ({ page }) => {
@@ -114,7 +114,7 @@ for (const vp of [
       await expect(page.locator(`${PANEL} [data-qa="plakietka-pokazu"]`)).toBeVisible();
     });
 
-    test("kolejność Tab w rzucie jak w hero: pierwszy pokój to Recepcja i telefony", async ({ page }) => {
+    test("kolejność Tab w rzucie jak w hero: pierwszy pokój to Recepcja", async ({ page }) => {
       await doDzialow(page);
       const kolejnosc = await page
         .locator('[data-qa="pokoj"]:visible')

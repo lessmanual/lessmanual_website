@@ -11,7 +11,7 @@ const DECK = resolve(process.cwd(), "docs/superpowers/specs/2026-11-12-strona-v4
 
 // Sprawdza go osobny test, bo w kodzie nazwa działu jest podstawiana.
 // uwaga Bartka 08.12: Systemy zamiast Działów.
-const DYMEK_Z_NAZWA = "Wybrane: Zamówienia i obsługa klienta. Niżej pokazuję system, który się tym zajmuje.";
+const DYMEK_Z_NAZWA = "Wybrane: Logistyka. Niżej pokazuję system, który się tym zajmuje.";
 
 // Cudzysłowy zdejmujemy po obu stronach: dane trzymają tekst bez cudzysłowu zewnętrznego, bo dodaje go wygląd karty.
 const norm = (s: string): string => s.replace(/[„”“]/g, "").replace(/\s+/g, " ").trim();
@@ -90,7 +90,7 @@ describe("teksty v4 1:1", () => {
   });
 
   it("najdłuższa nazwa działu daje dymek z tekstów", () => {
-    expect(bzykPoWyborze("Zamówienia i obsługa klienta")).toBe(DYMEK_Z_NAZWA);
+    expect(bzykPoWyborze("Logistyka")).toBe(DYMEK_Z_NAZWA);
   });
 
   it("liczba w efekcie jest fragmentem efektu, bo karta ma jedną liczbę i musi się zgadzać z tekstem", () => {
@@ -118,17 +118,12 @@ describe("teksty v4 1:1", () => {
     ]);
   });
 
-  // uwaga Bartka 08.12: Systemy zamiast Działów; pokój na rzucie ma podpis „nazwa działu: system”.
-  it("pokoje na rzucie podpisane nazwą systemu, pełne nazwy tematów w hero", () => {
-    expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].zakladka)).toEqual([
-      "Recepcja: agent głosowy",
-      "Marketing: treści pod Google",
-      "Sprzedaż: sygnały zakupu",
-      "Operacje: zamówienia z SMS-a",
-      "Logistyka: dokumenty z maila",
-    ]);
-    expect(HOME_V4.hero.klawisze[0]).toBe("Recepcja i telefony");
-    expect(HOME_V4.hero.klawisze[3]).toBe("Zamówienia i obsługa klienta");
+  // Uwaga Bartka 09.12 21:39: nazwy działów to jedno słowo, te same w hero, na rzucie, w panelu i w stopce.
+  it("nazwy działów to jedno słowo, takie samo na kaflach hero, rzucie i w stopce", () => {
+    const nazwy = ["Recepcja", "Marketing", "Sprzedaż", "Operacje", "Logistyka"];
+    expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].nazwa)).toEqual(nazwy);
+    expect(HOME_V4.hero.klawisze).toEqual(["Recepcja", "Marketing", "Sprzedaż", "Operacje", "Logistyka"]);
+    expect(HOME_V4.stopka.dzialy.map((d) => d.label)).toEqual(nazwy);
     expect(JSON.stringify(HOME_V4)).not.toMatch(/Pokaż/);
   });
 

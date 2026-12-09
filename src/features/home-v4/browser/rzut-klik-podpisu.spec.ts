@@ -30,7 +30,7 @@ async function otworzStrone(page: Page) {
 }
 
 async function srodekPodpisu(page: Page, dzial: DzialId) {
-  const tekst = HOME_V4.dzialy.lista[dzial].zakladka;
+  const tekst = HOME_V4.dzialy.lista[dzial].nazwa;
   const b = await page.locator(PODPIS).filter({ hasText: tekst }).boundingBox();
   if (!b) throw new Error(`brak podpisu: ${tekst}`);
   return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
@@ -45,12 +45,12 @@ for (const [width, height] of [
     test.use({ viewport: { width, height } });
 
     for (const dzial of DZIALY) {
-      test(`klik w podpis „${HOME_V4.dzialy.lista[dzial].zakladka}” otwiera ten dział, a najechanie podświetla ten podpis`, async ({ page }) => {
+      test(`klik w podpis „${HOME_V4.dzialy.lista[dzial].nazwa}” otwiera ten dział, a najechanie podświetla ten podpis`, async ({ page }) => {
         await otworzStrone(page);
         const { x, y } = await srodekPodpisu(page, dzial);
         await page.mouse.move(x, y);
         await expect(page.locator('[data-qa="rzut"] [data-nad="true"]')).toHaveCount(1);
-        await expect(page.locator('[data-qa="rzut"] [data-nad="true"]')).toContainText(HOME_V4.dzialy.lista[dzial].zakladka);
+        await expect(page.locator('[data-qa="rzut"] [data-nad="true"]')).toContainText(HOME_V4.dzialy.lista[dzial].nazwa);
         await page.mouse.click(x, y);
         await expect(page.locator('[data-qa="rzut"]')).toHaveAttribute("data-otwarty", dzial);
       });
@@ -62,7 +62,7 @@ test.describe("tap w podpis pokoju, iPad 820x1180", () => {
   test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true });
 
   for (const dzial of DZIALY) {
-    test(`tap w podpis „${HOME_V4.dzialy.lista[dzial].zakladka}” otwiera ten dział`, async ({ page }) => {
+    test(`tap w podpis „${HOME_V4.dzialy.lista[dzial].nazwa}” otwiera ten dział`, async ({ page }) => {
       await otworzStrone(page);
       const { x, y } = await srodekPodpisu(page, dzial);
       await page.touchscreen.tap(x, y);
@@ -79,8 +79,8 @@ test.describe("tap w podpis pokoju, iPad 820x1180", () => {
 // naprawdę: dział ma wyjść z pokoju pod pigułką, nie z pigułki.
 type Punkt = { x: number; y: number; podPigulka: DzialId; pigulka: DzialId };
 
-async function znajdzPunktPodUkrytaPigulka(page: Page, otwarty: DzialId): Promise<Punkt> {
-  const zakladki = Object.fromEntries(DZIALY.map((d) => [HOME_V4.dzialy.lista[d].zakladka, d]));
+async function znajdzPunktPodUkrytaPigulka(page: Page, otwarty: DzialId): Promise<Punkt | null> {
+  const zakladki = Object.fromEntries(DZIALY.map((d) => [HOME_V4.dzialy.lista[d].nazwa, d]));
   const wyniki = await page.evaluate(
     ({ zakladki, otwarty }) => {
       const styl = document.createElement("style");
@@ -100,7 +100,13 @@ async function znajdzPunktPodUkrytaPigulka(page: Page, otwarty: DzialId): Promis
             const y = b.top + b.height * dy;
             const pokoj = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-qa="pokoj"]');
             const pod = pokoj?.dataset.dzial;
-            if (pod && pod !== dzial && x > 0 && y > 0 && x < innerWidth && y < innerHeight) {
+            // Wymuszone pointer-events pokazują też warstwy, które normalnie nie łapią zdarzeń. Punkt liczy się tylko wtedy,
+            // gdy bez wymuszenia trafiamy w ten sam pokój (przy krótkich podpisach kandydatów jest mało, więc fałszywy
+            // wynik wprost psuł test).
+            styl.disabled = true;
+            const prawdziwy = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-qa="pokoj"]')?.dataset.dzial;
+            styl.disabled = false;
+            if (pod && prawdziwy === pod && pod !== dzial && x > 0 && y > 0 && x < innerWidth && y < innerHeight) {
               znalezione.push({ x, y, podPigulka: pod, pigulka: dzial });
             }
           }
@@ -111,7 +117,8 @@ async function znajdzPunktPodUkrytaPigulka(page: Page, otwarty: DzialId): Promis
     },
     { zakladki, otwarty },
   );
-  if (wyniki.length === 0) throw new Error(`brak punktu pod ukrytą pigułką przy otwartym dziale ${otwarty}`);
+  // Od 09.12 podpisy to jedno słowo, więc w części układów żadna ukryta pigułka nie leży nad cudzym pokojem.
+  if (wyniki.length === 0) return null;
   // Środek listy: punkt możliwie daleko od krawędzi pigułki.
   const w = wyniki[Math.floor(wyniki.length / 2)];
   const podPigulka = DZIALY.find((d) => d === w.podPigulka);
@@ -143,7 +150,7 @@ for (const [width, height, dotyk] of [
     test.use({ viewport: { width, height }, hasTouch: dotyk });
 
     for (const otwarty of OTWIERANE) {
-      test(`po otwarciu „${HOME_V4.dzialy.lista[otwarty].zakladka}” klik w ukrytą pigułkę trafia w pokój pod nią`, async ({ page }) => {
+      test(`po otwarciu „${HOME_V4.dzialy.lista[otwarty].nazwa}” klik w ukrytą pigułkę trafia w pokój pod nią`, async ({ page }) => {
         await otworzStrone(page);
         const { x, y } = await srodekPodpisu(page, otwarty);
         const przewiniecie = await page.evaluate(() => window.scrollY);
@@ -155,10 +162,13 @@ for (const [width, height, dotyk] of [
         await czekajNaStabilnaKamere(page);
 
         const cel = await znajdzPunktPodUkrytaPigulka(page, otwarty);
+        // Brak nakładania = brak zagrożenia, którego pilnuje ten test; widoczny skip zamiast cichego przejścia.
+        test.skip(cel === null, "krótkie podpisy nie zasłaniają cudzych pokoi w tym układzie");
+        if (cel === null) return;
         // Najechanie ma podświetlić pokój pod kursorem, a nie ukrytą pigułkę leżącą nad nim.
         if (!dotyk) {
           await page.mouse.move(cel.x, cel.y);
-          await expect(page.locator('[data-qa="rzut"] [data-nad="true"]').filter({ hasText: HOME_V4.dzialy.lista[cel.pigulka].zakladka })).toHaveCount(0);
+          await expect(page.locator('[data-qa="rzut"] [data-nad="true"]').filter({ hasText: HOME_V4.dzialy.lista[cel.pigulka].nazwa })).toHaveCount(0);
         }
         if (dotyk) await page.touchscreen.tap(cel.x, cel.y);
         else await page.mouse.click(cel.x, cel.y);

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Podpisy pokoi mają stałą wielkość (odwrotność skali kamery), a odległości między pokojami rosną z szerokością sceny,
-// więc na wąskim rzucie (768-900 px) podpis „Operacje: zamówienia z SMS-a” zasłaniał koniec „Marketing: treści pod Google”
+// więc na wąskim rzucie (768-900 px) podpis (dawny format „Operacje: zamówienia z SMS-a”) zasłaniał koniec dawnego „Marketing: treści pod Google”
 // (przegląd 09.12: 45×24 px przy 768, 28×24 przy 820, 1×22 przy 900). Żadna para podpisów nie może się przecinać.
 for (const [width, height] of [[768, 900], [768, 1024], [820, 900], [820, 1180], [900, 900], [1024, 900], [1280, 900], [1440, 900], [1920, 900], [1300, 700]]) {
   test.describe(`podpisy pokoi na rzucie ${width}x${height}`, () => {
