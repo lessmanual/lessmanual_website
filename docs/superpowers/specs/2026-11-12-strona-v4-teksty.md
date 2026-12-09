@@ -54,13 +54,13 @@ Miejsce: Hero → pytanie Bzyka nad klawiszami · bez zmian · długość 38 zn.
 
 Gdzie u Ciebie ucieka najwięcej czasu?
 
-Miejsce: Hero → klawisze działów · limit 22 zn. · najdłuższy punkt 21 zn.
+Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 28 zn. · 09.12 (TEKSTY-PANELI-V2)
 
 - Recepcja i telefony
 - Marketing
 - Sprzedaż
-- Operacje i zamówienia
-- Logistyka i dokumenty
+- Zamówienia i obsługa klienta
+- Dokumenty i maile
 
 Notatka: 30.11 nazwy Recepcja i Operacje wracają z szkicu S4 (uwaga Bartka). Przycisk „Pokaż” usunięty: klawisz od razu przewija do kart działu, jeden klik.
 
@@ -68,11 +68,11 @@ Miejsce: Hero → dymek Bzyka pod klawiszami, przed wyborem · limit 90 zn. · d
 
 Kliknij temat, a od razu pokażę system, który się tym zajmuje.
 
-Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 85 zn.
+Miejsce: Hero → dymek Bzyka po wyborze, z najdłuższą nazwą działu · limit 90 zn. · długość 91 zn. · 09.12 (nazwa Zamówienia i obsługa klienta)
 
-Wybrane: Operacje i zamówienia. Niżej pokazuję system, który się tym zajmuje.
+Wybrane: Zamówienia i obsługa klienta. Niżej pokazuję system, który się tym zajmuje.
 
-Notatka: w kodzie zamiast „Operacje i zamówienia” wstawiamy nazwę wybranego działu. Od 01.12 klawisze mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany klawisz jest wciśnięty z obwódką patyny.
+Notatka: w kodzie zamiast „Zamówienia i obsługa klienta” wstawiamy nazwę wybranego działu. Od 01.12 klawisze mają ikony działów jak w S4 (słuchawki, film, cel, paczka, dokument), bez kółka z ptaszkiem; wybrany klawisz jest wciśnięty z obwódką patyny.
 
 Miejsce: Hero → przycisk główny · limit 26 zn. · długość 23 zn.
 
@@ -139,6 +139,10 @@ Miejsce: Systemy → H2 · limit 50 zn. · długość 45 zn. · 08.12 (wcześnie
 
 Systemy, które już pracują u naszych klientów
 
+Miejsce: Systemy → zdanie pod leadem: systemy działają u klientów, dane zmienione · 09.12 (decyzja Bartka)
+
+Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.
+
 Miejsce: Systemy → lead pod H2 · limit 160 zn. · długość 147 zn. · 08.12
 
 Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.
@@ -153,13 +157,13 @@ Miejsce: Systemy → link pod rzutem firmy, do /systemy · limit 30 zn. · dług
 
 Zobacz wszystkie systemy
 
-Miejsce: Systemy → pokoje na rzucie firmy, nazwa działu i system · limit 32 zn. · najdłuższy punkt 30 zn. · 08.12
+Miejsce: Systemy → pokoje na rzucie firmy, nazwa działu i system · najdłuższy punkt 39 zn. · 09.12 (TEKSTY-PANELI-V2)
 
 - Recepcja: agent głosowy
-- Marketing: treści pod Google
-- Sprzedaż: sygnały zakupu
-- Operacje: zamówienia z SMS-a
-- Logistyka: dokumenty z maila
+- Marketing: treści z pytań klientów
+- Sprzedaż: klienci z powodem do rozmowy
+- Zamówienia: z SMS-a i maila do programu
+- Dokumenty i maile: bez przepisywania
 
 Miejsce: Systemy → dymek Bzyka przy rzucie firmy, przed kliknięciem pokoju · limit 90 zn. · długość 53 zn. · 30.11
 
@@ -195,17 +199,18 @@ Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Pomysły · li
 
 Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten system w formularzu.
 
-Miejsce: Systemy → panel systemu → etykiety trzech obrazków · limit 12 zn. · najdłuższy punkt 6 zn. · 08.12
+Miejsce: Systemy → panel systemu → etykiety czterech obrazków · najdłuższy punkt 15 zn. · 09.12 (czwarty obrazek z TEKSTY-PANELI-V2)
 
 - Przed
 - System
 - Efekt
+- Czego nie zrobi
 
 Miejsce: Systemy → plakietka przy każdym przykładzie · limit 40 zn. · długość 31 zn. · 08.12
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
-Notatka: zastępuje pięć plakietek „… w przykładzie są wymyślone”. Przykład z wymyślonymi danymi to pokaz koncepcji, nie referencja.
+Notatka: zastępuje pięć plakietek „… w przykładzie są wymyślone”. Od 09.12 (decyzja Bartka): systemy działają u klientów, a dane w przykładach są zmienione, bo dane klientów są poufne; to nie demo.
 
 Miejsce: Działy → panel działu → przycisk pod każdą zakładką · limit 22 zn. · długość 16 zn. · 01.12
 
@@ -227,29 +232,39 @@ System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od 
 
 ### 4.1 Telefony i recepcja
 
-Miejsce: Telefony → karta 1 → tytuł nad filmem · limit 40 zn. · długość 24 zn.
+Miejsce: Telefony → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
 Agent głosowy w recepcji
 
-Miejsce: Telefony → karta 1 → plakietka · limit 60 zn. · długość 56 zn.
+Miejsce: Telefony → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
 
-Zbudowany dla poradni medycznej, oddany we wrześniu 2026
+Pilot dla poradni medycznej, wrzesień 2026
 
-Miejsce: Telefony → karta 1 → Problem · limit 160 zn. · długość 131 zn.
+Miejsce: Telefony → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
 Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
 
-Miejsce: Telefony → karta 1 → Rozwiązanie · limit 160 zn. · długość 131 zn.
+Miejsce: Telefony → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
-Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie.
+Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
 
-Miejsce: Telefony → karta 1 → Efekt · limit 160 zn. · długość 90 zn.
+Miejsce: Telefony → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
-Telefon jest odebrany także po godzinach, a zespół dostaje zapisaną sprawę do załatwienia.
+Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
 
-Miejsce: Telefony → karta 1 → wiersz w miejscu liczby, z ikoną słuchawki · limit 50 zn. · długość 44 zn.
+Miejsce: Telefony → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
 
-Odbiera, umawia, przekazuje sprawę zespołowi
+- Nie udziela porad i nie daje rabatów.
+- Nie wpisze terminu, którego nie ma w Twoim kalendarzu.
+
+Miejsce: Telefony → karta 1 → warunki pod obrazkami (SCENARIUSZE-V2, sekcja 6, dosłownie) · 09.12 (TEKSTY-PANELI-V2)
+
+- Przełożenie wpisuje sam, gdy program na to pozwala. Jeśli nie, przekazuje je recepcji gotowe do kliknięcia.
+- Agent mówi na początku, że rozmowa może być nagrywana. Zbiera tylko dane potrzebne do wizyty.
+
+Miejsce: Telefony → karta 1 → wiersz w miejscu liczby, z ikoną słuchawki · 09.12 (TEKSTY-PANELI-V2)
+
+Odbiera i umawia, także wieczorem
 
 Notatka: bez liczby (decyzja Bartka 12.11) i bez słowa „wdrożone”. System z w. 15 oddany 21.09.2026 jako pilot, bez ruchu pacjentów. Opis działania z referencji Bartosza.
 
@@ -277,7 +292,7 @@ W budowie dla sklepu internetowego
 
 Miejsce: Telefony → karta 2 → plakietka wspólna · limit 60 zn. · długość 34 zn.
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 Notatka: decyzja 2 przewiduje plakietkę „Działa u klienta od…”, ale żaden system telefoniczny nie ma dziś ruchu (w. 15 pilot, w. 30 w budowie, telefonia nieaktywna 09.11). CMO miał „Zbudowaliśmy dla sklepu internetowego”; zmieniłem na „W budowie”, bo tak mówi inwentarz. Jeśli Bartek nie chce plakietki „W budowie” na stronie, zakładkę „Status zamówienia” przenosimy do pomysłów na karcie 4.
 
@@ -301,27 +316,40 @@ Miejsce: Telefony → karta 4 → lista pomysłów · limit 70 zn. na punkt · n
 
 ### 4.2 Marketing
 
-Miejsce: Marketing → karta 1 → tytuł nad filmem · limit 40 zn. · długość 24 zn.
+Miejsce: Marketing → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
-Treści sklepu pod Google
+Treści z pytań Twoich klientów
 
-Miejsce: Marketing → karta 1 → plakietka · limit 60 zn. · długość 51 zn.
+Miejsce: Marketing → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
 
 Działa w sklepie z oświetleniem LED od grudnia 2025
 
-Miejsce: Marketing → karta 1 → Problem · limit 160 zn. · długość 115 zn.
+Miejsce: Marketing → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
-Poradniki ściągają klientów z Google, ale nikt nie ma czasu ich pisać i aktualizować.
+Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
 
-Miejsce: Marketing → karta 1 → Rozwiązanie · limit 160 zn. · długość 121 zn.
+Miejsce: Marketing → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
-Agent AI pisze poradniki i rankingi na danych Twojego sklepu, a Ty zatwierdzasz plan.
+System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
 
-Miejsce: Marketing → karta 1 → Efekt · limit 160 zn. · długość 85 zn.
+Miejsce: Marketing → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
-2 906 kliknięć z Google z artykułów opublikowanych w 2026 roku (raport z 21.09.2026).
+Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
 
 Notatka: bez zdania o wzroście ruchu, bo ruch całego bloga spada. Źródło liczby: raport z 21.09.2026 (`clients/active/viva-marcin-pietrasik/04-deliverables/generate_viva_seo_raport_2026-09-21.js`, wskazany w `TEKSTY_STRONY.v1.md`).
+
+Miejsce: Marketing → karta 1 → wiersz w miejscu liczby, z ikoną (pióro) · 09.12 (TEKSTY-PANELI-V2)
+
+Nic nie wychodzi bez Twojego „ok”
+
+Miejsce: Marketing → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
+
+- Nie opublikuje niczego bez Twojej akceptacji.
+- Nie wymyśli liczb ani opinii. Pisze tylko o produktach, które masz.
+
+Miejsce: Marketing → karta 1 → warunki pod obrazkami (SCENARIUSZE-V2, sekcja 6, dosłownie) · 09.12 (TEKSTY-PANELI-V2)
+
+- Gotowe filmy i raport ruchu to rozszerzenie. Raport wymaga dostępu do Google Search Console.
 
 Miejsce: Marketing → karta 2 → tytuł · limit 40 zn. · długość 28 zn.
 
@@ -349,7 +377,11 @@ Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
 Miejsce: Marketing → karta 2 → plakietka wspólna · limit 60 zn. · długość 33 zn.
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
+
+Miejsce: Marketing → karta 2 → drugi dowód pod przykładem · 09.12 (TEKSTY-PANELI-V2; liczba z karty 1 przeszła tu)
+
+Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).
 
 Miejsce: Marketing → karta 3 → fragment opinii w wyglądzie Google · 1:1, fragment · długość 250 zn.
 
@@ -371,27 +403,41 @@ Miejsce: Marketing → karta 4 → lista pomysłów · limit 70 zn. na punkt · 
 
 ### 4.3 Sprzedaż
 
-Miejsce: Sprzedaż → karta 1 → tytuł nad filmem · limit 40 zn. · długość 23 zn.
+Miejsce: Sprzedaż → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
-Firmy z sygnałem zakupu
+Klienci z powodem do rozmowy
 
-Miejsce: Sprzedaż → karta 1 → plakietka · limit 60 zn. · długość 31 zn.
+Miejsce: Sprzedaż → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
 
 Działa codziennie od 12.10.2026
 
-Miejsce: Sprzedaż → karta 1 → Problem · limit 160 zn. · długość 119 zn.
+Miejsce: Sprzedaż → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
-O inwestycji albo przetargu handlowcy dowiadują się za późno.
+Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.
 
-Miejsce: Sprzedaż → karta 1 → Rozwiązanie · limit 160 zn. · długość 142 zn.
+Miejsce: Sprzedaż → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
-Bot codziennie sprawdza rejestry i wiadomości o firmach, a handlowiec dostaje kartę z oceną od 1 do 10 i powodem kontaktu.
+System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
 
-Miejsce: Sprzedaż → karta 1 → Efekt · limit 160 zn. · długość 100 zn.
+Miejsce: Sprzedaż → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
-131 ze 134 sprawdzonych firm było trafnych, czyli 97,8%. Bot zebrał 403 leady (pomiar z 20.10.2026).
+Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
 
 Notatka: klient pod NDA, bez nazwy i bez branży (w. 33).
+
+Miejsce: Sprzedaż → karta 1 → wiersz w miejscu liczby, z ikoną (lupa) · 09.12 (TEKSTY-PANELI-V2)
+
+Powód kontaktu przy każdej firmie
+
+Miejsce: Sprzedaż → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
+
+- Nie doda firmy bez sygnału i bez źródła.
+- Nie pokaże firm, które wykluczysz.
+
+Miejsce: Sprzedaż → karta 1 → warunki pod obrazkami (SCENARIUSZE-V2, sekcja 6, dosłownie) · 09.12 (TEKSTY-PANELI-V2)
+
+- Źródła dobieramy do Twojej branży.
+- Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.
 
 Miejsce: Sprzedaż → karta 2 → tytuł · limit 40 zn. · długość 40 zn.
 
@@ -413,11 +459,11 @@ Działa codziennie u klienta pod NDA od 12.10.2026
 
 Miejsce: Sprzedaż → karta 2 → plakietka wspólna · limit 60 zn. · długość 32 zn.
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
-Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 114 zn.
+Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 09.12 (TEKSTY-PANELI-V2; zgoda partnera do rozstrzygnięcia, sekcja 5 tamtego pliku)
 
-Podobny bot szuka przetargów i sygnałów zakupu dla zakładu recyklingu. W tygodniu 19-26.10.2026 znalazł 62 tematy.
+W pomiarze z 20.10.2026 trafnych było 131 ze 134 sprawdzonych firm. Podobny bot szuka przetargów dla zakładu recyklingu.
 
 Notatka: 62 = 20 tematów z przetargów (w. 7) i 42 z sygnałów (w. 8). Zakładka „Ogłoszenie o pracę” potwierdzona w dokumentacji tego systemu (przegląd faktów 12.11).
 
@@ -445,27 +491,40 @@ Miejsce: Sprzedaż → karta 4 → lista pomysłów · limit 70 zn. na punkt · 
 
 ### 4.4 Zamówienia i operacje
 
-Miejsce: Zamówienia → karta 1 → tytuł nad filmem · limit 40 zn. · długość 26 zn.
+Miejsce: Zamówienia → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
-Zamówienia z SMS-a i maila
+Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
-Miejsce: Zamówienia → karta 1 → plakietka · limit 60 zn. · długość 22 zn.
+Miejsce: Zamówienia → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
 
 Uruchomiony 15.10.2026
 
-Miejsce: Zamówienia → karta 1 → Problem · limit 160 zn. · długość 131 zn.
+Miejsce: Zamówienia → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
-Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu.
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.
 
-Miejsce: Zamówienia → karta 1 → Rozwiązanie · limit 160 zn. · długość 121 zn.
+Miejsce: Zamówienia → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
-Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki.
+System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
 
-Miejsce: Zamówienia → karta 1 → Efekt · limit 160 zn. · długość 67 zn.
+Miejsce: Zamówienia → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
-W naszych testach bot odpowiadał na SMS w 7-36 sekund (15.10.2026).
+Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
 
 Notatka: przegląd faktów 12.11: to były nasze testy (11 SMS-ów z symulatora), a nie testy odbioru, więc dopisek z decyzji 11 zmieniony; źródło `clients/active/lukasz-sitko-drinks2cash/02-meetings/2026-10-27-spotkanie-PRZYGOTOWANIE.md`. Liczbę zamówień z codziennej pracy dokładamy po pierwszych tygodniach (od 13 do 27.10 nie było prawdziwego zamówienia).
+
+Miejsce: Zamówienia → karta 1 → wiersz w miejscu liczby, z ikoną (koszyk) · 09.12 (TEKSTY-PANELI-V2)
+
+Zamówienie dopiero po „tak” klienta
+
+Miejsce: Zamówienia → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
+
+- Nie da rabatu i nie potwierdzi terminu, którego nie ustaliłeś.
+- Nie podmieni produktu bez pytania. Reklamację przekaże człowiekowi.
+
+Miejsce: Zamówienia → karta 1 → warunki pod obrazkami (SCENARIUSZE-V2, sekcja 6, dosłownie) · 09.12 (TEKSTY-PANELI-V2)
+
+- O dostępności mówi, gdy podłączymy Twój stan magazynu.
 
 Miejsce: Zamówienia → karta 2 → tytuł · limit 40 zn. · długość 39 zn.
 
@@ -491,7 +550,7 @@ Zbudowany dla hurtowni blach, przekazany 04.09.2026
 
 Miejsce: Zamówienia → karta 2 → plakietka wspólna · limit 60 zn. · długość 45 zn.
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 Miejsce: Zamówienia → karta 3 → fragment opinii w wyglądzie Google · 1:1, jedno zdanie · długość 114 zn.
 
@@ -513,25 +572,35 @@ Miejsce: Zamówienia → karta 4 → lista pomysłów · limit 70 zn. na punkt �
 
 ### 4.5 Logistyka i dokumenty
 
-Miejsce: Logistyka → karta 1 → tytuł nad filmem · limit 40 zn. · długość 28 zn.
+Miejsce: Logistyka → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
-Dokumenty z maila do arkusza
+Dokumenty i maile bez przepisywania
 
-Miejsce: Logistyka → karta 1 → plakietka · limit 60 zn. · długość 46 zn.
+Miejsce: Logistyka → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
 
 Działa w zakładzie recyklingu od kwietnia 2026
 
-Miejsce: Logistyka → karta 1 → Problem · limit 160 zn. · długość 106 zn.
+Miejsce: Logistyka → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
-Ktoś codziennie przepisuje pola z dokumentów do arkusza, a gdy ma urlop, dokumenty czekają.
+Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
 
-Miejsce: Logistyka → karta 1 → Rozwiązanie · limit 160 zn. · długość 142 zn.
+Miejsce: Logistyka → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
-Pracownik wysyła dokument mailem, a bot wpisuje dane do arkusza właściwego handlowca.
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
 
-Miejsce: Logistyka → karta 1 → Efekt · limit 160 zn. · długość 88 zn.
+Miejsce: Logistyka → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
-215 dokumentów przyjęcia od kwietnia do października 2026, każdy przetworzony bez błędu.
+Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.
+
+Miejsce: Logistyka → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
+
+- Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.
+- Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.
+
+Miejsce: Logistyka → karta 1 → warunki pod obrazkami (SCENARIUSZE-V2, sekcja 6, dosłownie) · 09.12 (TEKSTY-PANELI-V2)
+
+- Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.
+- Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.
 
 Miejsce: Logistyka → karta 2 → tytuł · limit 40 zn. · długość 34 zn.
 
@@ -563,7 +632,7 @@ Ten sam mechanizm, przykład możliwości
 
 Miejsce: Logistyka → karta 2 → plakietka wspólna · limit 60 zn. · długość 39 zn.
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 98 zn.
 
@@ -1001,8 +1070,8 @@ Miejsce: Stopka → kolumna Systemy (linki do paneli systemów, `/#system-<id>`,
 - Recepcja i telefony
 - Marketing
 - Sprzedaż
-- Operacje i zamówienia
-- Logistyka i dokumenty
+- Zamówienia i obsługa klienta
+- Dokumenty i maile
 
 Miejsce: Stopka → kolumna Współpraca · limit 24 zn. · najdłuższy punkt 13 zn.
 

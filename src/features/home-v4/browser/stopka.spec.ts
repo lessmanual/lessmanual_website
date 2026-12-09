@@ -29,7 +29,7 @@ for (const vp of [
   test.describe(`stopka ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    test("na / klik w Logistyka i dokumenty przełącza dział bez przeładowania", async ({ page }) => {
+    test("na / klik w Dokumenty i maile przełącza dział bez przeładowania", async ({ page }) => {
       await zDecyzjaOCookies(page);
       let zaladowania = 0;
       page.on("load", () => {

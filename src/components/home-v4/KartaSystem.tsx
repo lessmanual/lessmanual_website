@@ -1,11 +1,19 @@
 "use client";
 
-import { CircleAlert, Phone, Play } from "lucide-react";
+import { Ban, CircleAlert, FileText, Phone, PenLine, Play, Search, ShoppingCart, type LucideIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import { HOME_V4, type DzialId, type Film, type KartaFilm } from "@/content/home-v4";
+import { HOME_V4, type DzialId, type Film, type IkonaWyroznienia, type KartaFilm } from "@/content/home-v4";
 import { nazwaPliku, useWideoPomiar } from "@/lib/use-wideo-pomiar";
 import { IkonaSystemu } from "./ikony-systemow";
 import styles from "./Karty.module.css";
+
+const IKONY_WYROZNIENIA: Record<IkonaWyroznienia, LucideIcon> = {
+  sluchawka: Phone,
+  dokument: FileText,
+  koszyk: ShoppingCart,
+  lupa: Search,
+  pioro: PenLine,
+};
 
 // Jawny typ zwrotny: bez niego TS zawęża `film` do `null` (dziś żaden system nie ma filmu) i gałąź z filmem staje się `never`.
 function filmKarty(karta: KartaFilm): Film | null {
@@ -81,10 +89,10 @@ export function FilmSystemu({ karta, dzial }: { karta: KartaFilm; dzial: DzialId
   );
 }
 
-// Trzy obrazki pod filmem: Przed (ikona i jedno zdanie problemu), System (ikona i jedno zdanie rozwiązania),
-// Efekt (jedna duża liczba albo wyróżnienie i zdanie efektu). Telefony zamiast liczby mają słuchawkę (decyzja Bartka 12.11).
+// Cztery obrazki pod filmem: Przed (ikona i jedno zdanie problemu), System (ikona i jedno zdanie rozwiązania),
+// Efekt (jedna duża liczba albo wyróżnienie z ikoną i zdanie efektu), Czego nie zrobi (dwa zakazy, uwaga Bartka 08.12).
 export function TrzyObrazki({ karta, dzial }: { karta: KartaFilm; dzial: DzialId }) {
-  const [przed, system, efekt] = HOME_V4.dzialy.etykiety;
+  const [przed, system, efekt, czegoNieZrobi] = HOME_V4.dzialy.etykiety;
   const { wyroznienie } = karta;
   return (
     <dl className={styles.trzy} data-qa="trzy-obrazki">
@@ -111,14 +119,46 @@ export function TrzyObrazki({ karta, dzial }: { karta: KartaFilm; dzial: DzialId
               {wyroznienie.tekst}
             </span>
           ) : (
-            <span className={styles.wyrozWiersz}>
-              <Phone className={styles.sluchawka} size={22} aria-hidden="true" />
-              {wyroznienie.tekst}
-            </span>
+            <WierszWyroznienia ikona={wyroznienie.ikona} tekst={wyroznienie.tekst} />
           )}
           <span className={styles.efekt}>{karta.efekt}</span>
         </dd>
       </div>
+      <div className={`${styles.obrazek} ${styles.obrazekNieZrobi}`}>
+        <dt>
+          <Ban className={styles.obrazekIkona} size={30} strokeWidth={1.7} aria-hidden="true" />
+          {czegoNieZrobi}
+        </dt>
+        <dd>
+          <ul className={styles.nieZrobi} data-qa="czego-nie-zrobi">
+            {karta.czegoNieZrobi.map((zakaz) => (
+              <li key={zakaz}>{zakaz}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
     </dl>
+  );
+}
+
+function WierszWyroznienia({ ikona, tekst }: { ikona: IkonaWyroznienia; tekst: string }) {
+  const Ikona = IKONY_WYROZNIENIA[ikona];
+  return (
+    <span className={styles.wyrozWiersz}>
+      <Ikona className={styles.sluchawka} size={22} aria-hidden="true" />
+      {tekst}
+    </span>
+  );
+}
+
+// Warunki oferty z filmu (SCENARIUSZE-V2.md, sekcja 6), zaraz pod czterema obrazkami: czyta je ten, kto właśnie obejrzał film.
+export function WarunkiSystemu({ karta }: { karta: KartaFilm }) {
+  if (karta.warunki.length === 0) return null;
+  return (
+    <ul className={styles.warunki} data-qa="warunki-systemu">
+      {karta.warunki.map((zdanie) => (
+        <li key={zdanie}>{zdanie}</li>
+      ))}
+    </ul>
   );
 }

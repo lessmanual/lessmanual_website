@@ -10,17 +10,22 @@ export const DZIALY: readonly DzialId[] = ["telefony", "marketing", "sprzedaz", 
 
 export type Film = { src: string; poster: string; napisy: string | null };
 
-// Film 16:9 systemu z pliku w public/wideo/systemy/<folder>/ (08.12). Folder ma nazwę z toru filmów, a nie z id działu:
-// telefony = recepcja, zamowienia = operacje (dopasowane po tytule karty i treści napisów). Napisy są wypalone w obrazie,
+// Film 16:9 systemu z pliku w public/wideo/systemy/<folder>/ (seria v2, 09.12). Folder ma nazwę z toru filmów, a nie z id działu:
+// telefony = recepcja (F3), zamowienia = operacje (F2), logistyka = dokumenty i maile (F1). Nazwa pliku ma przyrostek `-v2`,
+// bo pomiar oglądania wysyła ją jako `wersja` i w GA4 trzeba odróżnić serię v2 od v1. Napisy są wypalone w obrazie,
 // ścieżka WebVTT jest dla czytników ekranu i wyszukiwarek.
 function filmSystemu(folder: "recepcja" | "marketing" | "sprzedaz" | "operacje" | "logistyka"): Film {
-  const baza = `/wideo/systemy/${folder}/${folder}`;
+  const baza = `/wideo/systemy/${folder}/${folder}-v2`;
   return { src: `${baza}-169.mp4`, poster: `${baza}-169.jpg`, napisy: `${baza}.vtt` };
 }
 
+// Wiersz z ikoną zamiast liczby: systemy, których film mówi o tym, co sprawdzają i czego nie robią, a nie o liczbie
+// (Telefony od 12.11, od 09.12 także Zamówienia, Sprzedaż i Marketing; uwaga Bartka 08.12).
+export type IkonaWyroznienia = "sluchawka" | "dokument" | "koszyk" | "lupa" | "pioro";
+
 export type Wyroznienie =
   | { rodzaj: "liczba"; tekst: string } // podciąg `efekt`, miedź
-  | { rodzaj: "wiersz"; tekst: string; ikona: "sluchawka" }; // Telefony: bez liczby (decyzja Bartka 12.11)
+  | { rodzaj: "wiersz"; tekst: string; ikona: IkonaWyroznienia };
 
 // Zdjęcie profilowe autora opinii (Google albo LinkedIn). Pole jest opcjonalne, bo zdjęcie wstawiamy tylko za zgodą
 // albo gdy autor ma je publicznie w profilu; bez zdjęcia karta pokazuje inicjał (uwaga Bartka 01.12).
@@ -41,6 +46,11 @@ export type KartaFilm = {
   problem: string;
   rozwiazanie: string;
   efekt: string;
+  // Dwa zakazy systemu, czwarty obrazek panelu (uwaga Bartka 08.12: pokazać, czego system nie może, bo ludzie się tego boją).
+  czegoNieZrobi: readonly [string, string];
+  // Warunki oferty pokazanej w filmie (CSO 08.12): stoją obok filmu, żeby oglądający przeczytał je tam, gdzie obiecanie
+  // mogłoby wprowadzić w błąd. Treść dosłownie z SCENARIUSZE-V2.md, sekcja 6.
+  warunki: readonly string[];
   wyroznienie: Wyroznienie;
   film: Film | null;
 };
@@ -91,8 +101,9 @@ const NAZWY = {
   telefony: "Recepcja i telefony",
   marketing: "Marketing",
   sprzedaz: "Sprzedaż",
-  zamowienia: "Operacje i zamówienia",
-  logistyka: "Logistyka i dokumenty",
+  // 09.12 (TEKSTY-PANELI-V2): klucze techniczne `zamowienia` i `logistyka` zostają, zmienia się tylko tekst.
+  zamowienia: "Zamówienia i obsługa klienta",
+  logistyka: "Dokumenty i maile",
 } as const;
 
 const NAV = {
@@ -136,13 +147,13 @@ const HERO = {
     { wartosc: "31", podpis: "wdrożeń" },
     { wartosc: "5,0", podpis: "w Google (4 opinie)" },
   ],
-  // Film hero z lektorem (08.12), do podmiany na nagranie Bartka: ten sam kształt `FilmHero`, inne pliki.
+  // Film hero z lektorem (seria v2, 09.12), do podmiany na nagranie Bartka: ten sam kształt `FilmHero`, inne pliki.
   // Dwa kadry: 16:9 od 601 px, 9:16 na telefonie do 600 px. Napisy są wypalone w obrazie; ścieżka WebVTT jest dla
-  // czytników ekranu i wyszukiwarek.
+  // czytników ekranu i wyszukiwarek. Przyrostek `-v2` w nazwie pliku odróżnia serię w pomiarze GA4 (pole `wersja`).
   film: {
-    szeroki: { src: "/wideo/hero/hero-169.mp4", plakat: "/wideo/hero/hero-169-plakat.jpg" },
-    pionowy: { src: "/wideo/hero/hero-916.mp4", plakat: "/wideo/hero/hero-916-plakat.jpg" },
-    napisy: "/wideo/hero/hero.vtt",
+    szeroki: { src: "/wideo/hero/hero-v2-169.mp4", plakat: "/wideo/hero/hero-v2-169-plakat.jpg" },
+    pionowy: { src: "/wideo/hero/hero-v2-916.mp4", plakat: "/wideo/hero/hero-v2-916-plakat.jpg" },
+    napisy: "/wideo/hero/hero-v2.vtt",
   },
   plakatFilmu: { src: "/bartek.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
   podpisFilmu: "Kim jesteśmy i jak zaczynamy, 40 s",
@@ -165,11 +176,15 @@ const PRZEJSCIE = {
     "Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.",
 } as const;
 
-// Jedna plakietka dla każdego przykładu (uwaga Bartka 08.12), żeby dane wymyślone nie wyglądały na referencję.
-const PLAKIETKA_POKAZU = "Pokaz koncepcji, dane wymyślone";
+// Jedna plakietka dla każdego przykładu. Decyzja Bartka 09.12: systemy działają u klientów, a dane w filmach i przykładach
+// są zmienione, bo dane klientów są poufne; nikt nie ma pomyśleć, że to demo albo coś, czego nie robiliśmy.
+const PLAKIETKA_POKAZU = "Działa u klientów, dane przykładowe";
 
 const DZIALY_WSPOLNE = {
   h2: "Systemy, które już pracują u naszych klientów",
+  // Widoczne pod nagłówkiem sekcji (decyzja Bartka 09.12), żeby filmy i przykłady nie wyglądały na demo.
+  potwierdzenie:
+    "Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.",
   lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.",
   // Link do indeksu podstron pod rzutem (decyzja Bartka 08.12: w nagłówku zostaje samo „Systemy”, indeks stoi tu i w stopce).
   linkWszystkie: { label: "Zobacz wszystkie systemy", href: "/systemy" },
@@ -178,9 +193,9 @@ const DZIALY_WSPOLNE = {
     etykieta: "Jak oglądać systemy w trzech krokach",
     kroki: ["Kliknij pokój", "Obejrzyj film", "Zobacz przykład"],
   },
-  // Plakietka przy każdym przykładzie i podglądzie ekranu (uwaga Bartka 08.12: wymyślone dane to pokaz koncepcji, nie referencja).
+  // Plakietka przy każdym przykładzie i podglądzie ekranu (decyzja Bartka 09.12: system działa u klientów, dane zmienione dla poufności).
   plakietkaPokazu: PLAKIETKA_POKAZU,
-  etykiety: ["Przed", "System", "Efekt"],
+  etykiety: ["Przed", "System", "Efekt", "Czego nie zrobi"],
   naglowekPomyslow: "Co możemy zbudować u Ciebie",
   plakietkaPomyslow: "Możliwe u Ciebie",
   liniaPomyslow: "System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.",
@@ -233,13 +248,21 @@ const TELEFONY_KARTY_PELNE = [
     {
       rodzaj: "film",
       tytul: "Agent głosowy w recepcji",
-      plakietka: "Zbudowany dla poradni medycznej, oddany we wrześniu 2026",
+      plakietka: "Pilot dla poradni medycznej, wrzesień 2026",
       problem:
         "Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.",
       rozwiazanie:
-        "Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie.",
-      efekt: "Telefon jest odebrany także po godzinach, a zespół dostaje zapisaną sprawę do załatwienia.",
-      wyroznienie: { rodzaj: "wiersz", tekst: "Odbiera, umawia, przekazuje sprawę zespołowi", ikona: "sluchawka" },
+        "Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.",
+      efekt: "Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.",
+      czegoNieZrobi: [
+        "Nie udziela porad i nie daje rabatów.",
+        "Nie wpisze terminu, którego nie ma w Twoim kalendarzu.",
+      ],
+      warunki: [
+        "Przełożenie wpisuje sam, gdy program na to pozwala. Jeśli nie, przekazuje je recepcji gotowe do kliknięcia.",
+        "Agent mówi na początku, że rozmowa może być nagrywana. Zbiera tylko dane potrzebne do wizyty.",
+      ],
+      wyroznienie: { rodzaj: "wiersz", tekst: "Odbiera i umawia, także wieczorem", ikona: "sluchawka" },
       film: filmSystemu("recepcja"),
     },
     {
@@ -283,18 +306,23 @@ const TELEFONY = {
 const MARKETING = {
   id: "marketing",
   nazwa: NAZWY.marketing,
-  zakladka: "Marketing: treści pod Google",
+  zakladka: "Marketing: treści z pytań klientów",
   karty: [
     {
       rodzaj: "film",
-      tytul: "Treści sklepu pod Google",
+      tytul: "Treści z pytań Twoich klientów",
       plakietka: "Działa w sklepie z oświetleniem LED od grudnia 2025",
       problem:
-        "Poradniki ściągają klientów z Google, ale nikt nie ma czasu ich pisać i aktualizować.",
+        "Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.",
       rozwiazanie:
-        "Agent AI pisze poradniki i rankingi na danych Twojego sklepu, a Ty zatwierdzasz plan.",
-      efekt: "2 906 kliknięć z Google z artykułów opublikowanych w 2026 roku (raport z 21.09.2026).",
-      wyroznienie: { rodzaj: "liczba", tekst: "2 906" },
+        "System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.",
+      efekt: "Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.",
+      czegoNieZrobi: [
+        "Nie opublikuje niczego bez Twojej akceptacji.",
+        "Nie wymyśli liczb ani opinii. Pisze tylko o produktach, które masz.",
+      ],
+      warunki: ["Gotowe filmy i raport ruchu to rozszerzenie. Raport wymaga dostępu do Google Search Console."],
+      wyroznienie: { rodzaj: "wiersz", tekst: "Nic nie wychodzi bez Twojego „ok”", ikona: "pioro" },
       film: filmSystemu("marketing"),
     },
     {
@@ -303,7 +331,7 @@ const MARKETING = {
       opis: "Wybierz źródło tematu i zobacz plan, który dostajesz do akceptacji.",
       zakladki: PRZYKLADY.marketing,
       plakietkaWspolna: PLAKIETKA_POKAZU,
-      drugiDowod: null,
+      drugiDowod: "Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).",
     },
     {
       rodzaj: "opinia",
@@ -330,18 +358,27 @@ const MARKETING = {
 const SPRZEDAZ = {
   id: "sprzedaz",
   nazwa: NAZWY.sprzedaz,
-  zakladka: "Sprzedaż: sygnały zakupu",
+  zakladka: "Sprzedaż: klienci z powodem do rozmowy",
   karty: [
     {
       rodzaj: "film",
-      tytul: "Firmy z sygnałem zakupu",
+      tytul: "Klienci z powodem do rozmowy",
       plakietka: "Działa codziennie od 12.10.2026",
       problem:
-        "O inwestycji albo przetargu handlowcy dowiadują się za późno.",
+        "Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.",
       rozwiazanie:
-        "Bot codziennie sprawdza rejestry i wiadomości o firmach, a handlowiec dostaje kartę z oceną od 1 do 10 i powodem kontaktu.",
-      efekt: "131 ze 134 sprawdzonych firm było trafnych, czyli 97,8%. Bot zebrał 403 leady (pomiar z 20.10.2026).",
-      wyroznienie: { rodzaj: "liczba", tekst: "97,8%" },
+        "System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.",
+      efekt:
+        "Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.",
+      czegoNieZrobi: [
+        "Nie doda firmy bez sygnału i bez źródła.",
+        "Nie pokaże firm, które wykluczysz.",
+      ],
+      warunki: [
+        "Źródła dobieramy do Twojej branży.",
+        "Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.",
+      ],
+      wyroznienie: { rodzaj: "wiersz", tekst: "Powód kontaktu przy każdej firmie", ikona: "lupa" },
       film: filmSystemu("sprzedaz"),
     },
     {
@@ -351,7 +388,7 @@ const SPRZEDAZ = {
       zakladki: PRZYKLADY.sprzedaz,
       plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod:
-        "Podobny bot szuka przetargów i sygnałów zakupu dla zakładu recyklingu. W tygodniu 19-26.10.2026 znalazł 62 tematy.",
+        "W pomiarze z 20.10.2026 trafnych było 131 ze 134 sprawdzonych firm. Podobny bot szuka przetargów dla zakładu recyklingu.",
     },
     {
       rodzaj: "opinia",
@@ -381,18 +418,23 @@ const SPRZEDAZ = {
 const ZAMOWIENIA_PELNE = {
   id: "zamowienia",
   nazwa: NAZWY.zamowienia,
-  zakladka: "Operacje: zamówienia z SMS-a",
+  zakladka: "Zamówienia: z SMS-a i maila do programu",
   karty: [
     {
       rodzaj: "film",
-      tytul: "Zamówienia z SMS-a i maila",
+      tytul: "Zamówienia z SMS-a i maila, odpowiedzi dla klientów",
       plakietka: "Uruchomiony 15.10.2026",
       problem:
-        "Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu.",
+        "Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.",
       rozwiazanie:
-        "Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki.",
-      efekt: "W naszych testach bot odpowiadał na SMS w 7-36 sekund (15.10.2026).",
-      wyroznienie: { rodzaj: "liczba", tekst: "7-36 sekund" },
+        "System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.",
+      efekt: "Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.",
+      czegoNieZrobi: [
+        "Nie da rabatu i nie potwierdzi terminu, którego nie ustaliłeś.",
+        "Nie podmieni produktu bez pytania. Reklamację przekaże człowiekowi.",
+      ],
+      warunki: ["O dostępności mówi, gdy podłączymy Twój stan magazynu."],
+      wyroznienie: { rodzaj: "wiersz", tekst: "Zamówienie dopiero po „tak” klienta", ikona: "koszyk" },
       film: filmSystemu("operacje"),
     },
     {
@@ -436,17 +478,25 @@ const ZAMOWIENIA = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA
 const LOGISTYKA = {
   id: "logistyka",
   nazwa: NAZWY.logistyka,
-  zakladka: "Logistyka: dokumenty z maila",
+  zakladka: "Dokumenty i maile: bez przepisywania",
   karty: [
     {
       rodzaj: "film",
-      tytul: "Dokumenty z maila do arkusza",
+      tytul: "Dokumenty i maile bez przepisywania",
       plakietka: "Działa w zakładzie recyklingu od kwietnia 2026",
       problem:
-        "Ktoś codziennie przepisuje pola z dokumentów do arkusza, a gdy ma urlop, dokumenty czekają.",
+        "Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.",
       rozwiazanie:
-        "Pracownik wysyła dokument mailem, a bot wpisuje dane do arkusza właściwego handlowca.",
-      efekt: "215 dokumentów przyjęcia od kwietnia do października 2026, każdy przetworzony bez błędu.",
+        "System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.",
+      efekt: "Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.",
+      czegoNieZrobi: [
+        "Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.",
+        "Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.",
+      ],
+      warunki: [
+        "Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
+        "Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.",
+      ],
       wyroznienie: { rodzaj: "liczba", tekst: "215" },
       film: filmSystemu("logistyka"),
     },

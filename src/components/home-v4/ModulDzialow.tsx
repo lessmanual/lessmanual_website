@@ -21,6 +21,9 @@ export function ModulDzialow() {
           {dzialy.h2}
         </h2>
         <p className={`lm-lead ${styles.lead}`}>{dzialy.lead}</p>
+        <p className={`lm-lead ${styles.lead}`} data-qa="systemy-potwierdzenie">
+          {dzialy.potwierdzenie}
+        </p>
         <ol className={styles.kroki} aria-label={dzialy.instrukcja.etykieta} data-qa="instrukcja">
           {dzialy.instrukcja.kroki.map((tekst, i) => {
             const Ikona = IKONY_KROKOW[i] ?? Eye;

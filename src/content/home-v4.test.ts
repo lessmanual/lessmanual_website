@@ -11,7 +11,7 @@ const DECK = resolve(process.cwd(), "docs/superpowers/specs/2026-11-12-strona-v4
 
 // Sprawdza go osobny test, bo w kodzie nazwa działu jest podstawiana.
 // uwaga Bartka 08.12: Systemy zamiast Działów.
-const DYMEK_Z_NAZWA = "Wybrane: Operacje i zamówienia. Niżej pokazuję system, który się tym zajmuje.";
+const DYMEK_Z_NAZWA = "Wybrane: Zamówienia i obsługa klienta. Niżej pokazuję system, który się tym zajmuje.";
 
 // Cudzysłowy zdejmujemy po obu stronach: dane trzymają tekst bez cudzysłowu zewnętrznego, bo dodaje go wygląd karty.
 const norm = (s: string): string => s.replace(/[„”“]/g, "").replace(/\s+/g, " ").trim();
@@ -90,7 +90,7 @@ describe("teksty v4 1:1", () => {
   });
 
   it("najdłuższa nazwa działu daje dymek z tekstów", () => {
-    expect(bzykPoWyborze("Operacje i zamówienia")).toBe(DYMEK_Z_NAZWA);
+    expect(bzykPoWyborze("Zamówienia i obsługa klienta")).toBe(DYMEK_Z_NAZWA);
   });
 
   it("liczba w efekcie jest fragmentem efektu, bo karta ma jedną liczbę i musi się zgadzać z tekstem", () => {
@@ -122,13 +122,13 @@ describe("teksty v4 1:1", () => {
   it("pokoje na rzucie podpisane nazwą systemu, pełne nazwy tematów w hero", () => {
     expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].zakladka)).toEqual([
       "Recepcja: agent głosowy",
-      "Marketing: treści pod Google",
-      "Sprzedaż: sygnały zakupu",
-      "Operacje: zamówienia z SMS-a",
-      "Logistyka: dokumenty z maila",
+      "Marketing: treści z pytań klientów",
+      "Sprzedaż: klienci z powodem do rozmowy",
+      "Zamówienia: z SMS-a i maila do programu",
+      "Dokumenty i maile: bez przepisywania",
     ]);
     expect(HOME_V4.hero.klawisze[0]).toBe("Recepcja i telefony");
-    expect(HOME_V4.hero.klawisze[3]).toBe("Operacje i zamówienia");
+    expect(HOME_V4.hero.klawisze[3]).toBe("Zamówienia i obsługa klienta");
     expect(JSON.stringify(HOME_V4)).not.toMatch(/Pokaż/);
   });
 
@@ -157,19 +157,60 @@ describe("teksty v4 1:1", () => {
     expect(DZIALY).toEqual(["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"]);
   });
 
-  it("wyróżnienia kart 1 są z tekstów, bo to jedyna liczba na karcie", () => {
+  it("wyróżnienia kart 1 są z tekstów (TEKSTY-PANELI-V2), bo to jedyne miejsce liczby albo ikony na karcie", () => {
     const l = HOME_V4.dzialy.lista;
-    expect(l.telefony.karty[0].wyroznienie).toEqual({
-      rodzaj: "wiersz",
-      tekst: "Odbiera, umawia, przekazuje sprawę zespołowi",
-      ikona: "sluchawka",
-    });
-    expect([l.marketing, l.sprzedaz, l.zamowienia, l.logistyka].map((d) => d.karty[0].wyroznienie.tekst)).toEqual([
-      "2 906",
-      "97,8%",
-      "7-36 sekund",
-      "215",
+    expect(DZIALY.map((id) => l[id].karty[0].wyroznienie)).toEqual([
+      { rodzaj: "wiersz", tekst: "Odbiera i umawia, także wieczorem", ikona: "sluchawka" },
+      { rodzaj: "wiersz", tekst: "Nic nie wychodzi bez Twojego „ok”", ikona: "pioro" },
+      { rodzaj: "wiersz", tekst: "Powód kontaktu przy każdej firmie", ikona: "lupa" },
+      { rodzaj: "wiersz", tekst: "Zamówienie dopiero po „tak” klienta", ikona: "koszyk" },
+      { rodzaj: "liczba", tekst: "215" },
     ]);
+  });
+
+  // Bartek 08.12: ludzie boją się tego, co agent może zrobić sam, więc każdy system mówi, czego nie zrobi.
+  it("każdy system ma dwa zakazy, a etykieta czwartego obrazka to „Czego nie zrobi”", () => {
+    expect(HOME_V4.dzialy.etykiety).toEqual(["Przed", "System", "Efekt", "Czego nie zrobi"]);
+    for (const id of DZIALY) expect(HOME_V4.dzialy.lista[id].karty[0].czegoNieZrobi, id).toHaveLength(2);
+  });
+
+  // CSO 08.12: filmy pokazują ofertę z rozszerzeniami, więc warunki stoją w panelu systemu, dosłownie z SCENARIUSZE-V2.md (sekcja 6).
+  it("osiem warunków z SCENARIUSZE-V2 stoi dosłownie w panelach właściwych systemów", () => {
+    const l = HOME_V4.dzialy.lista;
+    expect(l.logistyka.karty[0].warunki).toEqual([
+      "Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
+      "Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.",
+    ]);
+    expect(l.zamowienia.karty[0].warunki).toEqual(["O dostępności mówi, gdy podłączymy Twój stan magazynu."]);
+    expect(l.telefony.karty[0].warunki).toEqual([
+      "Przełożenie wpisuje sam, gdy program na to pozwala. Jeśli nie, przekazuje je recepcji gotowe do kliknięcia.",
+      "Agent mówi na początku, że rozmowa może być nagrywana. Zbiera tylko dane potrzebne do wizyty.",
+    ]);
+    expect(l.sprzedaz.karty[0].warunki).toEqual([
+      "Źródła dobieramy do Twojej branży.",
+      "Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.",
+    ]);
+    expect(l.marketing.karty[0].warunki).toEqual([
+      "Gotowe filmy i raport ruchu to rozszerzenie. Raport wymaga dostępu do Google Search Console.",
+    ]);
+  });
+
+  // Decyzja Bartka 09.12: systemy działają u klientów, dane są zmienione dla poufności; nic nie ma brzmieć jak demo.
+  it("sekcja systemów mówi wprost, że systemy działają u klientów na zmienionych danych, a plakietka nie mówi „koncepcja”", () => {
+    expect(HOME_V4.dzialy.potwierdzenie).toBe(
+      "Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.",
+    );
+    expect(HOME_V4.dzialy.plakietkaPokazu).toBe("Działa u klientów, dane przykładowe");
+    const tekst = JSON.stringify([HOME_V4.dzialy, PRZYKLADY]);
+    // „demonstracji” z warunków płatności jest poza sekcją systemów, więc tu zakaz jest bezwzględny.
+    expect(tekst).not.toMatch(/koncepcj|wymyślon|demo/i);
+  });
+
+  // Pomiar GA4 wysyła nazwę pliku jako `wersja`: przyrostek -v2 odróżnia serię od v1 w raporcie.
+  it("pliki filmów mają przyrostek -v2, żeby w GA4 odróżnić serię od v1", () => {
+    for (const id of DZIALY) expect(HOME_V4.dzialy.lista[id].karty[0].film?.src, id).toMatch(/-v2-169\.mp4$/);
+    expect(FILM_HERO?.szeroki.src).toMatch(/hero-v2-169\.mp4$/);
+    expect(FILM_HERO?.pionowy.src).toMatch(/hero-v2-916\.mp4$/);
   });
 
   // 01.12: doszły pytania o płatność (z karty kosztów Współpracy) i o modele AI (z akapitu Bezpieczeństwa, pod flagą).

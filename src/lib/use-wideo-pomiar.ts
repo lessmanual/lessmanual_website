@@ -15,7 +15,7 @@ import {
 export type OpisFilmu = {
   // Stały identyfikator filmu w GA4: `hero`, `system_<id działu>`.
   film: string;
-  // Nazwa pliku źródła (np. `hero-169.mp4`): po podmianie renderu da się porównać wersje w raporcie.
+  // Nazwa pliku źródła (np. `hero-v2-169.mp4`): po podmianie renderu da się porównać wersje w raporcie.
   wersja: string;
 };
 

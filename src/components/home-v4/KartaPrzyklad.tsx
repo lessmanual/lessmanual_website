@@ -147,7 +147,7 @@ export function KartaPrzyklad({ karta, dzial }: { karta: DaneKarty; dzial: Dzial
   const id = (nr: number) => `przyklad-${dzial}-${nr}`;
   return (
     <article className={styles.przyklad} ref={kartaRef}>
-      {/* Plakietka pokazu (uwaga Bartka 08.12): na górze, żeby dane wymyślone nie wyglądały na referencję. */}
+      {/* Plakietka pokazu (uwaga Bartka 08.12): na górze, żeby zmienione dane (system działa u klientów) nie wyglądały na demo. */}
       <p className={styles.plakietkaWspolna} data-qa="plakietka-pokazu">
         {karta.plakietkaWspolna}
       </p>

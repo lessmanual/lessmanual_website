@@ -50,7 +50,7 @@ for (const vp of [
       await page.locator(`${KLAWISZ}[data-dzial="zamowienia"]`).click();
       const panel = page.locator('[data-qa="panel-dzialu"]:visible');
       await expect(panel).toHaveAttribute("data-dzial", "zamowienia");
-      await expect(panel.locator('[data-qa="panel-tytul"]')).toHaveText("Operacje i zamówienia");
+      await expect(panel.locator('[data-qa="panel-tytul"]')).toHaveText("Zamówienia i obsługa klienta");
       // Płynne przewijanie: czekamy, aż rzut z panelem stanie przy górnej krawędzi (pod nagłówkiem).
       await expect
         .poll(() => page.locator("#dzialy-zakladki").evaluate((el) => Math.round(el.getBoundingClientRect().top)), {
@@ -123,7 +123,7 @@ for (const vp of [
       await expect(sciezka).toHaveAttribute("kind", "captions");
       expect(await sciezka.evaluate((el) => el.hasAttribute("default"))).toBe(false);
       // Telefon do 600 px dostaje plik 9:16, reszta 16:9.
-      await expect(wideo).toHaveAttribute("src", telefon ? /hero-916\.mp4$/ : /hero-169\.mp4$/);
+      await expect(wideo).toHaveAttribute("src", telefon ? /hero-v2-916\.mp4$/ : /hero-v2-169\.mp4$/);
       const ekran = await film.locator('[data-qa="hero-film-ekran"]').boundingBox();
       const h1 = await page.locator("h1").boundingBox();
       const klawisze = await page.locator(KLAWISZ).last().boundingBox();

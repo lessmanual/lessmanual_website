@@ -149,7 +149,7 @@ describe("useWideoPomiar", () => {
     const wideo = zamontuj(<FilmSystemu karta={karta} dzial="telefony" />);
     graj(wideo, 0, 12);
     const start = wywolania.find((w) => w.nazwa === "wideo_start");
-    expect(start?.params).toMatchObject({ film: "system_telefony", wersja: "recepcja-169.mp4", ekran: "desktop" });
+    expect(start?.params).toMatchObject({ film: "system_telefony", wersja: "recepcja-v2-169.mp4", ekran: "desktop" });
     expect(wywolania.some((w) => w.nazwa === "wideo_postep")).toBe(true);
   });
 });

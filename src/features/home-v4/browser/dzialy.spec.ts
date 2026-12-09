@@ -89,7 +89,7 @@ for (const vp of [
       await expect(obrazki.locator("dt")).toHaveText([...dzialy.etykiety]);
       await expect(obrazki).toContainText(dzialy.lista.marketing.karty[0].problem);
       await expect(obrazki).toContainText(dzialy.lista.marketing.karty[0].rozwiazanie);
-      await expect(obrazki.locator('[data-qa="liczba"]')).toHaveText(dzialy.lista.marketing.karty[0].wyroznienie.tekst);
+      await expect(obrazki).toContainText(dzialy.lista.marketing.karty[0].wyroznienie.tekst);
       await expect(page.locator(`${PANEL} [data-qa="chce-taki-system"]`)).toHaveText(dzialy.panel.chceTakiSystem);
       if (telefon) {
         // Jedno miejsce: na telefonie panel zastępuje plan, plan wraca po „Inny system”.
@@ -114,7 +114,7 @@ for (const vp of [
       await expect(page.locator(`[data-qa="rzut"]`)).toContainText("Recepcja: agent głosowy");
     });
 
-    test("każdy przykład ma plakietkę „Pokaz koncepcji, dane wymyślone”", async ({ page }) => {
+    test("każdy przykład ma plakietkę „Działa u klientów, dane przykładowe”", async ({ page }) => {
       await doDzialow(page);
       await pokoj(page, "logistyka").click();
       await expect(page.locator(`${PANEL} [data-qa="plakietka-pokazu"]`)).toHaveText(dzialy.plakietkaPokazu);

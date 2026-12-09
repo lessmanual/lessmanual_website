@@ -54,28 +54,30 @@ for (const vp of [
       await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`).first()).toHaveAttribute("data-zakladka", "przyklad");
       await expect(page.locator(`${PANEL} [data-qa="film-wkrotce"]`)).toHaveCount(0);
       const wideo = page.locator(`${PANEL} [data-qa="film-ramka"] video`);
-      await expect(wideo).toHaveAttribute("src", "/wideo/systemy/recepcja/recepcja-169.mp4");
-      await expect(wideo).toHaveAttribute("poster", "/wideo/systemy/recepcja/recepcja-169.jpg");
+      await expect(wideo).toHaveAttribute("src", "/wideo/systemy/recepcja/recepcja-v2-169.mp4");
+      await expect(wideo).toHaveAttribute("poster", "/wideo/systemy/recepcja/recepcja-v2-169.jpg");
       await expect(wideo).toHaveAttribute("preload", "none");
       expect(await wideo.locator("track").evaluate((el) => el.hasAttribute("default"))).toBe(false);
       await expect(page.locator(`${PANEL} [data-qa="odtworz"]`)).toHaveCount(1);
     });
 
-    test(`Trzy obrazki: Przed, System i Efekt z jedną dużą liczbą (${telefon ? 56 : 48} px)`, async ({ page }) => {
+    test(`Obrazki: Przed, System, Efekt i Czego nie zrobi, z jedną dużą liczbą (${telefon ? 56 : 48} px)`, async ({ page }) => {
       await doDzialow(page);
-      await pokazZakladke(page, "marketing", "przyklad");
+      await pokazZakladke(page, "logistyka", "przyklad");
       const obrazki = page.locator(`${PANEL} [data-qa="trzy-obrazki"]`);
-      const karta = HOME_V4.dzialy.lista.marketing.karty[0];
+      const karta = HOME_V4.dzialy.lista.logistyka.karty[0];
       await expect(obrazki).toContainText(karta.problem);
       await expect(obrazki).toContainText(karta.rozwiazanie);
       const liczba = obrazki.locator('[data-qa="liczba"]');
-      await expect(liczba).toHaveText("2 906");
+      await expect(liczba).toHaveText("215");
       expect(await liczba.evaluate((el) => getComputedStyle(el).fontSize)).toBe(telefon ? "56px" : "48px");
-      // Telefony nie mają liczby (decyzja Bartka 12.11): słuchawka i krótki opis.
+      // Telefony, Marketing, Sprzedaż i Zamówienia nie mają liczby w efekcie (09.12): ikona i krótki opis.
       await pokazZakladke(page, "telefony", "przyklad");
       const telefony = page.locator(`${PANEL} [data-qa="trzy-obrazki"]`);
       await expect(telefony.locator('[data-qa="liczba"]')).toHaveCount(0);
       await expect(telefony).toContainText(HOME_V4.dzialy.lista.telefony.karty[0].wyroznienie.tekst);
+      await expect(telefony.locator('[data-qa="czego-nie-zrobi"] li')).toHaveText([...HOME_V4.dzialy.lista.telefony.karty[0].czegoNieZrobi]);
+      await expect(page.locator(`${PANEL} [data-qa="warunki-systemu"] li`)).toHaveText([...HOME_V4.dzialy.lista.telefony.karty[0].warunki]);
     });
 
     test(`Logistyka na 390 pokazuje PZ / Faktura / Zlecenie, na 1440 pełne nazwy`, async ({ page }) => {

@@ -9,7 +9,7 @@ import { prefillDlaDzialu, zglosPrefill } from "@/lib/home/prefill";
 import { KartaOpinia } from "./KartaOpinia";
 import { KartaPomysly } from "./KartaPomysly";
 import { KartaPrzyklad } from "./KartaPrzyklad";
-import { FilmSystemu, TrzyObrazki } from "./KartaSystem";
+import { FilmSystemu, TrzyObrazki, WarunkiSystemu } from "./KartaSystem";
 import { przejdzDoFormularza } from "./przejdzDoFormularza";
 import styles from "./PanelDzialu.module.css";
 
@@ -162,6 +162,7 @@ export function PanelDzialu({ dzial, widoczny, innyDzial }: Props) {
       <div className={styles.gora}>
         <FilmSystemu karta={karta} dzial={dzial} />
         <TrzyObrazki karta={karta} dzial={dzial} />
+        <WarunkiSystemu karta={karta} />
       </div>
 
       <div ref={pasekRef} className={styles.zakladki} role="tablist" aria-labelledby={tytulId} data-qa="pasek-zakladek">

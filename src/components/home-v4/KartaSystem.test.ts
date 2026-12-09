@@ -3,7 +3,7 @@ import { act, createElement, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
 import { HOME_V4, type KartaFilm } from "@/content/home-v4";
-import { FilmSystemu, TrzyObrazki } from "./KartaSystem";
+import { FilmSystemu, TrzyObrazki, WarunkiSystemu } from "./KartaSystem";
 
 // Warianty z filmem i bez niego (pole `film` = null) testujemy tu, na własnych kartach, niezależnie od treści strony.
 const karta: KartaFilm = {
@@ -82,14 +82,25 @@ describe("film systemu bez pliku", () => {
 });
 
 describe("trzy obrazki", () => {
-  it("Przed, System i Efekt z problemem, rozwiązaniem i jedną dużą liczbą", () => {
-    const k = HOME_V4.dzialy.lista.marketing.karty[0];
-    const kontener = wyrenderuj(createElement(TrzyObrazki, { karta: k, dzial: "marketing" }));
-    const [przed, system, efekt] = HOME_V4.dzialy.etykiety;
+  it("Przed, System, Efekt i Czego nie zrobi: problem, rozwiązanie, jedna duża liczba i dwa zakazy", () => {
+    const k = HOME_V4.dzialy.lista.logistyka.karty[0];
+    const kontener = wyrenderuj(createElement(TrzyObrazki, { karta: k, dzial: "logistyka" }));
+    const [przed, system, efekt, czegoNieZrobi] = HOME_V4.dzialy.etykiety;
     const etykiety = [...kontener.querySelectorAll("dt")].map((dt) => dt.textContent);
-    expect(etykiety).toEqual([przed, system, efekt]);
+    expect(etykiety).toEqual([przed, system, efekt, czegoNieZrobi]);
     expect(kontener.textContent).toContain(k.problem);
     expect(kontener.textContent).toContain(k.rozwiazanie);
-    expect(kontener.querySelector('[data-qa="liczba"]')?.textContent).toBe("2 906");
+    expect(kontener.querySelector('[data-qa="liczba"]')?.textContent).toBe("215");
+    const zakazy = [...kontener.querySelectorAll('[data-qa="czego-nie-zrobi"] li')].map((li) => li.textContent);
+    expect(zakazy).toEqual([...k.czegoNieZrobi]);
+  });
+
+  it("warunki oferty z filmu są widoczne jako zwykły tekst, a system bez warunków nie rysuje nic", () => {
+    const k = HOME_V4.dzialy.lista.sprzedaz.karty[0];
+    const kontener = wyrenderuj(createElement(WarunkiSystemu, { karta: k }));
+    expect([...kontener.querySelectorAll("li")].map((li) => li.textContent)).toEqual([...k.warunki]);
+    sprzatanie?.();
+    const pusty = wyrenderuj(createElement(WarunkiSystemu, { karta: { ...k, warunki: [] } }));
+    expect(pusty.innerHTML).toBe("");
   });
 });
