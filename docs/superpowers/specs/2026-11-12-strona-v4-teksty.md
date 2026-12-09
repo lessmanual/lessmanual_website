@@ -393,7 +393,7 @@ Miejsce: Marketing → karta 3 → fragment opinii w wyglądzie Google · 1:1, f
 
 Miejsce: Marketing → karta 3 → podpis · limit 70 zn. · długość 68 zn.
 
-Marcin Pietrasik · Lokalny przewodnik · 141 opinii · opinia w Google
+Marcin Pietrasik · opinia w Google
 
 Notatka: gwiazdki jako grafika obok podpisu. CMO brał na kartę ten sam fragment co hero („To, co wcześniej…”). Wziąłem wcześniejsze zdania tej samej opinii, żeby jedno zdanie nie stało dwa razy na pierwszych ekranach. Pełny tekst jest w sekcji Opinie.
 
@@ -838,7 +838,7 @@ Miejsce: Opinie → karta 1 (Google) · 1:1 · długość 390 zn.
 
 „Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.”
 
-Podpis: Marcin Pietrasik · Lokalny przewodnik · 141 opinii · ★★★★★
+Podpis: Marcin Pietrasik · ★★★★★
 
 Miejsce: Opinie → karta 2 (Google) · 1:1 · długość 266 zn.
 

@@ -343,7 +343,7 @@ const MARKETING = {
         zrodlo: "google",
         tekst:
           "Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same\".",
-        podpis: "Marcin Pietrasik · Lokalny przewodnik · 141 opinii · opinia w Google",
+        podpis: "Marcin Pietrasik · opinia w Google",
       },
     },
     {
@@ -623,7 +623,7 @@ const OPINIE_KARTY_PELNE = [
     zrodlo: "google",
     tekst:
       "Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same\". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.",
-    podpis: "Marcin Pietrasik · Lokalny przewodnik · 141 opinii · ★★★★★",
+    podpis: "Marcin Pietrasik · ★★★★★",
     // Zdjęcie profilu z wizytówki Google (01.12): to logo firmy autora, nie twarz.
     zdjecie: { src: "/images/opinie/marcin-pietrasik.jpg", alt: "Zdjęcie profilu Google: Marcin Pietrasik" },
   },
