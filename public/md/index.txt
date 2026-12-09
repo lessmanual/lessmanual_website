@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T20:44:03.681Z
+> Generated: 2026-12-09T21:36:28.896Z
 
 ---
 
@@ -11,35 +11,27 @@ Dla właścicieli firm, którzy wszystkiego pilnują sami
 
 # Mniej ręcznej pracy, _więcej kontroli_ nad firmą.
 
-Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy. Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.
-
-Gdzie u Ciebie ucieka najwięcej czasu?
-
-Kliknij temat, a od razu pokażę system, który się tym zajmuje.
-
-RecepcjaMarketingSprzedażOperacjeLogistyka
-
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-916-plakat.jpg&w=2048&q=75)
-
-Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s
-
-Co mówi lektor
-
-Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Twojej głowie? LessManual buduje systemy AI, które przejmują tę pracę. Każdy pod Twoje programy i według Twoich zasad. Robimy to dla firm od 10 do 100 osób. System odbiera telefony, odpisuje na maile, przyjmuje zamówienia i szuka klientów. Na danych Twojej firmy. Ty ustalasz, czego mu nie wolno, na przykład obiecywać rabatów. A każdy jego ruch widzisz w panelu. Zaczynamy od rozmowy z Bartkiem, bez opłat. Potem dostajesz na piśmie zakres i efekt. Pierwszy system testujemy na nowych sprawach, a po starcie dalej się nim opiekujemy. Napisz, co dziś zabiera Ci najwięcej czasu.
+Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy.
 
 [Umów rozmowę z Bartkiem](https://www.lessmanual.ai/#formularz)
 
 Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 
-> To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-916-plakat.jpg&w=2048&q=75)
 
-MMarcin Pietrasikopinia w Google
+Co mówi lektor
+
+Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Twojej głowie? LessManual buduje systemy AI, które przejmują tę pracę. Każdy pod Twoje programy i według Twoich zasad. Robimy to dla firm od 10 do 100 osób. System odbiera telefony, odpisuje na maile, przyjmuje zamówienia i szuka klientów. Na danych Twojej firmy. Ty ustalasz, czego mu nie wolno, na przykład obiecywać rabatów. A każdy jego ruch widzisz w panelu. Zaczynamy od rozmowy z Bartkiem, bez opłat. Potem dostajesz na piśmie zakres i efekt. Pierwszy system testujemy na nowych sprawach, a po starcie dalej się nim opiekujemy. Napisz, co dziś zabiera Ci najwięcej czasu.
 
 -   24+ firm
 -   31 wdrożeń
 -   5,0 w Google (4 opinie)
 
+## Gdzie u Ciebie ucieka najwięcej czasu?
+
 Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
+
+RecepcjaMarketingSprzedażOperacjeLogistyka
 
 ## Systemy, które już pracują u naszych klientów
 
@@ -69,7 +61,7 @@ RecepcjaMarketingSprzedażOperacjeLogistyka
 
 Agent głosowy w recepcji
 
-Pilot dla poradni medycznej, wrzesień 2026
+Zbudowany dla poradni medycznej, oddany 21.09.2026
 
 Inny system
 
@@ -101,7 +93,7 @@ Czego nie zrobi
 
 PrzykładOpiniaPomysły
 
-Działa u klientów, dane przykładowe
+Dane przykładowe
 
 ### Rozmowa zamienia się w zgłoszenie
 
@@ -330,7 +322,7 @@ Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
 Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).
 
-MMarcin PietrasikLokalny przewodnik · 141 opinii · opinia w Google
+MMarcin Pietrasikopinia w Google
 
 Opinia Google
 
@@ -825,47 +817,44 @@ Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-
 
 Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.
 
-Film: jak wygląda współpraca, ok. 60 s**Film wkrótce**
+1.  1
 
-1Rozmowa i zakres na piśmie2Pierwszy system3Opieka i kolejne systemy
+    ### Rozmowa i zakres na piśmie
 
-### Rozmowa i zakres na piśmie
+    My
 
-My
+    Czytamy Twoje odpowiedzi przed rozmową, a potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.
 
-Zakres na piśmie
+    Ty
 
-Czytamy Twoje odpowiedzi przed rozmową, a potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.
+    Rozmowa i kilka przykładowych dokumentów
 
-Ty
+2.  2
 
-Rozmowa i kilka przykładowych dokumentów
+    ### Pierwszy system
 
-### Pierwszy system
+    My
 
-My
+    Budujemy możliwie prosty pierwszy etap i testujemy go na Twoich nowych sprawach, a stary sposób pracy działa do odbioru.
 
-BudowaTesty
+    Ty
 
-Budujemy możliwie prosty pierwszy etap i testujemy go na Twoich nowych sprawach, a stary sposób pracy działa do odbioru.
+    Dostępy i spotkanie raz w tygodniu, na końcu odbiór
 
-Ty
+3.  3
 
-Dostępy i spotkanie raz w tygodniu, na końcu odbiór
+    ### Opieka i kolejne systemy
 
-### Opieka i kolejne systemy
+    My
 
-My
+    Co miesiąc pilnujemy systemu i wysyłamy raport, a co kwartał proponujemy następny system z ceną.
 
-PilnowanieRaport
+    Ty
 
-Co miesiąc pilnujemy systemu i wysyłamy raport, a co kwartał proponujemy następny system z ceną.
+    Spotkanie raz na kwartał i decyzja
 
-Ty
+    Jedna opłata za opiekę, do trzech systemów
 
-Spotkanie raz na kwartał i decyzja
-
-Jedna opłata za opiekę, do trzech systemów
 
 -   9 systemów uruchomiliśmy u jednego klienta od grudnia 2025
 -   8 firm, dla których zbudowaliśmy co najmniej dwa systemy
@@ -903,7 +892,7 @@ Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 sys
 
 5,0 w Google · 4 opinie[Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
 
--   ![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/images/opinie/marcin-pietrasik.jpg)Marcin PietrasikLokalny przewodnik · 141 opinii
+-   ![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/images/opinie/marcin-pietrasik.jpg)Marcin Pietrasik
 
     Opinia Google
 
@@ -946,22 +935,6 @@ Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 sys
     > Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!
 
 
-## Umów rozmowę o systemie dla Twojej firmy
-
-7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
-
-Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.
-
-![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek.jpg&w=2048&q=75)
-
-Bartłomiej Chudzik
-
-Założyciel LessManual
-
-Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
-
-BzykCześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
-
 ## Pytania, które słyszymy przed pierwszą rozmową
 
 Czy cena będzie rosła przy każdym kolejnym systemie?
@@ -1000,12 +973,18 @@ Czego nie obejmuje obietnica efektu?
 
 Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapisaliśmy. Zmiana zakresu po akceptacji to nowa wycena. Nie obejmuje skutków braku danych, dostępów albo decyzji po Twojej stronie w uzgodnionym terminie ani kosztów narzędzi i chmury.
 
-[Wróć do formularza](#formularz)
+## Umów rozmowę o systemie dla Twojej firmy
 
-## Czego w firmie musisz dziś pilnować sam?
+7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
-Od tego zaczniemy rozmowę z Bartkiem. Po niej dostajesz na piśmie propozycję pierwszego kroku z ceną.
+Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
-Przejdź do formularza
+![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek.jpg&w=2048&q=75)
 
-Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+Bartłomiej Chudzik
+
+Założyciel LessManual
+
+Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
+
+BzykCześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.

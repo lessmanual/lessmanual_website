@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DZIALY, HOME_V4 } from "./home-v4";
+import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 
 // Wersja md dla botów (public/md/index.txt, generowana przez `npm run md:gen`) nie może zawierać tekstu, którego
 // człowiek nie widzi: zasady Google o ukrytej treści, decyzja Bartka 09.12. QA 09.12 znalazło w md zdanie
@@ -11,21 +12,20 @@ const MD_STRONY_GLOWNEJ = readFileSync(resolve(process.cwd(), "public/md/index.t
 
 describe("public/md/index.txt jest zgodne z tym, co widzi człowiek", () => {
   it("zawiera aktualne zdanie o poufności z sekcji systemów i nie ma starego", () => {
-    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.potwierdzenie);
+    expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(HOME_V4.dzialy.potwierdzenie));
     expect(MD_STRONY_GLOWNEJ).not.toContain("Te systemy już pracują w firmach naszych klientów");
   });
 
   it("zawiera aktualny dymek Bzyka przy panelu systemu (film i cztery obrazki)", () => {
     expect(HOME_V4.dzialy.panel.bzyk.przyklad).toContain("cztery obrazki");
-    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.panel.bzyk.przyklad);
+    expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(HOME_V4.dzialy.panel.bzyk.przyklad));
   });
 
   // Uwaga Bartka 09.12: podpisy pokoi to same nazwy działów (jedno słowo), podpis filmu hero dostał „Obejrzyj:”, a animację 3D
   // zastąpiło zwykłe zdanie przejścia. Teksty ze źródła (home-v4.ts), żeby test nie rozjechał się z treścią.
-  it("zawiera aktualne podpisy pokoi, podpis filmu hero i zdanie przejścia", () => {
-    for (const id of DZIALY) expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.lista[id].nazwa);
-    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.hero.podpisFilmu);
-    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.przejscie.zdanie);
+  it("zawiera aktualne podpisy pokoi i zdanie przejścia (podpis filmu hero zniknął 09.12)", () => {
+    for (const id of DZIALY) expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(HOME_V4.dzialy.lista[id].nazwa));
+    expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(HOME_V4.przejscie.zdanie));
   });
 
   it("nie ma podpisów pokoi sprzed powrotu do starych nazw", () => {

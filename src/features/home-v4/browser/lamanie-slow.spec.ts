@@ -36,14 +36,14 @@ for (const vp of SZEROKOSCI) {
   test.describe(`łamanie słów ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("przyciski instrukcji w sekcji systemów: żadne słowo nie jest rozbite", async ({ page }) => {
+    test("instrukcja w sekcji systemów: żadne słowo nie jest rozbite", async ({ page }) => {
       await page.goto("/");
       const kroki = page.locator('[data-qa="instrukcja"] li');
       await expect(kroki).toHaveCount(3);
       expect(await slowaRozbite(kroki)).toEqual([]);
     });
 
-    test("kafle tematów w hero: żadne słowo nie jest rozbite", async ({ page }) => {
+    test("kafle działów pod hero: żadne słowo nie jest rozbite", async ({ page }) => {
       await page.goto("/");
       const kafle = page.locator('[data-qa="hero-klawisz"]');
       await expect(kafle).toHaveCount(5);
@@ -52,28 +52,51 @@ for (const vp of SZEROKOSCI) {
   });
 }
 
-// Uwaga Bartka 09.12: układ 2+1 wygląda niechlujnie. Trzy przyciski instrukcji stoją albo w jednym rzędzie (ten sam top),
-// albo w jednej kolumnie (ten sam left, ta sama szerokość); rząd nie wychodzi poza obszar. Decyduje szerokość obszaru
-// (container query), więc test sprawdza wiele szerokości okna, także 1100-1439, gdzie lead jest wąski.
-for (const width of [768, 1024, 1100, 1280, 1366, 1440, 1920]) {
-  test.describe(`układ przycisków instrukcji ${width}`, () => {
-    test.use({ viewport: { width, height: 900 } });
+// Uwaga Bartka 09.12: polska typografia. Jednoliterowy spójnik lub przyimek (i, u, o, w, z, a) nie może stać na końcu
+// linii. Sprawdzamy to w przeglądarce, bo na tym, czy twarda spacja (src/lib/twarde-spacje.ts) trafiła w tekst, zależy
+// dopiero zawijanie: dla każdego takiego słowa porównujemy położenie jego litery i początku następnego słowa.
+// Poza testem: formularz (pytania żyją w formularz.ts, etykiety odpowiedzi trafiają do CRM) i rozwijana transkrypcja
+// lektora (tekst z filmy-seo.ts, ten sam co w JSON-LD; komponent Transkrypcja nie jest częścią tego pakietu).
+async function jednoliterowceNaKoncuLinii(page: import("@playwright/test").Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const wynik: string[] = [];
+    const JEDNOLITEROWE = new Set(["i", "u", "o", "w", "z", "a", "I", "U", "O", "W", "Z", "A"]);
+    const korzen = document.querySelector("main");
+    if (!korzen) return ["brak <main>"];
+    const chodzik = document.createTreeWalker(korzen, NodeFilter.SHOW_TEXT);
+    for (let wezel = chodzik.nextNode(); wezel; wezel = chodzik.nextNode()) {
+      if (wezel.parentElement?.closest("#formularz, [data-qa='transkrypcja'], script, style, noscript")) continue;
+      const tekst = wezel.textContent ?? "";
+      for (const trafienie of tekst.matchAll(/\S+/g)) {
+        if (!JEDNOLITEROWE.has(trafienie[0])) continue;
+        const poczatek = trafienie.index;
+        const nastepny = tekst.slice(poczatek + 1).search(/\S/);
+        if (nastepny === -1) continue;
+        const startNastepnego = poczatek + 1 + nastepny;
+        const litera = document.createRange();
+        litera.setStart(wezel, poczatek);
+        litera.setEnd(wezel, poczatek + 1);
+        const kolejne = document.createRange();
+        kolejne.setStart(wezel, startNastepnego);
+        kolejne.setEnd(wezel, startNastepnego + 1);
+        const a = litera.getClientRects()[0];
+        const b = kolejne.getClientRects()[0];
+        if (!a || !b) continue;
+        if (b.top >= a.bottom - 2) wynik.push(tekst.slice(Math.max(0, poczatek - 15), poczatek + 25));
+      }
+    }
+    return wynik;
+  });
+}
 
-    test("jeden rząd albo jedna kolumna, nigdy 2+1", async ({ page }) => {
+for (const vp of SZEROKOSCI) {
+  test.describe(`jednoliterowe słowa ${vp.width}`, () => {
+    test.use({ viewport: vp });
+
+    test("żadne i, u, o, w, z, a nie stoi na końcu linii w treści strony (bez formularza)", async ({ page }) => {
       await page.goto("/");
-      const pola = await page.locator('[data-qa="instrukcja"] li').evaluateAll((els) =>
-        els.map((el) => {
-          const b = el.getBoundingClientRect();
-          return { left: Math.round(b.left), top: Math.round(b.top), width: Math.round(b.width), right: Math.round(b.right) };
-        }),
-      );
-      expect(pola).toHaveLength(3);
-      const wRzedzie = new Set(pola.map((p) => p.top)).size === 1;
-      const wKolumnie = new Set(pola.map((p) => p.left)).size === 1;
-      expect(wRzedzie !== wKolumnie, `układ: ${JSON.stringify(pola)}`).toBe(true);
-      if (wKolumnie) expect(new Set(pola.map((p) => p.width)).size).toBe(1);
-      const obszar = await page.locator('[data-qa="instrukcja"]').evaluate((el) => el.parentElement?.getBoundingClientRect().right ?? 0);
-      expect(Math.max(...pola.map((p) => p.right))).toBeLessThanOrEqual(Math.ceil(obszar));
+      // Panele systemów i rząd opinii są w HTML od początku, więc test obejmuje całą stronę, nie tylko widoczny ekran.
+      expect(await jednoliterowceNaKoncuLinii(page)).toEqual([]);
     });
   });
 }

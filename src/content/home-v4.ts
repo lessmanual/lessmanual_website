@@ -3,6 +3,7 @@
 // Pilnuje tego home-v4.test.ts (porównuje moduł z plikiem tekstów).
 import { PRZYKLADY, type DzialId, type ZakladkaPrzykladu } from "./home-v4-przyklady";
 import { FLAGI_TRESCI } from "./flagi-tresci";
+import { utwardz } from "@/lib/twarde-spacje";
 
 export type { DzialId } from "./home-v4-przyklady";
 
@@ -796,7 +797,8 @@ const STOPKA = {
   znakiTowarowe: "Microsoft, Azure i AWS są znakami towarowymi ich właścicieli.",
 } as const;
 
-export const HOME_V4 = {
+// Jednoliterowe spójniki dostają twardą spację w jednym miejscu (uwaga Bartka 09.12: „o” i „w” na końcu linii).
+export const HOME_V4 = utwardz({
   nav: NAV,
   hero: HERO,
   przejscie: PRZEJSCIE,
@@ -808,7 +810,7 @@ export const HOME_V4 = {
   faq: FAQ,
   cta: CTA,
   stopka: STOPKA,
-} as const;
+} as const);
 
 // Opinia pokazywana w dziale (karta „Opinia”) albo null, gdy dział jej nie ma: Telefony bez referencji Bartosza,
 // Operacje bez opinii Pawła (flagi-tresci.ts). Widok działu zamiast pustej karty pomija wtedy zakładkę Opinia.
