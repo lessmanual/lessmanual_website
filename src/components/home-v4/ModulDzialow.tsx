@@ -24,19 +24,21 @@ export function ModulDzialow() {
         <p className={`lm-lead ${styles.lead}`} data-qa="systemy-potwierdzenie">
           {dzialy.potwierdzenie}
         </p>
-        <ol className={styles.kroki} aria-label={dzialy.instrukcja.etykieta} data-qa="instrukcja">
-          {dzialy.instrukcja.kroki.map((tekst, i) => {
-            const Ikona = IKONY_KROKOW[i] ?? Eye;
-            return (
-              <li key={tekst} className={styles.krok}>
-                <span className={styles.krokIkona} aria-hidden="true">
-                  <Ikona size={20} strokeWidth={1.9} />
-                </span>
-                {tekst}
-              </li>
-            );
-          })}
-        </ol>
+        <div className={styles.krokiObszar}>
+          <ol className={styles.kroki} aria-label={dzialy.instrukcja.etykieta} data-qa="instrukcja">
+            {dzialy.instrukcja.kroki.map((tekst, i) => {
+              const Ikona = IKONY_KROKOW[i] ?? Eye;
+              return (
+                <li key={tekst} className={styles.krok}>
+                  <span className={styles.krokIkona} aria-hidden="true">
+                    <Ikona size={20} strokeWidth={1.9} />
+                  </span>
+                  {tekst}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
         <RzutFirmy />
         <p className={styles.wszystkie}>
           <Link href={dzialy.linkWszystkie.href} className="lm-link" data-qa="wszystkie-systemy">

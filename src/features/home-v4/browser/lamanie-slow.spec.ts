@@ -51,3 +51,29 @@ for (const vp of SZEROKOSCI) {
     });
   });
 }
+
+// Uwaga Bartka 09.12: układ 2+1 wygląda niechlujnie. Trzy przyciski instrukcji stoją albo w jednym rzędzie (ten sam top),
+// albo w jednej kolumnie (ten sam left, ta sama szerokość); rząd nie wychodzi poza obszar. Decyduje szerokość obszaru
+// (container query), więc test sprawdza wiele szerokości okna, także 1100-1439, gdzie lead jest wąski.
+for (const width of [768, 1024, 1100, 1280, 1366, 1440, 1920]) {
+  test.describe(`układ przycisków instrukcji ${width}`, () => {
+    test.use({ viewport: { width, height: 900 } });
+
+    test("jeden rząd albo jedna kolumna, nigdy 2+1", async ({ page }) => {
+      await page.goto("/");
+      const pola = await page.locator('[data-qa="instrukcja"] li').evaluateAll((els) =>
+        els.map((el) => {
+          const b = el.getBoundingClientRect();
+          return { left: Math.round(b.left), top: Math.round(b.top), width: Math.round(b.width), right: Math.round(b.right) };
+        }),
+      );
+      expect(pola).toHaveLength(3);
+      const wRzedzie = new Set(pola.map((p) => p.top)).size === 1;
+      const wKolumnie = new Set(pola.map((p) => p.left)).size === 1;
+      expect(wRzedzie !== wKolumnie, `układ: ${JSON.stringify(pola)}`).toBe(true);
+      if (wKolumnie) expect(new Set(pola.map((p) => p.width)).size).toBe(1);
+      const obszar = await page.locator('[data-qa="instrukcja"]').evaluate((el) => el.parentElement?.getBoundingClientRect().right ?? 0);
+      expect(Math.max(...pola.map((p) => p.right))).toBeLessThanOrEqual(Math.ceil(obszar));
+    });
+  });
+}

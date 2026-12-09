@@ -33,12 +33,16 @@
 
 /* Instrukcja w trzech ikonach (uwaga Bartka 08.12): kliknij pokój, obejrzyj film, zobacz przykład. Na 390 trzy
    kolumny z ikoną nad tekstem (tekst ≥ 16 px), od 768 ikona obok tekstu. */
+.krokiObszar {
+  max-width: 560px;
+  margin: 20px 0 0;
+}
+
 .kroki {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  max-width: 560px;
-  margin: 20px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -78,7 +82,7 @@
 /* H2, lead i instrukcja nad sceną rzutu, która od 1024 px zachodzi pod nie (RzutFirmy.module.css). */
 .h2,
 .lead,
-.kroki {
+.krokiObszar {
   position: relative;
   z-index: 2;
 }
@@ -88,21 +92,43 @@
     padding-block: 96px;
   }
 
-  /* Od 768 przyciski w rzędzie z ikoną obok tekstu; gdy brakuje miejsca (1024-1100 px, lead jest wtedy wąski),
-     zawija się cały przycisk do nowej linii, a nie słowo w jego wnętrzu. */
+  /* Od 768 przyciski są mniejsze (ikona 32 px) i o układzie decyduje rzeczywista szerokość obszaru (container query):
+     mieszczą się w jednym rzędzie albo stoją w kolumnie jednej szerokości, nigdy 2+1 (uwaga Bartka 09.12). */
+  .krokiObszar {
+    container-type: inline-size;
+  }
+
   .kroki {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    grid-template-columns: max-content;
+    justify-content: start;
+    gap: 8px;
   }
 
   .krok {
-    flex: 0 1 auto;
     flex-direction: row;
-    justify-content: center;
-    gap: 10px;
-    padding: 12px 14px;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 10px 12px 10px 8px;
     white-space: nowrap;
+  }
+
+  .krokIkona {
+    width: 32px;
+    height: 32px;
+  }
+
+  .krokIkona svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Próg = suma szerokości trzech przycisków plus odstępy (zmierzona w lamanie-slow.spec.ts). */
+@container (min-width: 522px) {
+  .kroki {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: max-content;
   }
 }
 
@@ -112,7 +138,7 @@
     max-width: min(60ch, calc(48vw - 160px));
   }
 
-  .kroki {
+  .krokiObszar {
     max-width: min(560px, calc(48vw - 160px));
   }
 }
