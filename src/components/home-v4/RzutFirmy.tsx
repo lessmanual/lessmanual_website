@@ -142,7 +142,12 @@ export function RzutFirmy() {
   // Podświetlony pokój to ostatnio wybrany dział. Przed pierwszym wyborem żaden: domyślne Telefony wyglądały
   // jak już wybrane, a nikt ich nie kliknął.
   const podswietlony = stan.byloPierwszeWybranie || stan.panelOtwarty ? stan.aktywny : null;
-  const [nad, setNad] = useState<DzialId | null>(null);
+  // Najechanie myszą (pokój albo jego podpis) i fokus klawiatury to dwa osobne stany: blur po kliknięciu nie może gasić
+  // podświetlenia, gdy kursor dalej stoi nad pokojem.
+  const [najechany, setNajechany] = useState<DzialId | null>(null);
+  const [zFokusem, setZFokusem] = useState<DzialId | null>(null);
+  const wejscie = (id: DzialId) => setNajechany(id);
+  const wyjscie = (id: DzialId) => setNajechany((teraz) => (teraz === id ? null : teraz));
 
   useEffect(() => {
     const el = scenaRef.current;
@@ -218,8 +223,8 @@ export function RzutFirmy() {
     : kameraSpoczynku(scena.szer, scena.wys);
   // Podpisy mają stałą wielkość, a odległości między pokojami rosną ze skalą kamery spoczynkowej (zależy od szerokości
   // i wysokości sceny). Gdy skala jest mała (wąskie okno albo niski ekran), podpisy nachodziły na siebie (przegląd 09.12),
-  // więc kurczą się razem z nią: pełny rozmiar od skali 0,8, do 70% przy najmniejszej.
-  const skalaPodpisu = Math.max(0.7, Math.min(1, kameraSpoczynku(scena.szer, scena.wys).s / 0.8));
+  // więc kurczą się razem z nią: pełny rozmiar od skali 0,8, do 72% (ok. 12,2 px) przy najmniejszej.
+  const skalaPodpisu = Math.max(0.72, Math.min(1, kameraSpoczynku(scena.szer, scena.wys).s / 0.8));
   const swiat: CSSProperties = {
     width: px(SZEROKOSC_PLANU),
     height: px(GLEBOKOSC_PLANU),
@@ -280,12 +285,12 @@ export function RzutFirmy() {
                 onClick={() => otworz(p.id)}
                 onKeyDown={naKlawiszPokoju(p.id)}
                 // Podpis stoi w osobnej warstwie, więc stan najechania i fokusu klawiatury przekazujemy przez React, a nie :hover.
-                onPointerEnter={() => setNad(p.id)}
-                onPointerLeave={() => setNad((teraz) => (teraz === p.id ? null : teraz))}
+                onPointerEnter={() => wejscie(p.id)}
+                onPointerLeave={() => wyjscie(p.id)}
                 onFocus={(zdarzenie) => {
-                  if (zdarzenie.currentTarget.matches(":focus-visible")) setNad(p.id);
+                  if (zdarzenie.currentTarget.matches(":focus-visible")) setZFokusem(p.id);
                 }}
-                onBlur={() => setNad((teraz) => (teraz === p.id ? null : teraz))}
+                onBlur={() => setZFokusem((teraz) => (teraz === p.id ? null : teraz))}
               >
                 <div className={`${styles.podloga} ${styles[`podloga_${p.podloga}`]}`} />
                 <div
@@ -331,7 +336,7 @@ export function RzutFirmy() {
               key={p.id}
               className={styles.pokojPodpisu}
               data-aktywny={podswietlony === p.id ? "true" : undefined}
-              data-nad={nad === p.id ? "true" : undefined}
+              data-nad={najechany === p.id || zFokusem === p.id ? "true" : undefined}
               style={{ left: px(p.x), top: px(p.y), width: px(p.w), height: px(p.d) }}
             >
               {/* Odwrotność skali kamery: scena zmniejsza świat, a napis ma zostać 17 px. */}
@@ -344,7 +349,14 @@ export function RzutFirmy() {
                 }}
               >
                 <div className={styles.etykietaIn}>
-                  <span className={styles.pigulka}>
+                  {/* Podpis przyjmuje klik i najechanie sam: warstwa leży nad pokojami, więc bez tego zdarzenie trafiałoby
+                      w pokój pod napisem. Dostęp z klawiatury i czytnika mają pokoje (warstwa jest aria-hidden). */}
+                  <span
+                    className={styles.pigulka}
+                    onClick={() => otworz(p.id)}
+                    onPointerEnter={() => wejscie(p.id)}
+                    onPointerLeave={() => wyjscie(p.id)}
+                  >
                     <i />
                     {dzialy.lista[p.id].zakladka}
                   </span>

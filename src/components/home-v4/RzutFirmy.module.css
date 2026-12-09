@@ -158,8 +158,11 @@
   transition: transform 1.2s var(--cam);
 }
 .swiat * { transform-style: preserve-3d; }
-/* Warstwa podpisów leży nad światem i nie łapie zdarzeń: klik, najechanie i fokus obsługują pokoje. */
+/* Warstwa podpisów leży nad światem i nie łapie zdarzeń, poza samymi pigułkami: klik i najechanie na pigułkę obsługuje
+   ona sama (bez tego trafiałyby w pokój pod napisem), a fokus klawiatury mają pokoje. */
 .swiatPodpisow, .swiatPodpisow * { pointer-events: none; }
+.swiatPodpisow .pigulka, .swiatPodpisow .pigulka * { pointer-events: auto; }
+.swiatPodpisow .pigulka { cursor: pointer; }
 .pokojPodpisu { position: absolute; }
 .swiat .f, .swiat .podloga, .swiat .lampa, .swiat .slonce, .swiat .plaskie, .swiat .cien, .swiat .etykietaIn, .swiat .etykietaIn * {
   transform-style: flat;

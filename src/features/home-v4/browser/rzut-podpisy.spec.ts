@@ -54,8 +54,9 @@ for (const [width, height] of [[768, 900], [820, 900], [900, 900], [1024, 900], 
       });
       await page.goto("/");
       await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
-      // Podpisy nie łapią zdarzeń (klik obsługuje pokój), więc na czas testu je włączamy: elementFromPoint zwraca wtedy
-      // to, co naprawdę leży na wierzchu w danym punkcie (mebel albo podpis).
+      // Wymuszamy pointer-events: auto w całej scenie, bo bryły mebli i ścian mają pointer-events: none, więc bez tego
+      // elementFromPoint ich nie widzi i nie wykryje zasłonięcia. Klik i najechanie na same podpisy sprawdza
+      // rzut-klik-podpisu.spec.ts, już bez wymuszania.
       await page.addStyleTag({
         content: '[data-qa="rzut"] * { pointer-events: auto !important; }',
       });
