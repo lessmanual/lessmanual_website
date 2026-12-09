@@ -1,4 +1,4 @@
-// Formularz kwalifikujący: JEDYNY plik konfiguracyjny (pytania, odpowiedzi, punkty, kwestie Bzyka,
+// Formularz kwalifikujący: JEDYNY plik konfiguracyjny (pytania, odpowiedzi, punkty, podpowiedzi nad pytaniami,
 // ekrany dróg, reguły odsiewu i kierowania). Źródło: materialy/cto/strona-sprzedazowa-2026-12/R1-FORMULARZ-LEJEK.md
 // (CSO 08.12.2026, wszystkie 5 rekomendacji zatwierdził Bartek) oraz FORMULARZ.md z 10.11.2026.
 // Podmiana pytań albo reguł = edycja tylko tego pliku: komponent, walidacja po stronie serwera,
@@ -41,16 +41,16 @@ export type PytanieKonfig = {
   typ: "single" | "multi" | "tekst";
   tekst: string;
   /** Jedno zdanie, które pomaga odpowiedzieć; brak = przy tym pytaniu nie ma dymka. */
-  bzyk?: string;
+  podpowiedz?: string;
   /** Tylko `typ: "tekst"`: granice długości, etykieta pola i przykład wstawiany do pola. */
   opis?: { min: number; maks: number; przyklad: string; etykieta: string };
   odpowiedzi: readonly OdpowiedzKonfig[];
 };
 
 // Bez ekranu powitania (uwaga Bartka 01.12: pusta karta z jednym przyciskiem „Zaczynamy”): pierwsze pytanie
-// widać od razu, a powitanie Bzyka stoi nad nim jako jedyny dymek pierwszego kroku.
+// widać od razu, a podpowiedź stoi nad nim jako jedyna wskazówka pierwszego kroku (bez postaci Bzyka, 09.12).
 export const START = {
-  bzyk: "Cześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.",
+  podpowiedz: "Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.",
 } as const;
 
 /** Id pseudo-odpowiedzi pytania „tekst”: opis klienta leży w `teksty[ID_OPISU]`. */
@@ -62,7 +62,7 @@ const PRZYKLAD_OPISU =
 // 7 pytań (R1, decyzja Bartka 08.12): ból, rola, wielkość, co musi się stać, budżet, termin, opis słowami klienta.
 // Ból idzie pierwszy, bo klient z karty działu od razu widzi swój wybór. Punkty przy odpowiedziach sumują się do 100
 // (ból 5, rola 20, wielkość 15, decyzja 15, budżet 20, termin 15, opis 10); liczy je `ocen`.
-// Dymek Bzyka tylko tam, gdzie jedno zdanie pomaga odpowiedzieć; bez zdań o tym, co my zrobimy z odpowiedzią.
+// Podpowiedź tylko tam, gdzie jedno zdanie pomaga odpowiedzieć; bez zdań o tym, co my zrobimy z odpowiedzią.
 export const PYTANIA: readonly PytanieKonfig[] = [
   {
     id: "bol",
@@ -101,7 +101,7 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     id: "wielkosc",
     typ: "single",
     tekst: "Ile osób pracuje w Twojej firmie?",
-    bzyk: "Wystarczy liczba w przybliżeniu.",
+    podpowiedz: "Wystarczy liczba w przybliżeniu.",
     odpowiedzi: [
       { id: "os_1_9", etykieta: "1-9", krotko: "1-9 osób", punkty: 3 },
       { id: "os_10_30", etykieta: "10-30", krotko: "10-30 osób", punkty: 15 },
@@ -115,7 +115,7 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     typ: "single",
     // Klient widzi same odpowiedzi; droga A/B/C i proces decyzji są tylko w logice i w CRM (R1, pytanie 4).
     tekst: "Co musi się stać, żebyś powiedział „robimy”?",
-    bzyk: "Zaznacz to, co najbliżej prawdy. Nie ma złej odpowiedzi.",
+    podpowiedz: "Zaznacz to, co najbliżej prawdy. Nie ma złej odpowiedzi.",
     odpowiedzi: [
       {
         id: "rozmowa_i_zakres",
@@ -161,7 +161,7 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     typ: "single",
     tekst: "Ile planujesz wydać na pierwszy system?",
     // Dosłowne zdanie zatwierdzone przez Bartka 08.12 (jedyna kotwica ceny w formularzu).
-    bzyk: "Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Jeśli nie wiesz, zaznacz ostatnią odpowiedź.",
+    podpowiedz: "Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Jeśli nie wiesz, zaznacz ostatnią odpowiedź.",
     odpowiedzi: [
       { id: "do_7k", etykieta: "Do 7 tys. zł netto", krotko: "do 7 tys. zł", punkty: 0 },
       { id: "7_15k", etykieta: "7-15 tys. zł netto", krotko: "7-15 tys. zł", punkty: 8 },
@@ -186,7 +186,7 @@ export const PYTANIA: readonly PytanieKonfig[] = [
     id: "opis",
     typ: "tekst",
     tekst: "Opisz w 1-2 zdaniach, jak dziś wygląda ta ręczna praca.",
-    bzyk: "Pisz po swojemu, liczby i nazwy programów bardzo pomagają.",
+    podpowiedz: "Pisz po swojemu, liczby i nazwy programów bardzo pomagają.",
     opis: { min: 30, maks: 600, przyklad: PRZYKLAD_OPISU, etykieta: "Jak to dziś wygląda" },
     odpowiedzi: [{ id: ID_OPISU, etykieta: "Opis słowami klienta" }],
   },
@@ -218,13 +218,13 @@ export function odpowiedzDlaDrogi(wartosc: string | null): string | null {
  * może zapowiadać terminu. Reszta ekranu (pola, zgoda, klauzula) jest wspólna z `KONTAKT`.
  */
 export const KONTAKT_DUZA_FIRMA = {
-  bzyk: "Zostaw dane, a Bartek odpisze Ci sam, mailem.",
+  podpowiedz: "Zostaw dane, a Bartek odpisze Ci sam, mailem.",
   przycisk: "Wyślij do Bartka",
 } as const;
 
 export const KONTAKT = {
-  bzyk: "Podaj dane kontaktowe, potem wybierzesz termin rozmowy.",
-  bzykBlad: "Popraw zaznaczone pola.",
+  podpowiedz: "Podaj dane kontaktowe, potem wybierzesz termin rozmowy.",
+  podpowiedzBlad: "Popraw zaznaczone pola.",
   naglowek: "Dane kontaktowe",
   przycisk: "Wybierz termin",
   pola: {
@@ -252,7 +252,7 @@ export const ZGODA_MARKETING =
 export type RodzajZgody = "kontakt_zgloszenie" | "przyklady_jednorazowo" | "marketing_email";
 
 export type EkranDrogi = {
-  bzyk: string;
+  podpowiedz: string;
   tytul: string;
   tekst: string;
 };
@@ -290,7 +290,7 @@ export function slugKalendarza(trasa: TrasaZKalendarzem, znaczniki: readonly Zna
 const PRZYGOTUJ_DOKUMENTY = "Na rozmowę przygotuj 2-3 przykładowe dokumenty albo zrzuty z procesu, który opisałeś.";
 
 const EKRAN_MAPA: EkranDrogi = {
-  bzyk: "Wybierz termin rozmowy o Mapie AI firmy, potrwa 30 minut.",
+  podpowiedz: "Wybierz termin rozmowy o Mapie AI firmy, potrwa 30 minut.",
   tytul: "Rozmowa o Mapie AI firmy, 30 minut",
   tekst:
     "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.",
@@ -298,13 +298,13 @@ const EKRAN_MAPA: EkranDrogi = {
 
 export const DROGI: Readonly<Record<TrasaZKalendarzem, EkranDrogi>> = {
   A: {
-    bzyk: "Wybierz termin rozmowy z Bartkiem, potrwa 45 minut.",
+    podpowiedz: "Wybierz termin rozmowy z Bartkiem, potrwa 45 minut.",
     tytul: "Rozmowa z Bartkiem, 45 minut",
     tekst: `Na rozmowie przejdziemy przez to, co boli najbardziej. Potem dostaniesz spisany zakres: etapy z ceną i efekt, który ma dawać system. ${PRZYGOTUJ_DOKUMENTY}`,
   },
   B: { ...EKRAN_MAPA, tekst: `${EKRAN_MAPA.tekst} ${PRZYGOTUJ_DOKUMENTY}` },
   C: {
-    bzyk: "Wybierz termin rozmowy o pilocie, potrwa 30 minut.",
+    podpowiedz: "Wybierz termin rozmowy o pilocie, potrwa 30 minut.",
     tytul: "Rozmowa o pilocie, 30 minut",
     tekst: `W szybkim pilocie przez dwa tygodnie budujemy jeden proces na próbce Twoich danych i uruchamiamy go na naszej infrastrukturze. Szczegóły i koszt omówimy na rozmowie. ${PRZYGOTUJ_DOKUMENTY}`,
   },
@@ -314,7 +314,7 @@ export const DROGI: Readonly<Record<TrasaZKalendarzem, EkranDrogi>> = {
 
 /** Droga C po odpowiedzi „Próbowaliśmy już z kimś i nie wyszło”: ten sam kalendarz pilota, inny dymek i tekst. */
 export const EKRAN_PROBA_NIEUDANA: EkranDrogi = {
-  bzyk: "Wybierz termin rozmowy o pilocie, potrwa 30 minut.",
+  podpowiedz: "Wybierz termin rozmowy o pilocie, potrwa 30 minut.",
   tytul: DROGI.C.tytul,
   tekst:
     "Na rozmowie zaczniemy od tego, co poprzednio nie zadziałało. W szybkim pilocie przez dwa tygodnie budujemy jeden proces na próbce Twoich danych, więc wynik zobaczysz przed decyzją o większym projekcie.",
@@ -327,7 +327,7 @@ export function ekranWynikuDrogi(trasa: TrasaZKalendarzem, znaczniki: readonly Z
 
 /** Ekran WCZEŚNIE (R1): dwa przyciski, Mapa AI firmy 30 minut albo przykłady mailem. Bez kwoty (decyzja Bartka 08.12). */
 export const EKRAN_WCZESNIE = {
-  bzyk: "Proponuję zacząć od planu, a system wybrać potem.",
+  podpowiedz: "Proponuję zacząć od planu, a system wybrać potem.",
   naglowek: "Zacznij od Mapy AI firmy",
   tekst:
     "Mapa AI firmy to plan systemów na kwartał i rok, ułożony w kolejności wdrażania, z efektem i ceną każdego etapu. Cenę Mapy dostajesz na piśmie po rozmowie i odliczamy ją w całości od pierwszego wdrożenia.",
@@ -337,21 +337,21 @@ export const EKRAN_WCZESNIE = {
 
 /** E-mail i zgoda jednorazowa po wyborze „Najpierw wyślij mi przykłady” na ekranie WCZEŚNIE. */
 export const PRZYKLADY_WCZESNIE = {
-  bzyk: "Dobrze, wyślemy Ci przykłady.",
+  podpowiedz: "Dobrze, wyślemy Ci przykłady.",
   naglowek: "Przykłady na maila",
   tekst: "Zostaw maila, a wyślemy Ci przykłady naszych systemów.",
-  potwierdzenieBzyk: "Dzięki. Przykłady wyślemy na podany adres.",
+  potwierdzeniePodpowiedz: "Dzięki. Przykłady wyślemy na podany adres.",
 } as const;
 
 /** Ekran DUŻA FIRMA (R1): dane kontaktowe bez kalendarza, odpowiedź Bartka mailem w 1 dzień roboczy. */
 export const EKRAN_DUZA_FIRMA = {
-  bzyk: "Gotowe, Twoje odpowiedzi są już u Bartka.",
+  podpowiedz: "Gotowe, Twoje odpowiedzi są już u Bartka.",
   naglowek: "Bartek odpisze Ci osobiście",
   tekst: "Przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego. Mail przyjdzie z adresu kontakt@lessmanual.ai.",
 } as const;
 
 export const NIE_TERAZ = {
-  bzyk: "Dzięki za szczere odpowiedzi.",
+  podpowiedz: "Dzięki za szczere odpowiedzi.",
   // Nagłówek widać też po wysłaniu maila (odsiew_gotowe), więc mówi, co osoba dostaje, zamiast zamykać stronę.
   naglowek: "Na razie przykłady zamiast rozmowy",
   // Decyzja CEO 09.12 (GHOST-FORMULARZ-EKRANY.md): powodem jest limit rozmów Bartka, prawdziwy dla każdego profilu SZUM.
@@ -364,10 +364,10 @@ export const NIE_TERAZ = {
   klauzula:
     "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Adres e-mail i Twoje odpowiedzi wykorzystamy, żeby raz wysłać przykłady (art. 6 ust. 1 lit. b RODO). Przechowujemy je najdłużej 12 miesięcy. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
   przycisk: "Wyślij mi przykłady",
-  potwierdzenieBzyk: "Dzięki. Przykłady wyślemy na podany adres.",
+  potwierdzeniePodpowiedz: "Dzięki. Przykłady wyślemy na podany adres.",
 } as const;
 
-/** Kwestia Bzyka po wysłaniu formularza (TEKSTY v3, sekcja 13). */
+/** Podpowiedź po wysłaniu formularza (TEKSTY v3, sekcja 13). */
 export const PO_WYSLANIU = "Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową.";
 
 export const KOMUNIKATY = {

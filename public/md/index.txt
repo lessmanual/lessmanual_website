@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T21:36:28.896Z
+> Generated: 2026-12-09T21:45:18.725Z
 
 ---
 
@@ -987,4 +987,4 @@ Założyciel LessManual
 
 Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
 
-BzykCześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
+Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.

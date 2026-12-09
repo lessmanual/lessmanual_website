@@ -17,7 +17,7 @@ import { HOME_V4 } from "../../../content/home-v4";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 const KROK = '[data-qa="krok-formularza"]';
-const DYMEK = '#formularz .lm-bubble[aria-live="polite"]';
+const DYMEK = '#formularz p[aria-live="polite"]';
 const LICZBA_PYTAN = PYTANIA.length;
 
 type Profil = Readonly<Record<string, string>>;
@@ -180,7 +180,7 @@ for (const vp of [
       await expect(page.locator("#formularz")).toContainText("1 dnia roboczego");
     });
 
-    test("pierwsze pytanie widać od razu, z powitaniem Bzyka i licznikiem „Pytanie 1 z 7”", async ({ page }) => {
+    test("pierwsze pytanie widać od razu, z podpowiedzią i licznikiem „Pytanie 1 z 7”", async ({ page }) => {
       await doPierwszegoPytania(page);
       await expect(page.getByRole("button", { name: /Zaczynamy/ })).toHaveCount(0);
       await expect(page.locator("#formularz")).toContainText(`Pytanie 1 z ${LICZBA_PYTAN}`);
@@ -188,7 +188,10 @@ for (const vp of [
         "aria-valuemax",
         String(LICZBA_PYTAN),
       );
-      await expect(page.locator(DYMEK)).toHaveText(new RegExp(START.bzyk));
+      await expect(page.locator(DYMEK)).toHaveText(new RegExp(START.podpowiedz));
+      // Decyzja Bartka 09.12: w formularzu nie ma postaci Bzyka ani jego powitania (Bzyk zostaje przy rzucie i w panelu).
+      await expect(page.locator("#formularz")).not.toContainText("Bzyk");
+      await expect(page.locator("#formularz svg[data-mood]")).toHaveCount(0);
       // Jedna kolumna równych przycisków: wszystkie odpowiedzi mają ten sam lewy brzeg i tę samą szerokość.
       const ramki = await krok(page, "bol").locator('[data-qa="odpowiedz"]').evaluateAll((el) =>
         el.map((e) => {
@@ -253,7 +256,7 @@ for (const vp of [
       await wypelnijKontakt(page);
       await expect(page.locator(KROK)).toContainText(DROGI.A.tekst);
       await expect(page.locator(KROK)).not.toContainText(EKRAN_PROBA_NIEUDANA.tekst);
-      await expect(page.locator(DYMEK)).toContainText(DROGI.A.bzyk);
+      await expect(page.locator(DYMEK)).toContainText(DROGI.A.podpowiedz);
       await page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) }).click();
       await expect(page.locator(`${KROK} iframe`)).toHaveAttribute("src", /\/45min\?/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -274,7 +277,7 @@ for (const vp of [
     }) => {
       const wyslane = await przejdzDoWyniku(page, PROBA_NIEUDANA, "C");
       await expect(page.locator(KROK)).toContainText(EKRAN_PROBA_NIEUDANA.tekst);
-      await expect(page.locator(DYMEK)).toContainText(EKRAN_PROBA_NIEUDANA.bzyk);
+      await expect(page.locator(DYMEK)).toContainText(EKRAN_PROBA_NIEUDANA.podpowiedz);
       await page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) }).click();
       await expect(page.locator(`${KROK} iframe`)).toHaveAttribute("src", /\/pilot-30min\?/);
       const tresc = wyslane[0];
@@ -287,7 +290,7 @@ for (const vp of [
       await odpowiedzNaPytania(page, WCZESNIE);
       await expect(krok(page, "wczesnie")).toBeVisible();
       await expect(page.locator(KROK)).toContainText(EKRAN_WCZESNIE.tekst);
-      await expect(page.locator(DYMEK)).toContainText(EKRAN_WCZESNIE.bzyk);
+      await expect(page.locator(DYMEK)).toContainText(EKRAN_WCZESNIE.podpowiedz);
       await expect(page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskPrzyklady) })).toBeVisible();
       await page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskMapa) }).click();
       // „Wstecz” z danych wraca do wyboru, nie do ostatniego pytania.
@@ -312,18 +315,18 @@ for (const vp of [
       await page.getByLabel(NIE_TERAZ.zgoda).check();
       await page.getByRole("button", { name: new RegExp(NIE_TERAZ.przycisk) }).click();
       await expect(krok(page, "odsiew_gotowe")).toBeVisible();
-      await expect(page.locator(DYMEK)).toContainText(PRZYKLADY_WCZESNIE.potwierdzenieBzyk);
+      await expect(page.locator(DYMEK)).toContainText(PRZYKLADY_WCZESNIE.potwierdzeniePodpowiedz);
       const tresc = wyslane[0];
       expect(typeof tresc === "object" && tresc !== null && "rodzaj" in tresc && tresc.rodzaj).toBe("odsiew");
     });
 
     // P1 z QA 08.12: ekran danych mówił „potem wybierzesz termin” i miał przycisk „Wybierz termin”, a kalendarza nie ma.
-    test("DUŻA FIRMA: ekran danych ma własną kwestię Bzyka i przycisk, bez zapowiedzi terminu", async ({ page }) => {
+    test("DUŻA FIRMA: ekran danych ma własną podpowiedź i przycisk, bez zapowiedzi terminu", async ({ page }) => {
       await podstawSerwer(page, "duza_firma");
       await doPierwszegoPytania(page);
       await odpowiedzNaPytania(page, DUZA_FIRMA);
       await expect(krok(page, "kontakt")).toBeVisible();
-      await expect(page.locator(DYMEK)).toContainText(KONTAKT_DUZA_FIRMA.bzyk);
+      await expect(page.locator(DYMEK)).toContainText(KONTAKT_DUZA_FIRMA.podpowiedz);
       await expect(page.locator(DYMEK)).not.toContainText("termin");
       await expect(page.getByRole("button", { name: KONTAKT_DUZA_FIRMA.przycisk })).toBeVisible();
       await expect(page.getByRole("button", { name: new RegExp(KONTAKT.przycisk) })).toHaveCount(0);
@@ -347,7 +350,7 @@ for (const vp of [
       await przejdzDoWyniku(page, DUZA_FIRMA, "duza_firma");
       await expect(krok(page, "duza_firma_gotowe")).toBeVisible();
       await expect(page.locator(KROK)).toContainText(EKRAN_DUZA_FIRMA.tekst);
-      await expect(page.locator(DYMEK)).toContainText(EKRAN_DUZA_FIRMA.bzyk);
+      await expect(page.locator(DYMEK)).toContainText(EKRAN_DUZA_FIRMA.podpowiedz);
       await expect(page.locator(`${KROK} iframe`)).toHaveCount(0);
       await expect(page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) })).toHaveCount(0);
     });

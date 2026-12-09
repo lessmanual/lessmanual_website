@@ -895,9 +895,9 @@ Notatka: zamiast „Przez 8 lat” z S4, bo `context/profil.md` daje 2017-2025 z
 
 Notatka: decyzja Bartka 01.12 (`materialy/cto/strona-2026-12-01-przeglad/PROPOZYCJE.md`, część Formularz). Sześć pytań w kolejności: ból (prefill z kart działów), etap wdrażania AI (droga A/B/C), rola, wielkość firmy, budżet, termin. Usunięte pytania: kto podejmie decyzję, na jakich programach, co sprawia, że teraz, skąd o nas wiesz. Bez ekranu „Zaczynamy”; pierwsze pytanie widać od razu. Klik w odpowiedź jednokrotną przechodzi dalej, „Dalej” zostaje przy pytaniu wielokrotnym i przy odpowiedzi z polem do wpisania. Wersja formularza w CRM: `2026-12-01-szesc-pytan`. Zdjęcie Bartka obok imienia i opisu. Zmiana 08.12 (R1): siedem pytań, nowe jest „Opisz w 1-2 zdaniach, jak to dziś wygląda” (min. 30 znaków); kolejność: ból, rola, wielkość, co musi się stać, budżet, termin, opis. Wersja formularza: `2026-12-08-siedem-pytan`.
 
-Miejsce: Formularz → dymek Bzyka nad pierwszym pytaniem · limit 80 zn. · długość 72 zn.
+Miejsce: Formularz → podpowiedź nad pierwszym pytaniem (bez postaci Bzyka, decyzja Bartka 09.12) · limit 80 zn. · długość 52 zn.
 
-Cześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
+Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
 
 Miejsce: Formularz → dymek Bzyka przy pytaniu o etap · limit 70 zn. · długość 56 zn.
 

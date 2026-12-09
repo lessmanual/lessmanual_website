@@ -43,7 +43,6 @@ import {
   zastosujPrefill,
   type PrefillFormularza,
 } from "@/lib/home/prefill";
-import { Bzyk, type BzykMood } from "@/components/site/Bzyk";
 import { ArrowRight } from "@/components/site/Icons";
 import styles from "./LeadForm.module.css";
 
@@ -176,7 +175,6 @@ export function LeadForm() {
   const [pulapka, setPulapka] = useState("");
   const [wysylanie, setWysylanie] = useState(false);
   const [bladSerwera, setBladSerwera] = useState<string | null>(null);
-  const [nastroj, setNastroj] = useState<BzykMood>("neutral");
   const startRef = useRef(0);
   const rozpoczetoRef = useRef(false);
   const przejscieRef = useRef<number | null>(null);
@@ -320,7 +318,6 @@ export function LeadForm() {
       window.clearTimeout(przejscieRef.current);
       przejscieRef.current = null;
     }
-    setNastroj("neutral");
     setBladPytania(null);
     setBladSerwera(null);
     setEkran(nowy);
@@ -339,7 +336,6 @@ export function LeadForm() {
   function wybierz(pytanie: PytanieKonfig, idOdpowiedzi: string) {
     oznaczStart();
     setBladPytania(null);
-    setNastroj("happy");
     setOdpowiedzi((poprzednie) => {
       const biezace = poprzednie[pytanie.id];
       if (pytanie.typ === "single") {
@@ -376,7 +372,6 @@ export function LeadForm() {
 
   function pokazBladPytania(komunikat: string) {
     setBladPytania(komunikat);
-    setNastroj("surprised");
     naglowekRef.current?.focus();
   }
 
@@ -472,13 +467,11 @@ export function LeadForm() {
     setBledyKontaktu(bledy);
     setBladZgody(zgoda ? null : KOMUNIKATY.brakZgodyKontakt);
     if (Object.keys(bledy).length > 0 || !zgoda) {
-      setNastroj("surprised");
       naglowekRef.current?.focus();
       return;
     }
     setWysylanie(true);
     setBladSerwera(null);
-    setNastroj("neutral");
     const wynik = await wyslijZgloszenie({
       rodzaj: "zgloszenie",
       wersja: WERSJA_FORMULARZA,
@@ -503,7 +496,6 @@ export function LeadForm() {
       przejdzDo({ rodzaj: "duza_firma_gotowe" });
       return;
     }
-    setNastroj("surprised");
     setBladSerwera(wynik.ok ? KOMUNIKATY.bladWysylki : wynik.komunikat);
   }
 
@@ -517,7 +509,6 @@ export function LeadForm() {
     setBladEmailaOdsiewu(bladEmaila);
     setBladZgody(zgoda ? null : KOMUNIKATY.brakZgodyOdsiew);
     if (bladEmaila !== null || !zgoda) {
-      setNastroj("surprised");
       return;
     }
     setWysylanie(true);
@@ -539,7 +530,6 @@ export function LeadForm() {
       przejdzDo({ rodzaj: "odsiew_gotowe" });
       return;
     }
-    setNastroj("surprised");
     setBladSerwera(wynik.komunikat);
   }
 
@@ -551,11 +541,11 @@ export function LeadForm() {
     return NIE_TERAZ;
   }
 
-  // --- kwestia Bzyka (jedyny region aria-live; zmienia się razem z ekranem) ---
+  // --- podpowiedź nad pytaniem (jedyny region aria-live; zmienia się razem z ekranem) ---
   // Duża firma nie dostaje kalendarza: dymek i przycisk nie mogą zapowiadać terminu (GHOST 08.12).
   const dlaDuzejFirmy = ekran.rodzaj === "kontakt" && zdecyduj(odpowiedzi).trasa === "duza_firma";
 
-  function kwestiaBzyka(): string {
+  function kwestiaEkranu(): string {
     if (wysylanie) {
       return KOMUNIKATY.wysylanie;
     }
@@ -566,29 +556,29 @@ export function LeadForm() {
       case "pytanie": {
         const pytanie = PYTANIA[ekran.indeks];
         // Pierwsze pytanie bez własnej kwestii dostaje powitanie: na ekranie zawsze najwyżej jeden dymek.
-        const powitanie = ekran.indeks === 0 ? START.bzyk : "";
-        return bladPytania ?? pytanie?.bzyk ?? powitanie;
+        const powitanie = ekran.indeks === 0 ? START.podpowiedz : "";
+        return bladPytania ?? pytanie?.podpowiedz ?? powitanie;
       }
       case "kontakt":
         if (Object.keys(bledyKontaktu).length > 0 || bladZgody) {
-          return KONTAKT.bzykBlad;
+          return KONTAKT.podpowiedzBlad;
         }
-        return dlaDuzejFirmy ? KONTAKT_DUZA_FIRMA.bzyk : KONTAKT.bzyk;
+        return dlaDuzejFirmy ? KONTAKT_DUZA_FIRMA.podpowiedz : KONTAKT.podpowiedz;
       case "nie_teraz":
-        return tekstyOdsiewu().bzyk;
+        return tekstyOdsiewu().podpowiedz;
       case "wczesnie":
-        return EKRAN_WCZESNIE.bzyk;
+        return EKRAN_WCZESNIE.podpowiedz;
       case "odsiew_gotowe":
-        return tekstyOdsiewu().potwierdzenieBzyk;
+        return tekstyOdsiewu().potwierdzeniePodpowiedz;
       case "duza_firma_gotowe":
-        return EKRAN_DUZA_FIRMA.bzyk;
+        return EKRAN_DUZA_FIRMA.podpowiedz;
       case "droga":
-        return ekranWynikuDrogi(ekran.trasa, zdecyduj(odpowiedzi).znaczniki).bzyk;
+        return ekranWynikuDrogi(ekran.trasa, zdecyduj(odpowiedzi).znaczniki).podpowiedz;
     }
   }
 
   const postep = ekran.rodzaj === "pytanie" ? ekran.indeks + 1 : null;
-  const kwestia = kwestiaBzyka();
+  const kwestia = kwestiaEkranu();
   const jestBlad = bladPytania !== null || bladSerwera !== null;
 
   const przejscie = reduce
@@ -1004,22 +994,14 @@ export function LeadForm() {
           </div>
         ) : null}
 
-        {/* Pytanie bez kwestii nie ma dymka, ale region aria-live zostaje w DOM, żeby czytnik ogłosił błąd. */}
-        <div className={kwestia === "" ? `${styles.kwestia} lm-sr` : styles.kwestia}>
-          <m.div
-            key={nastroj}
-            className={styles.bzyk}
-            initial={false}
-            animate={reduce ? { y: 0 } : { y: nastroj === "neutral" ? 0 : [0, -5, 0] }}
-            transition={{ duration: reduce ? 0 : 0.35, ease: [0.2, 0, 0, 1] }}
-          >
-            <Bzyk mood={nastroj} width={56} />
-          </m.div>
-          <div className={`lm-bubble ${styles.dymek} ${jestBlad ? styles.dymekBlad : ""}`} aria-live="polite">
-            <span className="lm-bubble__who">Bzyk</span>
-            {kwestia}
-          </div>
-        </div>
+        {/* Podpowiedź to zwykły drobny tekst (decyzja Bartka 09.12: w formularzu nie ma postaci Bzyka). Pytanie bez
+            podpowiedzi nic nie pokazuje, ale region aria-live zostaje w DOM, żeby czytnik ogłosił błąd. */}
+        <p
+          className={`${styles.kwestia} ${jestBlad ? styles.kwestiaBlad : ""} ${kwestia === "" ? "lm-sr" : ""}`}
+          aria-live="polite"
+        >
+          {kwestia}
+        </p>
 
         <m.div
           key={kluczEkranu}

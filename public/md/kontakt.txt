@@ -3,7 +3,7 @@
 > Odpowiedz na 7 krótkich pytań o firmę i wybierz termin rozmowy z Bartkiem. Formularz zajmuje około 2 minut.
 
 > Source: https://www.lessmanual.ai/kontakt
-> Generated: 2026-12-08T19:26:36.768Z
+> Generated: 2026-12-09T21:45:25.786Z
 
 ---
 
@@ -11,7 +11,7 @@
 
 Pytanie 1 z 7
 
-BzykCześć, jestem Bzyk. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
+Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
 
 ## Co dziś zabiera Wam najwięcej ręcznej pracy?
 

@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Bzyk } from "@/components/site/Bzyk";
 import { START } from "@/content/formularz";
 import styles from "./LeadFormLazy.module.css";
 
@@ -13,13 +12,7 @@ const LeadForm = dynamic(() => import("@/components/form/LeadForm").then((m) => 
   ssr: false,
   loading: () => (
     <section className={styles.placeholder} aria-label="Formularz kwalifikujący" aria-busy="true">
-      <div className={styles.row}>
-        <Bzyk width={56} mood="neutral" />
-        <p className="lm-bubble">
-          <span className="lm-bubble__who">Bzyk</span>
-          {START.bzyk}
-        </p>
-      </div>
+      <p className={styles.podpowiedz}>{START.podpowiedz}</p>
     </section>
   ),
 });

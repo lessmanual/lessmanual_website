@@ -61,7 +61,7 @@ function korpus(): Set<string> {
     ...wszystkieNapisy(PRZYKLADY),
     ...wszystkieNapisy(PYTANIA),
     ...wszystkieNapisy(EKRAN_PROBA_NIEUDANA),
-    // Powitanie Bzyka nad pierwszym pytaniem (od 01.12 bez ekranu „Zaczynamy”).
+    // Podpowiedź nad pierwszym pytaniem (od 01.12 bez ekranu „Zaczynamy”).
     ...wszystkieNapisy(START),
   ];
   for (const o of HOME_V4.opinie.karty) {

@@ -12,10 +12,11 @@
   padding: 20px 16px 24px;
 }
 
-.row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+.podpowiedz {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
 }
 
 @media (min-width: 768px) {

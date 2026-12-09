@@ -43,26 +43,15 @@
 }
 
 .kwestia {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 20px;
+  margin: 0 0 20px;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
 }
 
-.bzyk {
-  flex: none;
-  padding-top: 4px;
-}
-
-.dymek {
-  flex: 1;
-  min-width: 0;
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.dymekBlad {
-  background: var(--danger-tint);
-  box-shadow: 0 0 0 1px var(--danger);
+.kwestiaBlad {
+  color: var(--danger);
+  font-weight: 600;
 }
 
 .ekran {
