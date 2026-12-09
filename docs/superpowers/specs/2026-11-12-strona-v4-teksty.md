@@ -141,7 +141,7 @@ Systemy, które już pracują u naszych klientów
 
 Miejsce: Systemy → zdanie pod leadem: systemy działają u klientów, dane zmienione · 09.12 (decyzja Bartka)
 
-Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.
+Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.
 
 Miejsce: Systemy → lead pod H2 · limit 160 zn. · długość 147 zn. · 08.12
 

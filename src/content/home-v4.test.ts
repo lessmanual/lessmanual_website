@@ -198,7 +198,7 @@ describe("teksty v4 1:1", () => {
   // Decyzja Bartka 09.12: systemy działają u klientów, dane są zmienione dla poufności; nic nie ma brzmieć jak demo.
   it("sekcja systemów mówi wprost, że systemy działają u klientów na zmienionych danych, a plakietka nie mówi „koncepcja”", () => {
     expect(HOME_V4.dzialy.potwierdzenie).toBe(
-      "Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.",
+      "Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.",
     );
     expect(HOME_V4.dzialy.plakietkaPokazu).toBe("Działa u klientów, dane przykładowe");
     const tekst = JSON.stringify([HOME_V4.dzialy, PRZYKLADY]);

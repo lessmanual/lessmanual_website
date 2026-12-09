@@ -184,7 +184,7 @@ const DZIALY_WSPOLNE = {
   h2: "Systemy, które już pracują u naszych klientów",
   // Widoczne pod nagłówkiem sekcji (decyzja Bartka 09.12), żeby filmy i przykłady nie wyglądały na demo.
   potwierdzenie:
-    "Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.",
+    "Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.",
   lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.",
   // Link do indeksu podstron pod rzutem (decyzja Bartka 08.12: w nagłówku zostaje samo „Systemy”, indeks stoi tu i w stopce).
   linkWszystkie: { label: "Zobacz wszystkie systemy", href: "/systemy" },
