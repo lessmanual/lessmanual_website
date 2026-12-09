@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T15:04:08.580Z
+> Generated: 2026-12-09T16:16:54.474Z
 
 ---
 
@@ -21,7 +21,7 @@ Recepcja i telefonyMarketingSprzedażZamówienia i obsługa klientaDokumenty i m
 
 ![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-916-plakat.jpg&w=2048&q=75)
 
-Kim jesteśmy i jak zaczynamy, 40 s
+Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s
 
 Co mówi lektor
 
@@ -55,15 +55,15 @@ Kliknij pokój, a pokażę system, który w nim pracuje.
 
 Recepcja: agent głosowy
 
-Marketing: treści z pytań klientów
+Marketing: treści pod Google
 
-Sprzedaż: klienci z powodem do rozmowy
+Sprzedaż: sygnały zakupu
 
-Zamówienia: z SMS-a i maila do programu
+Operacje: zamówienia z SMS-a
 
-Dokumenty i maile: bez przepisywania
+Logistyka: dokumenty z maila
 
-Recepcja: agent głosowyMarketing: treści z pytań klientówSprzedaż: klienci z powodem do rozmowyZamówienia: z SMS-a i maila do programuDokumenty i maile: bez przepisywania
+Recepcja: agent głosowyMarketing: treści pod GoogleSprzedaż: sygnały zakupuOperacje: zamówienia z SMS-aLogistyka: dokumenty z maila
 
 ### Recepcja i telefony
 
