@@ -80,6 +80,18 @@ for (const vp of [
       await expect(page.locator(`${PANEL} [data-qa="warunki-systemu"] li`)).toHaveText([...HOME_V4.dzialy.lista.telefony.karty[0].warunki]);
     });
 
+    // 09.12: transkrypcja widoczna dla człowieka na żądanie, zwinięta domyślnie (ten sam tekst jest w JSON-LD VideoObject).
+    test("pod filmem jest zwinięte „Co mówi lektor”, które po kliknięciu pokazuje pełny tekst", async ({ page }) => {
+      await doDzialow(page);
+      await pokazZakladke(page, "telefony", "przyklad");
+      const transkrypcja = page.locator(`${PANEL} [data-qa="transkrypcja"]`);
+      await expect(transkrypcja).toBeVisible();
+      expect(await transkrypcja.evaluate((el) => el instanceof HTMLDetailsElement && el.open)).toBe(false);
+      await expect(transkrypcja.locator("summary")).toHaveText(HOME_V4.dzialy.panel.transkrypcja);
+      await transkrypcja.locator("summary").click();
+      await expect(transkrypcja.locator("p")).toContainText("Dzień dobry, tu asystentka AI.");
+    });
+
     test(`Logistyka na 390 pokazuje PZ / Faktura / Zlecenie, na 1440 pełne nazwy`, async ({ page }) => {
       await doDzialow(page);
       const tresc = await pokazZakladke(page, "logistyka", "przyklad");

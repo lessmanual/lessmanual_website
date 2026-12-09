@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "@/lib/supabase";
 import { SITE_URL } from "@/content/site";
 import { STRONY_INDEKSOWANE } from "@/lib/strony-indeksowane";
+import { filmySeo, wideoDoSitemapy } from "@/content/filmy-seo";
 import { isNoindexBlogSlug } from "@/lib/blog-noindex";
 
 // Bez tego Next buduje sitemapę raz przy deployu (Route Handler jest cache'owany
@@ -15,6 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = STRONY_INDEKSOWANE.map((page) => ({
     url: `${SITE_URL}${page.path}`,
     ...(page.lastModified ? { lastModified: page.lastModified } : {}),
+    // Filmy v2 stoją na stronie głównej (hero i panele systemów), więc wpis wideo dostaje tylko ona.
+    ...(page.path === "" ? { videos: filmySeo().map(wideoDoSitemapy) } : {}),
   }));
 
   let blogPages: MetadataRoute.Sitemap = [];

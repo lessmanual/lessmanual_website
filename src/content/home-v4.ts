@@ -229,6 +229,8 @@ const DZIALY_WSPOLNE = {
     chceTakiSystem: "Chcę taki system",
     // Link do podstrony opisu systemu (R2-SEO P0-1: podstrony /systemy/* nie miały linków ze strony głównej).
     opisSystemu: "Zobacz opis systemu",
+    // Rozwijana pod filmem pełna treść lektora (09.12): ten sam tekst co napisy WebVTT, otwierany przez człowieka.
+    transkrypcja: "Co mówi lektor",
   },
 } as const;
 

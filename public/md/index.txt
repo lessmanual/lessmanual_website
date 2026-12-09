@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-08T19:26:34.645Z
+> Generated: 2026-12-09T14:42:22.590Z
 
 ---
 
@@ -17,11 +17,15 @@ Gdzie u Ciebie ucieka najwięcej czasu?
 
 Kliknij temat, a od razu pokażę system, który się tym zajmuje.
 
-Recepcja i telefonyMarketingSprzedażOperacje i zamówieniaLogistyka i dokumenty
+Recepcja i telefonyMarketingSprzedażZamówienia i obsługa klientaDokumenty i maile
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-916-plakat.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-916-plakat.jpg&w=2048&q=75)
 
 Kim jesteśmy i jak zaczynamy, 40 s
+
+Co mówi lektor
+
+Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Twojej głowie? LessManual buduje systemy AI, które przejmują tę pracę. Każdy pod Twoje programy i według Twoich zasad. Robimy to dla firm od 10 do 100 osób. System odbiera telefony, odpisuje na maile, przyjmuje zamówienia i szuka klientów. Na danych Twojej firmy. Ty ustalasz, czego mu nie wolno, na przykład obiecywać rabatów. A każdy jego ruch widzisz w panelu. Zaczynamy od rozmowy z Bartkiem, bez opłat. Potem dostajesz na piśmie zakres i efekt. Pierwszy system testujemy na nowych sprawach, a po starcie dalej się nim opiekujemy. Napisz, co dziś zabiera Ci najwięcej czasu.
 
 [Umów rozmowę z Bartkiem](https://www.lessmanual.ai/#formularz)
 
@@ -41,6 +45,8 @@ Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umkn
 
 Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.
 
+Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.
+
 1.  Kliknij pokój
 2.  Obejrzyj film
 3.  Zobacz przykład
@@ -49,25 +55,29 @@ Kliknij pokój, a pokażę system, który w nim pracuje.
 
 Recepcja: agent głosowy
 
-Marketing: treści pod Google
+Marketing: treści z pytań klientów
 
-Sprzedaż: sygnały zakupu
+Sprzedaż: klienci z powodem do rozmowy
 
-Operacje: zamówienia z SMS-a
+Zamówienia: z SMS-a i maila do programu
 
-Logistyka: dokumenty z maila
+Dokumenty i maile: bez przepisywania
 
-Recepcja: agent głosowyMarketing: treści pod GoogleSprzedaż: sygnały zakupuOperacje: zamówienia z SMS-aLogistyka: dokumenty z maila
+Recepcja: agent głosowyMarketing: treści z pytań klientówSprzedaż: klienci z powodem do rozmowyZamówienia: z SMS-a i maila do programuDokumenty i maile: bez przepisywania
 
 ### Recepcja i telefony
 
 Agent głosowy w recepcji
 
-Zbudowany dla poradni medycznej, oddany we wrześniu 2026
+Pilot dla poradni medycznej, wrzesień 2026
 
 Inny system
 
 Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+Co mówi lektor
+
+Dzwoni klient, a wszyscy są zajęci. Po czwartym sygnale dzwoni już gdzie indziej. Dzień dobry, tu asystentka AI. W czym mogę pomóc? Chciałam przełożyć wizytę z czwartku. W piątek mam wolne o 10:30 albo o 14:00. Która godzina Pani pasuje? 10:30. Przełożone na piątek, 10:30. Agent umawia i przekłada wizyty w Twoim kalendarzu. Na pytania o usługi odpowiada z wiedzy Twojej firmy. Od razu mówi, że jest asystentem AI. Nie udziela porad i nie obiecuje rabatów. Sprawę spoza swojej listy przekazuje zespołowi, już opisaną. Odbiera w godzinach, które ustalisz, także wieczorem. A rano masz listę rozmów i spraw do załatwienia. Zacznij od listy spraw, które dziś załatwiacie przez telefon.
 
 Przed
 
@@ -75,15 +85,23 @@ Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kol
 
 System
 
-Agent głosowy odbiera telefon i umawia wizytę od razu w Twoim programie.
+Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
 
 Efekt
 
-Odbiera, umawia, przekazuje sprawę zespołowiTelefon jest odebrany także po godzinach, a zespół dostaje zapisaną sprawę do załatwienia.
+Odbiera i umawia, także wieczoremTelefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
+
+Czego nie zrobi
+
+-   Nie udziela porad i nie daje rabatów.
+-   Nie wpisze terminu, którego nie ma w Twoim kalendarzu.
+
+-   Przełożenie wpisuje sam, gdy program na to pozwala. Jeśli nie, przekazuje je recepcji gotowe do kliknięcia.
+-   Agent mówi na początku, że rozmowa może być nagrywana. Zbiera tylko dane potrzebne do wizyty.
 
 PrzykładOpiniaPomysły
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 ### Rozmowa zamienia się w zgłoszenie
 
@@ -195,7 +213,7 @@ Chcę taki system
 
 ### Marketing
 
-Treści sklepu pod Google
+Treści z pytań Twoich klientów
 
 Działa w sklepie z oświetleniem LED od grudnia 2025
 
@@ -203,21 +221,32 @@ Inny system
 
 Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
+Co mówi lektor
+
+Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa? System zbiera pytania z maili od Twoich klientów i to, co ludzie wpisują w Google. Z nich powstają wpisy na bloga i posty z grafiką. Do tego scenariusze filmów do nagrania albo od razu gotowe krótkie filmy. Pisze na Twoich produktach i cenach, z przykładami z firmy. Nie wymyśla liczb ani opinii. I nic nie wychodzi bez Twojej akceptacji. Raz w tygodniu zatwierdzasz plan, a co miesiąc widzisz w raporcie, które treści przyniosły ruch. Napisz w formularzu pytanie, które klienci zadają Ci najczęściej.
+
 Przed
 
-Poradniki ściągają klientów z Google, ale nikt nie ma czasu ich pisać i aktualizować.
+Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
 
 System
 
-Agent AI pisze poradniki i rankingi na danych Twojego sklepu, a Ty zatwierdzasz plan.
+System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
 
 Efekt
 
-2 9062 906 kliknięć z Google z artykułów opublikowanych w 2026 roku (raport z 21.09.2026).
+Nic nie wychodzi bez Twojego „ok”Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
+
+Czego nie zrobi
+
+-   Nie opublikuje niczego bez Twojej akceptacji.
+-   Nie wymyśli liczb ani opinii. Pisze tylko o produktach, które masz.
+
+-   Gotowe filmy i raport ruchu to rozszerzenie. Raport wymaga dostępu do Google Search Console.
 
 PrzykładOpiniaPomysły
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 ### Plan wpisów do zatwierdzenia
 
@@ -299,6 +328,8 @@ Po zatwierdzeniu, z nową datą
 
 Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
+Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).
+
 MMarcin PietrasikLokalny przewodnik · 141 opinii · opinia w Google
 
 Opinia Google
@@ -323,7 +354,7 @@ Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-
 
 ### Sprzedaż
 
-Firmy z sygnałem zakupu
+Klienci z powodem do rozmowy
 
 Działa codziennie od 12.10.2026
 
@@ -331,21 +362,33 @@ Inny system
 
 Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
+Co mówi lektor
+
+Twoi handlowcy dzwonią do firm z listy z internetu? Na ślepo i często za późno. Najpierw opisujemy z Tobą profil Twojego klienta i to, gdzie go szukać. Codziennie system przegląda rejestry, przetargi, ogłoszenia o pracę, media społecznościowe i strony firm, także konkurencji. Szuka sygnałów, że firma może teraz kupić. Twój zespół sprzedaży ma w panelu powód kontaktu i ściągawkę przed rozmową. Do tego kontakt do osoby, która decyduje, i to, co rejestry mówią o finansach firmy. Firma bez sygnału nie trafia na listę. Przy każdym sygnale jest źródło i data, więc zespół wie, skąd go mamy. Opisz nam swojego najlepszego klienta, a system codziennie poszuka podobnych.
+
 Przed
 
-O inwestycji albo przetargu handlowcy dowiadują się za późno.
+Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.
 
 System
 
-Bot codziennie sprawdza rejestry i wiadomości o firmach, a handlowiec dostaje kartę z oceną od 1 do 10 i powodem kontaktu.
+System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
 
 Efekt
 
-97,8%131 ze 134 sprawdzonych firm było trafnych, czyli 97,8%. Bot zebrał 403 leady (pomiar z 20.10.2026).
+Powód kontaktu przy każdej firmieHandlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
+
+Czego nie zrobi
+
+-   Nie doda firmy bez sygnału i bez źródła.
+-   Nie pokaże firm, które wykluczysz.
+
+-   Źródła dobieramy do Twojej branży.
+-   Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.
 
 PrzykładOpiniaPomysły
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 ### Sygnał zakupu zamienia się w kartę firmy
 
@@ -431,7 +474,7 @@ Obserwować, wrócić w grudniu
 
 Działa codziennie u klienta pod NDA od 12.10.2026
 
-Podobny bot szuka przetargów i sygnałów zakupu dla zakładu recyklingu. W tygodniu 19-26.10.2026 znalazł 62 tematy.
+W pomiarze z 20.10.2026 trafnych było 131 ze 134 sprawdzonych firm. Podobny bot szuka przetargów dla zakładu recyklingu.
 
 AArek SkuzaCEO and boards advisor on AI Powered Growth
 
@@ -459,9 +502,9 @@ System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od 
 
 Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
 
-### Operacje i zamówienia
+### Zamówienia i obsługa klienta
 
-Zamówienia z SMS-a i maila
+Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
 Uruchomiony 15.10.2026
 
@@ -469,21 +512,32 @@ Inny system
 
 Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
+Co mówi lektor
+
+Klient pisze wieczorem, że potrzebuje towaru na jutro. U Ciebie odpisze ktoś rano. Jeśli pamięta. System czyta SMS-a albo maila i składa zamówienie z produktów z Twojej kartoteki. Czegoś brakuje? Dopytuje klienta. Zamówienie powstaje dopiero, gdy klient je potwierdzi, i trafia do Twojego programu. Pytania o ceny i dostępność też bierze na siebie. Ma twarde zasady. Nie da rabatu i nie obieca terminu. Produktu też nie podmieni bez pytania. Reklamację albo nietypową prośbę od razu przekazuje człowiekowi, z całą rozmową. Widzisz każde zamówienie i każdą rozmowę. Nikt niczego nie przepisuje. Daj znać, jaką drogą dziś przychodzą do Ciebie zamówienia.
+
 Przed
 
-Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje każde zamówienie do programu.
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.
 
 System
 
-Bot czyta zamówienie z SMS-a albo maila i składa je z produktów z Twojej kartoteki.
+System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
 
 Efekt
 
-7-36 sekundW naszych testach bot odpowiadał na SMS w 7-36 sekund (15.10.2026).
+Zamówienie dopiero po „tak” klientaZamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
+
+Czego nie zrobi
+
+-   Nie da rabatu i nie potwierdzi terminu, którego nie ustaliłeś.
+-   Nie podmieni produktu bez pytania. Reklamację przekaże człowiekowi.
+
+-   O dostępności mówi, gdy podłączymy Twój stan magazynu.
 
 PrzykładPomysły
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 ### Wiadomość klienta staje się zamówieniem
 
@@ -593,9 +647,9 @@ System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od 
 
 Chcę taki system
 
-### Logistyka i dokumenty
+### Dokumenty i maile
 
-Dokumenty z maila do arkusza
+Dokumenty i maile bez przepisywania
 
 Działa w zakładzie recyklingu od kwietnia 2026
 
@@ -603,21 +657,33 @@ Inny system
 
 Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
+Co mówi lektor
+
+Ktoś u Ciebie codziennie przepisuje dokumenty z maili i odpisuje na te same pytania? System czyta dokument z maila, na przykład fakturę albo zlecenie, i wpisuje dane do Twojego programu. Gdy czegoś brakuje, prosi nadawcę o uzupełnienie. Na typowe pytania klientów przygotowuje odpowiedź z Twoich danych. Papierowe pismo ze skanera też przeczyta, a potem odłoży z opisem do właściwego folderu. Nie zgaduje. Nieczytelne pole zostawia człowiekowi do sprawdzenia. A maile o pieniądzach i reklamacjach czekają na Twoje kliknięcie. Ty widzisz na jednym ekranie, co już jest w programie, a co czeka na odpowiedź. Wypisz w formularzu dokumenty, które ktoś u Ciebie przepisuje ręcznie.
+
 Przed
 
-Ktoś codziennie przepisuje pola z dokumentów do arkusza, a gdy ma urlop, dokumenty czekają.
+Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
 
 System
 
-Pracownik wysyła dokument mailem, a bot wpisuje dane do arkusza właściwego handlowca.
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
 
 Efekt
 
-215215 dokumentów przyjęcia od kwietnia do października 2026, każdy przetworzony bez błędu.
+215Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.
+
+Czego nie zrobi
+
+-   Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.
+-   Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.
+
+-   Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.
+-   Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.
 
 PrzykładOpiniaPomysły
 
-Pokaz koncepcji, dane wymyślone
+Działa u klientów, dane przykładowe
 
 ### Dokument z maila trafia do arkusza
 

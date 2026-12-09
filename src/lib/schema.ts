@@ -69,7 +69,7 @@ export function generateBreadcrumbSchema(
 
 // Dane firmy w jednym miejscu: te same, które stoją w stopce, regulaminie i polityce prywatności
 // (stopka: home-v4.ts, klucz `dane`; regulamin § 1). Zmiana adresu = zmiana tu i tam.
-const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/#bartek`;
 
 const ORGANIZATION_ADDRESS = {

@@ -11,7 +11,7 @@ import { SYSTEM_PAGES } from "@/content/systemy";
 export type StronaIndeksowana = { path: string; lastModified: string | null };
 
 export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
-  { path: "", lastModified: "2026-12-08" },
+  { path: "", lastModified: "2026-12-09" },
   { path: "/systemy", lastModified: "2026-12-08" },
   ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: "2026-12-08" })),
   { path: "/o-nas", lastModified: "2026-11-11" },

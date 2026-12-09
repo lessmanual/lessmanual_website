@@ -4,6 +4,7 @@ import { FILM_HERO, HOME_V4, LICZBY_HERO } from "@/content/home-v4";
 import { LINKS } from "@/content/site";
 import { HeroFilm } from "./HeroFilm";
 import { HeroKlawisze } from "./HeroKlawisze";
+import { Transkrypcja } from "./Transkrypcja";
 import styles from "./HeroV4.module.css";
 
 // H1 z akcentem koloru jak w szkicu S4 („więcej kontroli” w miedzi). Gdy akcentu nie ma w H1, zostaje zwykły H1.
@@ -42,6 +43,7 @@ function FilmHero() {
         <HeroFilm film={film} tytul={hero.podpisFilmu} etykietaPrzycisku={hero.odtworzFilm} />
       )}
       <figcaption className={styles.podpisFilmu}>{film === null ? hero.plakatFilmu.alt : hero.podpisFilmu}</figcaption>
+      {film === null ? null : <Transkrypcja film="hero" />}
     </figure>
   );
 }

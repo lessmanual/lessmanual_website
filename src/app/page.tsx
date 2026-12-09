@@ -12,6 +12,8 @@ import { FaqV4 } from "@/components/home-v4/FaqV4";
 import { WezwanieKoncowe } from "@/components/home-v4/WezwanieKoncowe";
 import { PasekMobilny } from "@/components/home-v4/PasekMobilny";
 import { FormSection } from "@/components/home/FormSection";
+import { JsonLd } from "@/components/pages/JsonLd";
+import { filmySeo, videoObjectSchema } from "@/content/filmy-seo";
 import { HOME_V4 } from "@/content/home-v4";
 import { META, SITE_URL } from "@/content/site";
 import { generateFaqPageSchema, generateServiceSchema, serializeJsonLd } from "@/lib/schema";
@@ -56,6 +58,10 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceSchema) }}
       />
+      {/* VideoObject każdego filmu na stronie (hero i panele systemów), z transkrypcją widoczną też pod filmem. */}
+      {filmySeo().map((film) => (
+        <JsonLd key={film.id} data={videoObjectSchema(film)} />
+      ))}
       <SiteHeader />
       <DzialProvider>
         <main>

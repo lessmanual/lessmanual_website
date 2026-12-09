@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { HOME_V4, type DzialId, type Film, type IkonaWyroznienia, type KartaFilm } from "@/content/home-v4";
 import { nazwaPliku, useWideoPomiar } from "@/lib/use-wideo-pomiar";
 import { IkonaSystemu } from "./ikony-systemow";
+import { Transkrypcja } from "./Transkrypcja";
 import styles from "./Karty.module.css";
 
 const IKONY_WYROZNIENIA: Record<IkonaWyroznienia, LucideIcon> = {
@@ -72,19 +73,22 @@ export function FilmSystemu({ karta, dzial }: { karta: KartaFilm; dzial: DzialId
   const { dzialy } = HOME_V4;
   const film = filmKarty(karta);
   return (
-    <div className={styles.ramka} data-qa="film-ramka" data-film={film === null ? "brak" : "jest"}>
-      <span className={styles.poswiata} aria-hidden="true" />
-      {film === null ? (
-        <>
-          <IkonaSystemu dzial={dzial} className={styles.plakatIkona} />
-          <p className={styles.plakatTytul}>{karta.tytul}</p>
-          <p className={styles.podpisRamki} data-qa="film-wkrotce">
-            {dzialy.panel.filmWkrotce}
-          </p>
-        </>
-      ) : (
-        <Wideo film={film} tytul={karta.tytul} dzial={dzial} />
-      )}
+    <div>
+      <div className={styles.ramka} data-qa="film-ramka" data-film={film === null ? "brak" : "jest"}>
+        <span className={styles.poswiata} aria-hidden="true" />
+        {film === null ? (
+          <>
+            <IkonaSystemu dzial={dzial} className={styles.plakatIkona} />
+            <p className={styles.plakatTytul}>{karta.tytul}</p>
+            <p className={styles.podpisRamki} data-qa="film-wkrotce">
+              {dzialy.panel.filmWkrotce}
+            </p>
+          </>
+        ) : (
+          <Wideo film={film} tytul={karta.tytul} dzial={dzial} />
+        )}
+      </div>
+      {film === null ? null : <Transkrypcja film={dzial} />}
     </div>
   );
 }

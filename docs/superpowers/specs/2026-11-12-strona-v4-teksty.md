@@ -199,6 +199,10 @@ Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Pomysły · li
 
 Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten system w formularzu.
 
+Miejsce: Systemy → panel systemu → rozwijane pod filmem (pełna treść lektora) · 09.12
+
+Co mówi lektor
+
 Miejsce: Systemy → panel systemu → etykiety czterech obrazków · najdłuższy punkt 15 zn. · 09.12 (czwarty obrazek z TEKSTY-PANELI-V2)
 
 - Przed
