@@ -29,7 +29,8 @@ test.describe("pasek 390", () => {
     await page.goto("/");
     const pasek = page.locator(PASEK);
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
-    await przewinDo(page, "#systemy");
+    // Instrukcja pod nagłówkiem systemów: hero jest już całkiem poza ekranem (krótkie zdanie przejścia nie odsuwa już sekcji).
+    await przewinDo(page, '[data-qa="instrukcja"]');
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
     await expect(pasek.locator("button")).toHaveText(HOME_V4.cta.pasek);
     const przycisk = await pasek.locator("button").boundingBox();
@@ -104,7 +105,8 @@ test.describe("pasek 390", () => {
 
   test("po decyzji w banerze pasek się pojawia, a pod stopką jest miejsce na pasek", async ({ page }) => {
     await page.goto("/");
-    await przewinDo(page, "#systemy");
+    // Instrukcja pod nagłówkiem systemów: hero jest już całkiem poza ekranem (krótkie zdanie przejścia nie odsuwa już sekcji).
+    await przewinDo(page, '[data-qa="instrukcja"]');
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "false");
     await page.getByRole("button", { name: /akceptuj/i }).first().click();
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");
