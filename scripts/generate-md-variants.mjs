@@ -54,7 +54,10 @@ async function generate(route) {
     .turndown(main.innerHTML)
     .replace(/\]\(([^)\n]+)\)(?=\[)/g, "]($1)\n\n")
     // Wersja dla botów jest czytana poza stroną: adresy względne i obrazki z /_next/image nic im nie dają.
-    .replace(/\]\(\/(?!\/)/g, `](${PUBLIC_BASE}/`);
+    .replace(/\]\(\/(?!\/)/g, `](${PUBLIC_BASE}/`)
+    // Twarde spacje po jednoliterowych spójnikach (src/lib/twarde-spacje.ts) służą łamaniu linii na stronie; w tekście
+    // dla botów nic nie dają, a utrudniałyby wyszukiwanie fraz, więc wracają do zwykłych spacji.
+    .replaceAll("\u00A0", " ");
 
   const title = doc.querySelector("title")?.textContent || "LessManual";
   const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";
