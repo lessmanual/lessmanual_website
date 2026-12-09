@@ -38,6 +38,12 @@ const turndown = new TurndownService({
   bulletListMarker: "-",
 });
 turndown.remove(["script", "style", "noscript", "nav", "footer", "aside"]);
+// Kafle i pokoje działów to przyciski jeden obok drugiego bez tekstu między nimi; bez reguły turndown skleja je w jedno
+// słowo („RecepcjaMarketingSprzedażOperacjeLogistyka”). Każdy dział jako osobny punkt listy.
+turndown.addRule("przyciskDzialu", {
+  filter: (node) => node.nodeName === "BUTTON" && ["hero-klawisz", "pokoj"].includes(node.getAttribute("data-qa") ?? ""),
+  replacement: (tresc) => `\n- ${tresc.trim()}\n`,
+});
 
 async function generate(route) {
   const url = `${BASE}${route}`;

@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T21:45:18.725Z
+> Generated: 2026-12-09T22:55:09.153Z
 
 ---
 
@@ -31,11 +31,15 @@ Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Tw
 
 Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
 
-RecepcjaMarketingSprzedażOperacjeLogistyka
+- Recepcja
+- Marketing
+- Sprzedaż
+- Operacje
+- Logistyka
 
 ## Systemy, które już pracują u naszych klientów
 
-Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.
+Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy.
 
 Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.
 
@@ -55,7 +59,11 @@ Operacje
 
 Logistyka
 
-RecepcjaMarketingSprzedażOperacjeLogistyka
+- Recepcja
+- Marketing
+- Sprzedaż
+- Operacje
+- Logistyka
 
 ### Recepcja
 
@@ -789,7 +797,7 @@ Ten sam mechanizm, przykład możliwości
 
 U klienta pod NDA system uporządkował 9 674 z 9 674 plików dokumentacji technicznej (lipiec 2026).
 
-DDawid Kar2 opinie · opinia w Google
+DDawid Karopinia w Google
 
 Opinia Google
 
@@ -886,7 +894,7 @@ System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zak
     Hasła trzymamy w sejfie, a bazy danych mają kopie zapasowe.
 
 
-Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
+Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
 
 ## Co mówią firmy, dla których budujemy systemy
 
@@ -910,7 +918,7 @@ Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 sys
 
     [Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)
 
--   DDawid Kar2 opinie
+-   DDawid Kar
 
     Opinia Google
 
