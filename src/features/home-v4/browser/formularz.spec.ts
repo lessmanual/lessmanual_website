@@ -352,7 +352,7 @@ for (const vp of [
       await expect(page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) })).toHaveCount(0);
     });
 
-    test("SZUM: ekran „Nie teraz” bez kalendarza, tylko e-mail na przykłady", async ({ page }) => {
+    test("SZUM: ekran „Na razie przykłady zamiast rozmowy” bez kalendarza, tylko e-mail na przykłady", async ({ page }) => {
       await podstawSerwer(page, "odsiew");
       await doPierwszegoPytania(page);
       await odpowiedzNaPytania(page, SZUM);

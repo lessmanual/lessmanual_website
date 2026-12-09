@@ -271,7 +271,7 @@ export function zbudujSzanse(
       // R1: `formularz_odsiew` tylko dla SZUM. WCZEŚNIE, które wybrało przykłady, to nadal zgłoszenie z formularza.
       stage: decyzja.trasa === "odsiew" ? "formularz_odsiew" : "formularz",
       source,
-      next_step: "Wysłać przykłady (filmiki z systemami)",
+      next_step: "Wysłać przykłady systemów",
       notes: null,
       metadata,
     };

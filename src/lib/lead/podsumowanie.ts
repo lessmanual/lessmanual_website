@@ -165,7 +165,7 @@ export function jestAdresemWDomenieFirmy(email: string): boolean {
 function wniosek(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
   const { poziom } = decyzja.ocena;
   if (poziom === "szum") {
-    return "SZUM: ekran „Nie teraz”, prośba o przykłady (filmiki z systemami).";
+    return "SZUM: ekran „Na razie przykłady zamiast rozmowy”, prośba o przykłady systemów.";
   }
   if (poziom === "duza_firma") {
     return "DUŻA FIRMA: bez kalendarza. Odpisz mailem w ciągu 1 dnia roboczego.";

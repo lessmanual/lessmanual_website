@@ -351,14 +351,16 @@ export const EKRAN_DUZA_FIRMA = {
 } as const;
 
 export const NIE_TERAZ = {
-  bzyk: "Na dziś nie możemy Ci pomóc i wolimy to powiedzieć od razu.",
-  naglowek: "Nie teraz",
-  // Bez kwoty (decyzja Bartka 08.12: bez cennika jawnego).
+  bzyk: "Dzięki za szczere odpowiedzi.",
+  // Nagłówek widać też po wysłaniu maila (odsiew_gotowe), więc mówi, co osoba dostaje, zamiast zamykać stronę.
+  naglowek: "Na razie przykłady zamiast rozmowy",
+  // Decyzja CEO 09.12 (GHOST-FORMULARZ-EKRANY.md): powodem jest limit rozmów Bartka, prawdziwy dla każdego profilu SZUM.
+  // Zdanie o budżecie wypadło, bo odsiew łapie też osoby z dużym budżetem, które tylko zbierają oferty. Bez kwoty (08.12).
   tekst:
-    "Nasze projekty zwykle wymagają większego budżetu na start. Zostaw maila, a wyślemy Ci krótkie filmiki z przykładami systemów.",
+    "Bartek ma tylko kilka rozmów w tygodniu, więc na podstawie Twoich odpowiedzi nie umówimy teraz spotkania. Zostaw maila, a wyślemy Ci przykłady naszych systemów. Gdy u Ciebie coś się zmieni, wypełnij formularz jeszcze raz.",
   poleEmail: "E-mail",
   zgoda: "Proszę o jednorazowe wysłanie przykładów systemów LessManual na ten adres e-mail.",
-  pomylka: "Uważasz, że to pomyłka? Napisz na kontakt@lessmanual.ai, a przeczytamy Twoje odpowiedzi.",
+  pomylka: "Uważasz, że to pomyłka? Napisz na kontakt@lessmanual.ai, Bartek przeczyta Twoje odpowiedzi.",
   klauzula:
     "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Adres e-mail i Twoje odpowiedzi wykorzystamy, żeby raz wysłać przykłady (art. 6 ust. 1 lit. b RODO). Przechowujemy je najdłużej 12 miesięcy. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
   przycisk: "Wyślij mi przykłady",
