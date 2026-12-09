@@ -215,6 +215,10 @@ export function RzutFirmy() {
   const kamera = pokojKamery
     ? kameraPokoju(scena.szer, scena.wys, pokojKamery, przesuniecieObokOkna(scena.szer))
     : kameraSpoczynku(scena.szer, scena.wys);
+  // Podpisy mają stałą wielkość, a odległości między pokojami rosną ze skalą kamery spoczynkowej (zależy od szerokości
+  // i wysokości sceny). Gdy skala jest mała (wąskie okno albo niski ekran), podpisy nachodziły na siebie (przegląd 09.12),
+  // więc kurczą się razem z nią: pełny rozmiar od skali 0,8, do 70% przy najmniejszej.
+  const skalaPodpisu = Math.max(0.7, Math.min(1, kameraSpoczynku(scena.szer, scena.wys).s / 0.8));
   const swiat: CSSProperties = {
     width: px(SZEROKOSC_PLANU),
     height: px(GLEBOKOSC_PLANU),
@@ -304,7 +308,7 @@ export function RzutFirmy() {
                   style={{
                     left: px(p.w / 2),
                     top: px(p.d / 2),
-                    transform: `rotateZ(${-KAT_Z}deg) rotateX(${-KAT_X}deg) scale(${(1 / kamera.s).toFixed(3)})`,
+                    transform: `rotateZ(${-KAT_Z}deg) rotateX(${-KAT_X}deg) scale(${(skalaPodpisu / kamera.s).toFixed(3)})`,
                   }}
                 >
                   <div className={styles.etykietaIn}>
