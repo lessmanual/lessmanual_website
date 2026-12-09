@@ -120,7 +120,7 @@
   .przewodnik {
     position: absolute;
     z-index: 3;
-    left: max(24px, calc(50% - 640px));
+    left: max(var(--gutter, 24px), calc(50% - 600px));
     bottom: 28px;
     margin: 0;
     max-width: 340px;
@@ -133,7 +133,7 @@
   .przewodnik { transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), visibility 0.4s; }
   /* 768-1099: panel pod sceną, w szerokości treści strony. */
   .uklad > section {
-    margin: 16px max(16px, calc(50% - 660px)) 0;
+    margin: 16px max(var(--gutter, 24px), calc(50% - 600px)) 0;
   }
   .scena {
     display: block;
@@ -144,10 +144,18 @@
     /* clip, nie hidden: hidden da się przewinąć programowo i fokus pokoju (klik, Tab) przesuwał cały świat w górę. */
     overflow: clip;
     contain: layout paint;
+    /* Dół sceny zanika do tła strony: bez maski miedziany gradient kończył się twardą poziomą krawędzią (audyt 09.12). */
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
     background:
       radial-gradient(50% 45% at 22% 30%, rgb(255 251 245 / 0.95), rgb(255 251 245 / 0) 70%),
       radial-gradient(50% 50% at 78% 88%, rgb(184 115 51 / 0.12), transparent 70%), var(--bg);
   }
+}
+
+/* Tablet 768-1023: budynek mieści się w szerokości okna (ok. 85%), a scena wysoka na ekran zostawiała nad nim ok. 250 px
+   pustki (audyt 09.12). Wysokość idzie za szerokością, więc kamera nie ma nad czym oszczędzać miejsca. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .scena { height: clamp(460px, 62vw, 620px); }
 }
 
 .swiat {
@@ -362,12 +370,6 @@
   .bzyk { animation: none; }
 }
 
-/* Od 1024 px scena wchodzi pod H2 i lead (jak w szkicu, gdzie nagłówek stał na planie): budynek stoi w prawej
-   części sceny, więc lewy górny róg jest pusty i nic nie zasłania pokoi. */
-@media (min-width: 1024px) {
-  .rzut { margin-top: -96px; }
-}
-
 /* Bzyk w locie: tylko na scenie 3D. Bzyk przewodnika zostaje w układzie (trzyma miejsce przy dymku), ale jest
    niewidoczny; zamiast niego lata ten, w spoczynku w tym samym miejscu. Lot w czasie i krzywej kamery. */
 .bzykLot { display: none; }
@@ -404,7 +406,7 @@
     justify-self: end;
     align-self: start;
     width: min(720px, 52%);
-    margin: 24px max(16px, calc(50% - 660px)) 0 0;
+    margin: 24px max(var(--gutter, 24px), calc(50% - 600px)) 0 0;
     backdrop-filter: blur(14px);
   }
 }

@@ -36,10 +36,15 @@ const rad = (st: number) => (st * Math.PI) / 180;
 const SCENA_STARTOWA = { szer: 1440, wys: 740 };
 const SCENA_3D = "(min-width: 768px)";
 const PANEL_OBOK = 1100;
+// Siatka treści strony od 768 px (globals.css: --container 1200 px, --gutter 40 px). Bzyk i panel trzymają się jej krawędzi,
+// żeby nie wystawały poza nagłówek i lead (audyt 09.12: panel wychodził o 20-60 px). Te same liczby są w RzutFirmy.module.css.
+const POLOWA_TRESCI = 600;
+const MARGINES_TRESCI = 40;
 // Wysokość przyklejonego nagłówka strony; przewijanie zostawia pod nim 16 px odstępu.
 const NAGLOWEK = 72;
 // Panel działu na scenie (od 1100 px): szerokość i prawy margines jak w RzutFirmy.module.css (.uklad > section):
-// min(720px, 52%), prawy margines max(16px, 50% − 660px). Węższa scena ma panel pod sobą, więc kamera nie robi miejsca.
+// min(720px, 52%), prawy margines max(MARGINES_TRESCI, 50% − POLOWA_TRESCI), czyli prawa krawędź panelu = prawa krawędź
+// treści strony (.lm-container: 1200 px treści, boczny odstęp 40 px od 768). Węższa scena ma panel pod sobą, więc kamera nie robi miejsca.
 function szerokoscOkna(szer: number): number {
   return szer >= PANEL_OBOK ? Math.min(720, szer * 0.52) : 0;
 }
@@ -110,7 +115,7 @@ function Bryla({ b, bezGory, oknaPoludnie, oknaZachod }: {
 function przesuniecieObokOkna(szer: number): number {
   const okno = szerokoscOkna(szer);
   if (okno === 0) return 0;
-  const prawy = Math.max(16, szer / 2 - 660);
+  const prawy = Math.max(MARGINES_TRESCI, szer / 2 - POLOWA_TRESCI);
   return (szer - okno - prawy) / 2 - szer / 2;
 }
 
@@ -236,7 +241,7 @@ export function RzutFirmy() {
   // Bzyk w locie (od 768): w spoczynku stoi przy dymku „Kliknij pokój” (lewy dolny róg sceny), po otwarciu działu
   // przelatuje nad przybliżonym pokojem do dymka panelu, w tym samym czasie co kamera. Jeden Bzyk, jeden dymek.
   const ladowanie = pokojKamery && celBzyka?.dzial === pokojKamery.id ? celBzyka : null;
-  const lot = ladowanie ?? { x: Math.max(24, scena.szer / 2 - 640), y: scena.wys - 28 - BZYK_WYSOKOSC };
+  const lot = ladowanie ?? { x: Math.max(MARGINES_TRESCI, scena.szer / 2 - POLOWA_TRESCI), y: scena.wys - 28 - BZYK_WYSOKOSC };
   const etykietaPokoju = (id: DzialId) => `${dzialy.dostepnosc.otworzPokoj}: ${dzialy.lista[id].nazwa}`;
 
   return (
