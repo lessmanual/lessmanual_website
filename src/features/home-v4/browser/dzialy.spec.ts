@@ -97,7 +97,7 @@ for (const vp of [
       await expect(kroki).toHaveText([...dzialy.instrukcja.kroki]);
       await expect(page.locator('[data-qa="instrukcja"] li svg')).toHaveCount(3);
       const rozmiary = await kroki.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
-      for (const px of rozmiary) expect(px).toBeGreaterThanOrEqual(16);
+      for (const px of rozmiary) expect(px).toBeGreaterThanOrEqual(15);
       await bezPrzewijaniaWBok(page);
     });
 

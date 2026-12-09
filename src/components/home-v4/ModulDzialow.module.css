@@ -17,6 +17,8 @@
   scroll-margin-top: 72px;
 }
 
+/* Wstęp sekcji (H2, lead, zdanie o poufności, instrukcja) stoi na środku na każdej szerokości (uwaga Bartka 09.12:
+   „powinien być na środku”). Wcześniej od 1100 px był zwężony do lewej połowy, bo scena rzutu zachodziła pod niego. */
 .h2 {
   font-size: var(--fs-h2);
   line-height: 1.1;
@@ -24,46 +26,54 @@
   font-weight: 600;
   text-wrap: balance;
   max-width: 26ch;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .lead {
-  margin-top: 12px;
+  margin: 16px auto 0;
   max-width: 60ch;
+  text-align: center;
+  text-wrap: pretty;
 }
 
-/* Instrukcja w trzech ikonach (uwaga Bartka 08.12): kliknij pokój, obejrzyj film, zobacz przykład. Na 390 trzy
-   kolumny z ikoną nad tekstem (tekst ≥ 16 px), od 768 ikona obok tekstu. */
+/* Zdanie o poufności: mały podpis pod leadem, nie drugi lead (uwaga Bartka 09.12). */
+.potwierdzenie {
+  margin: 12px auto 0;
+  max-width: 60ch;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Instrukcja „Kliknij pokój / Obejrzyj film / Zobacz przykład” to nie przyciski (nie da się ich kliknąć), więc bez tła,
+   cienia i ramki: mała ikona i tekst w jednym rzędzie na środku. Na wąskim telefonie rząd zawija się na środku. */
 .krokiObszar {
-  max-width: 560px;
-  margin: 20px 0 0;
+  margin: 24px auto 0;
 }
 
 .kroki {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .krok {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 6px;
-  border-radius: 16px;
-  background: rgb(255 253 248 / 0.92);
-  box-shadow:
-    inset 0 0 0 1px rgb(138 74 23 / 0.12),
-    0 12px 22px -18px rgb(70 40 15 / 0.45);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.25;
   font-weight: 600;
-  color: var(--ink);
-  text-align: center;
-  /* Słowo nigdy nie pęka w środku (uwaga Bartka 09.12: „Obejrzy|j”): zawija się tylko na granicy słów. */
+  color: var(--ink-2);
+  white-space: nowrap;
+  /* Słowo nigdy nie pęka w środku (uwaga Bartka 09.12: „Obejrzy|j”): zawija się tylko na granicy kroków. */
   overflow-wrap: normal;
   word-break: normal;
 }
@@ -72,16 +82,13 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--patina);
-  color: var(--on-patina);
+  color: var(--copper-em);
 }
 
-/* H2, lead i instrukcja nad sceną rzutu, która od 1024 px zachodzi pod nie (RzutFirmy.module.css). */
+/* Wstęp leży nad sceną rzutu, która w całości zachodzi pod nim w pionie tylko przy otwartym panelu. */
 .h2,
 .lead,
+.potwierdzenie,
 .krokiObszar {
   position: relative;
   z-index: 2;
@@ -89,57 +96,15 @@
 
 @media (min-width: 768px) {
   .sekcja {
-    padding-block: 96px;
+    padding-block: 96px 112px;
   }
 
-  /* Od 768 przyciski są mniejsze (ikona 32 px) i o układzie decyduje rzeczywista szerokość obszaru (container query):
-     mieszczą się w jednym rzędzie albo stoją w kolumnie jednej szerokości, nigdy 2+1 (uwaga Bartka 09.12). */
-  .krokiObszar {
-    container-type: inline-size;
-  }
-
-  .kroki {
-    grid-template-columns: max-content;
-    justify-content: start;
-    gap: 8px;
+  .lead {
+    margin-top: 20px;
   }
 
   .krok {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 10px 12px 10px 8px;
-    white-space: nowrap;
-  }
-
-  .krokIkona {
-    width: 32px;
-    height: 32px;
-  }
-
-  .krokIkona svg {
-    width: 18px;
-    height: 18px;
-  }
-}
-
-/* Próg = suma szerokości trzech przycisków plus odstępy (zmierzona w lamanie-slow.spec.ts). */
-@container (min-width: 522px) {
-  .kroki {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-auto-columns: max-content;
-  }
-}
-
-/* Otwarty panel systemu zajmuje prawą część sceny, która zachodzi pod lead: lead i instrukcja kończą się przed panelem. */
-@media (min-width: 1100px) {
-  .lead {
-    max-width: min(60ch, calc(48vw - 160px));
-  }
-
-  .krokiObszar {
-    max-width: min(560px, calc(48vw - 160px));
+    font-size: 16px;
   }
 }
 

@@ -21,7 +21,7 @@ export function ModulDzialow() {
           {dzialy.h2}
         </h2>
         <p className={`lm-lead ${styles.lead}`}>{dzialy.lead}</p>
-        <p className={`lm-lead ${styles.lead}`} data-qa="systemy-potwierdzenie">
+        <p className={styles.potwierdzenie} data-qa="systemy-potwierdzenie">
           {dzialy.potwierdzenie}
         </p>
         <div className={styles.krokiObszar}>
@@ -31,7 +31,7 @@ export function ModulDzialow() {
               return (
                 <li key={tekst} className={styles.krok}>
                   <span className={styles.krokIkona} aria-hidden="true">
-                    <Ikona size={20} strokeWidth={1.9} />
+                    <Ikona size={18} strokeWidth={2} />
                   </span>
                   {tekst}
                 </li>
