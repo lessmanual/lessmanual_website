@@ -122,10 +122,10 @@ describe("teksty v4 1:1", () => {
   it("pokoje na rzucie podpisane nazwą systemu, pełne nazwy tematów w hero", () => {
     expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].zakladka)).toEqual([
       "Recepcja: agent głosowy",
-      "Marketing: treści z pytań klientów",
-      "Sprzedaż: klienci z powodem do rozmowy",
-      "Zamówienia: z SMS-a i maila do programu",
-      "Dokumenty i maile: bez przepisywania",
+      "Marketing: treści pod Google",
+      "Sprzedaż: sygnały zakupu",
+      "Operacje: zamówienia z SMS-a",
+      "Logistyka: dokumenty z maila",
     ]);
     expect(HOME_V4.hero.klawisze[0]).toBe("Recepcja i telefony");
     expect(HOME_V4.hero.klawisze[3]).toBe("Zamówienia i obsługa klienta");

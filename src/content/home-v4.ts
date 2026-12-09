@@ -308,7 +308,7 @@ const TELEFONY = {
 const MARKETING = {
   id: "marketing",
   nazwa: NAZWY.marketing,
-  zakladka: "Marketing: treści z pytań klientów",
+  zakladka: "Marketing: treści pod Google",
   karty: [
     {
       rodzaj: "film",
@@ -360,7 +360,7 @@ const MARKETING = {
 const SPRZEDAZ = {
   id: "sprzedaz",
   nazwa: NAZWY.sprzedaz,
-  zakladka: "Sprzedaż: klienci z powodem do rozmowy",
+  zakladka: "Sprzedaż: sygnały zakupu",
   karty: [
     {
       rodzaj: "film",
@@ -420,7 +420,7 @@ const SPRZEDAZ = {
 const ZAMOWIENIA_PELNE = {
   id: "zamowienia",
   nazwa: NAZWY.zamowienia,
-  zakladka: "Zamówienia: z SMS-a i maila do programu",
+  zakladka: "Operacje: zamówienia z SMS-a",
   karty: [
     {
       rodzaj: "film",
@@ -480,7 +480,7 @@ const ZAMOWIENIA = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA
 const LOGISTYKA = {
   id: "logistyka",
   nazwa: NAZWY.logistyka,
-  zakladka: "Dokumenty i maile: bez przepisywania",
+  zakladka: "Logistyka: dokumenty z maila",
   karty: [
     {
       rodzaj: "film",

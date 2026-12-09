@@ -160,10 +160,10 @@ Zobacz wszystkie systemy
 Miejsce: Systemy → pokoje na rzucie firmy, nazwa działu i system · najdłuższy punkt 39 zn. · 09.12 (TEKSTY-PANELI-V2)
 
 - Recepcja: agent głosowy
-- Marketing: treści z pytań klientów
-- Sprzedaż: klienci z powodem do rozmowy
-- Zamówienia: z SMS-a i maila do programu
-- Dokumenty i maile: bez przepisywania
+- Marketing: treści pod Google
+- Sprzedaż: sygnały zakupu
+- Operacje: zamówienia z SMS-a
+- Logistyka: dokumenty z maila
 
 Miejsce: Systemy → dymek Bzyka przy rzucie firmy, przed kliknięciem pokoju · limit 90 zn. · długość 53 zn. · 30.11
 
