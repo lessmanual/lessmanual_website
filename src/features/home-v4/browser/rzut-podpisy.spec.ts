@@ -93,6 +93,7 @@ for (const [width, height] of [[768, 900], [768, 1024], [820, 900], [820, 1180],
 
 // Perspektywa pomniejsza dalsze pokoje, więc wyrenderowana czcionka podpisu jest mniejsza niż nominalne 17 px × skala.
 // Przegląd 09.12: przy 768 px Logistyka miała 11,47 px, przy 820 px 11,93 px. Najmniejszy podpis ma mieć co najmniej 12 px.
+const MIN_CZCIONKA = 12;
 for (const [width, height] of [[768, 900], [768, 1024], [820, 900], [820, 1180]]) {
   test.describe(`czytelność podpisów ${width}x${height}`, () => {
     test.use({ viewport: { width, height } });
@@ -106,22 +107,28 @@ for (const [width, height] of [[768, 900], [768, 1024], [820, 900], [820, 1180]]
           els.map((el) => ({
             tekst: el.textContent ?? "",
             // Wysokość prostokąta po transformacji / wysokość układowa × 17 px (nominalna czcionka pigułki).
-            czcionka: (el.getBoundingClientRect().height / (el as HTMLElement).offsetHeight) * 17,
+            czcionka: el instanceof HTMLElement ? (el.getBoundingClientRect().height / el.offsetHeight) * 17 : Number.NaN,
           })),
         );
-      let poprzednio = JSON.stringify(await pobierz());
+      // Kamera startowa (przed pomiarem sceny po hydracji) daje inną skalę niż końcowa, a pierwszy odczyt nie ma z czym
+      // się różnić, więc zwykłe „dwa takie same odczyty” łapało stan startowy (15,9 zamiast 12,12 px). Czekamy na
+      // kilka kolejnych identycznych odczytów w odstępach dłuższych niż klatka, razem ponad przejście kamery (1,2 s).
+      let poprzednio = "";
+      let takichSamych = 0;
       await expect
-        .poll(async () => {
-          const teraz = JSON.stringify(await pobierz());
-          const stabilne = teraz === poprzednio;
-          poprzednio = teraz;
-          return stabilne;
-        })
-        .toBe(true);
+        .poll(
+          async () => {
+            const teraz = JSON.stringify(await pobierz());
+            takichSamych = teraz === poprzednio ? takichSamych + 1 : 0;
+            poprzednio = teraz;
+            return takichSamych;
+          },
+          { intervals: [400], timeout: 20_000 },
+        )
+        .toBeGreaterThanOrEqual(4);
       const pola = await pobierz();
       const najmniejsza = pola.reduce((a, b) => (b.czcionka < a.czcionka ? b : a));
-      console.log(`${width}: najmniejsza czcionka ${najmniejsza.czcionka.toFixed(2)} px (${najmniejsza.tekst})`);
-      expect(najmniejsza.czcionka).toBeGreaterThanOrEqual(12);
+      expect(najmniejsza.czcionka, `najmniejszy podpis: ${najmniejsza.tekst}, ${najmniejsza.czcionka.toFixed(2)} px`).toBeGreaterThanOrEqual(MIN_CZCIONKA);
     });
   });
 }

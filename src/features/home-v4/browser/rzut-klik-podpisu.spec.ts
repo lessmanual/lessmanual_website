@@ -114,7 +114,10 @@ async function znajdzPunktPodUkrytaPigulka(page: Page, otwarty: DzialId): Promis
   if (wyniki.length === 0) throw new Error(`brak punktu pod ukrytą pigułką przy otwartym dziale ${otwarty}`);
   // Środek listy: punkt możliwie daleko od krawędzi pigułki.
   const w = wyniki[Math.floor(wyniki.length / 2)];
-  return { x: w.x, y: w.y, podPigulka: w.podPigulka as DzialId, pigulka: w.pigulka as DzialId };
+  const podPigulka = DZIALY.find((d) => d === w.podPigulka);
+  const pigulka = DZIALY.find((d) => d === w.pigulka);
+  if (!podPigulka || !pigulka) throw new Error(`nieznany dział w sondzie: ${w.podPigulka} / ${w.pigulka}`);
+  return { x: w.x, y: w.y, podPigulka, pigulka };
 }
 
 async function czekajNaStabilnaKamere(page: Page) {
