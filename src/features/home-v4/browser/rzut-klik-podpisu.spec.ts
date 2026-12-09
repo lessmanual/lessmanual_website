@@ -70,3 +70,97 @@ test.describe("tap w podpis pokoju, iPad 820x1180", () => {
     });
   }
 });
+
+// Błąd z przeglądu 09.12 (wysoki): po otwarciu działu kamera się przybliża, a podpisy pozostałych pokoi znikały tylko
+// przez opacity: 0, więc dalej łapały klik i tap. Klik w widoczny pokój otwierał dział niewidzialnej pigułki
+// (1024x768, otwarta Sprzedaż, klik w Sprzedaż otwierał Operacje).
+// Test szuka punktu, w którym leży ukryta pigułka innego działu, a pod nią widoczny pokój. Co jest pod spodem, ustala
+// na chwilę wyłączając zdarzenia pigułek (stąd pewność, że punkt jest „z podłogi”), potem przywraca stan i klika
+// naprawdę: dział ma wyjść z pokoju pod pigułką, nie z pigułki.
+type Punkt = { x: number; y: number; podPigulka: DzialId; pigulka: DzialId };
+
+async function znajdzPunktPodUkrytaPigulka(page: Page, otwarty: DzialId): Promise<Punkt> {
+  const zakladki = Object.fromEntries(DZIALY.map((d) => [HOME_V4.dzialy.lista[d].zakladka, d]));
+  const wyniki = await page.evaluate(
+    ({ zakladki, otwarty }) => {
+      const styl = document.createElement("style");
+      // Bryły pokoi mają pointer-events: none (zdarzenia łapie ich przycisk), więc na czas sondy włączamy je wszędzie,
+      // a warstwę podpisów wyłączamy.
+      styl.textContent =
+        '[data-qa="rzut"] * { pointer-events: auto !important; } [data-qa="podpisy-pokoi"], [data-qa="podpisy-pokoi"] * { pointer-events: none !important; }';
+      document.head.append(styl);
+      const znalezione: { x: number; y: number; podPigulka: string; pigulka: string }[] = [];
+      for (const el of document.querySelectorAll<HTMLElement>('[data-qa="rzut"] [class*="pigulka"]')) {
+        const dzial = zakladki[el.textContent?.trim() ?? ""];
+        if (!dzial || dzial === otwarty) continue;
+        const b = el.getBoundingClientRect();
+        for (let dx = 0.1; dx < 1; dx += 0.1) {
+          for (let dy = 0.2; dy < 1; dy += 0.3) {
+            const x = b.left + b.width * dx;
+            const y = b.top + b.height * dy;
+            const pokoj = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-qa="pokoj"]');
+            const pod = pokoj?.dataset.dzial;
+            if (pod && pod !== dzial && x > 0 && y > 0 && x < innerWidth && y < innerHeight) {
+              znalezione.push({ x, y, podPigulka: pod, pigulka: dzial });
+            }
+          }
+        }
+      }
+      styl.remove();
+      return znalezione;
+    },
+    { zakladki, otwarty },
+  );
+  if (wyniki.length === 0) throw new Error(`brak punktu pod ukrytą pigułką przy otwartym dziale ${otwarty}`);
+  // Środek listy: punkt możliwie daleko od krawędzi pigułki.
+  const w = wyniki[Math.floor(wyniki.length / 2)];
+  return { x: w.x, y: w.y, podPigulka: w.podPigulka as DzialId, pigulka: w.pigulka as DzialId };
+}
+
+async function czekajNaStabilnaKamere(page: Page) {
+  let poprzednio = "";
+  await expect
+    .poll(async () => {
+      const teraz = JSON.stringify(await page.locator(PODPIS).evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON())));
+      const stabilne = teraz === poprzednio;
+      poprzednio = teraz;
+      return stabilne;
+    }, { intervals: [400] })
+    .toBe(true);
+}
+
+const OTWIERANE: readonly DzialId[] = ["sprzedaz", "telefony"];
+
+for (const [width, height, dotyk] of [
+  [1024, 768, false],
+  [1440, 900, false],
+  [820, 1180, true],
+] as const) {
+  test.describe(`ukryte podpisy nie łapią zdarzeń po otwarciu działu ${width}x${height}${dotyk ? " (dotyk)" : ""}`, () => {
+    test.use({ viewport: { width, height }, hasTouch: dotyk });
+
+    for (const otwarty of OTWIERANE) {
+      test(`po otwarciu „${HOME_V4.dzialy.lista[otwarty].zakladka}” klik w ukrytą pigułkę trafia w pokój pod nią`, async ({ page }) => {
+        await otworzStrone(page);
+        const { x, y } = await srodekPodpisu(page, otwarty);
+        const przewiniecie = await page.evaluate(() => window.scrollY);
+        if (dotyk) await page.touchscreen.tap(x, y);
+        else await page.mouse.click(x, y);
+        await expect(page.locator('[data-qa="rzut"]')).toHaveAttribute("data-otwarty", otwarty);
+        // Otwarcie działu przewija stronę do panelu. Użytkownik wraca do rzutu i klika w pokój, więc robimy tak samo.
+        await page.evaluate((y0) => window.scrollTo({ top: y0, behavior: "instant" }), przewiniecie);
+        await czekajNaStabilnaKamere(page);
+
+        const cel = await znajdzPunktPodUkrytaPigulka(page, otwarty);
+        // Najechanie ma podświetlić pokój pod kursorem, a nie ukrytą pigułkę leżącą nad nim.
+        if (!dotyk) {
+          await page.mouse.move(cel.x, cel.y);
+          await expect(page.locator('[data-qa="rzut"] [data-nad="true"]').filter({ hasText: HOME_V4.dzialy.lista[cel.pigulka].zakladka })).toHaveCount(0);
+        }
+        if (dotyk) await page.touchscreen.tap(cel.x, cel.y);
+        else await page.mouse.click(cel.x, cel.y);
+        await expect(page.locator('[data-qa="rzut"]')).toHaveAttribute("data-otwarty", cel.podPigulka);
+      });
+    }
+  });
+}

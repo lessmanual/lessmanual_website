@@ -331,7 +331,13 @@
 
 /* W czasie przybliżenia pozostałe pokoje przygasają, jak .is-zoomed w szkicu. */
 .scena[data-przyblizony="true"] .pokoj:not([data-aktywny="true"]) .podloga { filter: saturate(0.55) brightness(0.88); }
-.scena[data-przyblizony="true"] .pokojPodpisu:not([data-aktywny="true"]) .etykietaIn { opacity: 0; }
+.scena[data-przyblizony="true"] .pokojPodpisu:not([data-aktywny="true"]) .etykietaIn { opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease-out), visibility 0s linear 0.3s; }
+/* Przy przybliżeniu żaden podpis nie przyjmuje zdarzeń. Ukryte (opacity: 0) nadal łapały klik, tap i najechanie, więc
+   klik w widoczny pokój trafiał w niewidzialną pigułkę innego działu i otwierał go (przegląd 09.12). Aktywny pokój też:
+   jest już otwarty, a pigułka nad panelem i pokojem tylko zasłaniałaby podłogę. Selektor ma wyższą specyficzność niż
+   `.swiatPodpisow .pigulka` (auto), więc wygrywa bez !important. */
+.scena[data-przyblizony="true"] .swiatPodpisow .pigulka,
+.scena[data-przyblizony="true"] .swiatPodpisow .pigulka * { pointer-events: none; }
 
 /* Hover i fokus pokoju (s4 .room3.is-hover): obwódka patyny i uniesiona etykieta mówią, że pokój da się kliknąć. */
 .pokoj:focus { outline: none; }

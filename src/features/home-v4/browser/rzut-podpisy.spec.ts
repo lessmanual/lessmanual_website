@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Podpisy pokoi mają stałą wielkość (odwrotność skali kamery), a odległości między pokojami rosną z szerokością sceny,
 // więc na wąskim rzucie (768-900 px) podpis „Operacje: zamówienia z SMS-a” zasłaniał koniec „Marketing: treści pod Google”
 // (przegląd 09.12: 45×24 px przy 768, 28×24 przy 820, 1×22 przy 900). Żadna para podpisów nie może się przecinać.
-for (const [width, height] of [[768, 900], [820, 900], [900, 900], [1024, 900], [1280, 900], [1440, 900], [1920, 900], [1300, 700]]) {
+for (const [width, height] of [[768, 900], [768, 1024], [820, 900], [820, 1180], [900, 900], [1024, 900], [1280, 900], [1440, 900], [1920, 900], [1300, 700]]) {
   test.describe(`podpisy pokoi na rzucie ${width}x${height}`, () => {
     test.use({ viewport: { width, height } });
 
@@ -87,6 +87,41 @@ for (const [width, height] of [[768, 900], [820, 900], [900, 900], [1024, 900], 
         return wynik;
       });
       expect(przykryte).toEqual([]);
+    });
+  });
+}
+
+// Perspektywa pomniejsza dalsze pokoje, więc wyrenderowana czcionka podpisu jest mniejsza niż nominalne 17 px × skala.
+// Przegląd 09.12: przy 768 px Logistyka miała 11,47 px, przy 820 px 11,93 px. Najmniejszy podpis ma mieć co najmniej 12 px.
+for (const [width, height] of [[768, 900], [768, 1024], [820, 900], [820, 1180]]) {
+  test.describe(`czytelność podpisów ${width}x${height}`, () => {
+    test.use({ viewport: { width, height } });
+
+    test("najmniejsza wyrenderowana czcionka podpisu to co najmniej 12 px", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await page.locator("#dzialy-zakladki").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const pobierz = () =>
+        page.locator('[data-qa="rzut"] [class*="pigulka"]').evaluateAll((els) =>
+          els.map((el) => ({
+            tekst: el.textContent ?? "",
+            // Wysokość prostokąta po transformacji / wysokość układowa × 17 px (nominalna czcionka pigułki).
+            czcionka: (el.getBoundingClientRect().height / (el as HTMLElement).offsetHeight) * 17,
+          })),
+        );
+      let poprzednio = JSON.stringify(await pobierz());
+      await expect
+        .poll(async () => {
+          const teraz = JSON.stringify(await pobierz());
+          const stabilne = teraz === poprzednio;
+          poprzednio = teraz;
+          return stabilne;
+        })
+        .toBe(true);
+      const pola = await pobierz();
+      const najmniejsza = pola.reduce((a, b) => (b.czcionka < a.czcionka ? b : a));
+      console.log(`${width}: najmniejsza czcionka ${najmniejsza.czcionka.toFixed(2)} px (${najmniejsza.tekst})`);
+      expect(najmniejsza.czcionka).toBeGreaterThanOrEqual(12);
     });
   });
 }

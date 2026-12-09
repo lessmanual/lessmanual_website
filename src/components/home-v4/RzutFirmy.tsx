@@ -223,8 +223,10 @@ export function RzutFirmy() {
     : kameraSpoczynku(scena.szer, scena.wys);
   // Podpisy mają stałą wielkość, a odległości między pokojami rosną ze skalą kamery spoczynkowej (zależy od szerokości
   // i wysokości sceny). Gdy skala jest mała (wąskie okno albo niski ekran), podpisy nachodziły na siebie (przegląd 09.12),
-  // więc kurczą się razem z nią: pełny rozmiar od skali 0,8, do 72% (ok. 12,2 px) przy najmniejszej.
-  const skalaPodpisu = Math.max(0.72, Math.min(1, kameraSpoczynku(scena.szer, scena.wys).s / 0.8));
+  // więc kurczą się razem z nią: pełny rozmiar od skali 0,8, do 76% (ok. 12,9 px nominalnie) przy najmniejszej.
+  // Dolna granica wynika z perspektywy: dalsze pokoje renderują się mniej niż nominalnie, a najmniejszy podpis
+  // (Logistyka) ma przy 768 i 820 px zostać co najmniej 12 px (rzut-podpisy.spec.ts mierzy to i brak nachodzenia).
+  const skalaPodpisu = Math.max(0.76, Math.min(1, kameraSpoczynku(scena.szer, scena.wys).s / 0.8));
   const swiat: CSSProperties = {
     width: px(SZEROKOSC_PLANU),
     height: px(GLEBOKOSC_PLANU),
