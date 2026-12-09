@@ -185,6 +185,14 @@
   }
 }
 
+/* Tablet: film na całą szerokość treści, więc jego lewa krawędź leży na osi tekstu (przy 768 wyśrodkowane 640 px zaczynało
+   się 64 px od lewej, a tekst 40 px). Na telefonie pionowy kadr 260 px zostaje wyśrodkowany. */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .film {
+    max-width: none;
+  }
+}
+
 @media (min-width: 768px) {
   .hero {
     padding-block: 40px 72px;

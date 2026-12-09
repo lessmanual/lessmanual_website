@@ -104,14 +104,22 @@
 
 .bottom {
   margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid #262626;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   font-size: 15px;
   color: #A1A1AA;
+}
+
+/* Linia rozdzielająca jako pierwszy element flexa: .bottom jest kontenerem z poziomym paddingiem, więc border-top
+   biegł szerzej niż treść (przy 1440: linia 80-1360, treść 120-1320). Pseudo-element ma szerokość treści. */
+.bottom::before {
+  content: "";
+  flex-basis: 100%;
+  height: 1px;
+  margin-bottom: 12px;
+  background: #262626;
 }
 
 /* 768: marka nad czterema równymi kolumnami; od 1024 marka stoi obok nich w tym samym rzędzie. */

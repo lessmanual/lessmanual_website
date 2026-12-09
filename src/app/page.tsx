@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Jedyny FAQPage na stronie: 7 pytań v4, te same, które widać w FaqV4.
+// Jedyny FAQPage na stronie: pytania v4, te same, które widać w FaqV4.
 const faqSchema = generateFaqPageSchema(HOME_V4.faq.pytania);
 const serviceSchema = generateServiceSchema({
   name: "Systemy AI dla firm: wdrożenie etapami i opieka co miesiąc",
