@@ -59,7 +59,9 @@
   font-weight: 600;
   color: var(--ink);
   text-align: center;
-  overflow-wrap: anywhere;
+  /* Słowo nigdy nie pęka w środku (uwaga Bartka 09.12: „Obejrzy|j”): zawija się tylko na granicy słów. */
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .krokIkona {
@@ -86,15 +88,21 @@
     padding-block: 96px;
   }
 
+  /* Od 768 przyciski w rzędzie z ikoną obok tekstu; gdy brakuje miejsca (1024-1100 px, lead jest wtedy wąski),
+     zawija się cały przycisk do nowej linii, a nie słowo w jego wnętrzu. */
   .kroki {
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px;
   }
 
   .krok {
+    flex: 0 1 auto;
     flex-direction: row;
     justify-content: center;
     gap: 10px;
     padding: 12px 14px;
+    white-space: nowrap;
   }
 }
 
