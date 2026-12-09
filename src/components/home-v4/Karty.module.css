@@ -25,7 +25,7 @@
 }
 
 /* ---------- Ramka filmu 16:9 (panel systemu) ---------- */
-/* Ramka filmu jak .frame w szkicu S4: ciepłe światło, połysk i obwódka. Przy `film: null` plakat z podpisem „Film wkrótce”. */
+/* Ramka filmu jak .frame w szkicu S4: ciepłe światło, połysk i obwódka. */
 .ramka {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -68,19 +68,6 @@
   }
 }
 
-.podpisRamki {
-  position: absolute;
-  z-index: 2;
-  left: 18px;
-  right: 18px;
-  bottom: 14px;
-  padding-top: 10px;
-  border-top: 2px solid rgb(138 74 23 / 0.14);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: #3d2d1f;
-}
 
 .wideo {
   position: relative;
@@ -136,31 +123,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Plakat bez filmu: duża ikona systemu, tytuł i podpis „Film wkrótce”; światło dryfuje (.poswiata), bez przycisku play. */
-.plakatIkona {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 38%;
-  width: 72px;
-  height: 72px;
-  margin: -36px 0 0 -36px;
-  color: var(--copper);
-}
 
-.plakatTytul {
-  position: absolute;
-  z-index: 2;
-  left: 18px;
-  right: 18px;
-  top: calc(38% + 48px);
-  text-align: center;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #3d2d1f;
-  text-wrap: balance;
-}
 
 .obrazek {
   display: grid;

@@ -73,16 +73,6 @@ describe("film systemu z plikiem", () => {
   });
 });
 
-describe("film systemu bez pliku", () => {
-  it("plakat z podpisem „Film wkrótce” i bez martwego przycisku play, bo film można w treści ustawić na null", () => {
-    const kontener = film({ ...HOME_V4.dzialy.lista.telefony.karty[0], film: null });
-    expect(kontener.querySelector("button")).toBeNull();
-    expect(kontener.querySelector("video")).toBeNull();
-    expect(kontener.textContent).toContain(HOME_V4.dzialy.panel.filmWkrotce);
-    expect(kontener.textContent).toContain(HOME_V4.dzialy.lista.telefony.karty[0].tytul);
-  });
-});
-
 describe("trzy obrazki", () => {
   it("Przed, System, Efekt i Czego nie zrobi: problem, rozwiązanie, jedna duża liczba i dwa zakazy", () => {
     const k = HOME_V4.dzialy.lista.logistyka.karty[0];
@@ -117,10 +107,5 @@ describe("transkrypcja pod filmem", () => {
     expect(szczegoly?.hasAttribute("hidden")).toBe(false);
     expect(szczegoly?.querySelector("summary")?.textContent).toBe(HOME_V4.dzialy.panel.transkrypcja);
     expect(szczegoly?.querySelector("p")?.textContent).toBe(twardeSpacje(dane.transkrypcja));
-  });
-
-  it("system bez filmu nie ma transkrypcji", () => {
-    const kontener = film({ ...HOME_V4.dzialy.lista.telefony.karty[0], film: null });
-    expect(kontener.querySelector("details")).toBeNull();
   });
 });

@@ -94,7 +94,6 @@ function filmHero(): FilmSeo | null {
 
 function filmDzialu(id: DzialId): FilmSeo | null {
   const karta = HOME_V4.dzialy.lista[id].karty[0];
-  if (karta.film === null) return null;
   return {
     id,
     nazwa: karta.tytul,

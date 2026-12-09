@@ -53,7 +53,7 @@ export type KartaFilm = {
   // mogłoby wprowadzić w błąd. Treść dosłownie z SCENARIUSZE-V2.md, sekcja 6.
   warunki: readonly string[];
   wyroznienie: Wyroznienie;
-  film: Film | null;
+  film: Film;
 };
 
 export type KartaPrzyklad = {
@@ -205,8 +205,6 @@ const DZIALY_WSPOLNE = {
   // Bzyk przy panelu ma jeden dymek, który zmienia się z zakładką i mówi, co kliknąć dalej.
   panel: {
     zakladki: { przyklad: "Przykład", opinia: "Opinia", pomysly: "Pomysły" },
-    // Podpis ramki filmu, dopóki filmu nie ma (bez martwego przycisku play).
-    filmWkrotce: "Film wkrótce",
     bzyk: {
       przyklad: "Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.",
       opinia: "Tak o naszej pracy pisze klient. W Pomysłach jest to, co możemy zbudować u Ciebie.",

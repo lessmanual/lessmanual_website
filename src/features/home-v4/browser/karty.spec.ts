@@ -52,7 +52,6 @@ for (const vp of [
       await doDzialow(page);
       await pokazZakladke(page, "telefony", "przyklad");
       await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"]`).first()).toHaveAttribute("data-zakladka", "przyklad");
-      await expect(page.locator(`${PANEL} [data-qa="film-wkrotce"]`)).toHaveCount(0);
       const wideo = page.locator(`${PANEL} [data-qa="film-ramka"] video`);
       await expect(wideo).toHaveAttribute("src", "/wideo/systemy/recepcja/recepcja-v2-169.mp4");
       await expect(wideo).toHaveAttribute("poster", "/wideo/systemy/recepcja/recepcja-v2-169.jpg");

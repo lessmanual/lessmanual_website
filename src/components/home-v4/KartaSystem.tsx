@@ -16,12 +16,7 @@ const IKONY_WYROZNIENIA: Record<IkonaWyroznienia, LucideIcon> = {
   pioro: PenLine,
 };
 
-// Jawny typ zwrotny: bez niego TS zawęża `film` do `null` (dziś żaden system nie ma filmu) i gałąź z filmem staje się `never`.
-function filmKarty(karta: KartaFilm): Film | null {
-  return karta.film;
-}
-
-// Film 16:9: preload="none", start dopiero kliknięciem. Komponent dostaje film już sprawdzony (nie null).
+// Film 16:9: preload="none", start dopiero kliknięciem.
 // `film.poster` to plakat 16:9, `film.napisy` to plik WebVTT bez `default`: napisy są wypalone w obrazie, więc ścieżka służy
 // czytnikom ekranu i wyszukiwarkom, a przeglądarka nie rysuje drugich napisów na pierwszych.
 // `pomiar` to stały identyfikator filmu w GA4 (`system_<dział>`, `wspolpraca`).
@@ -78,28 +73,15 @@ export function RamkaFilmu({ film, tytul, pomiar, className }: { film: Film; tyt
 }
 
 // Duża ramka filmu 16:9 u góry panelu systemu (uwaga Bartka 08.12: „przy każdym systemie miał być film”).
-// Z plikiem: odtwarzacz. Bez pliku: animowany plakat z ikoną systemu i podpisem „Film wkrótce”, bez martwego play
-// (decyzja CTO 08.12). CTO wpisuje film w treści jako `film: { src, poster, napisy }` (16:9).
+// Każdy system ma film w treści (`film: { src, poster, napisy }`, 16:9), więc nie ma stanu „bez filmu”.
 export function FilmSystemu({ karta, dzial }: { karta: KartaFilm; dzial: DzialId }) {
-  const { dzialy } = HOME_V4;
-  const film = filmKarty(karta);
   return (
     <div>
-      <div className={styles.ramka} data-qa="film-ramka" data-film={film === null ? "brak" : "jest"}>
+      <div className={styles.ramka} data-qa="film-ramka" data-film="jest">
         <span className={styles.poswiata} aria-hidden="true" />
-        {film === null ? (
-          <>
-            <IkonaSystemu dzial={dzial} className={styles.plakatIkona} />
-            <p className={styles.plakatTytul}>{karta.tytul}</p>
-            <p className={styles.podpisRamki} data-qa="film-wkrotce">
-              {dzialy.panel.filmWkrotce}
-            </p>
-          </>
-        ) : (
-          <Wideo film={film} tytul={karta.tytul} pomiar={`system_${dzial}`} />
-        )}
+        <Wideo film={karta.film} tytul={karta.tytul} pomiar={`system_${dzial}`} />
       </div>
-      {film === null ? null : <Transkrypcja film={dzial} />}
+      <Transkrypcja film={dzial} />
     </div>
   );
 }
