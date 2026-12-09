@@ -5,6 +5,7 @@ const KLAWISZ = '[data-qa="hero-klawisz"]';
 
 for (const vp of [
   { width: 390, height: 844 },
+  { width: 1024, height: 768 },
   { width: 1440, height: 900 },
 ]) {
   const telefon = vp.width === 390;
@@ -28,6 +29,43 @@ for (const vp of [
       } else {
         expect(new Set(boxy.map((b) => Math.round(b.y))).size).toBe(1);
       }
+    });
+
+    // Uwaga Bartka 09.12: na 1024 kafle były za wąskie (nazwy w trzech liniach), a film wisiał nad pustą prawą kolumną.
+    // Od 1024 górny rząd to tekst i film obok siebie, a klawisze stoją pod nimi na całą szerokość kontenera.
+    test(`${telefon ? "telefon: film po klawiszach, przed przyciskiem" : "komputer: film obok tekstu, klawisze pod nim"}, nazwy tematów w najwyżej 2 liniach`, async ({
+      page,
+    }) => {
+      await page.goto("/");
+      const box = async (sel: string) => {
+        const b = await page.locator(sel).first().boundingBox();
+        if (!b) throw new Error(`brak boundingBox: ${sel}`);
+        return b;
+      };
+      const h1 = await box("h1");
+      const film = await box('[data-qa="hero-film-ekran"]');
+      const pierwszy = await box(KLAWISZ);
+      const cta = await box('[data-qa="hero-umow"]');
+      if (telefon) {
+        expect(film.y).toBeGreaterThan(pierwszy.y);
+        expect(film.y + film.height).toBeLessThanOrEqual(cta.y);
+      } else {
+        const tekst = await box("h1 >> xpath=..");
+        expect(film.x).toBeGreaterThan(h1.x + h1.width - 1);
+        // Film jest wyraźnie większy niż dawna kolumna 300-520 px, a jego środek leży na wysokości tekstu.
+        expect(film.width).toBeGreaterThan(400);
+        expect(film.y + film.height / 2).toBeGreaterThan(tekst.y);
+        expect(film.y + film.height / 2).toBeLessThan(tekst.y + tekst.height);
+        // Klawisze stoją pod filmem i pod tekstem, przycisk pod klawiszami.
+        expect(pierwszy.y).toBeGreaterThanOrEqual(film.y + film.height - 1);
+        expect(pierwszy.y).toBeGreaterThanOrEqual(tekst.y + tekst.height - 1);
+        expect(cta.y).toBeGreaterThan(pierwszy.y + pierwszy.height - 1);
+      }
+      const linie = await page.locator(`${KLAWISZ} span:last-child`).evaluateAll((els) =>
+        els.map((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))),
+      );
+      expect(linie).toHaveLength(5);
+      for (const n of linie) expect(n).toBeLessThanOrEqual(2);
     });
 
     test("wybór Marketingu zaznacza tylko jeden klawisz i zmienia dymek", async ({ page }) => {

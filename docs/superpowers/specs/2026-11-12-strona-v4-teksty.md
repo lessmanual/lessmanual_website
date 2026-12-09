@@ -109,9 +109,9 @@ Miejsce: Hero → trzy duże liczby pod cytatem (01.12, te same liczby co w pask
 
 Notatka: 01.12 pasek liczb nie stoi już jako mały szary tekst. Na stronie są trzy duże liczby z podpisami pod nimi; pasek zostaje w danych jako źródło liczb.
 
-Miejsce: Hero → podpis ramki filmu Bartka (prawa kolumna, na 390 miniatura pod klawiszami) · limit 20 zn. · długość 12 zn.
+Miejsce: Hero → podpis ramki filmu Bartka (prawa kolumna, na 390 miniatura pod klawiszami) · limit 50 zn. · długość 44 zn.
 
-Kim jesteśmy i jak zaczynamy, 40 s
+Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s
 
 Miejsce: Hero → etykieta przycisku odtwarzania dla czytnika ekranu · długość 13 zn.
 

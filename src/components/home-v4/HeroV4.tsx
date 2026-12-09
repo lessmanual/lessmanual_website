@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Star } from "@/components/site/Icons";
 import { FILM_HERO, HOME_V4, LICZBY_HERO } from "@/content/home-v4";
+import { NAZWA_FILMU_HERO } from "@/content/filmy-seo";
 import { LINKS } from "@/content/site";
 import { HeroFilm } from "./HeroFilm";
 import { HeroKlawisze } from "./HeroKlawisze";
@@ -40,7 +41,7 @@ function FilmHero() {
           />
         </div>
       ) : (
-        <HeroFilm film={film} tytul={hero.podpisFilmu} etykietaPrzycisku={hero.odtworzFilm} />
+        <HeroFilm film={film} tytul={NAZWA_FILMU_HERO} etykietaPrzycisku={hero.odtworzFilm} />
       )}
       <figcaption className={styles.podpisFilmu}>{film === null ? hero.plakatFilmu.alt : hero.podpisFilmu}</figcaption>
       {film === null ? null : <Transkrypcja film="hero" />}
@@ -49,8 +50,8 @@ function FilmHero() {
 }
 
 // Pierwszy ekran v4. H1 jest elementem LCP: nic nad nim nie ładuje obrazów ani nie jest lazy.
-// Układ z obszarów siatki: na komputerze film stoi w prawej kolumnie obok całej treści,
-// na telefonie wchodzi pod klawisze działów, przed przyciskiem (jedna ramka w DOM, bez kopii).
+// Układ z obszarów siatki: od 1024 górny rząd to tekst i film obok siebie, pod nim na całą szerokość klawisze i przycisk;
+// na telefonie film wchodzi pod klawisze działów, przed przyciskiem (jedna ramka w DOM, bez kopii).
 export function HeroV4() {
   const { hero } = HOME_V4;
   const { autor, zrodlo, ocena, etykietaOceny } = hero.cytat;

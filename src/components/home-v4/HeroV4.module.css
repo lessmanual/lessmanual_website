@@ -524,33 +524,66 @@
     padding-block: 48px 72px;
   }
 
+  /* Od 1024 (uwaga Bartka 09.12): górny rząd to tekst po lewej i duży film po prawej (kolumny po 50%, film w pionie
+     na środku tekstu). Pod nim na całą szerokość Bzyk z pięcioma klawiszami, potem przycisk, cytat i liczby.
+     Wąska kolumna obok całej treści dawała kafle po 130 px, w których nazwy łamały się na trzy linie. */
   .grid {
-    grid-template-columns: minmax(0, 1fr) clamp(240px, 23vw, 300px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "glowa film"
-      "klawisze film"
-      "reszta film";
-    grid-template-rows: auto auto 1fr;
+      "klawisze klawisze"
+      "reszta reszta";
     column-gap: 56px;
   }
 
-  /* Z filmem 16:9 prawa kolumna jest szersza, bo wąska ramka zjadałaby wypalone napisy. */
-  .hero[data-film-hero="jest"] .grid {
-    grid-template-columns: minmax(0, 1fr) clamp(380px, 36vw, 520px);
-    column-gap: 48px;
+  /* Tekst i film wyśrodkowane względem siebie w pionie, niższy z nich nie przykleja się do góry rzędu. */
+  .glowa,
+  .filmObszar {
+    align-self: center;
   }
 
-  /* Ramka idzie z treścią przy przewijaniu hero, żeby film nie zostawał nad pustą kolumną. */
-  .filmObszar {
-    align-self: start;
-    position: sticky;
-    top: 112px;
+  /* Cytat i liczby obok siebie pod przyciskiem, żeby nie rozciągać cytatu na całą szerokość. */
+  .reszta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+    align-items: start;
+  }
+
+  .cta {
+    grid-column: 1 / -1;
+  }
+
+  .cytat {
+    margin-top: 32px;
+  }
+
+  .liczby {
+    margin-top: 32px;
   }
 
   .film {
     position: relative;
     display: block;
-    margin: 8px 0 0;
+    margin: 0;
+  }
+
+  /* Film z lektorem: podpis „Obejrzyj: …” stoi nad ramką, żeby było jasne, że to film do włączenia. */
+  .film[data-film="jest"] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .film[data-film="jest"] .podpisFilmu {
+    order: -1;
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .film[data-film="jest"] .ekranFilmu {
+    max-width: none;
   }
 
   .ekran {

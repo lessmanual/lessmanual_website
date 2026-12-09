@@ -156,7 +156,7 @@ const HERO = {
     napisy: "/wideo/hero/hero-v2.vtt",
   },
   plakatFilmu: { src: "/bartek.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
-  podpisFilmu: "Kim jesteśmy i jak zaczynamy, 40 s",
+  podpisFilmu: "Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s",
   odtworzFilm: "Odtwórz film",
 } as const;
 

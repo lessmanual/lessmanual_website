@@ -92,12 +92,13 @@ describe("czasIso", () => {
 });
 
 describe("wpis wideo w sitemap", () => {
-  // QA 09.12: pod filmem hero stoi „Kim jesteśmy i jak zaczynamy, 40 s”, a schema mówiła co innego; nazwa ma być tą, którą widzi człowiek.
+  // QA 09.12: nad filmem hero stoi „Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s”, a schema mówiła co innego; nazwa ma być tą, którą widzi człowiek.
   it("film hero ma w VideoObject i w sitemapie nazwę widoczną pod filmem (bez czasu trwania)", () => {
     const hero = FILMY.find((f) => f.id === "hero");
     expect(hero).toBeDefined();
     if (hero === undefined) return;
-    expect(HOME_V4.hero.podpisFilmu.startsWith(`${hero.nazwa},`)).toBe(true);
+    // Widoczny podpis dodaje „Obejrzyj:” i zaczyna nazwę od małej litery; nazwa i czas zgadzają się ze schemą.
+    expect(HOME_V4.hero.podpisFilmu.toLowerCase()).toBe(`obejrzyj: ${hero.nazwa.toLowerCase()}, 40 s`);
     expect(videoObjectSchema(hero).name).toBe("Kim jesteśmy i jak zaczynamy");
     expect(wideoDoSitemapy(hero).title).toBe("Kim jesteśmy i jak zaczynamy");
   });
