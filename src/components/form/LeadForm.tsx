@@ -556,9 +556,8 @@ export function LeadForm() {
     switch (ekran.rodzaj) {
       case "pytanie": {
         const pytanie = PYTANIA[ekran.indeks];
-        // Pierwsze pytanie bez własnej kwestii dostaje powitanie: na ekranie zawsze najwyżej jeden dymek.
-        const powitanie = ekran.indeks === 0 ? START.podpowiedz : "";
-        return bladPytania ?? pytanie?.podpowiedz ?? powitanie;
+        // Wskazówka pierwszego kroku (START) stoi w drobnym tekście pod pytaniem, razem z „Możesz zaznaczyć kilka”.
+        return bladPytania ?? pytanie?.podpowiedz ?? "";
       }
       case "kontakt":
         if (Object.keys(bledyKontaktu).length > 0 || bladZgody) {
@@ -630,7 +629,11 @@ export function LeadForm() {
             <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
               {pytanie.tekst}
             </h2>
-            {pytanie.typ === "multi" ? <span className={styles.podpowiedz}>Możesz zaznaczyć kilka.</span> : null}
+            {pytanie.typ === "multi" ? (
+              <span className={styles.podpowiedz}>
+                {twardeSpacje(indeks === 0 ? `Możesz zaznaczyć kilka. ${START.podpowiedz}` : "Możesz zaznaczyć kilka.")}
+              </span>
+            ) : null}
           </legend>
           {pytanie.typ === "tekst" && pytanie.opis !== undefined ? (
             <div className={styles.pole}>

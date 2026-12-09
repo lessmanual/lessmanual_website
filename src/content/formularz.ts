@@ -48,7 +48,7 @@ export type PytanieKonfig = {
 };
 
 // Bez ekranu powitania (uwaga Bartka 01.12: pusta karta z jednym przyciskiem „Zaczynamy”): pierwsze pytanie
-// widać od razu, a podpowiedź stoi nad nim jako jedyna wskazówka pierwszego kroku (bez postaci Bzyka, 09.12).
+// widać od razu, a wskazówka pierwszego kroku stoi w drobnym tekście pod pytaniem, w jednej linii z „Możesz zaznaczyć kilka” (bez postaci Bzyka, 09.12; scalone 09.12 po przeglądzie zrzutów).
 export const START = {
   podpowiedz: "Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.",
 } as const;

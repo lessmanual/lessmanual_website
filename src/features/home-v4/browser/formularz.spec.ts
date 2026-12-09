@@ -188,7 +188,9 @@ for (const vp of [
         "aria-valuemax",
         String(LICZBA_PYTAN),
       );
-      await expect(page.locator(DYMEK)).toHaveText(START.podpowiedz);
+      // Jedna drobna linia pod pytaniem (bez osobnego dymka nad nim): „Możesz zaznaczyć kilka” plus wskazówka startowa.
+      await expect(page.locator(DYMEK)).toHaveText("");
+      await expect(krok(page, "bol").locator("legend")).toContainText(`Możesz zaznaczyć kilka. ${START.podpowiedz}`);
       // Decyzja Bartka 09.12: w formularzu nie ma postaci Bzyka ani jego powitania (Bzyk zostaje przy rzucie i w panelu).
       await expect(page.locator("#formularz")).not.toContainText("Bzyk");
       await expect(page.locator("#formularz svg[data-mood]")).toHaveCount(0);
