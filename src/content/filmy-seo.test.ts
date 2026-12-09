@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DZIALY, HOME_V4 } from "./home-v4";
-import { czasIso, DANE_FILMOW, filmySeo, videoObjectSchema, wideoDoSitemapy, ZDANIE_O_KLIENTACH } from "./filmy-seo";
+import { czasIso, DANE_FILMOW, filmySeo, videoObjectSchema, wideoDoSitemapy, zdanieOKlientach } from "./filmy-seo";
 import { SITE_URL } from "./site";
 
 const PUBLIC = join(process.cwd(), "public");
@@ -58,7 +58,9 @@ describe("filmy do VideoObject", () => {
     for (const film of FILMY) {
       expect(film.opis, film.id).not.toMatch(/\d\s?(zł|PLN|EUR|€)/);
       expect(film.opis.split(/(?<=[.!?])\s/).length, film.id).toBeLessThanOrEqual(3);
-      expect(film.opis.endsWith(ZDANIE_O_KLIENTACH), film.id).toBe(true);
+      expect(film.opis.endsWith(zdanieOKlientach(film.id)), film.id).toBe(true);
+      // Recepcja nie działa jeszcze u klientów: jej opis nie może tego twierdzić, pozostałe mają.
+      expect(film.opis.includes("działa u klientów"), film.id).toBe(film.id !== "telefony");
     }
   });
 
