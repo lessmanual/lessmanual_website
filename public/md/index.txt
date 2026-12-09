@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T14:42:22.590Z
+> Generated: 2026-12-09T15:04:08.580Z
 
 ---
 
@@ -45,7 +45,7 @@ Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umkn
 
 Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.
 
-Te systemy już pracują w firmach naszych klientów. Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.
+Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.
 
 1.  Kliknij pokój
 2.  Obejrzyj film
@@ -73,7 +73,7 @@ Pilot dla poradni medycznej, wrzesień 2026
 
 Inny system
 
-Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
 Co mówi lektor
 
@@ -219,7 +219,7 @@ Działa w sklepie z oświetleniem LED od grudnia 2025
 
 Inny system
 
-Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
 Co mówi lektor
 
@@ -360,7 +360,7 @@ Działa codziennie od 12.10.2026
 
 Inny system
 
-Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
 Co mówi lektor
 
@@ -510,7 +510,7 @@ Uruchomiony 15.10.2026
 
 Inny system
 
-Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
 Co mówi lektor
 
@@ -655,7 +655,7 @@ Działa w zakładzie recyklingu od kwietnia 2026
 
 Inny system
 
-Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
 Co mówi lektor
 

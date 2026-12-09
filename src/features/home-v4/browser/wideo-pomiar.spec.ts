@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { kliknijPokoj } from "./pokoj-klik";
 
 const KLUCZ = "cookie-consent";
 const WERSJA_ZGODY = "2026-11-11";
@@ -113,8 +114,7 @@ test.describe("pomiar wideo w GA4", () => {
     await przygotuj(page, true);
     await poHydratacji(page);
     await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
-    const pokoj = (dzial: string) => page.locator(`[data-qa="pokoj"][data-dzial="${dzial}"]:visible`);
-    await pokoj("telefony").click();
+    await kliknijPokoj(page, "telefony");
     const wideoTelefonow = page.locator('[data-qa="panel-dzialu"][data-dzial="telefony"] video');
     await expect(wideoTelefonow).toBeVisible();
     await wideoTelefonow.evaluate((wideo) => {

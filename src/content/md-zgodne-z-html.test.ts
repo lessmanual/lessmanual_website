@@ -1,0 +1,22 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { HOME_V4 } from "./home-v4";
+
+// Wersja md dla botów (public/md/index.txt, generowana przez `npm run md:gen`) nie może zawierać tekstu, którego
+// człowiek nie widzi: zasady Google o ukrytej treści, decyzja Bartka 09.12. QA 09.12 znalazło w md zdanie
+// „Te systemy już pracują w firmach naszych klientów”, którego w HTML już nie było, bo zmieniono tekst i nie
+// uruchomiono md:gen. Ten test pada, gdy ktoś zmieni tekst w home-v4.ts i nie odświeży md.
+const MD_STRONY_GLOWNEJ = readFileSync(resolve(process.cwd(), "public/md/index.txt"), "utf8");
+
+describe("public/md/index.txt jest zgodne z tym, co widzi człowiek", () => {
+  it("zawiera aktualne zdanie o poufności z sekcji systemów i nie ma starego", () => {
+    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.potwierdzenie);
+    expect(MD_STRONY_GLOWNEJ).not.toContain("Te systemy już pracują w firmach naszych klientów");
+  });
+
+  it("zawiera aktualny dymek Bzyka przy panelu systemu (film i cztery obrazki)", () => {
+    expect(HOME_V4.dzialy.panel.bzyk.przyklad).toContain("cztery obrazki");
+    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.panel.bzyk.przyklad);
+  });
+});

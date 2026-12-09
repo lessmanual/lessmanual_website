@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DZIALY } from "./home-v4";
+import { DZIALY, HOME_V4 } from "./home-v4";
 import { czasIso, DANE_FILMOW, filmySeo, videoObjectSchema, wideoDoSitemapy, ZDANIE_O_KLIENTACH } from "./filmy-seo";
 import { SITE_URL } from "./site";
 
@@ -44,7 +44,7 @@ describe("filmy do VideoObject", () => {
       expect(s["@type"], film.id).toBe("VideoObject");
       expect(s.name, film.id).not.toBe("");
       expect(s.description.length, film.id).toBeGreaterThan(40);
-      expect(s.uploadDate).toBe("2026-12-09");
+      expect(s.uploadDate).toBe("2026-12-09T12:00:00+01:00");
       expect(s.inLanguage).toBe("pl");
       expect(s.thumbnailUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-169(-plakat)?\\.jpg$`));
       expect(s.contentUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-v2-169\\.mp4$`));
@@ -92,6 +92,22 @@ describe("czasIso", () => {
 });
 
 describe("wpis wideo w sitemap", () => {
+  // QA 09.12: pod filmem hero stoi „Kim jesteśmy i jak zaczynamy, 40 s”, a schema mówiła co innego; nazwa ma być tą, którą widzi człowiek.
+  it("film hero ma w VideoObject i w sitemapie nazwę widoczną pod filmem (bez czasu trwania)", () => {
+    const hero = FILMY.find((f) => f.id === "hero");
+    expect(hero).toBeDefined();
+    if (hero === undefined) return;
+    expect(HOME_V4.hero.podpisFilmu.startsWith(`${hero.nazwa},`)).toBe(true);
+    expect(videoObjectSchema(hero).name).toBe("Kim jesteśmy i jak zaczynamy");
+    expect(wideoDoSitemapy(hero).title).toBe("Kim jesteśmy i jak zaczynamy");
+  });
+
+  it("data publikacji w sitemapie ma godzinę i strefę czasową, jak uploadDate w VideoObject", () => {
+    for (const film of FILMY) {
+      expect(wideoDoSitemapy(film).publication_date, film.id).toBe("2026-12-09T12:00:00+01:00");
+    }
+  });
+
   it("ma wymagane przez Google title, description, thumbnail_loc i content_loc oraz czas w sekundach", () => {
     for (const film of FILMY) {
       const w = wideoDoSitemapy(film);

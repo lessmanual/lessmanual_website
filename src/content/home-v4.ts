@@ -184,7 +184,7 @@ const DZIALY_WSPOLNE = {
   h2: "Systemy, które już pracują u naszych klientów",
   // Widoczne pod nagłówkiem sekcji (decyzja Bartka 09.12), żeby filmy i przykłady nie wyglądały na demo.
   potwierdzenie:
-    "Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.",
+    "Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.",
   lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.",
   // Link do indeksu podstron pod rzutem (decyzja Bartka 08.12: w nagłówku zostaje samo „Systemy”, indeks stoi tu i w stopce).
   linkWszystkie: { label: "Zobacz wszystkie systemy", href: "/systemy" },
@@ -221,7 +221,7 @@ const DZIALY_WSPOLNE = {
     // Podpis ramki filmu, dopóki filmu nie ma (bez martwego przycisku play).
     filmWkrotce: "Film wkrótce",
     bzyk: {
-      przyklad: "Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.",
+      przyklad: "Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.",
       opinia: "Tak o naszej pracy pisze klient. W Pomysłach jest to, co możemy zbudować u Ciebie.",
       pomysly: "Coś pasuje do Twojej firmy? Kliknij „Chcę taki system”, zaznaczę ten system w formularzu.",
     },

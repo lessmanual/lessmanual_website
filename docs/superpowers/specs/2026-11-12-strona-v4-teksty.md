@@ -141,7 +141,7 @@ Systemy, które już pracują u naszych klientów
 
 Miejsce: Systemy → zdanie pod leadem: systemy działają u klientów, dane zmienione · 09.12 (decyzja Bartka)
 
-Na filmach i przykładach pokazujemy je na zmienionych danych, bo dane klientów są poufne.
+Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.
 
 Miejsce: Systemy → lead pod H2 · limit 160 zn. · długość 147 zn. · 08.12
 
@@ -189,7 +189,7 @@ Notatka: ramka 16:9 u góry panelu. Gdy plik filmu jest, odtwarzacz (`film: { sr
 
 Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Przykład · limit 90 zn. · długość 80 zn. · 08.12
 
-Film i trzy obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
 Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Opinia · limit 90 zn. · długość 82 zn. · 01.12
 

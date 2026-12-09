@@ -12,12 +12,13 @@ export type FilmSeoId = "hero" | DzialId;
 // (film-seo.test.ts porównuje je z plikami), czas trwania z ffprobe zaokrąglony do sekundy (test sprawdza z plikiem mp4).
 type DaneFilmu = { opis: string; czasTrwaniaS: number; transkrypcja: string };
 
-export const DATA_PUBLIKACJI_FILMOW = "2026-12-09";
+// Z godziną i strefą, bo Google zaleca w uploadDate strefę czasową.
+export const DATA_PUBLIKACJI_FILMOW = "2026-12-09T12:00:00+01:00";
 
 // Zdanie kończące każdy opis (decyzja Bartka 09.12): film nie jest demem, tylko pokazem działającego systemu.
 export const ZDANIE_O_KLIENTACH = "System działa u klientów LessManual; film pokazuje go na przykładowych danych.";
 
-export const NAZWA_FILMU_HERO = "Twoja firma, Twoje zasady";
+export const NAZWA_FILMU_HERO = "Kim jesteśmy i jak zaczynamy";
 
 export const DANE_FILMOW: Record<FilmSeoId, DaneFilmu> = {
   hero: {

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HOME_V4 } from "../../../content/home-v4";
+import { kliknijPokoj } from "./pokoj-klik";
 
 // uwaga Bartka 08.12: Systemy zamiast Działów; panel ma u góry film 16:9 i trzy obrazki, zakładki to Przykład, Opinia, Pomysły.
 // Uwaga Bartka 01.12: działy były „trochę w pokojach, a trochę pod spodem” (okno pokoju, pigułki, karuzela, dwa dymki).
@@ -66,7 +67,7 @@ for (const vp of [
 
     test("klik w pokój Marketing otwiera w miejscu rzutu panel z film 16:9, trzema obrazkami i 3 zakładkami, otwarty jest Przykład", async ({ page }) => {
       await doDzialow(page);
-      await pokoj(page, "marketing").click();
+      await kliknijPokoj(page, "marketing");
       const panel = page.locator(PANEL);
       await expect(panel).toHaveCount(1);
       await expect(panel).toHaveAttribute("data-dzial", "marketing");
@@ -116,7 +117,7 @@ for (const vp of [
 
     test("każdy przykład ma plakietkę „Działa u klientów, dane przykładowe”", async ({ page }) => {
       await doDzialow(page);
-      await pokoj(page, "logistyka").click();
+      await kliknijPokoj(page, "logistyka");
       await expect(page.locator(`${PANEL} [data-qa="plakietka-pokazu"]`)).toHaveText(dzialy.plakietkaPokazu);
       await expect(page.locator(`${PANEL} [data-qa="plakietka-pokazu"]`)).toBeVisible();
     });
@@ -133,7 +134,7 @@ for (const vp of [
       await doDzialow(page);
       await expect(page.locator(DYMEK)).toHaveCount(1);
       await expect(page.locator(DYMEK)).toHaveText(dzialy.rzut.bzyk);
-      await pokoj(page, "marketing").click();
+      await kliknijPokoj(page, "marketing");
       // Poll: dymek „Kliknij pokój” gaśnie przejściem 0,4 s.
       await expect.poll(() => page.locator(DYMEK).count()).toBe(1);
       await expect(page.locator(DYMEK)).toHaveText(dzialy.panel.bzyk.przyklad);
@@ -153,7 +154,7 @@ for (const vp of [
       page,
     }) => {
       await doDzialow(page);
-      await pokoj(page, "sprzedaz").click();
+      await kliknijPokoj(page, "sprzedaz");
       const zakladka = (z: string) => page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="${z}"]`);
       // Klatkę po kliknięciu pokoju fokus trafia na nazwę działu (celowo, WCAG 2.4.3). Bez tego czekania test
       // ustawiał fokus na zakładce zbyt wcześnie, a ta klatka mu go zabierała i strzałka nic nie robiła.
@@ -185,13 +186,13 @@ for (const vp of [
       page,
     }) => {
       await doDzialow(page);
-      await pokoj(page, "marketing").click();
+      await kliknijPokoj(page, "marketing");
       await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="opinia"]`).click();
       await page.locator(`${PANEL} [data-qa="inny-dzial"]`).click();
       await expect(page.locator(PANEL)).toHaveCount(0);
       await expect(pokoj(page, "marketing")).toBeFocused();
       await expect(page.locator(DYMEK)).toHaveText(dzialy.rzut.bzyk);
-      await pokoj(page, "logistyka").click();
+      await kliknijPokoj(page, "logistyka");
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
       await expect(page.locator(`${PANEL} [data-qa="zakladka-panelu"][aria-selected="true"]`)).toHaveText("Przykład");
     });
@@ -199,7 +200,7 @@ for (const vp of [
     test("panel ma wysokość treści aktywnej zakładki, bez pustego dołu karty", async ({ page }) => {
       // Uwaga Bartka 01.12: karta 1 miała pusty dół (na telefonie ok. 400 px białej karty).
       await doDzialow(page);
-      await pokoj(page, "telefony").click();
+      await kliknijPokoj(page, "telefony");
       for (const z of ["przyklad", "pomysly"]) {
         await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="${z}"]`).click();
         const luz = await page.locator(`${PANEL} [data-qa="panel-tresc"]:visible`).evaluate((el) => {
@@ -221,7 +222,7 @@ for (const vp of [
         // Plan na całą szerokość treści w proporcji planu 960 × 600.
         const mapka = await page.locator('[data-qa="mapka"]').evaluate((el) => el.getBoundingClientRect());
         expect(Math.abs(mapka.height - mapka.width * 0.625)).toBeLessThanOrEqual(2);
-        await pokoj(page, "marketing").click();
+        await kliknijPokoj(page, "marketing");
         const pasek = page.locator(`${PANEL} [data-qa="pasek-zakladek"]`);
         expect(await pasek.evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
         const wysokosci = await page
@@ -249,7 +250,7 @@ for (const vp of [
         const rzut = await page.locator('[data-qa="rzut"]').evaluate((el) => el.getBoundingClientRect());
         expect(Math.round(rzut.width)).toBe(1440);
         expect(rzut.height).toBeGreaterThanOrEqual(560);
-        await pokoj(page, "sprzedaz").click();
+        await kliknijPokoj(page, "sprzedaz");
         const panel = page.locator(PANEL);
         const box = await panel.evaluate((el) => el.getBoundingClientRect().toJSON());
         expect(box.left).toBeGreaterThan(600);
