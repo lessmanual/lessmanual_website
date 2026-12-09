@@ -294,13 +294,12 @@
   color: var(--ink-2);
 }
 
-/* Zakładki łamią się do drugiej linii, gdy nie mieszczą się w jednej (telefony: 3 etykiety do 18 znaków nie
-   mają krótkich wersji). Wcześniej pasek przewijał się w bok i trzecia zakładka była ucięta przez kartę, bez
-   żadnej wskazówki (QA 390 px, nachodzenie z sąsiednią kartą). Wysokość jest stała dla wszystkich zakładek. */
+/* Telefon: trzy równe kolumny, każda zakładka w jednym rzędzie (audyt 09.12: na 390 jedna spadała do drugiej linii).
+   Etykieta może się złamać wewnątrz zakładki, ale rząd zostaje jeden. Od 768 px zakładki obok siebie z zawijaniem. */
 .zakladkiPrzykladu {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   padding: 2px;
   margin: -2px;
@@ -309,9 +308,10 @@
 
 .zakladkaPrzykladu {
   flex: none;
-  white-space: nowrap;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 4px 8px;
+  text-align: center;
+  text-wrap: balance;
   border: 2px solid var(--line-control);
   border-radius: 999px;
   background: var(--surface);
@@ -325,10 +325,12 @@
   outline-offset: 2px;
 }
 
+/* Zaznaczona zakładka: turkus jak w pasku zakładek panelu (PanelDzialu). Wcześniej podzakładki były czarne, a główne
+   turkusowe, więc na jednym ekranie stały dwa style zaznaczenia (audyt 09.12). */
 .zakladkaPrzykladu[aria-selected="true"] {
-  background: #1a1410;
-  border-color: #1a1410;
-  color: #fbf5ec;
+  background: var(--patina);
+  border-color: var(--patina);
+  color: var(--on-patina);
 }
 
 /* Na 390 krótka etykieta (np. „PZ”), od 768 pełna; dwa spany, bez JS. */
@@ -351,6 +353,15 @@
 
 .demo[data-wybrany="false"] {
   visibility: hidden;
+}
+
+/* Telefon: niewybrane zakładki nie zajmują miejsca. W jednej komórce siatki trzymały wysokość najwyższej, więc pod
+   krótszą zakładką zostawała dziura 150-170 px (audyt 09.12). Od 768 px zostaje stała wysokość (zmiana zakładki
+   nie przesuwa strony). */
+@media (max-width: 767px) {
+  .demo[data-wybrany="false"] {
+    display: none;
+  }
 }
 
 .demo:focus-visible {
@@ -587,8 +598,13 @@
   }
 
   .zakladkiPrzykladu {
+    display: flex;
     flex-wrap: wrap;
-    overflow-x: visible;
+  }
+
+  .zakladkaPrzykladu {
+    padding: 0 16px;
+    white-space: nowrap;
   }
 }
 
@@ -763,9 +779,11 @@
   cursor: pointer;
 }
 
-.czytajDalej:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .czytajDalej:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .czytajDalej:focus-visible,

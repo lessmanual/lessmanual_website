@@ -1,19 +1,6 @@
-/* Rząd opinii v4: telefon pierwszy. 390: przewijany w bok w własnym kontenerze, karta 88%; od 1100 px trzy kolumny + strzałki. */
-.sekcja {
-  padding-block: 56px 72px;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 72px;
-}
-
-.h2 {
-  margin: 0;
-  max-width: 24ch;
-  font-size: var(--fs-h2);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-  text-wrap: balance;
-}
+/* Rząd opinii v4: telefon pierwszy. 390: przewijany w bok w własnym kontenerze, karta 88%; od 768 px dwie karty w całości
+   i strzałki (audyt 09.12: przy 1024 druga karta była ucięta twardo na krawędzi); od 1100 px trzy kolumny.
+   Nagłówek i odstępy sekcji: wspólne klasy .lm-h2 i .lm-sekcja. */
 
 /* Podsumowanie jak nagłówek opinii w Google: duża ocena, gwiazdki, liczba opinii, link do wizytówki. */
 /* Biała tabliczka jak w S4: wyróżnia ocenę na tle sekcji bez cienia i poświaty. */
@@ -22,9 +9,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 18px;
+  justify-content: center;
   width: fit-content;
   max-width: 100%;
-  margin: 24px 0 28px;
+  margin: 24px auto 28px;
   padding: 14px 22px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -105,19 +93,22 @@
   display: none;
 }
 
-@media (min-width: 1100px) {
-  .sekcja {
-    padding-block: 96px 112px;
-  }
-
+@media (min-width: 768px) {
   .karta {
-    flex-basis: calc((100% - 32px) / 3);
+    flex-basis: calc((100% - 16px) / 2);
   }
 
   .strzalki {
     display: flex;
+    justify-content: center;
     gap: 12px;
     margin-top: 20px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .karta {
+    flex-basis: calc((100% - 32px) / 3);
   }
 }
 
@@ -134,8 +125,10 @@
   transition: border-color 0.2s var(--ease-out);
 }
 
-.strzalka:hover:not([aria-disabled="true"]) {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .strzalka:hover:not([aria-disabled="true"]) {
+    border-color: var(--ink);
+  }
 }
 
 .strzalka:focus-visible {

@@ -1,26 +1,14 @@
-/* FAQ v4: telefon pierwszy, jedna kolumna; od 1100 px tytuł | lista. */
-.sekcja {
-  padding-block: 56px 72px;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 72px;
-}
-
+/* FAQ v4: jedna kolumna z wyśrodkowanym nagłówkiem (audyt 09.12: tytuł w lewej kolumnie łamał oś reszty strony).
+   Nagłówek i odstępy sekcji: wspólne klasy .lm-h2 i .lm-sekcja. */
 .sekcja > div {
   display: grid;
-  gap: 28px;
-}
-
-.h2 {
-  margin: 0;
-  max-width: 20ch;
-  font-size: var(--fs-h2);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-  text-wrap: balance;
+  gap: 32px;
 }
 
 .lista {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
   border-top: 1px solid var(--line);
 }
 
@@ -68,38 +56,4 @@
   font-size: 17px;
   line-height: 1.5;
   overflow-wrap: anywhere;
-}
-
-.powrot {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  justify-self: start;
-  color: var(--sea);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.powrot:hover {
-  color: var(--sea-hover);
-}
-
-@media (min-width: 1100px) {
-  .sekcja {
-    padding-block: 96px 112px;
-  }
-
-  .sekcja > div {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 24px 64px;
-  }
-
-  .h2 {
-    grid-row: 1 / span 2;
-  }
-
-  .powrot {
-    grid-column: 2;
-  }
 }

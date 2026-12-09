@@ -153,8 +153,10 @@ for (const vp of [
           expect(uciete, `${dzial} zakładka ${nr}`).toEqual([]);
           wysokosci.add(await tresc.evaluate((el) => Math.round(el.getBoundingClientRect().height)));
         }
-        // R12: zmiana zakładki przykładu nie zmienia wysokości (strona pod spodem nie skacze).
-        expect([...wysokosci], dzial).toHaveLength(1);
+        // R12: zmiana zakładki przykładu nie zmienia wysokości (strona pod spodem nie skacze). Wyjątek: telefon
+        // (poniżej 768 px), gdzie niewybrane zakładki mają display: none, bo zostawiały dziurę 150-170 px (audyt 09.12).
+        const szerokosc = page.viewportSize()?.width ?? 0;
+        if (szerokosc >= 768) expect([...wysokosci], dzial).toHaveLength(1);
       }
       const [szer, okno] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
       expect(szer).toBeLessThanOrEqual(okno);

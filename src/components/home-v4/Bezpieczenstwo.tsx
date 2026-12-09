@@ -13,11 +13,11 @@ export function Bezpieczenstwo() {
     <section
       id="bezpieczenstwo"
       data-qa="bezpieczenstwo"
-      className={styles.sekcja}
+      className="lm-sekcja"
       aria-labelledby="bezpieczenstwo-title"
     >
       <div className="lm-container">
-        <h2 id="bezpieczenstwo-title" className={styles.h2}>
+        <h2 id="bezpieczenstwo-title" className="lm-h2">
           {b.h2}
         </h2>
         <ul className={styles.kafle} data-qa="bezpieczenstwo-kafle" role="list">
@@ -25,8 +25,8 @@ export function Bezpieczenstwo() {
             const Ikona = IKONY[i];
             return (
               <li key={kafel.tytul} className={styles.kafel} data-qa="kafel-bezpieczenstwa">
-                <span className={styles.ikona} aria-hidden="true">
-                  <Ikona size={24} strokeWidth={1.75} />
+                <span className="lm-ikona-kafla" aria-hidden="true">
+                  <Ikona size={26} strokeWidth={1.75} />
                 </span>
                 <h3 className={styles.tytul}>{kafel.tytul}</h3>
                 <p className={styles.tekst}>{kafel.tekst}</p>

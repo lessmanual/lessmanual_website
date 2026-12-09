@@ -7,7 +7,7 @@ import styles from "./FormSection.module.css";
 export function FormSection() {
   const { h2, linia, odpowiedz, imie, rola, opis } = HOME_V4.formularz;
   return (
-    <section id="formularz" className="lm-section" aria-labelledby="formularz-title">
+    <section id="formularz" className="lm-sekcja" aria-labelledby="formularz-title">
       <div className={`lm-container ${styles.grid}`}>
         <div className={styles.copy}>
           {/* tabIndex -1: cel fokusu po „Tak, to u nas” i kaflach dróg (przejdzDoFormularza). */}

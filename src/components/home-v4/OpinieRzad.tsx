@@ -79,9 +79,9 @@ export function OpinieRzad() {
   };
 
   return (
-    <section id="opinie" data-qa="opinie" className={styles.sekcja} aria-labelledby="opinie-title">
+    <section id="opinie" data-qa="opinie" className="lm-sekcja" aria-labelledby="opinie-title">
       <div className="lm-container">
-        <h2 id="opinie-title" className={styles.h2}>
+        <h2 id="opinie-title" className="lm-h2">
           {opinie.h2}
         </h2>
         <Podsumowanie />

@@ -1,24 +1,9 @@
-/* Bezpieczeństwo v4 (01.12): telefon pierwszy (kafle jeden pod drugim), od 900 px trzy kafle równej wysokości w rzędzie. */
-.sekcja {
-  padding-block: 56px 72px;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 72px;
-}
-
-.h2 {
-  margin: 0;
-  max-width: 24ch;
-  font-size: var(--fs-h2);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-  text-wrap: balance;
-}
-
+/* Bezpieczeństwo v4 (01.12): telefon pierwszy (kafle jeden pod drugim), od 900 px trzy kafle równej wysokości w rzędzie.
+   Nagłówek i odstępy sekcji: wspólne klasy .lm-h2 i .lm-sekcja (audyt 09.12); ikona kafla: .lm-ikona-kafla. */
 .kafle {
   display: grid;
   gap: 16px;
-  margin: 28px 0 0;
+  margin: 32px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -31,16 +16,6 @@
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-card);
-}
-
-.ikona {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--patina);
-  color: var(--on-patina);
 }
 
 .tytul {
@@ -73,10 +48,6 @@
 }
 
 @media (min-width: 1100px) {
-  .sekcja {
-    padding-block: 96px 112px;
-  }
-
   .kafle {
     margin-top: 40px;
     gap: 24px;

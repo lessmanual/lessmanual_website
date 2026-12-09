@@ -8,9 +8,9 @@ import styles from "./FaqV4.module.css";
 export function FaqV4() {
   const f = HOME_V4.faq;
   return (
-    <section id="pytania" data-qa="faq" className={styles.sekcja} aria-labelledby="pytania-title">
+    <section id="pytania" data-qa="faq" className="lm-sekcja" aria-labelledby="pytania-title">
       <div className="lm-container">
-        <h2 id="pytania-title" className={styles.h2}>
+        <h2 id="pytania-title" className="lm-h2">
           {f.h2}
         </h2>
         <div className={styles.lista}>
@@ -25,9 +25,7 @@ export function FaqV4() {
             </details>
           ))}
         </div>
-        <a className={styles.powrot} href="#formularz">
-          {f.powrot}
-        </a>
+        {/* Link „Wróć do formularza” usunięty 09.12: formularz stoi teraz pod pytaniami, więc nie ma do czego wracać. */}
       </div>
     </section>
   );

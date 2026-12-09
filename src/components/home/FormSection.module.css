@@ -16,6 +16,12 @@
   outline: none;
 }
 
+/* Jak pozostałe H2 strony (600): bez tego tytuł formularza był lżejszy niż reszta (audyt 09.12). */
+.tytul {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

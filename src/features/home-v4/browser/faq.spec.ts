@@ -30,12 +30,12 @@ for (const vp of [
     });
 
     // 01.12: liczba pytań z tekstów, bo doszły pytania o płatność i o modele AI (pod flagą).
-    test("sekcja ma H2, wszystkie pytania z tekstów w details, link powrotu do formularza", async ({ page }) => {
+    test("sekcja ma H2, wszystkie pytania z tekstów w details, bez linku powrotu do formularza (usunięty 09.12)", async ({ page }) => {
       await page.goto("/");
       await expect(page.locator(`${SEKCJA} h2`)).toHaveText(HOME_V4.faq.h2);
       await expect(page.locator(`${SEKCJA} details`)).toHaveCount(HOME_V4.faq.pytania.length);
       await expect(page.locator(`${SEKCJA} details#pytanie-obietnica`)).toBeAttached();
-      await expect(page.locator(`${SEKCJA} a[href="#formularz"]`)).toHaveText(HOME_V4.faq.powrot);
+      await expect(page.locator(`${SEKCJA} a[href="#formularz"]`)).toHaveCount(0);
     });
 
     test("link Gwarancji z Współpracy otwiera pytanie o obietnicę", async ({ page }) => {
