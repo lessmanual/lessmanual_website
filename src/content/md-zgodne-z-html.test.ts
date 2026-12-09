@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { HOME_V4 } from "./home-v4";
+import { DZIALY, HOME_V4 } from "./home-v4";
 
 // Wersja md dla botów (public/md/index.txt, generowana przez `npm run md:gen`) nie może zawierać tekstu, którego
 // człowiek nie widzi: zasady Google o ukrytej treści, decyzja Bartka 09.12. QA 09.12 znalazło w md zdanie
@@ -18,5 +18,24 @@ describe("public/md/index.txt jest zgodne z tym, co widzi człowiek", () => {
   it("zawiera aktualny dymek Bzyka przy panelu systemu (film i cztery obrazki)", () => {
     expect(HOME_V4.dzialy.panel.bzyk.przyklad).toContain("cztery obrazki");
     expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.panel.bzyk.przyklad);
+  });
+
+  // Uwaga Bartka 09.12: podpisy pokoi wróciły do starych nazw, podpis filmu hero dostał „Obejrzyj:”, a animację 3D
+  // zastąpiło zwykłe zdanie przejścia. Teksty ze źródła (home-v4.ts), żeby test nie rozjechał się z treścią.
+  it("zawiera aktualne podpisy pokoi, podpis filmu hero i zdanie przejścia", () => {
+    for (const id of DZIALY) expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.dzialy.lista[id].zakladka);
+    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.hero.podpisFilmu);
+    expect(MD_STRONY_GLOWNEJ).toContain(HOME_V4.przejscie.zdanie);
+  });
+
+  it("nie ma podpisów pokoi sprzed powrotu do starych nazw", () => {
+    for (const stary of [
+      "Marketing: treści z pytań klientów",
+      "Sprzedaż: klienci z powodem do rozmowy",
+      "Zamówienia: z SMS-a i maila do programu",
+      "Dokumenty i maile: bez przepisywania",
+    ]) {
+      expect(MD_STRONY_GLOWNEJ).not.toContain(stary);
+    }
   });
 });
