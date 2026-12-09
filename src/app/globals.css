@@ -274,9 +274,15 @@ summary:focus-visible {
 
 .lm-lead--srodek {
   max-width: 60ch;
-  margin: 12px auto 0;
+  margin: 16px auto 0;
   text-align: center;
   text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .lm-lead--srodek {
+    margin-top: 20px;
+  }
 }
 
 /* Odstępy sekcji: 56/72 na telefonie, 96/112 od 768 px. Bez linii między sekcjami: rytm daje odstęp i tło. */
