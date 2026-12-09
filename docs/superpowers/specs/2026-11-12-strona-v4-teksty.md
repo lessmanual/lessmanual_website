@@ -149,7 +149,7 @@ Miejsce: Systemy → pokoje na rzucie firmy, same nazwy działów jak w hero · 
 
 Miejsce: Systemy → dymek Bzyka przy rzucie firmy, przed kliknięciem pokoju · limit 90 zn. · długość 53 zn. · 30.11
 
-Kliknij pokój, a pokażę system, który w nim pracuje.
+Pokażę system, który pracuje w wybranym pokoju.
 
 Notatka: 01.12 (uwaga Bartka: „trochę w pokojach, a trochę pod spodem”) klik w pokój albo w klawisz w hero otwiera w miejscu rzutu jeden panel. 08.12 (uwagi Bartka: „działy to powinny być systemy, nikt nie rozumie działów”, „przy każdym systemie miał być film”, „każdy wymyślony to tylko pokaz koncepcji a nie referencje”) wszędzie „system” zamiast „dział”, panel ma u góry duży film 16:9 i trzy obrazki Przed, System, Efekt, a zakładki to Przykład, Opinia, Pomysły. Kotwica sekcji to `#systemy`, stare `#dzialy` i `#dzial-<id>` dalej działają. Bez nowych liczb.
 

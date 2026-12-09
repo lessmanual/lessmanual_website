@@ -198,7 +198,7 @@ const DZIALY_WSPOLNE = {
   },
   // Rzut firmy (szkic S4). Przed kliknięciem jedyny dymek Bzyka w sekcji.
   rzut: {
-    bzyk: "Kliknij pokój, a pokażę system, który w nim pracuje.",
+    bzyk: "Pokażę system, który pracuje w wybranym pokoju.",
   },
   // Panel systemu (uwagi Bartka 01.12 i 08.12): klik w pokój albo w klawisz w hero otwiera w miejscu rzutu jeden panel:
   // u góry film 16:9 i trzy obrazki (Przed, System, Efekt), niżej zakładki Przykład, Opinia, Pomysły.
