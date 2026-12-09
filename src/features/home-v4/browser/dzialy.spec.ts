@@ -257,7 +257,8 @@ for (const vp of [
         await kliknijPokoj(page, "sprzedaz");
         const panel = page.locator(PANEL);
         const box = await panel.evaluate((el) => el.getBoundingClientRect().toJSON());
-        expect(box.left).toBeGreaterThan(600);
+        // Panel 720 px przy bocznym odstępie 120 px stoi dokładnie od 600 px: warunek jest „w prawej połowie treści”, nie „ponad”.
+        expect(box.left).toBeGreaterThanOrEqual(600);
         expect(box.width).toBeLessThanOrEqual(721);
         // Bzyk w locie ląduje w miejscu Bzyka przy dymku panelu (lot 1,2 s).
         const lot = page.locator('[data-qa="rzut-bzyk-lot"]');

@@ -188,7 +188,7 @@ for (const vp of [
         "aria-valuemax",
         String(LICZBA_PYTAN),
       );
-      await expect(page.locator(DYMEK)).toHaveText(new RegExp(START.podpowiedz));
+      await expect(page.locator(DYMEK)).toHaveText(START.podpowiedz);
       // Decyzja Bartka 09.12: w formularzu nie ma postaci Bzyka ani jego powitania (Bzyk zostaje przy rzucie i w panelu).
       await expect(page.locator("#formularz")).not.toContainText("Bzyk");
       await expect(page.locator("#formularz svg[data-mood]")).toHaveCount(0);

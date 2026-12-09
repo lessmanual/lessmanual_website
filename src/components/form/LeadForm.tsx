@@ -28,6 +28,7 @@ import {
 } from "@/content/formularz";
 import { LINKS } from "@/content/site";
 import { trackEvent } from "@/lib/analytics";
+import { twardeSpacje } from "@/lib/twarde-spacje";
 import { zrodloDoFormularza, zrodloZAdresu, type ZrodloWejscia } from "@/lib/zrodlo-wejscia";
 import {
   ZDARZENIE_ZGODY_COOKIES,
@@ -1000,7 +1001,7 @@ export function LeadForm() {
           className={`${styles.kwestia} ${jestBlad ? styles.kwestiaBlad : ""} ${kwestia === "" ? "lm-sr" : ""}`}
           aria-live="polite"
         >
-          {kwestia}
+          {twardeSpacje(kwestia)}
         </p>
 
         <m.div
