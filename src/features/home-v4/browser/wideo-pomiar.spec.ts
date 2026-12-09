@@ -26,21 +26,35 @@ async function przygotuj(page: Page, analityczne: boolean): Promise<void> {
   );
 }
 
+function jestRekordem(wartosc: unknown): wartosc is Record<string, unknown> {
+  return typeof wartosc === "object" && wartosc !== null && !Array.isArray(wartosc);
+}
+
+// Wpisy dataLayer to obiekty `arguments` gtaga: ["event", nazwa, params].
 async function zdarzeniaWideo(page: Page): Promise<ZdarzenieWideo[]> {
-  return page.evaluate(() =>
-    (window.dataLayer ?? [])
-      .map((wpis) => Array.from(wpis as ArrayLike<unknown>))
-      .filter((a) => a[0] === "event" && String(a[1]).startsWith("wideo_"))
-      .map((a) => ({ nazwa: String(a[1]), params: a[2] as Record<string, unknown> })),
+  const wpisy: unknown[][] = await page.evaluate(() =>
+    (window.dataLayer ?? []).map((wpis) => (typeof wpis === "object" && wpis !== null ? Object.values(wpis) : [])),
   );
+  const wynik: ZdarzenieWideo[] = [];
+  for (const [typ, nazwa, params] of wpisy) {
+    if (typ === "event" && typeof nazwa === "string" && nazwa.startsWith("wideo_") && jestRekordem(params)) {
+      wynik.push({ nazwa, params });
+    }
+  }
+  return wynik;
+}
+
+// Klik przed hydratacją przepada, a hook pomiaru podpina się razem z nią; `data-gotowe` pojawia się po hydratacji.
+async function poHydratacji(page: Page): Promise<void> {
+  await page.goto("/");
+  await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
 }
 
 // Chromium z Playwrighta nie ma kodeka H.264, więc nie odtworzy plików mp4 strony. Pomiar reaguje na zdarzenia elementu
 // <video> (`timeupdate`, `play`), więc symulujemy odtwarzanie: ustawiamy długość i pozycję i wysyłamy te zdarzenia.
 async function odtworz(page: Page, sekundy: number): Promise<void> {
   await page.locator('[data-qa="hero-odtworz"]').click();
-  await page.locator("video").first().evaluate((el, ile) => {
-    const wideo = el as HTMLVideoElement;
+  await page.locator("video").first().evaluate((wideo, ile) => {
     Object.defineProperty(wideo, "duration", { configurable: true, value: 40 });
     let czas = 0;
     Object.defineProperty(wideo, "currentTime", { configurable: true, get: () => czas, set: (v: number) => (czas = v) });
@@ -55,7 +69,7 @@ async function odtworz(page: Page, sekundy: number): Promise<void> {
 test.describe("pomiar wideo w GA4", () => {
   test("po zgodzie odtwarzanie hero daje wideo_start i wideo_postep z params", async ({ page }) => {
     await przygotuj(page, true);
-    await page.goto("/");
+    await poHydratacji(page);
     await odtworz(page, 12);
     const zdarzenia = await zdarzeniaWideo(page);
     const nazwy = zdarzenia.map((z) => z.nazwa);
@@ -68,11 +82,51 @@ test.describe("pomiar wideo w GA4", () => {
     expect(zdarzenia.some((z) => z.params.procent === 50)).toBe(false);
   });
 
-  test("bez zgody nie powstają żadne zdarzenia wideo", async ({ page }) => {
+  test("bez zgody film gra, a zdarzenia nie powstają; po zgodzie dochodzą tylko progi, nie surowe zdarzenia", async ({ page }) => {
     await przygotuj(page, false);
-    await page.goto("/");
+    await poHydratacji(page);
     await odtworz(page, 12);
     expect(await zdarzeniaWideo(page)).toEqual([]);
     expect(await page.evaluate(() => typeof window.gtag)).toBe("undefined");
+
+    // Zgoda w trakcie filmu: gtag pojawia się (jak po załadowaniu skryptu GA), film gra dalej.
+    await page.evaluate(() => {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
+      const wideo = document.querySelector("video");
+      if (!wideo) throw new Error("brak video");
+      let czas = wideo.currentTime;
+      for (let i = 0; i < 4; i += 1) {
+        czas += 0.25;
+        Object.defineProperty(wideo, "currentTime", { configurable: true, get: () => czas });
+        wideo.dispatchEvent(new Event("timeupdate"));
+      }
+    });
+    const nazwy = (await zdarzeniaWideo(page)).map((z) => z.nazwa);
+    expect(nazwy).toEqual(["wideo_start", "wideo_postep"]);
+  });
+
+  test("zmiana systemu (zamknięcie panelu) pauzuje jego film", async ({ page }) => {
+    await przygotuj(page, true);
+    await poHydratacji(page);
+    await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    const pokoj = (dzial: string) => page.locator(`[data-qa="pokoj"][data-dzial="${dzial}"]:visible`);
+    await pokoj("telefony").click();
+    const wideoTelefonow = page.locator('[data-qa="panel-dzialu"][data-dzial="telefony"] video');
+    await expect(wideoTelefonow).toBeVisible();
+    await wideoTelefonow.evaluate((wideo) => {
+      if (!(wideo instanceof HTMLVideoElement)) throw new Error("to nie jest video");
+      Reflect.set(window, "__pauzy", 0);
+      wideo.pause = () => {
+        Reflect.set(window, "__pauzy", Number(Reflect.get(window, "__pauzy")) + 1);
+      };
+    });
+    // „Inny system” zamyka panel (na telefonie jedyna droga do zmiany systemu); klik w inny pokój na desktopie ma ten sam skutek.
+    await page.locator('[data-qa="panel-dzialu"]:visible [data-qa="inny-dzial"]').click();
+    await expect(page.locator('[data-qa="panel-dzialu"]:visible')).toHaveCount(0);
+    expect(await page.evaluate(() => Reflect.get(window, "__pauzy"))).toBeGreaterThanOrEqual(1);
   });
 });

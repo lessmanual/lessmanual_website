@@ -32,13 +32,13 @@ function progOsiagniety(prog: Prog, obejrzane: number, dlugosc: number): boolean
 
 // Progi, które trzeba wysłać teraz: osiągnięte, jeszcze niewysłane, w kolejności rosnącej.
 export function progiDoWyslania(
-  obejrzaneSekundy: number,
+  pokryteSekundy: number,
   dlugoscSekundy: number,
   juzWyslane: readonly Prog[],
 ): Prog[] {
   if (!Number.isFinite(dlugoscSekundy) || dlugoscSekundy <= 0) return [];
   return KOLEJNOSC_PROGOW.filter(
-    (prog) => !juzWyslane.includes(prog) && progOsiagniety(prog, obejrzaneSekundy, dlugoscSekundy),
+    (prog) => !juzWyslane.includes(prog) && progOsiagniety(prog, pokryteSekundy, dlugoscSekundy),
   );
 }
 
@@ -46,4 +46,28 @@ export function zdarzenieDlaProgu(prog: Prog): ZdarzenieProgu {
   if (prog === "start") return { nazwa: "wideo_start" };
   if (prog === 100) return { nazwa: "wideo_koniec" };
   return { nazwa: "wideo_postep", procent: prog };
+}
+
+// Pokrycie osi filmu: scalone przedziały [od, do] w sekundach. Progi liczymy z pokrycia, a nie z sumy czasu, więc
+// ponowne obejrzenie tego samego fragmentu nie nabija procentów (np. 0-20 s z 40 s dwa razy to 50%, nie 100%).
+export type Przedzial = readonly [number, number];
+
+export function dodajPrzedzial(przedzialy: readonly Przedzial[], od: number, doKonca: number): Przedzial[] {
+  if (!(doKonca > od)) return [...przedzialy];
+  const wynik: Przedzial[] = [];
+  let [nowyOd, nowyDo] = [od, doKonca];
+  for (const [a, b] of [...przedzialy].sort((x, y) => x[0] - y[0])) {
+    if (b < nowyOd || a > nowyDo) {
+      wynik.push([a, b]);
+    } else {
+      nowyOd = Math.min(nowyOd, a);
+      nowyDo = Math.max(nowyDo, b);
+    }
+  }
+  wynik.push([nowyOd, nowyDo]);
+  return wynik.sort((x, y) => x[0] - y[0]);
+}
+
+export function pokrycieSekundy(przedzialy: readonly Przedzial[]): number {
+  return przedzialy.reduce((suma, [a, b]) => suma + (b - a), 0);
 }

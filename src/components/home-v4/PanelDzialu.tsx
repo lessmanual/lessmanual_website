@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Bzyk } from "@/components/site/Bzyk";
 import { HOME_V4, PODSTRONA_SYSTEMU, type DzialId, type Opinia, type ZakladkaPanelu } from "@/content/home-v4";
 import { trackEvent } from "@/lib/analytics";
@@ -77,6 +77,13 @@ export function PanelDzialu({ dzial, widoczny, innyDzial }: Props) {
   const [aktywna, setAktywna] = useState<ZakladkaPanelu>(pierwsza);
   const [byl, setByl] = useState(widoczny);
   const pasekRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  // Wszystkie panele są w DOM, a ukryty (`hidden`) film inaczej grałby dalej z dźwiękiem i nabijał sekundy w pomiarze.
+  useEffect(() => {
+    if (widoczny) return;
+    panelRef.current?.querySelectorAll("video").forEach((wideo) => wideo.pause());
+  }, [widoczny]);
 
   // Każde otwarcie działu zaczyna od pierwszej zakładki (stan poprawiany w renderze, bez efektu z setState).
   if (byl !== widoczny) {
@@ -118,6 +125,7 @@ export function PanelDzialu({ dzial, widoczny, innyDzial }: Props) {
 
   return (
     <section
+      ref={panelRef}
       className={styles.panel}
       id={`panel-dzialu-${dzial}`}
       data-qa="panel-dzialu"

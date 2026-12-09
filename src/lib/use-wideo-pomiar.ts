@@ -2,7 +2,15 @@
 
 import { useEffect, type RefObject } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { przyrostObejrzany, progiDoWyslania, zdarzenieDlaProgu, type Prog } from "@/lib/wideo-pomiar";
+import {
+  dodajPrzedzial,
+  pokrycieSekundy,
+  przyrostObejrzany,
+  progiDoWyslania,
+  zdarzenieDlaProgu,
+  type Prog,
+  type Przedzial,
+} from "@/lib/wideo-pomiar";
 
 export type OpisFilmu = {
   // Stały identyfikator filmu w GA4: `hero`, `system_<id działu>`.
@@ -13,6 +21,8 @@ export type OpisFilmu = {
 
 type StanOgladania = {
   wyslane: Prog[];
+  przedzialy: Przedzial[];
+  // Suma czasu oglądania z powtórkami (do `wideo_obejrzane_s`); progi liczy pokrycie osi, nie ta suma.
   obejrzane: number;
   ostatniCzas: number | null;
   wyslaneSekundy: number;
@@ -28,7 +38,7 @@ const STANY = new Map<string, StanOgladania>();
 function stanFilmu(film: string): StanOgladania {
   const istniejacy = STANY.get(film);
   if (istniejacy) return istniejacy;
-  const nowy: StanOgladania = { wyslane: [], obejrzane: 0, ostatniCzas: null, wyslaneSekundy: 0, dzwiekWyslany: false };
+  const nowy: StanOgladania = { wyslane: [], przedzialy: [], obejrzane: 0, ostatniCzas: null, wyslaneSekundy: 0, dzwiekWyslany: false };
   STANY.set(film, nowy);
   return nowy;
 }
@@ -58,7 +68,7 @@ export function useWideoPomiar(ref: RefObject<HTMLVideoElement | null>, opis: Op
     });
 
     const wyslijProgi = () => {
-      for (const prog of progiDoWyslania(stan.obejrzane, wideo.duration, stan.wyslane)) {
+      for (const prog of progiDoWyslania(pokrycieSekundy(stan.przedzialy), wideo.duration, stan.wyslane)) {
         const zdarzenie = zdarzenieDlaProgu(prog);
         const params = {
           ...wspolne(),
@@ -71,13 +81,22 @@ export function useWideoPomiar(ref: RefObject<HTMLVideoElement | null>, opis: Op
     };
 
     const wyslijObejrzane = () => {
-      const sekundy = Math.round(stan.obejrzane);
-      if (sekundy <= 0 || sekundy === stan.wyslaneSekundy) return;
-      if (trackEvent("wideo_obejrzane_s", { ...wspolne(), obejrzane_s: sekundy })) stan.wyslaneSekundy = sekundy;
+      // GA4 sumuje `obejrzane_s` między zdarzeniami, więc wysyłamy przyrost od ostatniej udanej wysyłki.
+      // Suma narastająca idzie osobno (`obejrzane_lacznie_s`) i nie wolno jej sumować w raporcie.
+      const lacznie = Math.round(stan.obejrzane);
+      const przyrost = lacznie - stan.wyslaneSekundy;
+      if (przyrost <= 0) return;
+      if (trackEvent("wideo_obejrzane_s", { ...wspolne(), obejrzane_s: przyrost, obejrzane_lacznie_s: lacznie })) {
+        stan.wyslaneSekundy = lacznie;
+      }
     };
 
     const naPostepie = () => {
-      stan.obejrzane += przyrostObejrzany(stan.ostatniCzas, wideo.currentTime);
+      const przyrost = przyrostObejrzany(stan.ostatniCzas, wideo.currentTime);
+      if (przyrost > 0 && stan.ostatniCzas !== null) {
+        stan.obejrzane += przyrost;
+        stan.przedzialy = dodajPrzedzial(stan.przedzialy, stan.ostatniCzas, wideo.currentTime);
+      }
       stan.ostatniCzas = wideo.currentTime;
       wyslijProgi();
     };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_SKOK_S, przyrostObejrzany, progiDoWyslania, zdarzenieDlaProgu } from "@/lib/wideo-pomiar";
+import { MAX_SKOK_S, dodajPrzedzial, pokrycieSekundy, przyrostObejrzany, progiDoWyslania, zdarzenieDlaProgu } from "@/lib/wideo-pomiar";
 
 describe("przyrostObejrzany", () => {
   it("liczy normalny krok odtwarzania", () => {
@@ -61,5 +61,30 @@ describe("zdarzenieDlaProgu", () => {
     expect(zdarzenieDlaProgu("start")).toEqual({ nazwa: "wideo_start" });
     expect(zdarzenieDlaProgu(50)).toEqual({ nazwa: "wideo_postep", procent: 50 });
     expect(zdarzenieDlaProgu(100)).toEqual({ nazwa: "wideo_koniec" });
+  });
+});
+
+describe("pokrycie osi filmu (F2)", () => {
+  it("scala zachodzące i stykające się przedziały", () => {
+    const przedzialy = dodajPrzedzial(dodajPrzedzial(dodajPrzedzial([], 0, 10), 5, 15), 15, 20);
+    expect(przedzialy).toEqual([[0, 20]]);
+    expect(pokrycieSekundy(przedzialy)).toBe(20);
+  });
+
+  it("zostawia rozłączne przedziały osobno", () => {
+    const przedzialy = dodajPrzedzial(dodajPrzedzial([], 30, 35), 0, 10);
+    expect(przedzialy).toEqual([[0, 10], [30, 35]]);
+    expect(pokrycieSekundy(przedzialy)).toBe(15);
+  });
+
+  it("ponowne obejrzenie 0-20 s z 40 s nie daje 75%: progi z pokrycia, nie z sumy czasu", () => {
+    // widz obejrzał 0-20, cofnął i obejrzał 0-20 jeszcze raz (suma czasu 40 s, pokrycie 20 s)
+    const przedzialy = dodajPrzedzial(dodajPrzedzial([], 0, 20), 0, 20);
+    const progi = progiDoWyslania(pokrycieSekundy(przedzialy), 40, []);
+    expect(progi).toEqual(["start", 25, 50]);
+  });
+
+  it("pusty przedział (od >= do) nic nie zmienia", () => {
+    expect(dodajPrzedzial([[0, 5]], 7, 7)).toEqual([[0, 5]]);
   });
 });
