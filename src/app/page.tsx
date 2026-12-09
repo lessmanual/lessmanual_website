@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { DzialProvider } from "@/components/home-v4/DzialProvider";
 import { HeroV4 } from "@/components/home-v4/HeroV4";
-import { PrzejscieObiekt } from "@/components/home-v4/PrzejscieObiekt";
+import { PrzejscieZdanie } from "@/components/home-v4/PrzejscieZdanie";
 import { ModulDzialow } from "@/components/home-v4/ModulDzialow";
 import { WspolpracaSuwak } from "@/components/wspolpraca/WspolpracaSuwak";
 import { Bezpieczenstwo } from "@/components/home-v4/Bezpieczenstwo";
@@ -66,7 +66,7 @@ export default function Home() {
       <DzialProvider>
         <main>
           <HeroV4 />
-          <PrzejscieObiekt />
+          <PrzejscieZdanie />
           <ModulDzialow />
           <WspolpracaSuwak />
           <Bezpieczenstwo />

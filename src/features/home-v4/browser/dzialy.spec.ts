@@ -12,21 +12,13 @@ const DYMEK = '#systemy [data-qa="dymek-bzyka"]:visible';
 // Film i „Jak działa” przeszły do stałej góry panelu (uwaga Bartka 08.12), więc zakładki to tylko trzy.
 const ZAKLADKI_MARKETINGU = ["Przykład", "Opinia", "Pomysły"];
 
-// html ma scroll-behavior: smooth, więc przewijamy „instant”. Po minięciu przejścia (Task 5) sekcja nad działami
-// skraca się do pasa i kompensuje przewinięcie; czekamy na ten stan i przewijamy drugi raz, żeby pomiar był stabilny.
+// html ma scroll-behavior: smooth, więc przewijamy „instant”.
 async function doDzialow(page: Page) {
   await page.goto("/");
   // Klik przed hydratacją przepada; data-gotowe pojawia się po niej.
   await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
   const naSekcje = () =>
     page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
-  await naSekcje();
-  // Na 390 przejście jest płaskie (bez przyklejenia), więc nie zmienia wysokości i nie ma na co czekać.
-  const szerokosc = page.viewportSize()?.width ?? 0;
-  if (szerokosc < 768) return;
-  // Przejście zalicza się, gdy jego dół jest ponad 200 px nad ekranem (rootMargin), więc schodzimy niżej i wracamy.
-  await page.evaluate(() => window.scrollBy({ top: 800, behavior: "instant" }));
-  await expect(page.locator('[data-qa="przejscie"]')).toHaveAttribute("data-tryb", "pas");
   await naSekcje();
 }
 

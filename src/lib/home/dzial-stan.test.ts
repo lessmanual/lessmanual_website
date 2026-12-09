@@ -70,13 +70,4 @@ describe("stan modułu działu", () => {
     expect(zdarzenieRoomOpen(s, telefony, "rzut")?.params.dzial).toBe("telefony");
     expect(zdarzenieRoomOpen(telefony, zmienStan(telefony, { typ: "wybierz", dzial: "telefony", z: "rzut" }), "rzut")).toBeNull();
   });
-
-  // Uwaga Bartka 30.11: jeden klik w hero ma od razu pokazać dział. Przejście z obiektem leży między hero
-  // a działami i skraca się w czasie przewijania, więc wybór z hero je zalicza (pomija), a inne źródła nie.
-  it("wybór w hero zalicza przejście, bo klawisz od razu przewija do działów", () => {
-    const s = stanPoczatkowy("");
-    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "hero" }).przejscieZaliczone).toBe(true);
-    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "rzut" }).przejscieZaliczone).toBe(false);
-    expect(zmienStan(s, { typ: "wybierz", dzial: "sprzedaz", z: "kotwica" }).przejscieZaliczone).toBe(false);
-  });
 });

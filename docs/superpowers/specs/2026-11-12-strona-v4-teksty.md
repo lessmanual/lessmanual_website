@@ -121,9 +121,9 @@ Notatka: 01.12 ramka pionowego filmu 9:16 jak w S4, plakat ze zdjęciem Bartka. 
 
 ---
 
-## 3. Przejście z obiektem
+## 3. Przejście
 
-Miejsce: Przejście → zdanie zapalane słowo po słowie · limit 120 zn. · długość 115 zn.
+Miejsce: Przejście → zdanie między hero a systemami (zwykły tekst) · limit 120 zn. · długość 115 zn.
 
 Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
 

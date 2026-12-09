@@ -18,8 +18,6 @@ async function doSekcji(page: Page) {
   });
   await page.goto("/");
   await page.locator(SEKCJA).evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
-  // Po skoku sekcja przejścia nad nami skraca się z 230 svh do pasa i strona kompensuje przewinięcie.
-  await expect(page.locator('[data-qa="przejscie"]')).toHaveAttribute("data-tryb", "pas");
 }
 
 // Tylko jeden panel jest widoczny: zwraca numer etapu z jego atrybutu.

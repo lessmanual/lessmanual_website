@@ -17,7 +17,6 @@ type Wartosc = {
   wybierz(dzial: DzialId, z: SposobZmiany): void;
   /** „Inny dział”: zamyka panel działu i wraca do rzutu. */
   zamknij(): void;
-  zaliczPrzejscie(): void;
 };
 
 const Kontekst = createContext<Wartosc | null>(null);
@@ -48,7 +47,6 @@ export function DzialProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const zamknij = useCallback(() => dispatch({ typ: "zamknij" }), []);
-  const zaliczPrzejscie = useCallback(() => dispatch({ typ: "przejscie_zaliczone" }), []);
 
   useEffect(() => {
     const naKotwice = () => {
@@ -84,8 +82,8 @@ export function DzialProvider({ children }: { children: ReactNode }) {
   }, [wybierz]);
 
   const wartosc = useMemo(
-    () => ({ stan, wybierz, zamknij, zaliczPrzejscie }),
-    [stan, wybierz, zamknij, zaliczPrzejscie],
+    () => ({ stan, wybierz, zamknij }),
+    [stan, wybierz, zamknij],
   );
   return <Kontekst.Provider value={wartosc}>{children}</Kontekst.Provider>;
 }

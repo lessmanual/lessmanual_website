@@ -46,8 +46,7 @@ export function HeroKlawisze() {
             data-dzial={id}
             aria-pressed={wybrany === id}
             onClick={() => {
-              // Wybór z hero zalicza przejście (dzial-stan.ts), więc sekcja nad działami kurczy się do pasa jeszcze
-              // przed przewinięciem. Dwie klatki: React wpisuje nowy układ, dopiero potem liczymy cel przewijania.
+              // Dwie klatki: React wpisuje nowy układ (panel działu), dopiero potem liczymy cel przewijania.
               wybierz(id, "hero");
               requestAnimationFrame(() => requestAnimationFrame(przewinDoZakladek));
             }}

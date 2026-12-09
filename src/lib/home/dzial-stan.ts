@@ -11,13 +11,11 @@ export type StanDzialu = {
   wybranyWHero: DzialId | null;
   /** Przybliżenie pokoju dzieje się tylko przy pierwszym wyborze. */
   byloPierwszeWybranie: boolean;
-  przejscieZaliczone: boolean;
 };
 
 export type AkcjaDzialu =
   | { typ: "wybierz"; dzial: DzialId; z: SposobZmiany }
-  | { typ: "zamknij" }
-  | { typ: "przejscie_zaliczone" };
+  | { typ: "zamknij" };
 
 // `#system-<id>` to kotwica od 08.12 (Systemy zamiast Działów); `#dzial-<id>` zostaje, bo stare linki mogły się rozejść.
 const KOTWICA = /^#(?:system|dzial)-([a-z]+)$/;
@@ -34,7 +32,6 @@ export function stanPoczatkowy(hash: string): StanDzialu {
     panelOtwarty: zKotwicy !== null,
     wybranyWHero: null,
     byloPierwszeWybranie: false,
-    przejscieZaliczone: false,
   };
 }
 
@@ -48,16 +45,10 @@ export function zmienStan(stan: StanDzialu, akcja: AkcjaDzialu): StanDzialu {
         panelOtwarty: true,
         wybranyWHero: akcja.z === "hero" ? akcja.dzial : stan.wybranyWHero,
         byloPierwszeWybranie: true,
-        // Klawisz w hero od razu przewija do działów (uwaga Bartka 30.11: jeden klik). Przejście z obiektem leży po drodze
-        // i w trybie obrotu ma ok. 230 svh, które w czasie płynnego przewijania skracają się do pasa; cel by uciekał.
-        // Wybór w hero zalicza więc przejście przed przewinięciem (decyzja: animacja wtedy pomijana).
-        przejscieZaliczone: stan.przejscieZaliczone || akcja.z === "hero",
       };
     // „Inny dział” wraca do rzutu; aktywny dział zostaje podświetlony na planie.
     case "zamknij":
       return { ...stan, panelOtwarty: false };
-    case "przejscie_zaliczone":
-      return { ...stan, przejscieZaliczone: true };
   }
 }
 
