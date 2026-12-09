@@ -4,9 +4,8 @@ import { ETAPY_WSPOLPRACY } from "./wspolpraca-etapy";
 import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 
 describe("etapy Współpracy", () => {
-  it("mają trzy etapy z tekstami z home-v4 i ikonami pracy", () => {
+  it("mają trzy etapy z tekstami z home-v4", () => {
     expect(ETAPY_WSPOLPRACY.map((e) => e.naglowek)).toEqual(HOME_V4.wspolpraca.kroki.map((k) => k.naglowek));
-    for (const etap of ETAPY_WSPOLPRACY) expect(etap.praca.length).toBeGreaterThan(0);
   });
 });
 

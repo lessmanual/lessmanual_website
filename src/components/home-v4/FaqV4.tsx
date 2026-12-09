@@ -8,7 +8,7 @@ import styles from "./FaqV4.module.css";
 export function FaqV4() {
   const f = HOME_V4.faq;
   return (
-    <section id="pytania" data-qa="faq" className="lm-sekcja" aria-labelledby="pytania-title">
+    <section id="pytania" data-qa="faq" className={`lm-sekcja ${styles.sekcja}`} aria-labelledby="pytania-title">
       <div className="lm-container">
         <h2 id="pytania-title" className="lm-h2">
           {f.h2}
