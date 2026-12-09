@@ -12,9 +12,9 @@ const OBROT =
   "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const OGRANICZONY_RUCH = "(prefers-reduced-motion: reduce)";
 
-// Render 3D v4.1 (09.12): 135 klatek WebP 1200x675, co druga klatka filmu 9 s (270 klatek, 30 fps). Pliki f000..f134 w public/wideo/render-v4-1/sekwencja.
+// Render 3D v4.2 (09.12): 135 klatek WebP 1200x675, co druga klatka filmu 9 s (270 klatek, 30 fps). Pliki f000..f134 w public/wideo/render-v4-2/sekwencja.
 const LICZBA_KLATEK = 135;
-const KLATKA = (i: number) => `/wideo/render-v4-1/sekwencja/f${String(i).padStart(3, "0")}.webp`;
+const KLATKA = (i: number) => `/wideo/render-v4-2/sekwencja/f${String(i).padStart(3, "0")}.webp`;
 // Film kończy się, zanim skończy się przewijanie sekcji: ostatnie 20% przewijania trzyma gotową listę.
 const KONIEC_RENDERU = 0.8;
 
@@ -273,7 +273,7 @@ export function PrzejscieObiekt() {
               </span>
             ))}
           </p>
-          {/* Render 3D v4.1 bez tekstu, 16:9, tło dokładnie #FFFAF3 jak sekcja, więc kadr zlewa się z tłem bez ramki.
+          {/* Render 3D v4.2 bez tekstu, 16:9, tło dokładnie #FFFAF3 jak sekcja, więc kadr zlewa się z tłem bez ramki.
               Dwa tryby (data-render ustawia efekt): „sekwencja” = płótno z klatkami WebP sterowanymi przewijaniem
               (komputer z myszą), „wideo” = wideo odtwarzane raz po wejściu w kadr (telefon, dotyk, brak JS).
               Webm (VP9) jest mniejszy, mp4 (H.264) to zapas dla Safari. Plakat to ostatnia klatka (270., gotowa lista):
@@ -286,10 +286,10 @@ export function PrzejscieObiekt() {
               muted
               playsInline
               preload="metadata"
-              poster="/wideo/render-v4-1/plakat.jpg"
+              poster="/wideo/render-v4-2/plakat.jpg"
             >
-              <source src="/wideo/render-v4-1/przejscie.webm" type="video/webm" />
-              <source src="/wideo/render-v4-1/przejscie.mp4" type="video/mp4" />
+              <source src="/wideo/render-v4-2/przejscie.webm" type="video/webm" />
+              <source src="/wideo/render-v4-2/przejscie.mp4" type="video/mp4" />
             </video>
           </div>
         </div>

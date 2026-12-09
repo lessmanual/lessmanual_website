@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// Render zmienił liczbę klatek (v2: 108, v3: 113, v4.1: 135); zła liczba w kodzie zostawiłaby puste klatki albo ucięty koniec filmu.
+// Render zmienił liczbę klatek (v2: 108, v3: 113, v4.1: 135, v4.2: 135); zła liczba w kodzie zostawiłaby puste klatki albo ucięty koniec filmu.
 describe("sekwencja przejścia", () => {
   it("liczba klatek w kodzie zgadza się z plikami w public i wszystkie są kolejno numerowane", () => {
     const zrodlo = readFileSync(join(__dirname, "PrzejscieObiekt.tsx"), "utf8");
