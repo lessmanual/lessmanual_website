@@ -627,7 +627,7 @@ export function LeadForm() {
         <fieldset className={styles.zestaw} data-blad={bladPytania !== null ? "tak" : undefined}>
           <legend className={styles.legenda}>
             <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
-              {pytanie.tekst}
+              {twardeSpacje(pytanie.tekst)}
             </h2>
             {pytanie.typ === "multi" ? (
               <span className={styles.podpowiedz}>
@@ -638,7 +638,7 @@ export function LeadForm() {
           {pytanie.typ === "tekst" && pytanie.opis !== undefined ? (
             <div className={styles.pole}>
               <label htmlFor={`${identyfikator}-${pytanie.id}-opis`} className={styles.etykieta}>
-                {pytanie.opis.etykieta}
+                {twardeSpacje(pytanie.opis.etykieta)}
               </label>
               <textarea
                 id={`${identyfikator}-${pytanie.id}-opis`}
@@ -695,12 +695,12 @@ export function LeadForm() {
                       }
                       className={jednokrotne ? styles.ukryte : styles.checkbox}
                     />
-                    <span>{odpowiedz.etykieta}</span>
+                    <span>{twardeSpacje(odpowiedz.etykieta)}</span>
                   </label>
                   {zPolem && odpowiedz.pole ? (
                     <div className={styles.poleOpcji}>
                       <label htmlFor={poleId} className={styles.etykieta}>
-                        {odpowiedz.pole.etykieta}
+                        {twardeSpacje(odpowiedz.pole.etykieta)}
                         {odpowiedz.pole.wymagane ? "" : " (opcjonalnie)"}
                       </label>
                       <input
