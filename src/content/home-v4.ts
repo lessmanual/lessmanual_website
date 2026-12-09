@@ -172,7 +172,7 @@ const DZIALY_WSPOLNE = {
   // Widoczne pod nagłówkiem sekcji (decyzja Bartka 09.12), żeby filmy i przykłady nie wyglądały na demo.
   potwierdzenie:
     "Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.",
-  lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.",
+  lead: "Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy.",
   // Link do indeksu podstron pod rzutem (decyzja Bartka 08.12: w nagłówku zostaje samo „Systemy”, indeks stoi tu i w stopce).
   linkWszystkie: { label: "Zobacz wszystkie systemy", href: "/systemy" },
   // Instrukcja w trzech ikonach nad rzutem (uwaga Bartka 08.12: strona zrozumiała po jednym rzucie oka).
@@ -595,7 +595,7 @@ const BEZPIECZENSTWO = {
     ...(FLAGI_TRESCI.POKAZ_ZDANIE_O_ALARMACH ? [KAFEL_ALARMY] : []),
   ],
   chmura:
-    "Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.",
+    "Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.",
 } as const;
 
 // Kolejność kart w rzędzie z tekstów: opinia Marcina pierwsza (decyzja Bartka 08.12, zmiana z 30.11 gdzie pierwszy był Arek),

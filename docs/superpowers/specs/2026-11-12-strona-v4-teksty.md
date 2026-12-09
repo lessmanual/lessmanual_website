@@ -127,7 +127,7 @@ Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane kl
 
 Miejsce: Systemy → lead pod H2 · limit 160 zn. · długość 147 zn. · 08.12
 
-Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy. Kliknij pokój, żeby zobaczyć, co system robi i jak wygląda w pracy.
+Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy.
 
 Miejsce: Systemy → instrukcja w trzech ikonach nad rzutem · limit 20 zn. na krok · najdłuższy punkt 15 zn. · 08.12 (uwaga Bartka: strona zrozumiała po jednym rzucie oka)
 
@@ -162,12 +162,6 @@ Miejsce: Systemy → panel systemu → zakładki · limit 12 zn. · najdłuższy
 Miejsce: Systemy → panel systemu → przycisk powrotu do rzutu · limit 16 zn. · długość 11 zn. · 08.12
 
 Inny system
-
-Miejsce: Systemy → panel systemu → podpis ramki filmu, gdy filmu jeszcze nie ma · limit 20 zn. · długość 12 zn. · 08.12
-
-Film wkrótce
-
-Notatka: ramka 16:9 u góry panelu. Gdy plik filmu jest, odtwarzacz (`film: { src, poster, napisy }`); bez pliku animowany plakat z ikoną systemu i tytułem, bez martwego play.
 
 Miejsce: Systemy → panel systemu → dymek Bzyka przy zakładce Przykład · limit 90 zn. · długość 80 zn. · 08.12
 
@@ -780,7 +774,7 @@ Miejsce: Bezpieczeństwo → zdanie w kafli · limit 120 zn. na zdanie
 
 Miejsce: Bezpieczeństwo → linijka pod kaflami · limit 170 zn. · długość 152 zn.
 
-Działamy w chmurze Amazon Web Services i Microsoft Azure, a z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
+Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
 
 Notatka: CTO dał „w centrach danych we Frankfurcie”; dopisałem „w Unii Europejskiej, zwykle”, bo jeden system stoi w Warszawie, a 6 na infrastrukturze klientów. Microsoft Azure jako hosting ma dziś 0 systemów w produkcji i 2 w budowie z odbiorem 18.12 (decyzja 4 dopuszcza to brzmienie). Zdanie CTO o umowie powierzenia zawęziłem do systemów z danymi osobowymi, bo umowy są podpisane u trzech takich klientów. Kafel o alarmach (czwarty) dopiero po podpięciu odbiorcy do trzech alarmów z karty K4 CTO. Bez logo dostawców, bez nazw modeli. Bartek 12.11: nowe systemy z danymi klientów używają tylko modeli AI w strefie danych UE; trzy obecne systemy z modelami spoza UE CTO przełącza w osobnym zadaniu, a ten warunek wchodzi do listy kontrolnej startu każdego nowego systemu.
 
