@@ -1,34 +1,20 @@
-.h2 {
-  font-size: var(--fs-h2);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-  text-wrap: balance;
-  max-width: 24ch;
-}
-
-.lead {
-  margin-top: 12px;
-  max-width: 62ch;
-}
-
-.link,
-.linkWTekscie {
+/* Części sekcji Współpraca. Nagłówek i lead biorą styl ze wspólnych klas (.lm-h2, .lm-lead--srodek w globals.css):
+   audyt 09.12 wykazał, że wstępy sekcji stały raz po lewej, raz na środku. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  /* Cel dotyku min. 44 px (audyt 09.12: link miał 27 px). */
+  min-height: 44px;
   color: var(--sea);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.link:hover,
-.linkWTekscie:hover {
-  color: var(--sea-hover);
-}
-
-.drobnyDruk {
-  margin-top: 16px;
-  font-size: var(--fs-small);
-  color: var(--ink-2);
+@media (hover: hover) {
+  .link:hover {
+    color: var(--sea-hover);
+  }
 }
 
 .obietnice {
@@ -40,21 +26,12 @@
 .obietnica {
   display: grid;
   gap: 8px;
+  justify-items: start;
   align-content: start;
   padding: 24px;
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-card);
-}
-
-.obietnicaIkona {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #e6faf7;
-  color: var(--sea);
 }
 
 .obietnicaH3 {
@@ -70,12 +47,14 @@
   max-width: 56ch;
 }
 
+/* Link Mapy AI stoi na środku jak wstęp sekcji, nie przy lewej krawędzi (audyt 09.12). */
 .mapa {
-  margin-top: 28px;
+  margin-top: 24px;
+  text-align: center;
   font-size: var(--fs-body);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .obietnice {
     grid-template-columns: 1fr 1fr;
   }

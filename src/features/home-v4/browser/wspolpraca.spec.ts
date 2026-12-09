@@ -1,11 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HOME_V4 } from "../../../content/home-v4";
 
-// Sekcja Współpraca to suwak etapów z Bzykiem (wariant C, wybrany przez Bartka 08.12): trzy zakładki, jeden etap
-// naraz. Cen w sekcji nie ma (decyzja Bartka 08.12: bez cennika jawnego).
+// Sekcja Współpraca: trzy kroki widoczne naraz (09.12, uwaga Bartka o poważnym wyglądzie strony; wcześniej suwak
+// z Bzykiem i zakładkami). Cen w sekcji nie ma (decyzja Bartka 08.12: bez cennika jawnego).
 const SEKCJA = "#wspolpraca";
-const PANEL = '[data-qa="krok-wspolpracy"]';
-const ZAKLADKA = `${SEKCJA} [role="tab"]`;
+const KROK = '[data-qa="krok-wspolpracy"]';
 const KROK_FORM = '[data-qa="krok-formularza"]';
 
 async function doSekcji(page: Page) {
@@ -20,15 +19,10 @@ async function doSekcji(page: Page) {
   await page.locator(SEKCJA).evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
 }
 
-// Tylko jeden panel jest widoczny: zwraca numer etapu z jego atrybutu.
-async function widocznyEtap(page: Page): Promise<number> {
-  const widoczne = page.locator(`${PANEL}:visible`);
-  await expect(widoczne).toHaveCount(1);
-  return Number(await widoczne.getAttribute("data-nr"));
-}
-
 for (const vp of [
   { width: 390, height: 844 },
+  { width: 768, height: 1000 },
+  { width: 1024, height: 900 },
   { width: 1440, height: 900 },
 ]) {
   const telefon = vp.width === 390;
@@ -42,74 +36,59 @@ for (const vp of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
 
-    test("trzy zakładki etapów, na starcie aktywny etap 1 z tytułem, zdaniem o nas i „Ty:”", async ({ page }) => {
+    test("trzy kroki widoczne naraz, każdy z tytułem, zdaniem „My” i „Ty”; bez zakładek", async ({ page }) => {
       await doSekcji(page);
-      const zakladki = page.locator(ZAKLADKA);
-      await expect(zakladki).toHaveCount(3);
-      await expect(page.locator(`${SEKCJA} [role="tablist"]`)).toHaveAccessibleName("Etapy współpracy");
-      await expect(zakladki.nth(0)).toHaveAttribute("aria-selected", "true");
-      expect(await widocznyEtap(page)).toBe(1);
-      const krok = HOME_V4.wspolpraca.kroki[0];
-      const panel = page.locator(`${PANEL}:visible`);
-      await expect(panel.locator("h3")).toHaveText(krok.naglowek);
-      await expect(panel).toContainText(krok.my);
-      await expect(panel).toContainText(krok.ty);
-      // Tytuł etapu jest duży (czytelny bez schematu): co najmniej 22 px.
-      const px = await panel.locator("h3").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      const kroki = page.locator(KROK);
+      await expect(kroki).toHaveCount(3);
+      await expect(page.locator(`${SEKCJA} [role="tab"], ${SEKCJA} [role="tablist"]`)).toHaveCount(0);
+      for (const [i, krok] of HOME_V4.wspolpraca.kroki.entries()) {
+        const el = kroki.nth(i);
+        await expect(el).toBeVisible();
+        await expect(el.locator("h3")).toHaveText(krok.naglowek);
+        await expect(el).toContainText(krok.my);
+        await expect(el).toContainText(krok.ty);
+      }
+      // Tytuł kroku jest duży (czytelny bez schematu): co najmniej 22 px.
+      const px = await kroki.first().locator("h3").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       expect(px).toBeGreaterThanOrEqual(22);
     });
 
-    test("klik w zakładkę przełącza etap i pokazuje jego teksty; tylko jeden panel widoczny", async ({ page }) => {
+    test("układ kroków: od 1024 px trzy kolumny obok siebie, niżej jeden pod drugim", async ({ page }) => {
       await doSekcji(page);
-      const zakladki = page.locator(ZAKLADKA);
-      for (const nr of [2, 3, 1] as const) {
-        await zakladki.nth(nr - 1).click();
-        await expect(zakladki.nth(nr - 1)).toHaveAttribute("aria-selected", "true");
-        expect(await widocznyEtap(page)).toBe(nr);
-        const krok = HOME_V4.wspolpraca.kroki[nr - 1];
-        const panel = page.locator(`${PANEL}:visible`);
-        await expect(panel.locator("h3")).toHaveText(krok.naglowek);
-        await expect(panel).toContainText(krok.my);
-        // Pozostałe zakładki nie są zaznaczone, a tabindex prowadzi tylko do aktywnej (wzorzec zakładek).
-        for (const inne of [1, 2, 3].filter((n) => n !== nr)) {
-          await expect(zakladki.nth(inne - 1)).toHaveAttribute("aria-selected", "false");
-          await expect(zakladki.nth(inne - 1)).toHaveAttribute("tabindex", "-1");
-        }
+      const ramki = await page.locator(KROK).evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.x, y: r.y };
+        }),
+      );
+      if (vp.width < 1024) {
+        expect(ramki[1].y).toBeGreaterThan(ramki[0].y);
+        expect(ramki[2].y).toBeGreaterThan(ramki[1].y);
+        expect(Math.abs(ramki[1].x - ramki[0].x)).toBeLessThan(2);
+      } else {
+        expect(Math.abs(ramki[1].y - ramki[0].y)).toBeLessThan(2);
+        expect(Math.abs(ramki[2].y - ramki[0].y)).toBeLessThan(2);
+        expect(ramki[1].x).toBeGreaterThan(ramki[0].x + 100);
+        expect(ramki[2].x).toBeGreaterThan(ramki[1].x + 100);
       }
     });
 
-    test("etap 3 niesie zasadę opieki: jedna opłata do trzech systemów", async ({ page }) => {
+    test("krok 3 niesie zasadę opieki: jedna opłata do trzech systemów", async ({ page }) => {
       await doSekcji(page);
-      await page.locator(ZAKLADKA).nth(2).click();
       const dopisek = HOME_V4.wspolpraca.kroki[2].dopisek;
       if (dopisek === null) throw new Error("Krok 3 ma mieć dopisek o opiece");
-      await expect(page.locator(`${PANEL}:visible`)).toContainText(dopisek);
+      await expect(page.locator(KROK).nth(2)).toContainText(dopisek);
     });
 
-    test("strzałki, Home i End zmieniają etap i przenoszą fokus, z zawijaniem na krańcach", async ({ page }) => {
+    // Audyt 09.12 i uwaga Bartka o poważnym wyglądzie: bez pustej ramki „Film wkrótce”, dopóki filmu nie ma.
+    test("bez filmu nie ma ramki „Film wkrótce” ani pustego miejsca po niej", async ({ page }) => {
       await doSekcji(page);
-      const zakladki = page.locator(ZAKLADKA);
-      await zakladki.nth(0).focus();
-      await page.keyboard.press("ArrowRight");
-      await expect(zakladki.nth(1)).toBeFocused();
-      expect(await widocznyEtap(page)).toBe(2);
-      await page.keyboard.press("ArrowDown");
-      await expect(zakladki.nth(2)).toBeFocused();
-      expect(await widocznyEtap(page)).toBe(3);
-      // Za ostatnim etapem wraca na pierwszy.
-      await page.keyboard.press("ArrowRight");
-      expect(await widocznyEtap(page)).toBe(1);
-      // Przed pierwszym skacze na ostatni.
-      await page.keyboard.press("ArrowLeft");
-      expect(await widocznyEtap(page)).toBe(3);
-      await page.keyboard.press("ArrowUp");
-      expect(await widocznyEtap(page)).toBe(2);
-      await page.keyboard.press("Home");
-      await expect(zakladki.nth(0)).toBeFocused();
-      expect(await widocznyEtap(page)).toBe(1);
-      await page.keyboard.press("End");
-      await expect(zakladki.nth(2)).toBeFocused();
-      expect(await widocznyEtap(page)).toBe(3);
+      if (HOME_V4.wspolpraca.film.plik === null) {
+        await expect(page.locator(SEKCJA)).not.toContainText(/film wkrótce/i);
+        await expect(page.locator(`${SEKCJA} [data-qa="film-ramka"], ${SEKCJA} video`)).toHaveCount(0);
+      } else {
+        await expect(page.locator(`${SEKCJA} video`)).toHaveCount(1);
+      }
     });
 
     test("bez starej osi, kafli kosztu i drobnego druku z cenami", async ({ page }) => {
@@ -124,7 +103,7 @@ for (const vp of [
       expect(tekst).not.toMatch(/\d\s*(zł|PLN)/);
     });
 
-    test("dwie duże liczby z podpisami: 9 systemów i 8 firm, bez „2 w budowie”", async ({ page }) => {
+    test("dwie duże liczby z podpisami, bez rzędów kropek; od 768 px obok siebie", async ({ page }) => {
       await doSekcji(page);
       const liczby = page.locator('[data-qa="liczba-dowodu"]');
       await expect(liczby).toHaveCount(2);
@@ -134,8 +113,12 @@ for (const vp of [
         await expect(liczby.nth(i)).toContainText(d.podpis);
       }
       await expect(page.locator(SEKCJA)).not.toContainText(/w budowie|kolejne systemy budujemy/i);
+      await expect(liczby.first().locator("i")).toHaveCount(0);
       const px = await liczby.first().locator("span").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       expect(px).toBeGreaterThanOrEqual(48);
+      const y = await liczby.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().y));
+      if (telefon) expect(y[1]).toBeGreaterThan(y[0]);
+      else expect(Math.abs(y[1] - y[0])).toBeLessThan(2);
     });
 
     test("kafle Efekt i Dane i kod mają teksty z v4", async ({ page }) => {
@@ -143,12 +126,23 @@ for (const vp of [
       const w = HOME_V4.wspolpraca;
       await expect(page.locator('[data-qa="karta-gwarancja"]')).toContainText(w.gwarancja.tekst);
       await expect(page.locator('[data-qa="karta-dane-kod"]')).toContainText(w.daneKod.tekst);
-      if (!telefon) {
+      if (vp.width >= 768) {
         const wys = await page
           .locator('[data-qa="karta-gwarancja"], [data-qa="karta-dane-kod"]')
           .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
         expect(Math.abs(wys[0] - wys[1])).toBeLessThan(2);
       }
+    });
+
+    test("cele dotyku linków sekcji mają co najmniej 44 px, a link Mapy AI stoi na środku", async ({ page }) => {
+      await doSekcji(page);
+      for (const sel of ['a[href="#pytanie-obietnica"]', '[data-qa="link-mapa-ai"]']) {
+        const box = await page.locator(`${SEKCJA} ${sel}`).boundingBox();
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      }
+      const mapa = await page.locator('[data-qa="link-mapa-ai"]').boundingBox();
+      const srodek = (mapa?.x ?? 0) + (mapa?.width ?? 0) / 2;
+      expect(Math.abs(srodek - vp.width / 2)).toBeLessThan(4);
     });
 
     test("link Gwarancji prowadzi do pytania o obietnicę w FAQ", async ({ page }) => {

@@ -37,25 +37,14 @@ function Licznik({ cel, wlaczony }: { cel: number; wlaczony: boolean }) {
   );
 }
 
-/** Warianty B i C: trzy duże liczby narastające od zera, z rzędem kropek pod spodem. */
-export function DowodLiczniki({ ciemny = false }: { ciemny?: boolean }) {
+/** Dwie duże liczby narastające od zera, z podpisem obok. */
+export function DowodLiczniki() {
   const { ref, widoczny } = useWidoczny<HTMLUListElement>(0.4);
   return (
-    <ul
-      ref={ref}
-      className={`${styles.liczniki} ${ciemny ? styles.ciemny : ""}`}
-      data-qa="dowod"
-      data-widoczny={widoczny ? "tak" : "nie"}
-      role="list"
-    >
+    <ul ref={ref} className={styles.liczniki} data-qa="dowod" data-widoczny={widoczny ? "tak" : "nie"} role="list">
       {HOME_V4.wspolpraca.dowod.map((d) => (
         <li key={d.liczba} className={styles.licznik} data-qa="liczba-dowodu">
           <Licznik cel={Number(d.liczba)} wlaczony={widoczny} />
-          <span className={styles.kropki} aria-hidden="true">
-            {Array.from({ length: Number(d.liczba) }, (_, i) => (
-              <i key={i} />
-            ))}
-          </span>
           {" "}
           <span className={styles.podpis}>{d.podpis}</span>
         </li>

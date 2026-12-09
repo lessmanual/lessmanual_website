@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, CircleAlert, FileText, Phone, PenLine, Play, Search, ShoppingCart, type LucideIcon } from "lucide-react";
+import { Ban, CircleAlert, FileText, Phone, PenLine, Play, Search, ShoppingCart, TrendingUp, type LucideIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { HOME_V4, type DzialId, type Film, type IkonaWyroznienia, type KartaFilm } from "@/content/home-v4";
 import { nazwaPliku, useWideoPomiar } from "@/lib/use-wideo-pomiar";
@@ -24,9 +24,10 @@ function filmKarty(karta: KartaFilm): Film | null {
 // Film 16:9: preload="none", start dopiero kliknięciem. Komponent dostaje film już sprawdzony (nie null).
 // `film.poster` to plakat 16:9, `film.napisy` to plik WebVTT bez `default`: napisy są wypalone w obrazie, więc ścieżka służy
 // czytnikom ekranu i wyszukiwarkom, a przeglądarka nie rysuje drugich napisów na pierwszych.
-function Wideo({ film, tytul, dzial }: { film: Film; tytul: string; dzial: DzialId }) {
+// `pomiar` to stały identyfikator filmu w GA4 (`system_<dział>`, `wspolpraca`).
+function Wideo({ film, tytul, pomiar }: { film: Film; tytul: string; pomiar: string }) {
   const wideoRef = useRef<HTMLVideoElement>(null);
-  useWideoPomiar(wideoRef, { film: `system_${dzial}`, wersja: nazwaPliku(film.src) });
+  useWideoPomiar(wideoRef, { film: pomiar, wersja: nazwaPliku(film.src) });
   const [gra, setGra] = useState(false);
 
   return (
@@ -66,6 +67,16 @@ function Wideo({ film, tytul, dzial }: { film: Film; tytul: string; dzial: Dzial
   );
 }
 
+// Ramka z odtwarzaczem poza panelem systemu (film sekcji Współpraca): ten sam odtwarzacz i ta sama ramka co przy systemach.
+export function RamkaFilmu({ film, tytul, pomiar, className }: { film: Film; tytul: string; pomiar: string; className?: string }) {
+  return (
+    <div className={className ? `${styles.ramka} ${className}` : styles.ramka} data-qa="film-ramka" data-film="jest">
+      <span className={styles.poswiata} aria-hidden="true" />
+      <Wideo film={film} tytul={tytul} pomiar={pomiar} />
+    </div>
+  );
+}
+
 // Duża ramka filmu 16:9 u góry panelu systemu (uwaga Bartka 08.12: „przy każdym systemie miał być film”).
 // Z plikiem: odtwarzacz. Bez pliku: animowany plakat z ikoną systemu i podpisem „Film wkrótce”, bez martwego play
 // (decyzja CTO 08.12). CTO wpisuje film w treści jako `film: { src, poster, napisy }` (16:9).
@@ -85,7 +96,7 @@ export function FilmSystemu({ karta, dzial }: { karta: KartaFilm; dzial: DzialId
             </p>
           </>
         ) : (
-          <Wideo film={film} tytul={karta.tytul} dzial={dzial} />
+          <Wideo film={film} tytul={karta.tytul} pomiar={`system_${dzial}`} />
         )}
       </div>
       {film === null ? null : <Transkrypcja film={dzial} />}
@@ -115,7 +126,11 @@ export function TrzyObrazki({ karta, dzial }: { karta: KartaFilm; dzial: DzialId
         <dd>{karta.rozwiazanie}</dd>
       </div>
       <div className={`${styles.obrazek} ${styles.obrazekEfekt}`}>
-        <dt>{efekt}</dt>
+        {/* Ikona obok etykiety jak w pozostałych trzech obrazkach (audyt 09.12: sam napis Efekt wyglądał na brakujący). */}
+        <dt>
+          <TrendingUp className={styles.obrazekIkona} size={30} strokeWidth={1.7} aria-hidden="true" />
+          {efekt}
+        </dt>
         <dd>
           {wyroznienie.rodzaj === "liczba" ? (
             // Liczba jest też w zdaniu niżej, więc czytnik ekranu czyta ją raz.
