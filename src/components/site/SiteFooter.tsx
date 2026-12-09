@@ -24,8 +24,6 @@ function celKontaktu(cel: CelKontaktu): { href: string; zewnetrzny: boolean } {
 // Ciemna stopka jako jedyny ciemny pas (brief marki: „ciemna może być co najwyżej stopka”). Wspólna dla wszystkich stron.
 export function SiteFooter() {
   const s = HOME_V4.stopka;
-  // „Wszystkie systemy” na końcu listy, po pojedynczych systemach i podstronach (audyt 09.12: indeks stał między nimi).
-  const podstrony = [...s.podstrony.filter((p) => p.href !== "/systemy"), ...s.podstrony.filter((p) => p.href === "/systemy")];
   return (
     <footer className={styles.footer}>
       <div className={`lm-container ${styles.grid}`}>
@@ -33,9 +31,9 @@ export function SiteFooter() {
           <Logo variant="dark" height={30} />
           <p>{s.zdanie}</p>
         </div>
-        <div className={styles.pelna}>
+        <div>
           <h2 className={styles.heading}>{s.naglowki.dzialy}</h2>
-          <ul className={`${styles.list} ${styles.dwieKolumny}`}>
+          <ul className={styles.list}>
             {s.dzialy.map((d) => (
               <li key={d.dzial}>
                 {/* Zwykły <a>, nie <Link>: nawigacja Next na tę samą stronę zmienia hash przez pushState i nie wywołuje
@@ -43,7 +41,12 @@ export function SiteFooter() {
                 <a href={`/#system-${d.dzial}`}>{d.label}</a>
               </li>
             ))}
-            {podstrony.map((pozycja) => (
+          </ul>
+        </div>
+        <div>
+          <h2 className={styles.heading}>{s.naglowki.systemy}</h2>
+          <ul className={styles.list}>
+            {s.podstrony.map((pozycja) => (
               <li key={pozycja.href}>
                 <Link href={pozycja.href}>{pozycja.label}</Link>
               </li>

@@ -4,8 +4,8 @@
   padding-block: 64px 32px;
 }
 
-/* Telefon: marka i Systemy na całą szerokość, Współpraca i Kontakt obok siebie, a lista Systemy w dwóch kolumnach,
-   żeby stopka była krótsza (audyt 09.12: jedna kolumna 21 linków dawała ponad 1000 px samych linków). */
+/* Telefon: marka na całą szerokość, pod nią dwa rzędy po dwie kolumny (Działy | Systemy, Współpraca | Kontakt).
+   Działy i Systemy mają po 5 linków, więc kolumny są podobnej wysokości (przegląd 09.12: jedna lista 10 linków była za wysoka). */
 .grid {
   display: grid;
   gap: 32px 20px;
@@ -15,11 +15,6 @@
 
 .pelna {
   grid-column: 1 / -1;
-}
-
-.dwieKolumny {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 20px;
 }
 
 .list a {
@@ -119,17 +114,20 @@
   color: #A1A1AA;
 }
 
+/* 768: marka nad czterema równymi kolumnami; od 1024 marka stoi obok nich w tym samym rzędzie. */
 @media (min-width: 768px) {
   .grid {
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   }
 
   .pelna {
     grid-column: auto;
-  }
-
-  .dwieKolumny {
-    grid-template-columns: 1fr;
   }
 }

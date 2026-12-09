@@ -129,20 +129,15 @@ for (const vp of [
       );
       expect(naglowki.length).toBeGreaterThanOrEqual(3);
       if (telefon) {
-        // Audyt 09.12 (krótsza stopka): Systemy na całą szerokość w dwóch kolumnach linków, a Współpraca i Kontakt
-        // obok siebie pod nimi. Nagłówki idą więc w kolejności czytania (Systemy nad resztą), nie jeden pod drugim.
-        for (let i = 1; i < naglowki.length; i++) {
-          expect(naglowki[i].y).toBeGreaterThanOrEqual(naglowki[i - 1].y);
-        }
-        expect(naglowki[1].y).toBeGreaterThan(naglowki[0].y);
-        const kolumnySystemow = await page
-          .locator(`${STOPKA} ul`)
-          .first()
-          .locator("a")
-          .evaluateAll((els) => new Set(els.map((el) => Math.round(el.getBoundingClientRect().x))).size);
-        expect(kolumnySystemow).toBe(2);
-        // „Wszystkie systemy” zamyka listę Systemy.
-        await expect(page.locator(`${STOPKA} ul`).first().locator("a").last()).toHaveText("Wszystkie systemy");
+        // Przegląd 09.12: Działy i Systemy (po 5 linków) obok siebie, Współpraca i Kontakt obok siebie pod nimi.
+        expect(naglowki).toHaveLength(4);
+        expect(Math.abs(naglowki[1].y - naglowki[0].y)).toBeLessThan(4);
+        expect(naglowki[1].x).toBeGreaterThan(naglowki[0].x + 100);
+        expect(Math.abs(naglowki[3].y - naglowki[2].y)).toBeLessThan(4);
+        expect(naglowki[2].y).toBeGreaterThan(naglowki[0].y);
+        // „Wszystkie systemy” zamyka listę Systemy, a Działy mają pięć linków.
+        await expect(page.locator(`${STOPKA} ul`).nth(0).locator("a")).toHaveCount(5);
+        await expect(page.locator(`${STOPKA} ul`).nth(1).locator("a").last()).toHaveText("Wszystkie systemy");
         const wysokosci = await page
           .locator(`${STOPKA} a, ${STOPKA} button`)
           .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
