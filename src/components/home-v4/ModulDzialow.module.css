@@ -34,7 +34,7 @@
   margin: 16px auto 0;
   max-width: 60ch;
   text-align: center;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Zdanie o poufności: mały podpis pod leadem, nie drugi lead (uwaga Bartka 09.12). */
@@ -45,7 +45,7 @@
   font-size: 15px;
   line-height: 1.45;
   color: var(--ink-2);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Instrukcja „Kliknij pokój / Obejrzyj film / Zobacz przykład” to nie przyciski (nie da się ich kliknąć), więc bez tła,
@@ -111,5 +111,6 @@
 /* Link do indeksu podstron pod rzutem firmy. */
 .wszystkie {
   margin: 20px 0 0;
+  text-align: center;
   font-size: 1rem;
 }

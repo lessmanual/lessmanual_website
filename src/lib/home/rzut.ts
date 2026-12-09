@@ -135,13 +135,17 @@ function obrysBudynku() {
   return { L: Math.min(...X), R: Math.max(...X), T: Math.min(...Y), B: Math.max(...Y) };
 }
 
+// Budynek stoi w scenie wyżej niż w szkicu (tam +5% w dół): nad rzutem było ok. 150 px pustego tła między rzędem
+// „Kliknij pokój / Obejrzyj film / Zobacz przykład” a dachem (uwaga Bartka 09.12). Teraz ok. 14% wysokości sceny wyżej.
+const TYL_SPOCZYNKU = 0.09;
+
 /** calibrate + idleCam z s4.js: budynek mieści się w 84% szerokości i 80% wysokości sceny, lekko w prawo i w dół. */
 export function kameraSpoczynku(szer: number, wys: number): Kamera {
   const { L, R, T, B } = obrysBudynku();
   const s = Math.min((szer * 0.84) / (R - L), (wys * 0.8) / (B - T), 1.05);
   return {
     tx: Math.round(-((L + R) / 2) * s + szer * 0.06),
-    ty: Math.round(-((T + B) / 2) * s + wys * 0.05),
+    ty: Math.round(-((T + B) / 2) * s - wys * TYL_SPOCZYNKU),
     s: Number(s.toFixed(3)),
     cx: 0,
     cy: 0,
