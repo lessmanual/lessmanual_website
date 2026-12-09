@@ -13,7 +13,7 @@ for (const [width, height] of [[768, 900], [820, 900], [900, 900], [1024, 900], 
       await page.locator("#dzialy-zakladki").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       // Pozycja podpisów przechodzi przez przejście CSS kamery (1,2 s), więc czekamy na stabilne prostokąty.
       const pobierz = () =>
-        page.locator('[data-qa="pokoj"] [class*="pigulka"]').evaluateAll((els) =>
+        page.locator('[data-qa="rzut"] [class*="pigulka"]').evaluateAll((els) =>
           els.map((el) => {
             const b = el.getBoundingClientRect();
             return { tekst: el.textContent ?? "", l: b.left, r: b.right, t: b.top, d: b.bottom };
@@ -41,6 +41,51 @@ for (const [width, height] of [[768, 900], [820, 900], [900, 900], [1024, 900], 
         }
       }
       expect(nachodzace).toEqual([]);
+    });
+
+    // Uwaga Bartka 09.12: monitor i paczka zasłaniały brzeg podpisu („z ma▮a”). Podpis ma leżeć nad całą sceną 3D.
+    test("żaden obiekt sceny nie przykrywa podpisu: środek i końce pigułki to ona sama", async ({ page }) => {
+      // Decyzja o cookies z góry: baner zgody leży przy dolnej krawędzi i sam przykrywałby podpisy.
+      await page.addInitScript(() => {
+        window.localStorage.setItem(
+          "cookie-consent",
+          JSON.stringify({ wersja: "2026-11-11", czas: new Date().toISOString(), analityczne: false, kalendarz: false }),
+        );
+      });
+      await page.goto("/");
+      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      // Podpisy nie łapią zdarzeń (klik obsługuje pokój), więc na czas testu je włączamy: elementFromPoint zwraca wtedy
+      // to, co naprawdę leży na wierzchu w danym punkcie (mebel albo podpis).
+      await page.addStyleTag({
+        content: '[data-qa="rzut"] * { pointer-events: auto !important; }',
+      });
+      await page.locator("#dzialy-zakladki").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.waitForTimeout(1600);
+      const przykryte = await page.locator('[data-qa="rzut"] [class*="pigulka"]').evaluateAll((els) => {
+        const wynik: string[] = [];
+        for (const el of els) {
+          if (el.getClientRects().length === 0) continue;
+          const b = el.getBoundingClientRect();
+          const srodekY = b.top + b.height / 2;
+          const punkty = [
+            ["środek", b.left + b.width / 2, srodekY],
+            ["lewy koniec", b.left + 14, srodekY],
+            ["lewa ćwiartka", b.left + b.width * 0.25, srodekY],
+            ["prawa ćwiartka", b.left + b.width * 0.75, srodekY],
+            ["prawy koniec", b.right - 14, srodekY],
+            ["góra", b.left + b.width / 2, b.top + 3],
+            ["dół", b.left + b.width / 2, b.bottom - 3],
+          ] as const;
+          for (const [nazwa, x, y] of punkty) {
+            const trafiony = document.elementFromPoint(x, y);
+            if (!trafiony || !(trafiony === el || el.contains(trafiony))) {
+              wynik.push(`${el.textContent}: ${nazwa} (${Math.round(x)},${Math.round(y)}) przykrywa ${trafiony?.className ?? "nic"}`);
+            }
+          }
+        }
+        return wynik;
+      });
+      expect(przykryte).toEqual([]);
     });
   });
 }

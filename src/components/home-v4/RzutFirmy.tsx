@@ -142,6 +142,7 @@ export function RzutFirmy() {
   // Podświetlony pokój to ostatnio wybrany dział. Przed pierwszym wyborem żaden: domyślne Telefony wyglądały
   // jak już wybrane, a nikt ich nie kliknął.
   const podswietlony = stan.byloPierwszeWybranie || stan.panelOtwarty ? stan.aktywny : null;
+  const [nad, setNad] = useState<DzialId | null>(null);
 
   useEffect(() => {
     const el = scenaRef.current;
@@ -278,6 +279,13 @@ export function RzutFirmy() {
                 style={{ left: px(p.x), top: px(p.y), width: px(p.w), height: px(p.d) }}
                 onClick={() => otworz(p.id)}
                 onKeyDown={naKlawiszPokoju(p.id)}
+                // Podpis stoi w osobnej warstwie, więc stan najechania i fokusu klawiatury przekazujemy przez React, a nie :hover.
+                onPointerEnter={() => setNad(p.id)}
+                onPointerLeave={() => setNad((teraz) => (teraz === p.id ? null : teraz))}
+                onFocus={(zdarzenie) => {
+                  if (zdarzenie.currentTarget.matches(":focus-visible")) setNad(p.id);
+                }}
+                onBlur={() => setNad((teraz) => (teraz === p.id ? null : teraz))}
               >
                 <div className={`${styles.podloga} ${styles[`podloga_${p.podloga}`]}`} />
                 <div
@@ -302,24 +310,6 @@ export function RzutFirmy() {
                     <Bryla b={b} />
                   </div>
                 ))}
-                {/* Odwrotność skali kamery: scena zmniejsza świat, a napis ma zostać 17 px. */}
-                <div
-                  className={styles.etykieta}
-                  style={{
-                    left: px(p.w / 2),
-                    top: px(p.d / 2),
-                    transform: `rotateZ(${-KAT_Z}deg) rotateX(${-KAT_X}deg) scale(${(skalaPodpisu / kamera.s).toFixed(3)})`,
-                  }}
-                >
-                  <div className={styles.etykietaIn}>
-                    <span className={styles.pigulka}>
-                      <i />
-                      {dzialy.lista[p.id].zakladka}
-                    </span>
-                    {/* Trzon do podłogi: lz × sin(56°) jak calc() w s4.css, razy skala, bo etykieta jest powiększona. */}
-                    <span className={styles.trzon} style={{ height: px(Math.round(p.lz * Math.sin(rad(KAT_X)) * kamera.s)) }} />
-                  </div>
-                </div>
               </div>
             );
           })}
@@ -330,6 +320,39 @@ export function RzutFirmy() {
               oknaPoludnie={s.oknaPoludnie}
               oknaZachod={s.oknaZachod}
             />
+          ))}
+        </div>
+        {/* Podpisy w osobnej warstwie z tą samą kamerą (ten sam transform i perspektywa), położonej nad światem.
+            W jednym kontekście 3D meble bliżej kamery przykrywały podpis („z ma▮a”, monitor na brzegu pigułki);
+            osobna warstwa daje ten sam rzut bez sortowania głębi z meblami (uwaga Bartka 09.12). */}
+        <div className={`${styles.swiat} ${styles.swiatPodpisow}`} style={swiat} aria-hidden="true" data-qa="podpisy-pokoi">
+          {POKOJE.map((p) => (
+            <div
+              key={p.id}
+              className={styles.pokojPodpisu}
+              data-aktywny={podswietlony === p.id ? "true" : undefined}
+              data-nad={nad === p.id ? "true" : undefined}
+              style={{ left: px(p.x), top: px(p.y), width: px(p.w), height: px(p.d) }}
+            >
+              {/* Odwrotność skali kamery: scena zmniejsza świat, a napis ma zostać 17 px. */}
+              <div
+                className={styles.etykieta}
+                style={{
+                  left: px(p.w / 2),
+                  top: px(p.d / 2),
+                  transform: `rotateZ(${-KAT_Z}deg) rotateX(${-KAT_X}deg) scale(${(skalaPodpisu / kamera.s).toFixed(3)})`,
+                }}
+              >
+                <div className={styles.etykietaIn}>
+                  <span className={styles.pigulka}>
+                    <i />
+                    {dzialy.lista[p.id].zakladka}
+                  </span>
+                  {/* Trzon do podłogi: lz × sin(56°) jak calc() w s4.css, razy skala, bo etykieta jest powiększona. */}
+                  <span className={styles.trzon} style={{ height: px(Math.round(p.lz * Math.sin(rad(KAT_X)) * kamera.s)) }} />
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       </div>
