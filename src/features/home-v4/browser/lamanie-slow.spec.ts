@@ -55,8 +55,8 @@ for (const vp of SZEROKOSCI) {
 // Uwaga Bartka 09.12: polska typografia. Jednoliterowy spójnik lub przyimek (i, u, o, w, z, a) nie może stać na końcu
 // linii. Sprawdzamy to w przeglądarce, bo na tym, czy twarda spacja (src/lib/twarde-spacje.ts) trafiła w tekst, zależy
 // dopiero zawijanie: dla każdego takiego słowa porównujemy położenie jego litery i początku następnego słowa.
-// Poza testem: formularz (pytania żyją w formularz.ts, etykiety odpowiedzi trafiają do CRM) i rozwijana transkrypcja
-// lektora (tekst z filmy-seo.ts, ten sam co w JSON-LD; komponent Transkrypcja nie jest częścią tego pakietu).
+// Poza testem: formularz (pytania żyją w formularz.ts, etykiety odpowiedzi trafiają do CRM). Transkrypcja jest w teście: komponent
+// sam utwardza tekst lektora (źródło z filmy-seo.ts zostaje zwykłe, bo to ten sam napis co w JSON-LD).
 async function jednoliterowceNaKoncuLinii(page: import("@playwright/test").Page): Promise<string[]> {
   return page.evaluate(() => {
     const wynik: string[] = [];
@@ -65,7 +65,7 @@ async function jednoliterowceNaKoncuLinii(page: import("@playwright/test").Page)
     if (!korzen) return ["brak <main>"];
     const chodzik = document.createTreeWalker(korzen, NodeFilter.SHOW_TEXT);
     for (let wezel = chodzik.nextNode(); wezel; wezel = chodzik.nextNode()) {
-      if (wezel.parentElement?.closest("#formularz, [data-qa='transkrypcja'], script, style, noscript")) continue;
+      if (wezel.parentElement?.closest("#formularz, script, style, noscript")) continue;
       const tekst = wezel.textContent ?? "";
       for (const trafienie of tekst.matchAll(/\S+/g)) {
         if (!JEDNOLITEROWE.has(trafienie[0])) continue;

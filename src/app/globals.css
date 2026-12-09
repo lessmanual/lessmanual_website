@@ -276,7 +276,7 @@ summary:focus-visible {
   max-width: 60ch;
   margin: 12px auto 0;
   text-align: center;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Odstępy sekcji: 56/72 na telefonie, 96/112 od 768 px. Bez linii między sekcjami: rytm daje odstęp i tło. */

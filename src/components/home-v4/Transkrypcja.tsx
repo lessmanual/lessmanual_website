@@ -1,5 +1,6 @@
 import { HOME_V4 } from "@/content/home-v4";
 import { filmSeo, type FilmSeoId } from "@/content/filmy-seo";
+import { twardeSpacje } from "@/lib/twarde-spacje";
 import styles from "./Transkrypcja.module.css";
 
 // Pełny tekst lektora pod filmem, zwinięty, ale otwierany przez każdego (09.12). To ta sama treść, którą niesie
@@ -11,7 +12,7 @@ export function Transkrypcja({ film }: { film: FilmSeoId }) {
   return (
     <details className={styles.transkrypcja} data-qa="transkrypcja">
       <summary className={styles.naglowek}>{HOME_V4.dzialy.panel.transkrypcja}</summary>
-      <p className={styles.tekst}>{dane.transkrypcja}</p>
+      <p className={styles.tekst}>{twardeSpacje(dane.transkrypcja)}</p>
     </details>
   );
 }

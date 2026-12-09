@@ -7,8 +7,20 @@ const NBSP = "\u00A0";
 // lub nawiasu, a nie litera, cyfra czy myślnik („A1-A4”, „5 a 6” zostają bez zmian, bo wymagają spacji po literze).
 const JEDNOLITEROWE = /(?<=^|[\s„"(])([iuowzaIUOWZA]) +(?=\S)/g;
 
+// „od grudnia 2025” nie może zostawić samego roku w osobnej linii (karta liczby 9 we Współpracy, uwaga Bartka 09.12).
+// Miesiąc w dopełniaczu lub mianowniku, po nim rok czterocyfrowy.
+const MIESIAC_ROK =
+  /(?<=^|[\s„"(])(stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień) +(?=\d{4}(?!\d))/gi;
+
+// Liczba z jednostką („3 godziny dziennie”, „5 tys. zł”) zostaje w jednej linii: sama liczba na końcu wiersza traci sens.
+const LICZBA_JEDNOSTKA =
+  /(?<=^|[\s„"(])(\d+(?:[,.]\d+)?) +(?=(?:zł|tys\.|mln|EUR|min|godz\.|godzin|godziny|godzinę|dni|dzień|proc\.)(?![\p{L}\d]))/gu;
+
 export function twardeSpacje(tekst: string): string {
-  return tekst.replace(JEDNOLITEROWE, `$1${NBSP}`);
+  return tekst
+    .replace(JEDNOLITEROWE, `$1${NBSP}`)
+    .replace(MIESIAC_ROK, `$1${NBSP}`)
+    .replace(LICZBA_JEDNOSTKA, `$1${NBSP}`);
 }
 
 // Pola, które nigdy nie są prozą: adresy, ścieżki plików i identyfikatory. Nie mają spacji, więc i tak by się nie

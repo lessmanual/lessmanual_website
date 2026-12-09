@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
 import { HOME_V4, type KartaFilm } from "@/content/home-v4";
 import { filmSeo } from "@/content/filmy-seo";
+import { twardeSpacje } from "@/lib/twarde-spacje";
 import { FilmSystemu, TrzyObrazki, WarunkiSystemu } from "./KartaSystem";
 
 // Warianty z filmem i bez niego (pole `film` = null) testujemy tu, na własnych kartach, niezależnie od treści strony.
@@ -115,7 +116,7 @@ describe("transkrypcja pod filmem", () => {
     expect(szczegoly?.hasAttribute("open")).toBe(false);
     expect(szczegoly?.hasAttribute("hidden")).toBe(false);
     expect(szczegoly?.querySelector("summary")?.textContent).toBe(HOME_V4.dzialy.panel.transkrypcja);
-    expect(szczegoly?.querySelector("p")?.textContent).toBe(dane.transkrypcja);
+    expect(szczegoly?.querySelector("p")?.textContent).toBe(twardeSpacje(dane.transkrypcja));
   });
 
   it("system bez filmu nie ma transkrypcji", () => {

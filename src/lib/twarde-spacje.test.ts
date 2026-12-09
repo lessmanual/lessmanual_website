@@ -23,6 +23,19 @@ describe("twardeSpacje", () => {
     expect(twardeSpacje("Ala ma kota")).toBe("Ala ma kota");
   });
 
+  it("trzyma miesiąc z rokiem, żeby sam rok nie spadał do osobnej linii", () => {
+    expect(twardeSpacje("od grudnia 2025 uruchomiliśmy")).toBe(`od grudnia${N}2025 uruchomiliśmy`);
+    expect(twardeSpacje("Grudnia 2025 i Grudzień 2026")).toBe(`Grudnia${N}2025 i${N}Grudzień${N}2026`);
+    expect(twardeSpacje("maja 12345 sztuk")).toBe("maja 12345 sztuk");
+  });
+
+  it("trzyma liczbę z jednostką, ale nie rusza liczby przed zwykłym słowem", () => {
+    expect(twardeSpacje("około 3 godz. dziennie, 5 tys. zł, 20 min")).toBe(
+      `około 3${N}godz. dziennie, 5${N}tys. zł, 20${N}min`,
+    );
+    expect(twardeSpacje("9 systemów i 3 minutowe filmy")).toBe(`9 systemów i${N}3 minutowe filmy`);
+  });
+
   it("jest idempotentna", () => {
     const raz = twardeSpacje("Dziś ktoś o tym i o tamtym");
     expect(twardeSpacje(raz)).toBe(raz);
