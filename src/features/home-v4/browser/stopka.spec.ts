@@ -129,10 +129,20 @@ for (const vp of [
       );
       expect(naglowki.length).toBeGreaterThanOrEqual(3);
       if (telefon) {
+        // Audyt 09.12 (krótsza stopka): Systemy na całą szerokość w dwóch kolumnach linków, a Współpraca i Kontakt
+        // obok siebie pod nimi. Nagłówki idą więc w kolejności czytania (Systemy nad resztą), nie jeden pod drugim.
         for (let i = 1; i < naglowki.length; i++) {
-          expect(naglowki[i].x).toBeCloseTo(naglowki[0].x, 0);
-          expect(naglowki[i].y).toBeGreaterThan(naglowki[i - 1].y);
+          expect(naglowki[i].y).toBeGreaterThanOrEqual(naglowki[i - 1].y);
         }
+        expect(naglowki[1].y).toBeGreaterThan(naglowki[0].y);
+        const kolumnySystemow = await page
+          .locator(`${STOPKA} ul`)
+          .first()
+          .locator("a")
+          .evaluateAll((els) => new Set(els.map((el) => Math.round(el.getBoundingClientRect().x))).size);
+        expect(kolumnySystemow).toBe(2);
+        // „Wszystkie systemy” zamyka listę Systemy.
+        await expect(page.locator(`${STOPKA} ul`).first().locator("a").last()).toHaveText("Wszystkie systemy");
         const wysokosci = await page
           .locator(`${STOPKA} a, ${STOPKA} button`)
           .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));

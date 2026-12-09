@@ -259,6 +259,58 @@ summary:focus-visible {
   max-width: 62ch;
 }
 
+/* Wstęp sekcji (H2 + lead) na jednej osi, wyśrodkowany (audyt 09.12: raz stał po lewej, raz na środku).
+   Każda sekcja strony bierze te same klasy zamiast własnych kopii. */
+.lm-h2 {
+  max-width: 26ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.lm-lead--srodek {
+  max-width: 60ch;
+  margin: 12px auto 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* Odstępy sekcji: 56/72 na telefonie, 96/112 od 768 px. Bez linii między sekcjami: rytm daje odstęp i tło. */
+.lm-sekcja {
+  padding-block: 56px 72px;
+  scroll-margin-top: 72px;
+}
+
+@media (min-width: 768px) {
+  .lm-sekcja {
+    padding-block: 96px 112px;
+  }
+}
+
+/* Formularz jest celem przewijania z przycisków, więc nie dokłada marginesu kotwicy. */
+#formularz.lm-sekcja {
+  scroll-margin-top: 0;
+}
+
+/* Jeden styl ikon kafli: jasny kwadrat z zaokrągleniem, ikona (albo numer) w kolorze marki. */
+.lm-ikona-kafla {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #e6faf7;
+  color: var(--sea);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .lm-small {
   font-size: var(--fs-small);
   line-height: 1.5;
@@ -282,9 +334,11 @@ summary:focus-visible {
   transition: color 120ms var(--ease-out);
 }
 
-.lm-link:hover {
-  color: var(--sea-hover);
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .lm-link:hover {
+    color: var(--sea-hover);
+    text-decoration-thickness: 2px;
+  }
 }
 
 .lm-btn {
@@ -321,8 +375,11 @@ summary:focus-visible {
   box-shadow: inset 0 -1px 0 rgb(60 25 5 / 0.25);
 }
 
-.lm-btn--primary:hover {
-  background: var(--cta-hover);
+/* Hover tylko tam, gdzie jest wskaźnik: na telefonie :hover zostaje po dotknięciu i przycisk świeci jak wciśnięty (audyt 09.12). */
+@media (hover: hover) {
+  .lm-btn--primary:hover {
+    background: var(--cta-hover);
+  }
 }
 
 .lm-btn--secondary {
@@ -331,8 +388,10 @@ summary:focus-visible {
   box-shadow: inset 0 0 0 1px var(--ink);
 }
 
-.lm-btn--secondary:hover {
-  box-shadow: inset 0 0 0 2px var(--ink);
+@media (hover: hover) {
+  .lm-btn--secondary:hover {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
 }
 
 .lm-btn--solid {
@@ -340,8 +399,10 @@ summary:focus-visible {
   color: #FAFAFA;
 }
 
-.lm-btn--solid:hover {
-  background: var(--ink-2);
+@media (hover: hover) {
+  .lm-btn--solid:hover {
+    background: var(--ink-2);
+  }
 }
 
 .lm-btn[disabled],

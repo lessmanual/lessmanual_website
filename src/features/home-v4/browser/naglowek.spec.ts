@@ -162,29 +162,28 @@ for (const vp of [
       await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.2, behavior: "instant" }));
       await expect(przycisk).toBeHidden();
       await przewinDo(page, "opinie");
+      if (telefon) {
+        // Audyt 09.12: poniżej 1024 px przycisk nie istnieje (zasłaniał treść nad paskiem mobilnym), a pasek
+        // „Umów rozmowę” zostaje jedyną stałą akcją na dole ekranu.
+        await expect(przycisk).toBeHidden();
+        await expect(page.locator('[data-qa="pasek-mobilny"]')).toHaveAttribute("data-widoczny", "true");
+        expect(await przycisk.evaluate((el) => getComputedStyle(el).display)).toBe("none");
+        return;
+      }
       await expect(przycisk).toBeVisible();
       const box = await przycisk.boundingBox();
       if (!box) throw new Error("brak boundingBox przycisku");
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(vp.width - (box.x + box.width)).toBeLessThanOrEqual(40);
-      expect(vp.height - (box.y + box.height)).toBeLessThanOrEqual(telefon ? 120 : 40);
-      if (telefon) {
-        // Pasek mobilny jest widoczny poza hero i formularzem; przycisk stoi nad nim, nie na nim.
-        const pasek = page.locator('[data-qa="pasek-mobilny"]');
-        await expect(pasek).toHaveAttribute("data-widoczny", "true");
-        await expect
-          .poll(async () => {
-            const [p, g] = await Promise.all([pasek.boundingBox(), przycisk.boundingBox()]);
-            return p && g ? p.y - (g.y + g.height) : -1;
-          })
-          .toBeGreaterThanOrEqual(8);
-      }
+      expect(vp.height - (box.y + box.height)).toBeLessThanOrEqual(40);
       await przycisk.click();
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       await expect(przycisk).toBeHidden();
     });
 
     test("przycisk do góry nie zasłania banera cookies", async ({ page }) => {
+      // Na telefonie przycisku nie ma (poniżej 1024 px), więc nie ma czego zasłaniać.
+      test.skip(telefon, "przycisk do góry istnieje od 1024 px");
       await page.goto("/");
       const baner = page.locator('[role="region"].lm-cookie-banner');
       await expect(baner).toBeVisible();
@@ -200,6 +199,35 @@ for (const vp of [
     });
   });
 }
+
+// Audyt 09.12: dwa „Umów rozmowę” naraz (nagłówek i dolny pasek) to dwa CTA na jednym ekranie. Nagłówek chowa swój
+// przycisk, gdy pasek mobilny jest widoczny, i pokazuje go z powrotem, gdy pasek się chowa (hero na ekranie).
+test.describe("przycisk nagłówka a pasek mobilny 390", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("przycisk w nagłówku znika, gdy pasek mobilny jest widoczny, i wraca przy hero", async ({ page }) => {
+    await zDecyzjaOCookies(page);
+    await page.goto("/");
+    const przycisk = page.locator('[data-qa="naglowek-umow"]');
+    const pasek = page.locator('[data-qa="pasek-mobilny"]');
+    await expect(pasek).toHaveAttribute("data-widoczny", "false");
+    await expect(przycisk).toBeVisible();
+    await przewinDo(page, "opinie");
+    await expect(pasek).toHaveAttribute("data-widoczny", "true");
+    await expect(przycisk).toBeHidden();
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(pasek).toHaveAttribute("data-widoczny", "false");
+    await expect(przycisk).toBeVisible();
+  });
+
+  test("przycisk do góry jest ukryty poniżej 1024 px (też na 1023)", async ({ page }) => {
+    await page.setViewportSize({ width: 1023, height: 800 });
+    await zDecyzjaOCookies(page);
+    await page.goto("/");
+    await przewinDo(page, "opinie");
+    expect(await page.locator(DO_GORY).evaluate((el) => getComputedStyle(el).display)).toBe("none");
+  });
+});
 
 test.describe("indeks systemów poza nagłówkiem", () => {
   test.use({ viewport: { width: 1440, height: 900 } });

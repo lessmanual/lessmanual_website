@@ -28,14 +28,24 @@
   transform: translateY(8px);
 }
 
-.przycisk:hover {
-  border-color: var(--copper);
-  color: var(--copper-strong);
+@media (hover: hover) {
+  .przycisk:hover {
+    border-color: var(--copper);
+    color: var(--copper-strong);
+  }
 }
 
 .przycisk:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* Poniżej 1024 px przycisk nie istnieje: stał nad paskiem mobilnym i zasłaniał treść (audyt 09.12). Na telefonie
+   i tablecie wystarcza przewijanie palcem oraz „Umów rozmowę” w pasku. */
+@media (max-width: 1023px) {
+  .przycisk {
+    display: none;
+  }
 }
 
 @media (min-width: 1024px) {

@@ -4,10 +4,26 @@
   padding-block: 64px 32px;
 }
 
+/* Telefon: marka i Systemy na całą szerokość, Współpraca i Kontakt obok siebie, a lista Systemy w dwóch kolumnach,
+   żeby stopka była krótsza (audyt 09.12: jedna kolumna 21 linków dawała ponad 1000 px samych linków). */
 .grid {
   display: grid;
-  gap: 40px;
-  grid-template-columns: 1fr;
+  gap: 32px 20px;
+  /* Kontakt szerszy: adres e-mail ma się zmieścić w jednej linii. */
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.pelna {
+  grid-column: 1 / -1;
+}
+
+.dwieKolumny {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.list a {
+  overflow-wrap: anywhere;
 }
 
 .brand p {
@@ -45,11 +61,13 @@
   line-height: 1.4;
 }
 
-.list a:hover,
-.prawne a:hover {
-  color: #FAFAFA;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .list a:hover,
+  .prawne a:hover {
+    color: #FAFAFA;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .linkButton {
@@ -66,10 +84,12 @@
   cursor: pointer;
 }
 
-.linkButton:hover {
-  color: #FAFAFA;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .linkButton:hover {
+    color: #FAFAFA;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .prawne {
@@ -102,5 +122,14 @@
 @media (min-width: 768px) {
   .grid {
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .pelna {
+    grid-column: auto;
+  }
+
+  .dwieKolumny {
+    grid-template-columns: 1fr;
   }
 }

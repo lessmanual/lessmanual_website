@@ -66,9 +66,11 @@
     background-color 0.2s var(--ease-out);
 }
 
-.navLink:hover {
-  color: var(--ink);
-  background: rgb(184 115 51 / 0.1);
+@media (hover: hover) {
+  .navLink:hover {
+    color: var(--ink);
+    background: rgb(184 115 51 / 0.1);
+  }
 }
 
 /* Bieżąca sekcja (albo strona bloga): tło w miedzi i ciemny tekst, bez zmiany grubości (menu nie skacze). */
@@ -87,11 +89,13 @@
 }
 
 /* Miedziany przycisk jak w S4, ale płaski (bez gradientu). Ciemny tekst na miedzi ma kontrast 5,05:1. */
+/* Kształt jak każdy główny przycisk strony (.lm-btn, 8 px): pigułka tylko w samym pasku, nie w przycisku (audyt 09.12:
+   dwa kształty tego samego przycisku). */
 .cta {
   min-height: 44px;
   margin-left: 8px;
   padding: 0 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--copper);
   color: #170d05;
   font-size: 15px;
@@ -99,8 +103,10 @@
   box-shadow: inset 0 -1px 0 rgb(60 25 5 / 0.25);
 }
 
-.cta:hover {
-  background: var(--copper-light);
+@media (hover: hover) {
+  .cta:hover {
+    background: var(--copper-light);
+  }
 }
 
 .mobileGroup {
@@ -113,6 +119,13 @@
 .mobileCta {
   margin-left: 0;
   padding: 0 14px;
+}
+
+/* Dwa „Umów rozmowę” naraz (nagłówek i dolny pasek) to dwa CTA na jednym ekranie (audyt 09.12). Gdy pasek mobilny jest
+   widoczny, przycisk w nagłówku znika; ten sam stan co w PasekMobilny (data-widoczny="true" na pasku), bez własnego
+   obserwatora. Po schowaniu przycisku w pigułce zostaje logo i Menu. */
+:global(body):has([data-qa="pasek-mobilny"][data-widoczny="true"]) .mobileCta {
+  display: none;
 }
 
 /* Wąskie telefony (360 px): ciaśniejszy przycisk, żeby rząd mieścił się bez przewijania w bok. */
@@ -148,8 +161,10 @@
   display: none;
 }
 
-.burger:hover {
-  background: rgb(184 115 51 / 0.1);
+@media (hover: hover) {
+  .burger:hover {
+    background: rgb(184 115 51 / 0.1);
+  }
 }
 
 /* Lista menu pod pigułką, wyrównana do jej prawej krawędzi (details nie ma position, więc liczy się pigułka). */
