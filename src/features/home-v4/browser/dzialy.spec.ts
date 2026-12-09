@@ -114,6 +114,18 @@ for (const vp of [
       await expect(page.locator(`${PANEL} [data-qa="plakietka-pokazu"]`)).toBeVisible();
     });
 
+    // Decyzja Bartka 09.12 21:49: agent głosowy nie działa jeszcze na produkcji, więc Recepcja nie mówi „Działa u klientów”.
+    // Po starcie produkcji u klienta plakietka wraca do wspólnej (home-v4.ts, PLAKIETKA_POKAZU_RECEPCJA).
+    test("Recepcja ma plakietki „Dane przykładowe” i „Zbudowany dla poradni medycznej, oddany 21.09.2026”, bez „Działa u klientów”", async ({ page }) => {
+      await doDzialow(page);
+      await kliknijPokoj(page, "telefony");
+      const panel = page.locator(PANEL);
+      await expect(panel).toContainText("Zbudowany dla poradni medycznej, oddany 21.09.2026");
+      await expect(panel).not.toContainText("Pilot dla poradni");
+      await expect(panel.locator('[data-qa="plakietka-pokazu"]')).toHaveText("Dane przykładowe");
+      await expect(panel).not.toContainText(dzialy.plakietkaPokazu);
+    });
+
     test("kolejność Tab w rzucie jak w hero: pierwszy pokój to Recepcja", async ({ page }) => {
       await doDzialow(page);
       const kolejnosc = await page

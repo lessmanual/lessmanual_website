@@ -242,7 +242,7 @@ Agent głosowy w recepcji
 
 Miejsce: Telefony → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
 
-Pilot dla poradni medycznej, wrzesień 2026
+Zbudowany dla poradni medycznej, oddany 21.09.2026
 
 Miejsce: Telefony → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 

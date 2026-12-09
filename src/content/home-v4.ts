@@ -179,6 +179,9 @@ const PRZEJSCIE = {
 // Jedna plakietka dla każdego przykładu. Decyzja Bartka 09.12: systemy działają u klientów, a dane w filmach i przykładach
 // są zmienione, bo dane klientów są poufne; nikt nie ma pomyśleć, że to demo albo coś, czego nie robiliśmy.
 const PLAKIETKA_POKAZU = "Działa u klientów, dane przykładowe";
+// Recepcja (decyzja Bartka 09.12 21:49): agent głosowy nie działa jeszcze na produkcji u klienta, więc „Działa u klientów”
+// byłoby nieprawdą. Do startu produkcji stoi tu samo „Dane przykładowe”; po starcie wraca PLAKIETKA_POKAZU.
+const PLAKIETKA_POKAZU_RECEPCJA = "Dane przykładowe";
 
 const DZIALY_WSPOLNE = {
   h2: "Systemy, które już pracują u naszych klientów",
@@ -250,7 +253,8 @@ const TELEFONY_KARTY_PELNE = [
     {
       rodzaj: "film",
       tytul: "Agent głosowy w recepcji",
-      plakietka: "Pilot dla poradni medycznej, wrzesień 2026",
+      // Zbudowany i oddany, ale jeszcze nie w produkcji (decyzja Bartka 09.12 21:49); po starcie wraca „Działa u klientów”.
+      plakietka: "Zbudowany dla poradni medycznej, oddany 21.09.2026",
       problem:
         "Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.",
       rozwiazanie:
@@ -272,7 +276,7 @@ const TELEFONY_KARTY_PELNE = [
       tytul: "Rozmowa zamienia się w zgłoszenie",
       opis: "Wybierz rozmowę i zobacz, co agent zapisał dla zespołu.",
       zakladki: PRZYKLADY.telefony,
-      plakietkaWspolna: PLAKIETKA_POKAZU,
+      plakietkaWspolna: PLAKIETKA_POKAZU_RECEPCJA,
       drugiDowod: null,
     },
     {
