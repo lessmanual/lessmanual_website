@@ -1,4 +1,4 @@
-/* Przejście „ręczna praca -> system” z renderem 3D v3 (08.12). Tło sekcji to dokładnie #FFFAF3, tak samo jak tło renderu,
+/* Przejście „ręczna praca -> system” z renderem 3D v4.1 (09.12). Tło sekcji to dokładnie #FFFAF3, tak samo jak tło renderu,
    więc kadr zlewa się z sekcją bez widocznej ramki. Strona ma tło #F4EFE8, więc krawędzie sekcji wygasza gradient.
    Nagłówek stoi nad kadrem, bo przedmioty lecą w dolnej połowie renderu. Mobile first: płasko, bez sticky. */
 .sys {

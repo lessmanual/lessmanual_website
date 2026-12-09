@@ -71,12 +71,12 @@ test.describe("przejście, ograniczony ruch", () => {
     const pozycja = await page.locator(SEKCJA).evaluate((el) => getComputedStyle(el.firstElementChild ?? el).position);
     expect(pozycja).not.toBe("sticky");
   });
-  // Render 3D v3 (08.12): przy ograniczonym ruchu stoi na plakacie (klatka 125 renderu) i się nie odtwarza.
-  test("render 3D: wideo z plakatem v3 i źródłami, przy ograniczonym ruchu nie gra", async ({ page }) => {
+  // Render 3D v4.1 (09.12): przy ograniczonym ruchu stoi na plakacie (ostatnia klatka renderu) i się nie odtwarza.
+  test("render 3D: wideo z plakatem v4.1 i źródłami, przy ograniczonym ruchu nie gra", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     const wideo = page.locator(`${SEKCJA} video`);
-    await expect(wideo).toHaveAttribute("poster", "/wideo/render-v3/plakat.jpg");
+    await expect(wideo).toHaveAttribute("poster", "/wideo/render-v4-1/plakat.jpg");
     await expect(wideo.locator("source")).toHaveCount(2);
     await expect(page.locator('[data-qa="render-scena"]')).toHaveAttribute("data-render", "wideo");
     await expect.poll(() => wideo.evaluate((el) => (el instanceof HTMLVideoElement ? el.paused : null))).toBe(true);
