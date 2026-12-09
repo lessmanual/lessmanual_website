@@ -44,6 +44,38 @@ turndown.addRule("przyciskDzialu", {
   filter: (node) => node.nodeName === "BUTTON" && ["hero-klawisz", "pokoj"].includes(node.getAttribute("data-qa") ?? ""),
   replacement: (tresc) => `\n- ${tresc.trim()}\n`,
 });
+// Zakładki panelu (Przykład / Opinia / Pomysły oraz wybór rozmowy) to też przyciski jeden obok drugiego: lista, nie jedno słowo.
+turndown.addRule("zakladka", {
+  filter: (node) => node.nodeName === "BUTTON" && node.getAttribute("role") === "tab",
+  replacement: (tresc) => `\n- ${tresc.trim()}\n`,
+});
+
+/**
+ * Przygotowanie DOM przed konwersją. Na stronie spacje i zawijanie robi CSS (flex, display:block na spanach),
+ * a turndown widzi sąsiednie <span> bez tekstu między nimi i skleja je w jedno słowo („AgentDzień dobry”).
+ * Zmiany dotyczą tylko wersji dla botów; treść widoczna dla człowieka zostaje ta sama.
+ */
+function przygotujDom(root) {
+  const doc = root.ownerDocument;
+  // Inicjał awatara („D” przed „Dawid Kar”) jest dekoracją z aria-hidden i dla czytnika też nie istnieje.
+  // Skrócona wersja podpisu zakładki („Pytanie”) dubluje pełną („Pytanie klienta”): na stronie przełącza je CSS.
+  for (const el of root.querySelectorAll('[aria-hidden="true"], [class*="Karty_krotka"]')) el.remove();
+  // Etykieta rozmowy i pola dokumentu: „Agent: Dzień dobry…”.
+  for (const el of root.querySelectorAll('[class*="zrodloEtykieta"]')) el.after(doc.createTextNode(": "));
+  // Nagłówek opinii: „imię · podpis”.
+  for (const kto of root.querySelectorAll('[class*="Karty_kto"]')) {
+    for (const dziecko of Array.from(kto.children).slice(1)) dziecko.before(doc.createTextNode(" · "));
+  }
+  // Nagłówek efektu i jego opis to dwa spany obok siebie: każdy własnym akapitem.
+  for (const el of root.querySelectorAll('[class*="Karty_efekt"]')) {
+    for (const span of [el.previousElementSibling, el]) {
+      if (span?.tagName !== "SPAN") continue;
+      const akapit = doc.createElement("p");
+      akapit.innerHTML = span.innerHTML;
+      span.replaceWith(akapit);
+    }
+  }
+}
 
 async function generate(route) {
   const url = `${BASE}${route}`;
@@ -56,6 +88,7 @@ async function generate(route) {
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   const main = doc.querySelector("main") || doc.body;
+  przygotujDom(main);
   const md = turndown
     .turndown(main.innerHTML)
     .replace(/\]\(([^)\n]+)\)(?=\[)/g, "]($1)\n\n")

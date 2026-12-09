@@ -3,7 +3,7 @@
 > Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 38 spraw w pierwszym tygodniu, 8 ofert w toku.
 
 > Source: https://www.lessmanual.ai/systemy/panel-firmy
-> Generated: 2026-12-08T19:26:35.759Z
+> Generated: 2026-12-09T23:52:38.659Z
 
 ---
 

@@ -45,4 +45,21 @@ describe("public/md/index.txt jest zgodne z tym, co widzi człowiek", () => {
       expect(MD_STRONY_GLOWNEJ).not.toContain(stary);
     }
   });
+  // Zlepki typu „DDawid Karopinia w Google” czy „AgentDzień dobry” powstają, gdy turndown skleja sąsiednie <span>
+  // bez tekstu między nimi (uwaga QA 10.12). Mała litera tuż przed wielką to ich ślad; wyjątki to nazwy własne
+  // pisane CamelCase, wymienione jawnie, żeby nowy zlepek nie przeszedł niezauważony.
+  it("nie ma zlepków słów (mała litera tuż przed wielką poza znanymi nazwami własnymi)", () => {
+    const NAZWY_WLASNE = ["LessManual", "LinkedIn", "SharePoint", "SharePointa", "WordPress", "OpenAI", "ChatGPT", "YouTube"];
+    const zlepek = /[a-ząćęłńóśźż][A-ZĄĆĘŁŃÓŚŹŻ]/;
+    const podejrzane = MD_STRONY_GLOWNEJ.split("\n")
+      .filter((linia) => !linia.includes("http") && !linia.startsWith("> Generated"))
+      .map((linia) => NAZWY_WLASNE.reduce((reszta, nazwa) => reszta.replaceAll(nazwa, ""), linia))
+      .filter((linia) => zlepek.test(linia));
+    expect(podejrzane).toEqual([]);
+  });
+
+  it("etykiety rozmowy mają dwukropek, a podpis opinii separator", () => {
+    expect(MD_STRONY_GLOWNEJ).toContain("Agent: Dzień dobry, w czym mogę pomóc?");
+    expect(MD_STRONY_GLOWNEJ).toMatch(/Dawid Kar · opinia w Google/);
+  });
 });

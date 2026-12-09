@@ -115,7 +115,8 @@ describe("teksty v4 1:1", () => {
     expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].nazwa)).toEqual(nazwy);
     expect(HOME_V4.hero.klawisze).toEqual(["Recepcja", "Marketing", "Sprzedaż", "Operacje", "Logistyka"]);
     expect(HOME_V4.stopka.dzialy.map((d) => d.label)).toEqual(nazwy);
-    expect(JSON.stringify(HOME_V4)).not.toMatch(/Pokaż/);
+    // Zakaz dotyczy etykiet typu „Pokaż: Recepcja”; dymek Bzyka „Pokażę system…” (10.12) jest zwykłym zdaniem.
+    expect(JSON.stringify(HOME_V4)).not.toMatch(/Pokaż(?!ę)/);
   });
 
   it("opinie Google i LinkedIn są 1:1 z constants.ts, bo to cudze słowa i nie wolno ich poprawiać", () => {

@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T22:55:09.153Z
+> Generated: 2026-12-09T23:52:37.287Z
 
 ---
 
@@ -47,17 +47,7 @@ Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane kl
 2.  Obejrzyj film
 3.  Zobacz przykład
 
-Kliknij pokój, a pokażę system, który w nim pracuje.
-
-Recepcja
-
-Marketing
-
-Sprzedaż
-
-Operacje
-
-Logistyka
+Pokażę system, który pracuje w wybranym pokoju.
 
 - Recepcja
 - Marketing
@@ -89,7 +79,9 @@ Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożen
 
 Efekt
 
-Odbiera i umawia, także wieczoremTelefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
+Odbiera i umawia, także wieczorem
+
+Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
 
 Czego nie zrobi
 
@@ -99,7 +91,9 @@ Czego nie zrobi
 -   Przełożenie wpisuje sam, gdy program na to pozwala. Jeśli nie, przekazuje je recepcji gotowe do kliknięcia.
 -   Agent mówi na początku, że rozmowa może być nagrywana. Zbiera tylko dane potrzebne do wizyty.
 
-PrzykładOpiniaPomysły
+- Przykład
+- Opinia
+- Pomysły
 
 Dane przykładowe
 
@@ -107,17 +101,19 @@ Dane przykładowe
 
 Wybierz rozmowę i zobacz, co agent zapisał dla zespołu.
 
-Umówienie wizytyPrzełożenie wizytyStatus zamówienia
+- Umówienie wizyty
+- Przełożenie wizyty
+- Status zamówienia
 
 Rozmowa po godzinach, 18:42
 
-AgentDzień dobry, w czym mogę pomóc?
+Agent: Dzień dobry, w czym mogę pomóc?
 
-KlientMówi Anna Kowalczyk. Chcę umówić pierwszą wizytę u dermatologa.
+Klient: Mówi Anna Kowalczyk. Chcę umówić pierwszą wizytę u dermatologa.
 
-AgentMam wolny wtorek o 9:30. Zapisać?
+Agent: Mam wolny wtorek o 9:30. Zapisać?
 
-KlientTak, poproszę.
+Klient: Tak, poproszę.
 
 Zgłoszenie dla zespołu
 
@@ -139,11 +135,11 @@ Potwierdzenie wysłane SMS-em
 
 Zbudowany dla poradni medycznej, oddany 21.09.2026
 
-AgentDzień dobry, w czym mogę pomóc?
+Agent: Dzień dobry, w czym mogę pomóc?
 
-KlientChcę przełożyć wizytę z czwartku. Mówi Jan Wiśniewski.
+Klient: Chcę przełożyć wizytę z czwartku. Mówi Jan Wiśniewski.
 
-AgentMam wolny poniedziałek o 10:00. Pasuje?
+Agent: Mam wolny poniedziałek o 10:00. Pasuje?
 
 Zgłoszenie dla zespołu
 
@@ -165,11 +161,11 @@ Recepcja, mail z prośbą o zmianę
 
 Zbudowany dla poradni medycznej, oddany 21.09.2026
 
-KlientMówi Ewa Lis. Kiedy przyjdzie zamówienie 5120?
+Klient: Mówi Ewa Lis. Kiedy przyjdzie zamówienie 5120?
 
-AgentWyjechało dziś rano, kurier będzie jutro do 14:00. Wysłać numer przesyłki SMS?
+Agent: Wyjechało dziś rano, kurier będzie jutro do 14:00. Wysłać numer przesyłki SMS?
 
-KlientTak, poproszę.
+Klient: Tak, poproszę.
 
 Zgłoszenie dla zespołu
 
@@ -191,7 +187,7 @@ Numer przesyłki wysłany SMS
 
 W budowie dla sklepu internetowego
 
-BBartosz ŁaskawiecCEO Eighteen Studio
+Bartosz Łaskawiec · CEO Eighteen Studio
 
 Referencja
 
@@ -235,7 +231,9 @@ System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i
 
 Efekt
 
-Nic nie wychodzi bez Twojego „ok”Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
+Nic nie wychodzi bez Twojego „ok”
+
+Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
 
 Czego nie zrobi
 
@@ -244,7 +242,9 @@ Czego nie zrobi
 
 -   Gotowe filmy i raport ruchu to rozszerzenie. Raport wymaga dostępu do Google Search Console.
 
-PrzykładOpiniaPomysły
+- Przykład
+- Opinia
+- Pomysły
 
 Działa u klientów, dane przykładowe
 
@@ -252,9 +252,11 @@ Działa u klientów, dane przykładowe
 
 Wybierz źródło tematu i zobacz plan, który dostajesz do akceptacji.
 
-Pytanie klientaPytanieNowy produktProduktStary wpis do odświeżeniaOdświeżenie
+- Pytanie klienta
+- Nowy produkt
+- Stary wpis do odświeżenia
 
-Odklient sklepu
+Od: klient sklepu
 
 Czy lampy biurowe można podłączyć do czujnika ruchu? Ile to oszczędza w miesiącu?
 
@@ -276,11 +278,11 @@ Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
 Nowy produkt w sklepie
 
-NazwaPanel LED 60×60, 36 W
+Nazwa: Panel LED 60×60, 36 W
 
-KategoriaOświetlenie biurowe
+Kategoria: Oświetlenie biurowe
 
-CechaBarwa neutralna 4000 K
+Cecha: Barwa neutralna 4000 K
 
 Plan do zatwierdzenia
 
@@ -300,13 +302,13 @@ Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
 Wpis na blogu sklepu
 
-TytułJak dobrać żarówki LED do salonu
+Tytuł: Jak dobrać żarówki LED do salonu
 
-Ostatnia zmianamarzec 2024
+Ostatnia zmiana: marzec 2024
 
-W tekściemodele, których nie ma już w ofercie
+W tekście: modele, których nie ma już w ofercie
 
-Z Googlecoraz mniej wejść od pół roku
+Z Google: coraz mniej wejść od pół roku
 
 Plan do zatwierdzenia
 
@@ -330,7 +332,7 @@ Działa w dwóch sklepach, w pierwszym od grudnia 2025
 
 Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).
 
-MMarcin Pietrasikopinia w Google
+Marcin Pietrasik · opinia w Google
 
 Opinia Google
 
@@ -376,7 +378,9 @@ System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sy
 
 Efekt
 
-Powód kontaktu przy każdej firmieHandlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
+Powód kontaktu przy każdej firmie
+
+Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
 
 Czego nie zrobi
 
@@ -386,7 +390,9 @@ Czego nie zrobi
 -   Źródła dobieramy do Twojej branży.
 -   Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.
 
-PrzykładOpiniaPomysły
+- Przykład
+- Opinia
+- Pomysły
 
 Działa u klientów, dane przykładowe
 
@@ -394,7 +400,9 @@ Działa u klientów, dane przykładowe
 
 Wybierz sygnał i zobacz ocenę firmy oraz następny krok.
 
-Wiadomość z rynkuRejestr firmOgłoszenie o pracę
+- Wiadomość z rynku
+- Rejestr firm
+- Ogłoszenie o pracę
 
 Przykładowa wiadomość z portalu regionalnego
 
@@ -476,7 +484,7 @@ Działa codziennie u klienta pod NDA od 12.10.2026
 
 W pomiarze z 20.10.2026 trafnych było 131 ze 134 sprawdzonych firm. Podobny bot szuka przetargów dla zakładu recyklingu.
 
-AArek SkuzaCEO and boards advisor on AI Powered Growth
+Arek Skuza · CEO and boards advisor on AI Powered Growth
 
 Rekomendacja na LinkedIn
 
@@ -526,7 +534,9 @@ System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o 
 
 Efekt
 
-Zamówienie dopiero po „tak” klientaZamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
+Zamówienie dopiero po „tak” klienta
+
+Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
 
 Czego nie zrobi
 
@@ -535,7 +545,8 @@ Czego nie zrobi
 
 -   O dostępności mówi, gdy podłączymy Twój stan magazynu.
 
-PrzykładPomysły
+- Przykład
+- Pomysły
 
 Działa u klientów, dane przykładowe
 
@@ -543,7 +554,9 @@ Działa u klientów, dane przykładowe
 
 Wybierz wiadomość i zobacz zamówienie, które system z niej złożył.
 
-SMSMailPDF
+- SMS
+- Mail
+- PDF
 
 SMS od +48 600 \*\*\* 214
 
@@ -569,9 +582,9 @@ czwartek
 
 Uruchomiony u dystrybutora napojów 15.10.2026
 
-OdDelikatesy na Osiedlu
+Od: Delikatesy na Osiedlu
 
-TematZamówienie tygodniowe
+Temat: Zamówienie tygodniowe
 
 Proszę o 40 szt. kawy ziarnistej 1 kg i 24 szt. herbaty czarnej. Dostawa do piątku, faktura na firmę jak zawsze.
 
@@ -601,17 +614,17 @@ Uruchomiony u dystrybutora napojów 15.10.2026
 
 Zamówienie od klienta (PDF)
 
-Numer2026/311
+Numer: 2026/311
 
-ZamawiającyWarsztat ślusarski spod Kielc
+Zamawiający: Warsztat ślusarski spod Kielc
 
-Blacha ocynkowana 1,0 mm, 1250×250020 ark.
+Blacha ocynkowana 1,0 mm, 1250×2500: 20 ark.
 
-Blacha nierdzewna 2,0 mm, 1000×20006 ark.
+Blacha nierdzewna 2,0 mm, 1000×2000: 6 ark.
 
-Cięcie na wymiar400×600 mm
+Cięcie na wymiar: 400×600 mm
 
-Dostawa20.11.2026
+Dostawa: 20.11.2026
 
 Zamówienie gotowe do importu
 
@@ -671,7 +684,7 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 
 Efekt
 
-215Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.
+Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.
 
 Czego nie zrobi
 
@@ -681,7 +694,9 @@ Czego nie zrobi
 -   Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.
 -   Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.
 
-PrzykładOpiniaPomysły
+- Przykład
+- Opinia
+- Pomysły
 
 Działa u klientów, dane przykładowe
 
@@ -689,21 +704,23 @@ Działa u klientów, dane przykładowe
 
 Wybierz dokument i zobacz pola, które system z niego odczytał.
 
-Dokument przyjęciaPZFakturaFakturaZlecenie transportoweZlecenie
+- Dokument przyjęcia
+- Faktura
+- Zlecenie transportowe
 
 Dokument przyjęcia PZ
 
-NrPZ/0412/10/26
+Nr: PZ/0412/10/26
 
-Data14.10.2026
+Data: 14.10.2026
 
-DostawcaSkup złomu spod Radomia
+Dostawca: Skup złomu spod Radomia
 
-Kabel miedziany kat. 21 284 kg
+Kabel miedziany kat. 2: 1 284 kg
 
-Aluminium, profile362 kg
+Aluminium, profile: 362 kg
 
-PrzyjąłA. Nowak
+Przyjął: A. Nowak
 
 Wiersz w arkuszu handlowca
 
@@ -731,13 +748,13 @@ Działa u klienta od kwietnia 2026
 
 Faktura VAT
 
-NrFV/2026/10/118
+Nr: FV/2026/10/118
 
-SprzedawcaHurtownia budowlana spod Płocka
+Sprzedawca: Hurtownia budowlana spod Płocka
 
-Pozycjecement, klej, siatka
+Pozycje: cement, klej, siatka
 
-Termin płatności23.10.2026
+Termin płatności: 23.10.2026
 
 Wiersz w rejestrze kosztów
 
@@ -761,15 +778,15 @@ Ten sam mechanizm, przykład możliwości
 
 Zlecenie transportowe
 
-NrZT/77/10/26
+Nr: ZT/77/10/26
 
-TrasaPoznań → Ostrava (CZ)
+Trasa: Poznań → Ostrava (CZ)
 
-Załadunek21.10.2026, 7:00
+Załadunek: 21.10.2026, 7:00
 
-Ładunek18,4 t, 33 palety
+Ładunek: 18,4 t, 33 palety
 
-Nr rejestracyjnynie wpisano
+Nr rejestracyjny: nie wpisano
 
 Wiersz w planie transportów
 
@@ -797,7 +814,7 @@ Ten sam mechanizm, przykład możliwości
 
 U klienta pod NDA system uporządkował 9 674 z 9 674 plików dokumentacji technicznej (lipiec 2026).
 
-DDawid Karopinia w Google
+Dawid Kar · opinia w Google
 
 Opinia Google
 
@@ -825,9 +842,7 @@ Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-
 
 Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.
 
-1.  1
-
-    ### Rozmowa i zakres na piśmie
+1.  ### Rozmowa i zakres na piśmie
 
     My
 
@@ -837,9 +852,7 @@ Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, �
 
     Rozmowa i kilka przykładowych dokumentów
 
-2.  2
-
-    ### Pierwszy system
+2.  ### Pierwszy system
 
     My
 
@@ -849,9 +862,7 @@ Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, �
 
     Dostępy i spotkanie raz w tygodniu, na końcu odbiór
 
-3.  3
-
-    ### Opieka i kolejne systemy
+3.  ### Opieka i kolejne systemy
 
     My
 
@@ -906,7 +917,7 @@ Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko t
 
     > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
 
--   AArek SkuzaCEO and boards advisor on AI Powered Growth
+-   Arek Skuza · CEO and boards advisor on AI Powered Growth
 
     Rekomendacja na LinkedIn
 
@@ -918,25 +929,25 @@ Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko t
 
     [Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)
 
--   DDawid Kar
+-   Dawid Kar
 
     Opinia Google
 
     > Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.
 
--   BBartosz ŁaskawiecCEO Eighteen Studio
+-   Bartosz Łaskawiec · CEO Eighteen Studio
 
     Referencja
 
     > W Eighteen Studio zleciliśmy LessManual budowę asystentki głosowej dla poradni Pain Clinic. Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. Bartek koordynował całość, od konfiguracji po poprawki po testach poradni. Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.
 
--   ![Zdjęcie profilu Google: CreativeDanceRumia](https://www.lessmanual.ai/images/opinie/creativedancerumia.jpg)CreativeDanceRumia15 opinii
+-   ![Zdjęcie profilu Google: CreativeDanceRumia](https://www.lessmanual.ai/images/opinie/creativedancerumia.jpg)CreativeDanceRumia · 15 opinii
 
     Opinia Google
 
     > Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.
 
--   MMaciej Osiecki8 opinii
+-   Maciej Osiecki · 8 opinii
 
     Opinia Google
 
