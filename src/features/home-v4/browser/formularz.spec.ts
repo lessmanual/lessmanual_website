@@ -69,8 +69,10 @@ function etykieta(pytanieId: string, odpowiedzId: string): string {
   return odpowiedz.etykieta;
 }
 
+// Etykiety na stronie mają twarde spacje po jednoliterowych spójnikach (twardeSpacje), a konfiguracja zwykłe:
+// spacja we wzorcu to dowolny biały znak, który w JS obejmuje też U+00A0.
 function dokladnie(tekst: string): RegExp {
-  return new RegExp(`^\\s*${tekst.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`);
+  return new RegExp(`^\\s*${tekst.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s")}\\s*$`);
 }
 
 // Decyzja o cookies zapisana przed załadowaniem: baner zgody nie przykrywa przycisków pod obciążeniem całego zestawu.
