@@ -15,7 +15,7 @@ const DESCRIPTION =
   "Partner technologiczny dla firm prowadzonych przez właściciela. Firmę prowadzi Bartłomiej Chudzik. Budujemy systemy AI i opiekujemy się nimi po wdrożeniu.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Kim jesteśmy | LessManual",
+  title: "Bartłomiej Chudzik i LessManual: kim jesteśmy",
   description: DESCRIPTION,
   path: "/o-nas",
 });

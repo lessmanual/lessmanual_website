@@ -27,7 +27,7 @@ import {
   type TrasaZKalendarzem,
 } from "@/content/formularz";
 import { LINKS } from "@/content/site";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
 import { twardeSpacje } from "@/lib/twarde-spacje";
 import { zrodloDoFormularza, zrodloZAdresu, type ZrodloWejscia } from "@/lib/zrodlo-wejscia";
 import {
@@ -528,7 +528,8 @@ export function LeadForm() {
     });
     setWysylanie(false);
     if (wynik.ok) {
-      trackEvent("form_submit", { route: "odsiew" });
+      // Odsiew to nie lead: osobna nazwa, żeby zdarzenie kluczowe GA4 `form_submit` nie liczyło odmów (R6 P7).
+      trackEvent(ZDARZENIE_ODSIEWU, { route: "odsiew" });
       przejdzDo({ rodzaj: "odsiew_gotowe" });
       return;
     }

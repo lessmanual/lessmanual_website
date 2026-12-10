@@ -13,6 +13,7 @@ import { JSDOM } from "jsdom";
 import TurndownService from "turndown";
 
 // Te same trasy co MARKDOWNABLE_ROUTES w src/middleware.ts i ALLOWED w src/app/md/[[...slug]]/route.ts.
+// /blog celowo poza listą (R6 P6, 10.12): lista wpisów zmienia się z bazy, a statyczna kopia z 27.07 linkowała wpisy z noindex.
 // Do 08.12.2026 lista zawierała nieistniejące /oferta/*, a warianty markdown zostały z wersji 3 strony
 // (10 pytań w formularzu, stara ocena), więc boty z Accept: text/markdown dostawały nieaktualny tekst.
 const ROUTES = [
@@ -25,7 +26,6 @@ const ROUTES = [
   "/o-nas",
   "/faq",
   "/kontakt",
-  "/blog",
 ];
 
 const BASE = process.env.MD_GEN_BASE || "http://localhost:3000";

@@ -1,9 +1,9 @@
-# Systemy AI dla firm: przykłady z wdrożeń | LessManual
+# Wdrożenie AI w firmie: przykłady systemów | LessManual
 
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-09T23:52:37.730Z
+> Generated: 2026-12-10T15:28:13.145Z
 
 ---
 
@@ -56,7 +56,7 @@ Każda firma pracuje na innych programach, więc każdy system budujemy pod konk
 
 ## Umów rozmowę o systemie dla Twojej firmy
 
-Formularz ma 7 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem.
+Formularz ma 7 pytań i zajmuje około 2 minut. Na końcu wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 

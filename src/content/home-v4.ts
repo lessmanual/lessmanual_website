@@ -772,6 +772,13 @@ const FAQ = {
           },
         ]
       : []),
+    // R6 B1 (10.12): fraza „agencja AI” (231 wyświetleń w 3 miesiące) w nagłówku strony głównej. Odpowiedź ze zdań,
+    // które już stoją na stronie (hero, „inna-firma”, Współpraca), bez nowych obietnic i liczb.
+    {
+      id: "agencja-ai",
+      q: "Czym różnicie się od agencji AI?",
+      a: "Gotowych rozwiązań nie sprzedajemy. Budujemy system pod programy, na których pracuje Twoja firma, i opiekujemy się nim po wdrożeniu. Efekt zapisujemy liczbą przed startem, a jeśli system go nie daje, poprawiamy go na nasz koszt.",
+    },
     {
       id: "obietnica",
       q: "Czego nie obejmuje obietnica efektu?",
@@ -806,9 +813,11 @@ const STOPKA = {
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [
     { label: "Mapa AI firmy", href: "/#pytanie-mapa-ai" },
-    { label: "Pytania", href: "/#pytania" },
+    // R6 P2 (10.12): /faq i /kontakt dostają link ze stopki, bo żadna strona do nich nie linkowała.
+    { label: "Pytania", href: "/faq" },
     { label: "Kim jesteśmy", href: "/o-nas" },
     { label: "Blog", href: "/blog" },
+    { label: "Kontakt", href: "/kontakt" },
   ],
   // Adresy kontaktu żyją w LINKS (site.ts importuje ten plik, więc tu tylko klucz); SiteFooter je rozwiązuje.
   kontakt: [

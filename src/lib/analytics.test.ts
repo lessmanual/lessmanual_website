@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
-import { nazwyCookiesGa, trackEvent, zbudujSkryptGa } from "@/lib/analytics";
+import { nazwyCookiesGa, trackEvent, zbudujSkryptGa, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
 
 describe("trackEvent", () => {
   afterEach(() => {
@@ -56,5 +57,19 @@ describe("nazwyCookiesGa", () => {
       "_gid",
     ]);
     expect(nazwyCookiesGa("")).toEqual([]);
+  });
+});
+
+// Zdarzenie kluczowe GA4 to `form_submit`. Gdy trasa odsiewu je wysyła, raport liczy odmowy jako leady.
+describe("zdarzenie odsiewu", () => {
+  it("ma własną nazwę, różną od form_submit", () => {
+    expect(ZDARZENIE_ODSIEWU).toBe("form_odsiew");
+    expect(ZDARZENIE_ODSIEWU).not.toBe("form_submit");
+  });
+
+  it("LeadForm wysyła form_submit tylko dla tras z rozmową lub dużej firmy, nigdy dla odsiewu", () => {
+    const zrodlo = readFileSync("src/components/form/LeadForm.tsx", "utf-8");
+    expect(zrodlo).not.toMatch(/trackEvent\("form_submit",\s*\{\s*route:\s*"odsiew"/);
+    expect(zrodlo).toContain("trackEvent(ZDARZENIE_ODSIEWU");
   });
 });

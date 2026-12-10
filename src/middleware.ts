@@ -11,7 +11,6 @@ const MARKDOWNABLE_ROUTES = new Set([
   "/systemy/okazje-sprzedazowe-i-przetargi",
   "/systemy/panel-firmy",
   "/systemy/tresci-sklepu-pod-google",
-  "/blog",
 ]);
 
 export function middleware(request: NextRequest) {

@@ -1015,6 +1015,14 @@ Miejsce: FAQ → odpowiedź o modelach AI · limit 200 zn. · decyzja Bartka 12.
 
 W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem.
 
+Miejsce: FAQ → pytanie o agencję AI (dodane 10.12, R6 B1: fraza „agencja AI” w nagłówku strony głównej) · limit 70 zn. · długość 32 zn.
+
+Czym różnicie się od agencji AI?
+
+Miejsce: FAQ → odpowiedź o agencji AI · limit 300 zn. · długość 228 zn. · zdania z hero, pytań „inna firma” i Współpracy, bez nowych obietnic i liczb
+
+Gotowych rozwiązań nie sprzedajemy. Budujemy system pod programy, na których pracuje Twoja firma, i opiekujemy się nim po wdrożeniu. Efekt zapisujemy liczbą przed startem, a jeśli system go nie daje, poprawiamy go na nasz koszt.
+
 Miejsce: FAQ → pytanie ostatnie (cel linku z karty Gwarancja) · limit 70 zn. · długość 36 zn.
 
 Czego nie obejmuje obietnica efektu?

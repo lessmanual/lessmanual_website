@@ -15,7 +15,6 @@ const ALLOWED = new Set([
   "systemy/okazje-sprzedazowe-i-przetargi",
   "systemy/panel-firmy",
   "systemy/tresci-sklepu-pod-google",
-  "blog",
 ]);
 
 export async function GET(

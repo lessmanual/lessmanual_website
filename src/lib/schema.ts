@@ -41,7 +41,7 @@ export function generateBlogPostSchema(post: BlogPost) {
       name: "Bartłomiej Chudzik",
       url: "https://www.lessmanual.ai",
     },
-    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "LessManual.ai", url: SITE_URL },
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "LessManual", url: SITE_URL },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.lessmanual.ai/blog/${post.slug}`,
@@ -105,7 +105,8 @@ export const PERSON_NODE = {
 export const ORGANIZATION_NODE = {
   "@type": "ProfessionalService",
   "@id": ORGANIZATION_ID,
-  name: "LessManual.ai",
+  name: "LessManual",
+  alternateName: "LessManual.ai",
   legalName: "LessManual Bartłomiej Chudzik",
   url: SITE_URL,
   description: META.llmsSentence,
@@ -125,7 +126,7 @@ export const ORGANIZATION_NODE = {
     availableLanguage: "pl",
     areaServed: "PL",
   },
-  sameAs: [LINKS.linkedinBartek, LINKS.googleProfile],
+  sameAs: [LINKS.linkedinCompany, LINKS.googleProfile, LINKS.youtube],
   areaServed: {
     "@type": "Country",
     name: "Polska",
@@ -135,7 +136,8 @@ export const ORGANIZATION_NODE = {
 const WEBSITE_NODE = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  name: "LessManual.ai",
+  name: "LessManual",
+  alternateName: "LessManual.ai",
   url: SITE_URL,
   inLanguage: "pl-PL",
   publisher: {

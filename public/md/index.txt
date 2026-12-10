@@ -1,9 +1,9 @@
-# Systemy AI szyte na miarę dla firm | LessManual
+# Automatyzacja AI dla firm: systemy na miarę | LessManual
 
-> Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
+> Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-10T08:15:28.519Z
+> Generated: 2026-12-10T15:28:12.992Z
 
 ---
 
@@ -26,6 +26,10 @@ Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Tw
 -   24+ firm
 -   31 wdrożeń
 -   5,0 w Google (4 opinie)
+
+> „To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.”
+
+![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/_next/image?url=%2Fimages%2Fopinie%2Fmarcin-pietrasik.jpg&w=64&q=75)★★★★★ Marcin Pietrasik, opinia w Google
 
 ## Gdzie u Ciebie ucieka najwięcej czasu?
 
@@ -986,6 +990,10 @@ Ile mojego czasu to zajmie?
 
 Na start rozmowa i kilka przykładowych dokumentów. W trakcie budowy spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał, a sprawy techniczne prowadzimy my.
 
+Czym jest Mapa AI firmy?
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
 Jak wygląda płatność?
 
 Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze. Opieka to stała kwota miesięczna z oferty. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty. Koszt szybkiego pilota podajemy na rozmowie i odliczamy go od wdrożenia.
@@ -993,6 +1001,10 @@ Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i
 Czy modele AI pracują na moich danych poza Unią Europejską?
 
 W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem.
+
+Czym różnicie się od agencji AI?
+
+Gotowych rozwiązań nie sprzedajemy. Budujemy system pod programy, na których pracuje Twoja firma, i opiekujemy się nim po wdrożeniu. Efekt zapisujemy liczbą przed startem, a jeśli system go nie daje, poprawiamy go na nasz koszt.
 
 Czego nie obejmuje obietnica efektu?
 

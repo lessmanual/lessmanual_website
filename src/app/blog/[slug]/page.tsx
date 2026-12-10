@@ -154,7 +154,7 @@ export default async function BlogPostPage({
               <div className={styles.meta}>
                 <span>Redaktor: Bartłomiej Chudzik</span>
                 <span aria-hidden="true">·</span>
-                <span>Founder &amp; CTO, LessManual.ai</span>
+                <span>Założyciel, LessManual</span>
                 {post.published_at && (
                   <>
                     <span aria-hidden="true">·</span>

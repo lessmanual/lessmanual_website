@@ -19,6 +19,9 @@ export const MEDIA_FLAGS = {
 export const LINKS = {
   form: "/#formularz",
   linkedinBartek: "https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197",
+  // Strona firmy i kanał marki (R6 P3, 10.12): trafiają do Organization.sameAs, osobisty profil Bartka tylko do Person.
+  linkedinCompany: "https://www.linkedin.com/company/lessmanual",
+  youtube: "https://www.youtube.com/@LessManualAI",
   linkedinRecommendations:
     "https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/",
   // Stały link wizytówki „LessManual - Agencja Automatyzacji AI” w Mapach Google (Bartek 11.11;
@@ -53,9 +56,9 @@ export const PROOF = {
 } as const;
 
 export const META = {
-  title: "Systemy AI szyte na miarę dla firm | LessManual",
+  title: "Automatyzacja AI dla firm: systemy na miarę | LessManual",
   description:
-    "Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.",
+    "Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.",
   ogTitle: "Systemy AI, które ograniczają ręczną pracę w firmie",
   ogDescription:
     "Budujemy systemy etapami i każdy etap wyceniamy przed startem. Dane należą do Ciebie, system przekazujemy po zakończeniu opieki.",
@@ -427,7 +430,7 @@ export const FAQ = {
 
 export const FINAL_CTA = {
   title: "Umów rozmowę o systemie dla Twojej firmy",
-  body: "Formularz ma 7 pytań i zajmuje około 2 minut. Prowadzi przez niego Bzyk. Na końcu wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem.",
+  body: "Formularz ma 7 pytań i zajmuje około 2 minut. Na końcu wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem.",
   note: "Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
 } as const;
 

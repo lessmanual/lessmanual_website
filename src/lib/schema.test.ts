@@ -15,7 +15,8 @@ const organization = ORGANIZATION_NODE;
 
 describe("ORGANIZATION_SCHEMA", () => {
   it("describes the company with the one sentence chatbots should quote", () => {
-    expect(organization.name).toBe("LessManual.ai");
+    expect(organization.name).toBe("LessManual");
+    expect(organization.alternateName).toBe("LessManual.ai");
     expect(organization.description).toBe(META.llmsSentence);
     expect(organization.areaServed.name).toBe("Polska");
   });
@@ -31,8 +32,10 @@ describe("ORGANIZATION_SCHEMA", () => {
     expect(organization.identifier.value).toBe(organization.taxID);
   });
 
-  it("links profiles that confirm the entity: LinkedIn and the Google Maps listing", () => {
-    expect(organization.sameAs).toEqual([LINKS.linkedinBartek, LINKS.googleProfile]);
+  it("links profiles that confirm the entity: company LinkedIn, the Google Maps listing and the YouTube channel", () => {
+    expect(organization.sameAs).toEqual([LINKS.linkedinCompany, LINKS.googleProfile, LINKS.youtube]);
+    // Osobisty profil Bartka należy tylko do Person (R6 P3).
+    expect(organization.sameAs).not.toContain(LINKS.linkedinBartek);
     expect(organization.contactPoint.email).toBe(LINKS.email);
   });
 

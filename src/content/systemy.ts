@@ -31,7 +31,7 @@ const PRICE_FAQ: FaqItem = {
 const PAGE_COPY: readonly SystemPageCopy[] = [
   {
     slug: "odczyt-dokumentow",
-    metaTitle: "System AI do odczytu dokumentów i faktur | LessManual",
+    metaTitle: "OCR dokumentów z maila do arkusza i ERP | LessManual",
     metaDescription:
       "Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 215 dokumentów w pół roku, każdy bez błędu przetwarzania.",
     h1: "System, który przepisuje dokumenty z maila do arkusza",
@@ -66,7 +66,7 @@ const PAGE_COPY: readonly SystemPageCopy[] = [
   },
   {
     slug: "okazje-sprzedazowe-i-przetargi",
-    metaTitle: "System AI do wyszukiwania przetargów i klientów | LessManual",
+    metaTitle: "Wyszukiwanie przetargów z AI dla handlowców | LessManual",
     metaDescription:
       "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 62 tematy w tydzień, 11 z 13 sygnałów trafnych.",
     h1: "System, który codziennie szuka okazji sprzedażowych dla handlowców",
@@ -187,7 +187,7 @@ export const VISIBLE_CARDS: readonly SystemCard[] = SYSTEMS.cards.filter((card) 
 
 export const SYSTEMS_INDEX = {
   h1: "Systemy AI dla firm, które już pracują u klientów",
-  metaTitle: "Systemy AI dla firm: przykłady z wdrożeń | LessManual",
+  metaTitle: "Wdrożenie AI w firmie: przykłady systemów | LessManual",
   metaDescription:
     "Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.",
   intro: SYSTEMS.intro,

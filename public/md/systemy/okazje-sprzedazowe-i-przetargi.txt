@@ -1,9 +1,9 @@
-# System AI do wyszukiwania przetargów i klientów | LessManual
+# Wyszukiwanie przetargów z AI dla handlowców | LessManual
 
 > Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 62 tematy w tydzień, 11 z 13 sygnałów trafnych.
 
 > Source: https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi
-> Generated: 2026-12-09T23:52:38.342Z
+> Generated: 2026-12-10T15:28:13.991Z
 
 ---
 
