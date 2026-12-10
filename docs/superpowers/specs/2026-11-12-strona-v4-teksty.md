@@ -822,7 +822,7 @@ Notatka: 01.12 odczyt wizytówki Google pokazuje 5,0 i 4 opinie (Marcin Pietrasi
 
 Miejsce: Opinie → karta 1 (Google) · 1:1 · długość 390 zn.
 
-„Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.”
+„Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”. Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.”
 
 Podpis: Marcin Pietrasik · ★★★★★
 

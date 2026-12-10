@@ -193,8 +193,8 @@
   .zacheta {
     order: -1;
     align-self: center;
-    min-height: 0;
-    margin-top: 12px;
+    min-height: 44px;
+    margin-top: 4px;
   }
 }
 

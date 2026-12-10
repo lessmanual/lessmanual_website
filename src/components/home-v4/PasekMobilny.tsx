@@ -87,7 +87,7 @@ export function PasekMobilny() {
         data-widoczny={widoczny ? "true" : "false"}
         inert={!widoczny}
       >
-        <button type="button" className={`lm-btn lm-btn--primary ${styles.przycisk}`} onClick={przejdzDoFormularza}>
+        <button type="button" className={`lm-btn lm-btn--primary ${styles.przycisk}`} onClick={() => przejdzDoFormularza()}>
           {HOME_V4.cta.pasek}
         </button>
       </div>

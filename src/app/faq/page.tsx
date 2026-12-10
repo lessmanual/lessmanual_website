@@ -25,7 +25,7 @@ export default function FaqPage() {
   const faqSchema = generateFaqPageSchema(FAQ.items);
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Strona główna", url: SITE_URL },
-    { name: "FAQ", url: PAGE_URL },
+    { name: "Pytania", url: PAGE_URL },
   ]);
 
   return (
@@ -35,7 +35,7 @@ export default function FaqPage() {
       <SiteHeader />
       <main className={styles.main}>
         <div className={`lm-container ${styles.head}`}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "FAQ" }]} />
+          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Pytania" }]} />
           <h1 className={`${styles.title} ${styles.titleWide}`}>{FAQ.title}</h1>
           <div className={styles.faq}>
             {FAQ.items.map((item, index) => (

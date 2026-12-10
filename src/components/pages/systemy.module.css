@@ -308,6 +308,13 @@
   margin: 24px 0 0;
 }
 
+/* Cel dotyku 44 px na telefonie (QA runda 3: link miał 20 px wysokości). */
+.wszystkie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 /* ---------- Indeks /systemy ---------- */
 .glowaSrodek {
   padding-block: 48px 40px;

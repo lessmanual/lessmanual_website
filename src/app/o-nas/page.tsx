@@ -53,7 +53,7 @@ export default function ONasPage() {
               <p>
                 <a
                   href={LINKS.linkedinBartek}
-                  className="lm-link"
+                  className={`lm-link ${naStronie.linkDotyk}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

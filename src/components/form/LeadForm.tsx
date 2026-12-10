@@ -996,7 +996,7 @@ export function LeadForm() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section className={styles.karta} aria-label="Formularz kwalifikujący">
+      <section id="formularz-karta" className={styles.karta} aria-label="Formularz kwalifikujący">
         {postep !== null ? (
           <div className={styles.postep}>
             <p className={styles.postepOpis}>

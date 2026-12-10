@@ -435,6 +435,13 @@
   min-height: 44px;
 }
 
+/* Linki mają 44 px wysokości, a bieżąca pozycja i ukośniki nie: bez wyrównania tekst linków stał 10 px niżej (QA runda 3). */
 .crumbs {
   margin-bottom: 8px;
+  align-items: center;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
 }

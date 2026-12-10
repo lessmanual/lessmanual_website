@@ -12,7 +12,7 @@ function naKlik(zdarzenie: MouseEvent<HTMLAnchorElement>) {
   if (zdarzenie.button !== 0 || zdarzenie.metaKey || zdarzenie.ctrlKey || zdarzenie.shiftKey || zdarzenie.altKey) return;
   zdarzenie.preventDefault();
   zglosPrefill({ rodzaj: "droga", droga: "B" });
-  przejdzDoFormularza();
+  przejdzDoFormularza({ naKarte: true });
 }
 
 // Jedyne miejsce w sekcji Współpraca z drogą do Mapy AI: po usunięciu kafli wejść (01.12) zaznacza w pytaniu 6
