@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-10T17:03:39.384Z
+> Generated: 2026-12-10T17:56:41.251Z
 
 ---
 
@@ -925,7 +925,7 @@ Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko t
 
     Opinia Google
 
-    > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
+    > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”. Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
 
 -   Arek Skuza · CEO and boards advisor on AI Powered Growth
 
