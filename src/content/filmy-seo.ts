@@ -6,7 +6,7 @@ import { FILM_HERO, HOME_V4, type DzialId } from "./home-v4";
 import { SITE_URL } from "./site";
 import { ORGANIZATION_ID } from "@/lib/schema";
 
-export type FilmSeoId = "hero" | DzialId;
+export type FilmSeoId = "hero" | "wspolpraca" | DzialId;
 
 // Dane, których nie da się wyprowadzić z home-v4.ts. Transkrypcja = tekst z plików WebVTT bez znaczników czasu
 // (film-seo.test.ts porównuje je z plikami), czas trwania z ffprobe zaokrąglony do sekundy (test sprawdza z plikiem mp4).
@@ -23,10 +23,17 @@ export const ZDANIE_O_RECEPCJI = "System zbudowaliśmy dla poradni medycznej; fi
 
 // Jedno źródło prawdy: zdanie zależy od działu, żeby opis i JSON-LD nie obiecały więcej niż jest prawdą.
 export function zdanieOKlientach(id: FilmSeoId): string {
-  return id === "telefony" ? ZDANIE_O_RECEPCJI : ZDANIE_O_KLIENTACH;
+  if (id === "telefony") return ZDANIE_O_RECEPCJI;
+  if (id === "wspolpraca") return ZDANIE_O_WSPOLPRACY;
+  return ZDANIE_O_KLIENTACH;
 }
 
+// Film o współpracy nie pokazuje systemu, tylko wzory dokumentów (zakres, protokół odbioru, raport), więc nie twierdzimy,
+// że „działa u klientów”; to samo mówi plakietka w kadrze „Wzory dokumentów, dane przykładowe” (decyzja Bartka 10.12).
+export const ZDANIE_O_WSPOLPRACY = "Film pokazuje wzory dokumentów współpracy na danych przykładowych.";
+
 export const NAZWA_FILMU_HERO = "Kim jesteśmy i jak zaczynamy";
+export const NAZWA_FILMU_WSPOLPRACY = "Jak wygląda współpraca";
 
 export const DANE_FILMOW: Record<FilmSeoId, DaneFilmu> = {
   hero: {
@@ -35,6 +42,13 @@ export const DANE_FILMOW: Record<FilmSeoId, DaneFilmu> = {
     czasTrwaniaS: 40,
     transkrypcja:
       "Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Twojej głowie? LessManual buduje systemy AI, które przejmują tę pracę. Każdy pod Twoje programy i według Twoich zasad. Robimy to dla firm od 10 do 100 osób. System odbiera telefony, odpisuje na maile, przyjmuje zamówienia i szuka klientów. Na danych Twojej firmy. Ty ustalasz, czego mu nie wolno, na przykład obiecywać rabatów. A każdy jego ruch widzisz w panelu. Zaczynamy od rozmowy z Bartkiem, bez opłat. Potem dostajesz na piśmie zakres i efekt. Pierwszy system testujemy na nowych sprawach, a po starcie dalej się nim opiekujemy. Napisz, co dziś zabiera Ci najwięcej czasu.",
+  },
+  wspolpraca: {
+    opis:
+      "Film pokazuje, jak wygląda współpraca z LessManual krok po kroku: zakres z efektem zapisanym liczbą i podziałem zadań na piśmie przed startem, płatność etapami, cotygodniowe spotkania w trakcie budowy, odbiór na danych firmy, a po nim miesięczny raport i kwartalny przegląd.",
+    czasTrwaniaS: 57,
+    transkrypcja:
+      "Oddajesz komuś proces w firmie i chcesz wiedzieć, kto za co odpowiada? U nas masz to na piśmie, zanim zaczniemy. Po rozmowie Bartek sam spisuje zakres. Jest w nim efekt zapisany liczbą i to, jak go zmierzymy. Do tego etapy z ceną każdego i podział: co robimy my, a co Ty. Płacisz etapami. Część przy zamówieniu, część, gdy zobaczysz działający system, resztę po odbiorze. W trakcie budowy widzimy się raz w tygodniu, a Twoje zadania są na jednej liście. Dotychczasowy sposób pracy działa do odbioru. Odbierasz system po sprawdzeniu na swoich danych. Jeśli nie daje zapisanego efektu, poprawiamy go na nasz koszt. Po odbiorze system zostaje pod naszą opieką. Co miesiąc dostajesz raport. Co kwartał siadamy z Tobą i mówimy, co dalej i ile to kosztuje. A jeśli kiedyś zakończysz współpracę, dostajesz aktualną dokumentację, wszystkie dostępy i eksport danych. Wypełnij krótki formularz. Bartek odpisuje w ciągu jednego dnia roboczego.",
   },
   telefony: {
     opis:
@@ -100,6 +114,20 @@ function filmHero(): FilmSeo | null {
   };
 }
 
+function filmWspolpracy(): FilmSeo | null {
+  const film = HOME_V4.wspolpraca.film.plik;
+  if (film === null) return null;
+  return {
+    id: "wspolpraca",
+    nazwa: NAZWA_FILMU_WSPOLPRACY,
+    ...DANE_FILMOW.wspolpraca,
+    opis: `${DANE_FILMOW.wspolpraca.opis} ${zdanieOKlientach("wspolpraca")}`,
+    sciezkaFilmu: film.src,
+    sciezkaPlakatu: film.poster,
+    sciezkaNapisow: film.napisy,
+  };
+}
+
 function filmDzialu(id: DzialId): FilmSeo | null {
   const karta = HOME_V4.dzialy.lista[id].karty[0];
   return {
@@ -115,7 +143,7 @@ function filmDzialu(id: DzialId): FilmSeo | null {
 
 // Filmy, które naprawdę są na stronie głównej (system bez filmu w home-v4.ts po prostu nie ma wpisu).
 export function filmySeo(): readonly FilmSeo[] {
-  const wszystkie = [filmHero(), ...DZIALY_Z_FILMEM.map(filmDzialu)];
+  const wszystkie = [filmHero(), ...DZIALY_Z_FILMEM.map(filmDzialu), filmWspolpracy()];
   return wszystkie.filter((film): film is FilmSeo => film !== null);
 }
 

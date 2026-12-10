@@ -652,7 +652,7 @@ Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, �
 
 Miejsce: Współpraca → podpis ramki filmu · limit 50 zn. · długość 38 zn.
 
-Film: jak wygląda współpraca, ok. 60 s
+Film: jak wygląda współpraca, 57 s
 
 Miejsce: Współpraca → etykieta przycisku play dla czytnika ekranu · limit 50 zn. · długość 36 zn.
 

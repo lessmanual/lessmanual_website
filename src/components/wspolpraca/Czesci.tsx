@@ -1,6 +1,7 @@
 import { HOME_V4 } from "@/content/home-v4";
 import { LinkMapyAI } from "@/components/home-v4/LinkMapyAI";
 import { RamkaFilmu } from "@/components/home-v4/KartaSystem";
+import { Transkrypcja } from "@/components/home-v4/Transkrypcja";
 import styles from "./Czesci.module.css";
 
 // Części sekcji Współpraca: nagłówek, film i dół z obietnicami.
@@ -24,7 +25,12 @@ export function NaglowekSekcji({ id }: { id: string }) {
 export function FilmWspolpracy({ className }: { className?: string }) {
   const { film } = HOME_V4.wspolpraca;
   if (film.plik === null) return null;
-  return <RamkaFilmu film={film.plik} tytul={film.odtworz} pomiar="wspolpraca" className={className} />;
+  return (
+    <div className={className}>
+      <RamkaFilmu film={film.plik} tytul={film.odtworz} pomiar="wspolpraca" />
+      <Transkrypcja film="wspolpraca" />
+    </div>
+  );
 }
 
 // Jeden styl ikon kafli w całej stronie: jasny kwadrat z ikoną w kolorze marki (globals.css, .lm-ikona-kafla).

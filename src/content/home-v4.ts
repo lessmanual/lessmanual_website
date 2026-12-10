@@ -543,15 +543,22 @@ const KROKI_WSPOLPRACY = [
   },
 ] as const satisfies readonly [KrokWspolpracy, KrokWspolpracy, KrokWspolpracy];
 
-// Film o współpracy (animacja trzech kroków, ok. 60 s) jeszcze nie istnieje: do tego czasu ramka z nieaktywnym play.
-const FILM_WSPOLPRACY: Film | null = null;
+// Film „Jak wygląda współpraca” (56,6 s, lektor, napisy wypalone; zaakceptowany przez Bartka 10.12). Tylko kadr 16:9,
+// jak filmy systemów: sekcja Współpraca stoi w zwykłym kontenerze, nie na pełną szerokość jak hero, więc ramka 16:9
+// wypełnia kontener także na telefonie, a kadr 9:16 nie miałby gdzie urosnąć (pliku 9:16 nie ma w repozytorium).
+// Przyrostek `-v2` jak przy reszcie serii (pole `wersja` w pomiarze GA4).
+const FILM_WSPOLPRACY: Film | null = {
+  src: "/wideo/wspolpraca/wspolpraca-v2-169.mp4",
+  poster: "/wideo/wspolpraca/wspolpraca-v2-169-plakat.jpg",
+  napisy: "/wideo/wspolpraca/wspolpraca-v2.vtt",
+};
 
 const WSPOLPRACA = {
   h2: "Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym",
   lead: "Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.",
   film: {
     plik: FILM_WSPOLPRACY,
-    podpis: "Film: jak wygląda współpraca, ok. 60 s",
+    podpis: "Film: jak wygląda współpraca, 57 s",
     odtworz: "Odtwórz film: jak wygląda współpraca",
   },
   etykietaTy: "Ty",

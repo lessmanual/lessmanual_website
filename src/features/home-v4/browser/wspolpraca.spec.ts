@@ -91,6 +91,30 @@ for (const vp of [
       }
     });
 
+    // 10.12: film „Jak wygląda współpraca” stoi pod wstępem i nad trzema krokami, startuje dopiero po kliknięciu
+    // i ma rozwijaną transkrypcję lektora (ta sama treść co w VideoObject).
+    test("film współpracy: nad krokami, start po kliknięciu, „Co mówi lektor” z transkrypcją", async ({ page }) => {
+      await doSekcji(page);
+      const film = page.locator(`${SEKCJA} [data-qa="film-ramka"]`);
+      await expect(film).toHaveCount(1);
+      const [yFilmu, yKroku] = await Promise.all([
+        film.evaluate((el) => el.getBoundingClientRect().y),
+        page.locator(KROK).first().evaluate((el) => el.getBoundingClientRect().y),
+      ]);
+      expect(yFilmu).toBeLessThan(yKroku);
+      const wideo = film.locator("video");
+      await expect(wideo).toHaveAttribute("preload", "none");
+      expect(await wideo.evaluate((el) => el instanceof HTMLVideoElement && el.controls)).toBe(false);
+      await film.locator('[data-qa="odtworz"]').click();
+      expect(await wideo.evaluate((el) => el instanceof HTMLVideoElement && el.controls)).toBe(true);
+      const transkrypcja = page.locator(`${SEKCJA} [data-qa="transkrypcja"]`);
+      await expect(transkrypcja.locator("summary")).toHaveText(HOME_V4.dzialy.panel.transkrypcja);
+      await transkrypcja.locator("summary").click();
+      await expect(transkrypcja.locator("p")).toContainText("Oddajesz komuś proces w firmie");
+      // Plakietka „Działa u klientów” nie należy do tego filmu: to wzory dokumentów.
+      await expect(page.locator(SEKCJA)).not.toContainText(/działa u klientów/i);
+    });
+
     test("bez starej osi, kafli kosztu i drobnego druku z cenami", async ({ page }) => {
       await doSekcji(page);
       for (const qa of ["os-krokow", "krok-osi", "kafel-drogi", "luk-powrotu", "polka", "tor-my", "tor-ty", "koszty", "kafel-kosztu", "drobny-druk-kosztow"]) {

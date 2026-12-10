@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-09T23:52:37.287Z
+> Generated: 2026-12-10T07:50:09.445Z
 
 ---
 
@@ -841,6 +841,10 @@ Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-
 ## Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym
 
 Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.
+
+Co mówi lektor
+
+Oddajesz komuś proces w firmie i chcesz wiedzieć, kto za co odpowiada? U nas masz to na piśmie, zanim zaczniemy. Po rozmowie Bartek sam spisuje zakres. Jest w nim efekt zapisany liczbą i to, jak go zmierzymy. Do tego etapy z ceną każdego i podział: co robimy my, a co Ty. Płacisz etapami. Część przy zamówieniu, część, gdy zobaczysz działający system, resztę po odbiorze. W trakcie budowy widzimy się raz w tygodniu, a Twoje zadania są na jednej liście. Dotychczasowy sposób pracy działa do odbioru. Odbierasz system po sprawdzeniu na swoich danych. Jeśli nie daje zapisanego efektu, poprawiamy go na nasz koszt. Po odbiorze system zostaje pod naszą opieką. Co miesiąc dostajesz raport. Co kwartał siadamy z Tobą i mówimy, co dalej i ile to kosztuje. A jeśli kiedyś zakończysz współpracę, dostajesz aktualną dokumentację, wszystkie dostępy i eksport danych. Wypełnij krótki formularz. Bartek odpisuje w ciągu jednego dnia roboczego.
 
 1.  ### Rozmowa i zakres na piśmie
 

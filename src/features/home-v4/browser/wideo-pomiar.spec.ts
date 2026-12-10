@@ -110,7 +110,30 @@ test.describe("pomiar wideo w GA4", () => {
     expect(nazwy).toEqual(["wideo_start", "wideo_postep"]);
   });
 
-  test("zmiana systemu (zamknięcie panelu) pauzuje jego film", async ({ page }) => {
+  // Film sekcji Współpraca ma własny identyfikator w GA4 („wspolpraca”) i nazwę pliku w polu `wersja`.
+  test("film współpracy po zgodzie daje wideo_start z film=wspolpraca", async ({ page }) => {
+    await przygotuj(page, true);
+    await poHydratacji(page);
+    const ramka = page.locator('#wspolpraca [data-qa="film-ramka"]');
+    await ramka.scrollIntoViewIfNeeded();
+    await ramka.locator('[data-qa="odtworz"]').click();
+    await ramka.locator("video").evaluate((wideo) => {
+      Object.defineProperty(wideo, "duration", { configurable: true, value: 57 });
+      let czas = 0;
+      Object.defineProperty(wideo, "currentTime", { configurable: true, get: () => czas, set: (v: number) => (czas = v) });
+      wideo.dispatchEvent(new Event("play"));
+      // Start liczy się po obejrzanych sekundach, nie po samym „play”, więc symulujemy płynne odtwarzanie.
+      for (let t = 0.25; t <= 15; t += 0.25) {
+        czas = t;
+        wideo.dispatchEvent(new Event("timeupdate"));
+      }
+    });
+    const wszystkie = await zdarzeniaWideo(page);
+    const start = wszystkie.find((z) => z.nazwa === "wideo_start");
+    expect(start?.params).toMatchObject({ film: "wspolpraca", wersja: "wspolpraca-v2-169.mp4" });
+  });
+
+  test("zmiana systemu (zamknięcie panelu) pauzuje jego film",async ({ page }) => {
     await przygotuj(page, true);
     await poHydratacji(page);
     await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));

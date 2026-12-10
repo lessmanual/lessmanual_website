@@ -34,8 +34,8 @@ function czasPliku(sciezka: string): number {
 const FILMY = filmySeo();
 
 describe("filmy do VideoObject", () => {
-  it("hero i pięć systemów mają wpis, bo każdy ma film v2", () => {
-    expect(FILMY.map((f) => f.id)).toEqual(["hero", ...DZIALY]);
+  it("hero, pięć systemów i współpraca mają wpis, bo każdy ma film v2", () => {
+    expect(FILMY.map((f) => f.id)).toEqual(["hero", ...DZIALY, "wspolpraca"]);
   });
 
   it("każdy film ma komplet pól wymaganych przez Google i pola dla modeli AI", () => {
@@ -60,7 +60,7 @@ describe("filmy do VideoObject", () => {
       expect(film.opis.split(/(?<=[.!?])\s/).length, film.id).toBeLessThanOrEqual(3);
       expect(film.opis.endsWith(zdanieOKlientach(film.id)), film.id).toBe(true);
       // Recepcja nie działa jeszcze u klientów: jej opis nie może tego twierdzić, pozostałe mają.
-      expect(film.opis.includes("działa u klientów"), film.id).toBe(film.id !== "telefony");
+      expect(film.opis.includes("działa u klientów"), film.id).toBe(film.id !== "telefony" && film.id !== "wspolpraca");
     }
   });
 
@@ -82,6 +82,24 @@ describe("filmy do VideoObject", () => {
     for (const film of FILMY) {
       expect(Math.abs(czasPliku(film.sciezkaFilmu) - film.czasTrwaniaS), film.id).toBeLessThanOrEqual(0.5);
     }
+  });
+});
+
+describe("film o współpracy", () => {
+  const film = FILMY.find((f) => f.id === "wspolpraca");
+
+  // Film pokazuje wzory dokumentów, nie działający system: opis nie może twierdzić „działa u klientów” (decyzja Bartka 10.12).
+  it("ma nazwę widoczną na stronie, opis o wzorach dokumentów i transkrypcję lektora", () => {
+    expect(film).toBeDefined();
+    if (film === undefined) return;
+    const s = videoObjectSchema(film);
+    expect(s.name).toBe("Jak wygląda współpraca");
+    expect(s.description).toContain("wzory dokumentów");
+    expect(s.description).not.toMatch(/działa u klientów/);
+    expect(s.transcript).toMatch(/^Oddajesz komuś proces w firmie/);
+    expect(s.duration).toBe("PT57S");
+    expect(s.thumbnailUrl).toBe(`${SITE_URL}/wideo/wspolpraca/wspolpraca-v2-169-plakat.jpg`);
+    expect(HOME_V4.wspolpraca.film.podpis).toContain("57 s");
   });
 });
 
