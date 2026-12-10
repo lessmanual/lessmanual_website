@@ -148,19 +148,6 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
           </div>
         </section>
 
-        {page.karta ? (
-          <section className={styles.sekcja} aria-labelledby="efekt">
-            <div className="lm-container">
-              <h2 id="efekt" className={styles.h2}>
-                {labels.effect}
-              </h2>
-              <div className={styles.efektKarta}>
-                <p className={styles.efektTekst}>{page.effect}</p>
-              </div>
-            </div>
-          </section>
-        ) : null}
-
         <section className={styles.sekcja} aria-labelledby="pytania">
           <div className="lm-container">
             <h2 id="pytania" className={styles.h2}>

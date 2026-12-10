@@ -82,7 +82,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "handlowiec ocenia każdą sprawę, a odrzucone z powodem pomagają zawęzić wyszukiwanie.",
     ],
     afterList:
-      "W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.",
+      "W tygodniu od 19 do 26 października 2026 handlowcy dostali 62 tematy. W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.",
     effect:
       "W tygodniu od 19 do 26 października 2026 handlowcy dostali 62 tematy. W kolejnym tygodniu ocenili 11 z 13 sygnałów od firm jako trafne (zakład recyklingu).",
     faq: [
@@ -145,6 +145,8 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "poradniki i rankingi publikujemy według harmonogramu, pod dotychczasowymi adresami, jeśli wpis już istnieje;",
       "co miesiąc pokazujemy, co weszło na stronę.",
     ],
+    afterList:
+      "W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów (raport z 21.09.2026).",
     effect:
       "Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (raport z 21.09.2026). W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów.",
     faq: [

@@ -230,20 +230,6 @@
   color: var(--ink-2);
 }
 
-.efektKarta {
-  padding: 28px;
-  border-radius: var(--radius-xl);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  max-width: 880px;
-}
-
-@media (min-width: 768px) {
-  .efektKarta {
-    padding: 36px 40px;
-  }
-}
-
 /* ---------- Jak zaczynamy: wyjaśnienie Mapy AI i pilota ---------- */
 .wyjasnienie {
   margin: 28px 0 0;
