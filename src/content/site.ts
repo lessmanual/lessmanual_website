@@ -4,6 +4,7 @@
 // Liczby z datą stanu, aktualizacja raz w tygodniu (PLAN_BUDOWY_STRONY.md pkt 5).
 
 import { HOME_V4 } from "./home-v4";
+import { utwardz } from "@/lib/twarde-spacje";
 
 export const SITE_URL = "https://www.lessmanual.ai";
 
@@ -378,7 +379,7 @@ export const TESTIMONIALS = {
   arekRole: "rekomendacja na LinkedIn",
 } as const;
 
-export const FAQ = {
+const FAQ_DAWNE = {
   title: "Pytania o systemy AI, które słyszymy najczęściej",
   items: [
     {
@@ -427,6 +428,24 @@ export const FAQ = {
     },
   ],
 } as const;
+
+// Strona /faq ma jedno źródło z FAQ głównej (QA 10.12 runda 2, N1): najpierw wszystkie pytania z głównej, potem tylko
+// te z dawnej listy, których temat nie stoi na głównej. Pozostałe pytania dawnej listy (specyficzna firma, brak
+// efektu, zakres obietnicy, koniec współpracy, wpływ na pracę, czas, błąd AI) mają na głównej swoje odpowiedniki.
+const PYTANIA_TYLKO_NA_FAQ: readonly string[] = [
+  "Ile kosztuje system AI dla mojej firmy?",
+  "Ile trwa uruchomienie pierwszego systemu?",
+  "Co z moimi danymi i RODO?",
+  "Czym różni się Mapa AI firmy od szybkiego pilota?",
+];
+
+export const FAQ = utwardz({
+  title: FAQ_DAWNE.title,
+  items: [
+    ...HOME_V4.faq.pytania.map(({ q, a }) => ({ q, a })),
+    ...FAQ_DAWNE.items.filter((pytanie) => PYTANIA_TYLKO_NA_FAQ.includes(pytanie.q)),
+  ],
+});
 
 export const FINAL_CTA = {
   title: "Umów rozmowę o systemie dla Twojej firmy",

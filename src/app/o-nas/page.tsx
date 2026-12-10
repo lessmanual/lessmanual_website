@@ -10,6 +10,7 @@ import styles from "@/components/pages/pages.module.css";
 import naStronie from "./o-nas.module.css";
 import { DowodONas } from "./DowodONas";
 import { ABOUT, LINKS, SITE_URL } from "@/content/site";
+import { twardeSpacje } from "@/lib/twarde-spacje";
 import { generateAboutPageSchema, generateBreadcrumbSchema } from "@/lib/schema";
 
 const PAGE_URL = `${SITE_URL}/o-nas`;
@@ -46,7 +47,7 @@ export default function ONasPage() {
             <div className={styles.aboutText}>
               {ABOUT.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="lm-lead">
-                  {paragraph}
+                  {twardeSpacje(paragraph)}
                 </p>
               ))}
               <p>

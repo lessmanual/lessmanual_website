@@ -4,13 +4,13 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ArrowRight } from "@/components/site/Icons";
-import { BiezacaStrona } from "@/components/pages/BiezacaStrona";
 import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { JsonLd } from "@/components/pages/JsonLd";
+import { FilmNaMiejscu } from "@/components/pages/FilmNaMiejscu";
 import { PrzyciskRozmowy } from "@/components/pages/PrzyciskRozmowy";
 import pages from "@/components/pages/pages.module.css";
 import styles from "@/components/pages/systemy.module.css";
-import { HOME_V4 } from "@/content/home-v4";
+import { HOME_V4, type DzialId, type KartaFilm } from "@/content/home-v4";
 import { FINAL_CTA, SITE_URL } from "@/content/site";
 import { PANEL_FIRMY, SYSTEMS_INDEX, SYSTEMY_DZIALOW, SYSTEM_PAGES } from "@/content/systemy";
 import { twardeSpacje } from "@/lib/twarde-spacje";
@@ -35,6 +35,9 @@ type KartaIndeksu = {
   podstronaHref: string | null;
   /** Link do panelu na stronie głównej; Panel firmy go nie ma. */
   panelHref: string | null;
+  /** Film panelu i dział do odtwarzacza na miejscu; null dla Panelu firmy. */
+  film: KartaFilm | null;
+  dzialId: DzialId | null;
 };
 
 const [PRZED, SYSTEM, EFEKT] = HOME_V4.dzialy.etykiety;
@@ -53,6 +56,8 @@ const KARTY: readonly KartaIndeksu[] = [
     efekt: system.efekt,
     podstronaHref: system.podstronaHref,
     panelHref: system.panelHref,
+    film: HOME_V4.dzialy.lista[system.dzial].karty[0],
+    dzialId: system.dzial,
   })),
   {
     klucz: "panel-firmy",
@@ -65,8 +70,83 @@ const KARTY: readonly KartaIndeksu[] = [
     efekt: PANEL_FIRMY.efekt,
     podstronaHref: PANEL_FIRMY.podstronaHref,
     panelHref: null,
+    film: null,
+    dzialId: null,
   },
 ];
+
+const PANEL_KLUCZ = "panel-firmy";
+function znajdzPanel(): KartaIndeksu {
+  const panel = KARTY.find((karta) => karta.klucz === PANEL_KLUCZ);
+  if (!panel) throw new Error("Brak Panelu firmy w KARTY");
+  return panel;
+}
+const PANEL = znajdzPanel();
+const DZIALY_INDEKSU = KARTY.filter((karta) => karta.klucz !== PANEL_KLUCZ);
+// Jedna plakietka „Działa u klientów, dane przykładowe” nad działami, które tak działają; Recepcja (agent głosowy
+// nie jest na produkcji) i inne wyjątki mają własną plakietkę przy swoim wierszu (QA 10.12 runda 2, N8).
+const DZIALAJACE = DZIALY_INDEKSU.filter((karta) => karta.plakietka === HOME_V4.dzialy.plakietkaPokazu);
+const PRZYKLADY = DZIALY_INDEKSU.filter((karta) => karta.plakietka !== HOME_V4.dzialy.plakietkaPokazu);
+
+function KartaDzialu({ karta }: { karta: KartaIndeksu }) {
+  return (
+    <article className={styles.karta}>
+      <div>
+        <h3 className={styles.h3}>{karta.tytul}</h3>
+        {karta.stan ? <p className={styles.stan}>{karta.stan}</p> : null}
+      </div>
+      <dl className={styles.trzy}>
+        <div>
+          <dt>{PRZED}</dt>
+          <dd>{karta.problem}</dd>
+        </div>
+        <div>
+          <dt>{SYSTEM}</dt>
+          <dd>{karta.rozwiazanie}</dd>
+        </div>
+        <div>
+          <dt>{EFEKT}</dt>
+          <dd className={styles.efektDd}>{karta.efekt}</dd>
+        </div>
+      </dl>
+      {karta.podstronaHref ? (
+        <div className={styles.akcje}>
+          <Link href={karta.podstronaHref} className="lm-btn lm-btn--secondary" data-qa="opis-systemu">
+            {HOME_V4.dzialy.panel.opisSystemu}
+            <ArrowRight className="lm-btn__arrow" />
+          </Link>
+          {karta.panelHref ? (
+            <a href={karta.panelHref} className="lm-link" data-qa="panel-systemu">
+              {OBEJRZYJ_FILM}
+            </a>
+          ) : null}
+        </div>
+      ) : karta.film && karta.dzialId ? (
+        // Recepcja i Operacje nie mają podstrony: film otwiera się na miejscu zamiast odsyłać na główną.
+        <FilmNaMiejscu karta={karta.film} dzial={karta.dzialId} etykieta={OBEJRZYJ_FILM} />
+      ) : null}
+    </article>
+  );
+}
+
+function WierszDzialu({ karta, zPlakietka = false }: { karta: KartaIndeksu; zPlakietka?: boolean }) {
+  return (
+    <section
+      className={styles.dzial}
+      aria-labelledby={`dzial-${karta.klucz}`}
+      data-qa="systemy-dzial"
+      data-dzial={karta.klucz}
+    >
+      <header>
+        <h2 id={`dzial-${karta.klucz}`} className={styles.h2}>
+          {karta.dzial}
+        </h2>
+        {zPlakietka ? <p className={styles.plakietka}>{karta.plakietka}</p> : null}
+      </header>
+      <KartaDzialu karta={karta} />
+    </section>
+  );
+}
 
 export default function SystemyPage() {
   const breadcrumb = generateBreadcrumbSchema([
@@ -86,7 +166,6 @@ export default function SystemyPage() {
       <JsonLd data={breadcrumb} />
       <JsonLd data={itemList} />
       <SiteHeader />
-      <BiezacaStrona />
       <main className={pages.main}>
         <div className={`lm-container ${styles.glowaSrodek}`}>
           <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Systemy" }]} />
@@ -100,62 +179,31 @@ export default function SystemyPage() {
             <h2 id="lista-systemow" className={styles.tylkoCzytnik}>
               Systemy według działów
             </h2>
+            <p className={`${styles.plakietka} ${styles.grupaPlakietka}`} data-qa="plakietka-grupy">
+              {HOME_V4.dzialy.plakietkaPokazu}
+            </p>
             <div className={styles.dzialy}>
-              {KARTY.map((karta) => (
-                <section
-                  key={karta.klucz}
-                  className={styles.dzial}
-                  aria-labelledby={`dzial-${karta.klucz}`}
-                  data-qa="systemy-dzial"
-                  data-dzial={karta.klucz}
-                >
-                  <header>
-                    <h2 id={`dzial-${karta.klucz}`} className={styles.h2}>
-                      {karta.dzial}
-                    </h2>
-                    <p className={styles.plakietka}>{karta.plakietka}</p>
-                  </header>
-                  <article className={styles.karta}>
-                    <div>
-                      <h3 className={styles.h3}>{karta.tytul}</h3>
-                      {karta.stan ? <p className={styles.stan}>{karta.stan}</p> : null}
-                    </div>
-                    <dl className={styles.trzy}>
-                      <div>
-                        <dt>{PRZED}</dt>
-                        <dd>{karta.problem}</dd>
-                      </div>
-                      <div>
-                        <dt>{SYSTEM}</dt>
-                        <dd>{karta.rozwiazanie}</dd>
-                      </div>
-                      <div>
-                        <dt>{EFEKT}</dt>
-                        <dd className={styles.efektDd}>{karta.efekt}</dd>
-                      </div>
-                    </dl>
-                    <div className={styles.akcje}>
-                      {karta.podstronaHref ? (
-                        <Link href={karta.podstronaHref} className="lm-btn lm-btn--secondary" data-qa="opis-systemu">
-                          {HOME_V4.dzialy.panel.opisSystemu}
-                          <ArrowRight className="lm-btn__arrow" />
-                        </Link>
-                      ) : null}
-                      {karta.panelHref ? (
-                        <a
-                          href={karta.panelHref}
-                          className={karta.podstronaHref ? "lm-link" : "lm-btn lm-btn--secondary"}
-                          data-qa="panel-systemu"
-                        >
-                          {OBEJRZYJ_FILM}
-                          {karta.podstronaHref ? null : <ArrowRight className="lm-btn__arrow" />}
-                        </a>
-                      ) : null}
-                    </div>
-                  </article>
-                </section>
+              {DZIALAJACE.map((karta) => (
+                <WierszDzialu key={karta.klucz} karta={karta} />
+              ))}
+              {PRZYKLADY.map((karta) => (
+                <WierszDzialu key={karta.klucz} karta={karta} zPlakietka />
               ))}
             </div>
+            <section
+              className={styles.dlaCalejFirmy}
+              aria-labelledby={`dzial-${PANEL.klucz}`}
+              data-qa="systemy-dzial"
+              data-dzial={PANEL.klucz}
+            >
+              <header>
+                <h2 id={`dzial-${PANEL.klucz}`} className={styles.h2}>
+                  {SYSTEMS_INDEX.dlaCalejFirmy}
+                </h2>
+                <p className={styles.plakietka}>{PANEL.plakietka}</p>
+              </header>
+              <KartaDzialu karta={PANEL} />
+            </section>
           </div>
         </section>
 

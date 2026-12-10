@@ -249,7 +249,11 @@ export function LeadForm() {
 
   // Prefill z kart działów („Tak, to u nas”): najpierw to, co kliknięto przed montażem formularza, potem nasłuch.
   useEffect(() => {
-    const zastosuj = (p: PrefillFormularza) => setOdpowiedzi((poprzednie) => zastosujPrefill(poprzednie, p));
+    const zastosuj = (p: PrefillFormularza) => {
+      // Droga z linku „Zacznij od Mapy AI” (klik bez przeładowania) pokazuje też opis Mapy nad pierwszym pytaniem.
+      if (p.rodzaj === "droga") setZMapa(p.droga === "B");
+      setOdpowiedzi((poprzednie) => zastosujPrefill(poprzednie, p));
+    };
     odbierzOczekujace().forEach(zastosuj);
     return nasluchujPrefill(zastosuj);
   }, []);

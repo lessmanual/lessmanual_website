@@ -467,3 +467,58 @@
 .glowaSrodek ol li:last-child {
   flex: none;
 }
+
+/* ---------- Indeks /systemy, runda 2 (N8, N11) ---------- */
+/* Film otwarty na miejscu pod kartą systemu bez podstrony (Recepcja, Operacje). */
+.filmNaMiejscu {
+  max-width: 720px;
+  margin-top: 4px;
+}
+
+/* „Obejrzyj film”: link albo przycisk, cel dotyku min. 44 px także na telefonie. */
+.akcje [data-qa="panel-systemu"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.akcje button[data-qa="panel-systemu"] {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Jedna plakietka nad działami, które działają u klientów; Recepcja ma własną przy swoim wierszu. */
+.grupaPlakietka {
+  margin: 0 0 24px;
+}
+
+/* Panel firmy to osobny blok „Dla całej firmy”, nie szósty dział: pełna szerokość, własne tło i obramowanie. */
+.dlaCalejFirmy {
+  margin-top: 24px;
+  padding: 32px 20px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .dlaCalejFirmy {
+    padding: 40px 32px;
+  }
+}
+
+.dlaCalejFirmy > header .h2 {
+  margin: 0 0 12px;
+}
+
+.dlaCalejFirmy .karta {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}

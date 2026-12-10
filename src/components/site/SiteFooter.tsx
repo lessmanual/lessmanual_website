@@ -1,8 +1,9 @@
-import Link from "next/link";
+import { LinkStrony } from "./LinkStrony";
 import { Logo } from "./Logo";
 import { CookieSettingsButton } from "@/components/legal/CookieSettingsButton";
 import { HOME_V4 } from "@/content/home-v4";
 import { LINKS } from "@/content/site";
+import { SYSTEM_PAGES } from "@/content/systemy";
 import styles from "./SiteFooter.module.css";
 
 type CelKontaktu = (typeof HOME_V4.stopka.kontakt)[number]["cel"];
@@ -46,11 +47,14 @@ export function SiteFooter() {
         <div>
           <h2 className={styles.heading}>{s.naglowki.systemy}</h2>
           <ul className={styles.list}>
-            {s.podstrony.map((pozycja) => (
-              <li key={pozycja.href}>
-                <Link href={pozycja.href}>{pozycja.label}</Link>
+            {SYSTEM_PAGES.map((strona) => (
+              <li key={strona.path}>
+                <LinkStrony href={strona.path}>{strona.nazwaKrotka}</LinkStrony>
               </li>
             ))}
+            <li>
+              <LinkStrony href={s.wszystkieSystemy.href}>{s.wszystkieSystemy.label}</LinkStrony>
+            </li>
           </ul>
         </div>
         <div>
@@ -63,7 +67,7 @@ export function SiteFooter() {
                 {pozycja.href.startsWith("/#") ? (
                   <a href={pozycja.href}>{pozycja.label}</a>
                 ) : (
-                  <Link href={pozycja.href}>{pozycja.label}</Link>
+                  <LinkStrony href={pozycja.href}>{pozycja.label}</LinkStrony>
                 )}
               </li>
             ))}
@@ -92,13 +96,13 @@ export function SiteFooter() {
       <div className={`lm-container ${styles.bottom}`}>
         <ul className={styles.prawne}>
           <li>
-            <Link href={LINKS.privacy}>{s.prawne[0]}</Link>
+            <LinkStrony href={LINKS.privacy}>{s.prawne[0]}</LinkStrony>
           </li>
           <li>
-            <Link href="/legal/polityka-cookies">{s.prawne[1]}</Link>
+            <LinkStrony href="/legal/polityka-cookies">{s.prawne[1]}</LinkStrony>
           </li>
           <li>
-            <Link href="/legal/regulamin">{s.prawne[2]}</Link>
+            <LinkStrony href="/legal/regulamin">{s.prawne[2]}</LinkStrony>
           </li>
           <li>
             <CookieSettingsButton className={styles.linkButton} />

@@ -39,24 +39,30 @@ for (const vp of [
       await expect(page.locator('[data-qa="systemy-dzial"][data-dzial="panel-firmy"]')).toBeVisible();
     });
 
-    test("Recepcja i Operacje nie mają linku do opisu, tylko do panelu na głównej; reszta ma oba", async ({ page }) => {
+    test("Recepcja i Operacje nie mają opisu, tylko film otwierany na miejscu; reszta ma opis i link do panelu", async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto("/systemy");
       for (const id of DZIALY) {
         const sekcja = page.locator(`[data-qa="systemy-dzial"][data-dzial="${id}"]`);
-        await expect(sekcja.locator('[data-qa="panel-systemu"]')).toHaveAttribute("href", `/#system-${id}`);
+        const film = sekcja.locator('[data-qa="panel-systemu"]');
         await expect(sekcja.locator('[data-qa="opis-systemu"]')).toHaveCount(BEZ_PODSTRONY.includes(id) ? 0 : 1);
+        if (BEZ_PODSTRONY.includes(id)) {
+          await expect(film).toHaveAttribute("aria-expanded", "false");
+        } else {
+          await expect(film).toHaveAttribute("href", `/#system-${id}`);
+        }
       }
     });
 
-    test("Recepcja ma plakietkę „Dane przykładowe”, pozostałe „Działa u klientów”", async ({ page }) => {
+    test("jedna plakietka nad działami z klientów, Recepcja ma własną „Dane przykładowe”", async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto("/systemy");
       const recepcja = page.locator('[data-qa="systemy-dzial"][data-dzial="telefony"] header');
       await expect(recepcja).toContainText("Dane przykładowe");
       await expect(recepcja).not.toContainText("Działa u klientów");
       const marketing = page.locator('[data-qa="systemy-dzial"][data-dzial="marketing"] header');
-      await expect(marketing).toContainText(HOME_V4.dzialy.plakietkaPokazu);
+      await expect(marketing).not.toContainText(HOME_V4.dzialy.plakietkaPokazu);
+      await expect(page.locator('[data-qa="plakietka-grupy"]')).toHaveText(HOME_V4.dzialy.plakietkaPokazu);
     });
 
     test("czas wypełnienia formularza jest podany raz", async ({ page }) => {

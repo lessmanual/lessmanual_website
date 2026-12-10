@@ -375,7 +375,7 @@ Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (rap
 
 Miejsce: Marketing → karta 3 → fragment opinii w wyglądzie Google · 1:1, fragment · długość 250 zn.
 
-„Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same".”
+„Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”.”
 
 Miejsce: Marketing → karta 3 → podpis · limit 70 zn. · długość 68 zn.
 
@@ -576,7 +576,7 @@ Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy
 
 Miejsce: Logistyka → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
-System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
 Miejsce: Logistyka → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
@@ -1090,7 +1090,7 @@ Miejsce: Stopka → znaki towarowe · limit 90 zn. · długość 61 zn.
 
 Microsoft, Azure i AWS są znakami towarowymi ich właścicieli.
 
-Notatka: od 10.12 „Mapa AI firmy” prowadzi do pytania „Czym jest Mapa AI firmy?” w FAQ (uwaga Bartka: sam link we Współpracy niczego nie wyjaśniał). Wcześniej prowadziła do linku „Zacznij od Mapy AI” we Współpracy (08.12: „Szybki pilot” usunięty razem z cennikiem), „Pytania” do FAQ, „Kim jesteśmy” do `/o-nas`, „Blog” do `/blog`. „Partner technologiczny” znika ze stopki (CSO: klienci nie używają tego słowa). Kolumna „Systemy” z S4 zamieniona na linki do działów, bo podstron systemów nie ma w nowym układzie. Zdanie o limicie 4 firm stoi przy cenach i na końcu strony, w stopce już nie.
+Notatka: od 10.12 „Mapa AI firmy” prowadzi do pytania „Czym jest Mapa AI firmy?” w FAQ (uwaga Bartka: sam link we Współpracy niczego nie wyjaśniał). Wcześniej prowadziła do linku „Zacznij od Mapy AI” we Współpracy (08.12: „Szybki pilot” usunięty razem z cennikiem), „Pytania” do FAQ, „Kim jesteśmy” do `/o-nas`, „Blog” do `/blog`. „Partner technologiczny” znika ze stopki (CSO: klienci nie używają tego słowa). Kolumna „Systemy” z S4 zamieniona na linki do działów, bo podstron systemów nie ma w nowym układzie. Zdanie o limicie 4 firm stoi przy cenach i na końcu strony, w stopce już nie. Od 10.12 (QA runda 2) nazwy w kolumnie Systemy to H1 podstron systemów (tytuły paneli), brane z `SYSTEM_PAGES`, a pod nimi „Wszystkie systemy”; „Pytania” w stopce prowadzi do `/faq`, które ma tę samą listę pytań co główna plus cztery pytania tylko z FAQ (koszt, czas uruchomienia, RODO, Mapa a pilot).
 
 ---
 

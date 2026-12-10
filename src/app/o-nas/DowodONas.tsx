@@ -2,6 +2,7 @@ import { KartaOpinia } from "@/components/home-v4/KartaOpinia";
 import liczby from "@/components/home-v4/DowodLiczby.module.css";
 import { HOME_V4, LICZBY_HERO } from "@/content/home-v4";
 import styles from "./o-nas.module.css";
+import { twardeSpacje } from "@/lib/twarde-spacje";
 
 // Dowód na /o-nas (QA 10.12: strona miała jeden blok tekstu i zdjęcie): te same trzy liczby i pierwsze dwie opinie co
 // na stronie głównej (Marcin pierwszy). Nie ma tu żadnego nowego tekstu; nagłówek opinii to nagłówek z głównej.
@@ -13,7 +14,7 @@ export function DowodONas() {
         <ul className={liczby.liczby}>
           {LICZBY_HERO.map((l) => (
             <li key={l.podpis} className={liczby.liczba}>
-              <span className={liczby.wartosc}>{l.wartosc}</span> <span className={liczby.podpis}>{l.podpis}</span>
+              <span className={liczby.wartosc}>{l.wartosc}</span> <span className={liczby.podpis}>{twardeSpacje(l.podpis)}</span>
             </li>
           ))}
         </ul>

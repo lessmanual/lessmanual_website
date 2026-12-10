@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { NAV } from "@/content/site";
+import { czyZModyfikatorem, przewinNaGore } from "./przewinNaGore";
 
 // Kotwice sekcji strony głównej z menu („/#dzialy” -> „dzialy”). Blog to osobna strona, nie sekcja.
 const SEKCJE: readonly string[] = NAV.flatMap((item) => (item.href.startsWith("/#") ? [item.href.slice(2)] : []));
@@ -40,22 +41,30 @@ function useAktywnaSekcja(naGlownej: boolean): string | null {
 }
 
 // Pozycje menu z podświetleniem miejsca: na głównej sekcja w środku ekranu dostaje aria-current="location",
-// na blogu pozycja Blog dostaje aria-current="page". Ten sam komponent rysuje menu w pigułce i w liście na telefonie.
+// na podstronie jej pozycja dostaje aria-current="page" i przewija na górę zamiast nic nie robić (QA 10.12, wada 20).
+// Ten sam komponent rysuje menu w pigułce i w liście na telefonie.
 export function SiteHeaderLinki({ className }: { className: string }) {
   const sciezka = usePathname();
   const aktywna = useAktywnaSekcja(sciezka === "/");
   return NAV.map((item) => {
     const sekcja = item.href.startsWith("/#") ? item.href.slice(2) : null;
-    const biezaca =
-      sekcja !== null
-        ? sekcja === aktywna
-          ? "location"
-          : undefined
-        : sciezka.startsWith(item.href)
-          ? "page"
-          : undefined;
+    // Poza stroną główną „Systemy” prowadzi do indeksu /systemy, bo kotwica #systemy istnieje tylko na głównej
+    // (QA 10.12 runda 2, N10: jedna etykieta, jeden cel na danej stronie).
+    const href = sciezka !== "/" && sekcja === "systemy" ? "/systemy" : item.href;
+    const celSciezka = href.startsWith("/#") ? null : href;
+    let biezaca: "page" | "location" | undefined;
+    if (celSciezka === null) {
+      biezaca = sekcja === aktywna ? "location" : undefined;
+    } else if (sciezka === celSciezka || sciezka.startsWith(`${celSciezka}/`)) {
+      biezaca = "page";
+    }
+    const naKlik = (zdarzenie: MouseEvent<HTMLAnchorElement>) => {
+      if (celSciezka === null || sciezka !== celSciezka || czyZModyfikatorem(zdarzenie)) return;
+      zdarzenie.preventDefault();
+      przewinNaGore();
+    };
     return (
-      <a key={item.href} href={item.href} className={className} aria-current={biezaca}>
+      <a key={item.href} href={href} className={className} aria-current={biezaca} onClick={naKlik}>
         {item.label}
       </a>
     );

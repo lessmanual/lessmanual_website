@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ArrowRight, Plus } from "@/components/site/Icons";
-import { BiezacaStrona } from "@/components/pages/BiezacaStrona";
 import { PrzyciskRozmowy } from "@/components/pages/PrzyciskRozmowy";
 import { FilmSystemu, TrzyObrazki, WarunkiSystemu } from "@/components/home-v4/KartaSystem";
 import { FormCta } from "@/components/pages/FormCta";
@@ -13,13 +12,11 @@ import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { JsonLd } from "@/components/pages/JsonLd";
 import pages from "@/components/pages/pages.module.css";
 import styles from "@/components/pages/systemy.module.css";
-import { HOME_V4 } from "@/content/home-v4";
 import { SITE_URL } from "@/content/site";
 import {
   SYSTEM_PAGES,
   SYSTEM_PAGE_LABELS,
   SYSTEMS_INDEX,
-  SYSTEMY_DZIALOW,
   WYJASNIENIE_MAPY,
   getSystemPage,
 } from "@/content/systemy";
@@ -71,8 +68,6 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
   ]);
   const others = SYSTEM_PAGES.filter((item) => item.slug !== page.slug);
   const labels = SYSTEM_PAGE_LABELS;
-  const pokaz =
-    SYSTEMY_DZIALOW.find((system) => system.dzial === page.dzial)?.plakietka ?? HOME_V4.dzialy.plakietkaPokazu;
 
   return (
     <>
@@ -80,7 +75,6 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumb} />
       <SiteHeader />
-      <BiezacaStrona />
       <main className={pages.main}>
         <section className={`lm-container ${styles.gora}`}>
           <div className={styles.goraUklad}>
@@ -102,7 +96,6 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
             {page.karta && page.dzial ? (
               <div className={styles.film}>
                 <FilmSystemu karta={page.karta} dzial={page.dzial} />
-                <p className={styles.pokaz}>{pokaz}</p>
               </div>
             ) : (
               <div className={styles.efektGora}>

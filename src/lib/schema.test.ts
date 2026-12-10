@@ -61,7 +61,7 @@ describe("generateFaqPageSchema", () => {
   it("maps every question and answer 1:1", () => {
     const schema = generateFaqPageSchema(FAQ.items);
     expect(schema["@type"]).toBe("FAQPage");
-    expect(schema.mainEntity).toHaveLength(11);
+    expect(schema.mainEntity).toHaveLength(FAQ.items.length);
     expect(schema.mainEntity[0]).toEqual({
       "@type": "Question",
       name: FAQ.items[0]?.q,

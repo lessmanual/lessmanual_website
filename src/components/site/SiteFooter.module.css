@@ -11,6 +11,8 @@
   gap: 32px 20px;
   /* Kontakt szerszy: adres e-mail ma się zmieścić w jednej linii. */
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  /* Kolumny od góry: długa nazwa systemu zawija się w swojej kolumnie i nie rozciąga sąsiednich wierszy (QA 10.12, N14). */
+  align-items: start;
 }
 
 .pelna {
@@ -55,6 +57,8 @@
   display: flex;
   align-items: center;
   min-height: 44px;
+  /* Zawinięta nazwa systemu nie zlewa się z następną (zrzut 10.12 runda 2): pion 6 px, jednowierszowe zostają 44 px. */
+  padding-block: 6px;
   color: #D4D4D8;
   text-decoration: none;
   font-size: 16px;

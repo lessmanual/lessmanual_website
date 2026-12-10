@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { HOME_V4 } from "@/content/home-v4";
 import { FAQ } from "@/content/site";
+import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 import { generateFaqPageSchema } from "@/lib/schema";
 
 // Stare nazwy produktów i ceny z poprzedniej oferty nie mogą wracać do FAQ (strona v3, 11.11.2026).
@@ -18,8 +20,14 @@ const FORBIDDEN = [
 ];
 
 describe("FAQ public copy", () => {
-  it("has the eleven questions from TEKSTY v3", () => {
-    expect(FAQ.items).toHaveLength(11);
+  // N1 (QA 10.12 runda 2): /faq ma jedno źródło z główną, więc zaczyna się od wszystkich jej pytań, a dalej idą tylko
+  // te, których temat na głównej nie stoi. Żadne pytanie nie występuje dwa razy.
+  it("starts with every question from the home page and repeats none", () => {
+    const glowna = HOME_V4.faq.pytania.map((p) => bezTwardychSpacji(p.q));
+    const faq = FAQ.items.map((p) => bezTwardychSpacji(p.q));
+    expect(faq.slice(0, glowna.length)).toEqual(glowna);
+    expect(faq.length).toBeGreaterThan(glowna.length);
+    expect(new Set(faq).size).toBe(faq.length);
   });
 
   it("exposes every question and answer in the FAQPage schema", () => {

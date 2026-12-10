@@ -4,6 +4,7 @@ import { NAZWA_FILMU_HERO } from "@/content/filmy-seo";
 import { LINKS } from "@/content/site";
 import { HeroFilm } from "./HeroFilm";
 import { Transkrypcja } from "./Transkrypcja";
+import { ZachetaFilmu } from "./ZachetaFilmu";
 import styles from "./HeroV4.module.css";
 
 // H1 z akcentem koloru jak w szkicu S4 („więcej kontroli” w miedzi). Gdy akcentu nie ma w H1, zostaje zwykły H1.
@@ -39,16 +40,17 @@ function FilmHero() {
         <>
           <HeroFilm film={film} tytul={NAZWA_FILMU_HERO} etykietaPrzycisku={hero.odtworzFilm} />
           {/* Rząd pod ramką: transkrypcja po lewej, zachęta ze strzałką do filmu po prawej (uwaga Bartka 10.12). Zachęta
-              jest tylko wizualna (aria-hidden): czytnik ekranu ma przycisk „Odtwórz film”, a powtórka byłaby szumem. */}
+              jest przyciskiem, który uruchamia film, ale dla czytnika ekranu to szum (aria-hidden, poza tabulatorem):
+              ma on przycisk „Odtwórz film” w ramce. */}
           <div className={styles.podFilmem}>
             <Transkrypcja film="hero" />
-            <p className={styles.zacheta} aria-hidden="true" data-qa="hero-zacheta">
+            <ZachetaFilmu>
               <svg className={styles.strzalka} width="28" height="22" viewBox="0 0 28 22" fill="none">
                 <path d="M26 19c-9 1-17-3-21-13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 <path d="M2 9l3-6 6 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               {hero.zachetaFilmu}
-            </p>
+            </ZachetaFilmu>
           </div>
         </>
       )}

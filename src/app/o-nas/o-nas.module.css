@@ -1,8 +1,17 @@
 /* Telefon: zdjęcie nad tekstem (QA 10.12: na 390 stało na samym końcu strony). Od 900 px siatka .about ma tekst
    po lewej i zdjęcie po prawej, więc kolejność z HTML zostaje. */
 @media (max-width: 899px) {
-  .zdjeciePierwsze {
+  figure.zdjeciePierwsze {
     order: -1;
+    /* N16 (QA 10.12 runda 2): na telefonie zdjęcie na pełną szerokość kolumny w kadrze około 4:3, twarz w górnej części. */
+    max-width: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  figure.zdjeciePierwsze img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
   }
 }
 

@@ -335,7 +335,7 @@ const MARKETING = {
       opinia: {
         zrodlo: "google",
         tekst:
-          "Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same\".",
+          "Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”.",
         podpis: "Marcin Pietrasik · opinia w Google",
       },
     },
@@ -481,7 +481,7 @@ const LOGISTYKA = {
       problem:
         "Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.",
       rozwiazanie:
-        "System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.",
+        "System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.",
       efekt: "Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.",
       czegoNieZrobi: [
         "Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.",
@@ -803,14 +803,9 @@ const STOPKA = {
     { label: NAZWY.zamowienia, dzial: "zamowienia" },
     { label: NAZWY.logistyka, dzial: "logistyka" },
   ] as const satisfies readonly { label: string; dzial: DzialId }[],
-  // Podstrony systemów (R2-SEO P0-1): cztery opisy i indeks na końcu, linkowane z każdej strony przez stopkę.
-  podstrony: [
-    { label: "Odczyt dokumentów", href: "/systemy/odczyt-dokumentow" },
-    { label: "Okazje i przetargi", href: "/systemy/okazje-sprzedazowe-i-przetargi" },
-    { label: "Panel firmy", href: "/systemy/panel-firmy" },
-    { label: "Treści sklepu pod Google", href: "/systemy/tresci-sklepu-pod-google" },
-    { label: "Wszystkie systemy", href: "/systemy" },
-  ],
+  // Podstrony systemów (R2-SEO P0-1): cztery opisy linkowane z każdej strony przez stopkę. Ich nazwy to H1 podstron
+  // (QA 10.12 runda 2, wada 4), więc SiteFooter bierze je z SYSTEM_PAGES; tu stoi tylko link do indeksu.
+  wszystkieSystemy: { label: "Wszystkie systemy", href: "/systemy" },
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [
     { label: "Mapa AI firmy", href: "/#pytanie-mapa-ai" },

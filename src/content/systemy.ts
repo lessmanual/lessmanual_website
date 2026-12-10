@@ -16,6 +16,8 @@ type SystemPageCopy = {
   /** Opis w Google, do 155 znaków. */
   metaDescription: string;
   h1: string;
+  /** Nazwa w stopce: początek H1 (tytułu panelu), żeby był ten sam system, a kolumna stopki nie łamała się na 3 linie. */
+  nazwaKrotka: string;
   lead: string;
   problem: string;
   howItWorks: readonly string[];
@@ -33,6 +35,7 @@ const PRICE_FAQ: FaqItem = {
 const SUROWE_TRESCI: readonly SystemPageCopy[] = [
   {
     slug: "odczyt-dokumentow",
+    nazwaKrotka: "Dokumenty i maile",
     metaTitle: "OCR dokumentów z maila do arkusza i ERP | LessManual",
     metaDescription:
       "Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 215 dokumentów w pół roku, każdy bez błędu przetwarzania.",
@@ -68,6 +71,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
   },
   {
     slug: "okazje-sprzedazowe-i-przetargi",
+    nazwaKrotka: "Klienci z powodem do rozmowy",
     metaTitle: "Wyszukiwanie przetargów z AI dla handlowców | LessManual",
     metaDescription:
       "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 62 tematy w tydzień, 11 z 13 sygnałów trafnych.",
@@ -103,6 +107,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
   },
   {
     slug: "panel-firmy",
+    nazwaKrotka: "Panel firmy",
     metaTitle: "Panel firmy: wszystkie boty i systemy AI w jednym miejscu",
     metaDescription:
       "Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 38 spraw w pierwszym tygodniu, 8 ofert w toku.",
@@ -117,7 +122,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "właściciel widzi stan bez pytania zespołu.",
     ],
     effect:
-      "W pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Handlowcy ocenili 24 z nich: przy 8 trwa przygotowanie oferty, 10 odrzucili z podanym powodem (zakład recyklingu).",
+      "U klienta z branży recyklingu: w pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Handlowcy ocenili 24 z nich: przy 8 trwa przygotowanie oferty, 10 odrzucili z podanym powodem.",
     faq: [
       {
         q: "Kiedy warto zbudować panel?",
@@ -132,6 +137,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
   },
   {
     slug: "tresci-sklepu-pod-google",
+    nazwaKrotka: "Treści z pytań klientów",
     metaTitle: "System AI do treści sklepu internetowego pod Google",
     metaDescription:
       "Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 2 906 kliknięć z Google z artykułów z 2026.",
@@ -288,6 +294,8 @@ export const SYSTEMS_INDEX = {
   metaDescription:
     "Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.",
   intro: twardeSpacje(SYSTEMS.intro),
+  /** Nagłówek bloku Panelu firmy, który nie jest działem (QA 10.12 runda 2, N8). */
+  dlaCalejFirmy: "Dla całej firmy",
   path: "/systemy",
   url: `${SITE_URL}/systemy`,
 } as const;

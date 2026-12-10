@@ -34,6 +34,7 @@
   font-size: clamp(32px, 5vw, 52px);
   line-height: 1.08;
   letter-spacing: -0.03em;
+  font-weight: 600;
   max-width: 22ch;
   margin: 0 0 24px;
 }
@@ -156,7 +157,8 @@
 
 .linkList {
   list-style: none;
-  margin: 0;
+  /* Odstęp od akapitu nad listą (404): margines jest tu, bo klasa narzędziowa przegrywała z tym modułem (QA 10.12, wada 17). */
+  margin: 24px 0 0;
   padding: 0;
   display: grid;
   gap: 12px;
@@ -423,4 +425,16 @@
 /* Bieżąca pozycja ścieżki: --ink-3 dawał 4,23:1 na tle strony, --ink-2 daje wymagane 4,5:1 (QA 10.12, wada 13). */
 .crumbs [aria-current="page"] {
   color: var(--ink-2);
+}
+
+/* Cel dotyku min. 44 px na telefonie (QA 10.12 runda 2, N11): okruszki i lista linków na 404. */
+.crumbs a,
+.linkList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.crumbs {
+  margin-bottom: 8px;
 }
