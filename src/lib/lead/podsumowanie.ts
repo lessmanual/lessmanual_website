@@ -193,10 +193,24 @@ function temat(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
   return `[${znacznik}] ${[firma, ...czesci].join(", ")}`;
 }
 
+/** Wynik powiadomienia agenta autoodpowiedzi na AWS (route.ts). */
+export type StanAutoodpowiedzi = "przyjete" | "duplikat" | "pominiete" | "blad";
+
+const LINIE_AUTOODPOWIEDZI: Readonly<Record<StanAutoodpowiedzi, string>> = {
+  // 202 znaczy tylko „agent przyjął”: w trybie próbnym, przy limicie albo w DLQ lead nic nie dostaje (QA 10.12),
+  // więc linia nie obiecuje odpowiedzi do klienta; wynik wysyłki jest w alercie Telegram.
+  przyjete: "Autoodpowiedź: przyjęta przez agenta (wynik wysyłki w alercie na Telegramie)",
+  duplikat: "Autoodpowiedź: agent już miał to zgłoszenie (wynik w alercie na Telegramie)",
+  pominiete: "Autoodpowiedź: wyłączona",
+  blad: "Autoodpowiedź: NIE WYSZŁA, odpisz ręcznie",
+};
+
 /** Wynik wywołania z kontekstem z zapisu do CRM, którego sam mail nie zna. */
 export type KontekstMaila = {
   /** Czy kontakt o tym adresie już był w CRM (sygnał z R1: „w CRM”). */
   kontaktJuzWCrm: boolean;
+  /** Stan autoodpowiedzi agenta; brak = linia w mailu pominięta. */
+  autoodpowiedz?: StanAutoodpowiedzi;
 };
 
 /**
@@ -212,7 +226,11 @@ export function zbudujMail(
 ): TrescMaila {
   const opis = opisKlienta(zgloszenie.odpowiedzi);
   const email = zgloszenie.rodzaj === "odsiew" ? zgloszenie.email : zgloszenie.kontakt.email;
-  const wiersze: string[] = [`Wniosek: ${wniosek(zgloszenie, decyzja)}`, "", `Co napisał: „${opis}”`, ""];
+  const wiersze: string[] = [`Wniosek: ${wniosek(zgloszenie, decyzja)}`];
+  if (kontekst.autoodpowiedz !== undefined) {
+    wiersze.push(LINIE_AUTOODPOWIEDZI[kontekst.autoodpowiedz]);
+  }
+  wiersze.push("", `Co napisał: „${opis}”`, "");
 
   const { punkty, skladowe, reguly } = decyzja.ocena;
   if (punkty !== null && skladowe !== null) {

@@ -386,3 +386,20 @@ describe("limit zgłoszeń", () => {
     expect(zajmijMiejsce(stan, "1.2.3.4", start + 10 * 60 * 1000 + 10)).toBe(true);
   });
 });
+
+describe("linia o autoodpowiedzi w mailu do Bartka", () => {
+  const z = zgloszenie();
+  const d = zdecyduj(z.odpowiedzi);
+  it.each([
+    ["przyjete", "Autoodpowiedź: przyjęta przez agenta (wynik wysyłki w alercie na Telegramie)"],
+    ["duplikat", "Autoodpowiedź: agent już miał to zgłoszenie (wynik w alercie na Telegramie)"],
+    ["blad", "Autoodpowiedź: NIE WYSZŁA, odpisz ręcznie"],
+    ["pominiete", "Autoodpowiedź: wyłączona"],
+  ] as const)("stan %s", (autoodpowiedz, linia) => {
+    expect(zbudujMail(z, d, "s", IDENTYFIKATORY, { kontaktJuzWCrm: false, autoodpowiedz }).tekst).toContain(linia);
+  });
+
+  it("bez stanu nie dopisuje żadnej linii", () => {
+    expect(zbudujMail(z, d, "s", IDENTYFIKATORY, BEZ_CRM).tekst).not.toContain("Autoodpowiedź");
+  });
+});

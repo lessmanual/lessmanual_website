@@ -1,8 +1,9 @@
 // POST /api/formularz: imperatywna powłoka formularza kwalifikującego.
-// Kolejność: limit -> honeypot -> minimalny czas -> parsowanie -> konfiguracja -> zapis CRM -> mail.
+// Kolejność: limit -> honeypot -> minimalny czas -> parsowanie -> konfiguracja -> zapis CRM -> agent autoodpowiedzi -> mail.
 // Logika decyzji i budowa rekordów są w czystym rdzeniu (src/lib/lead, src/content/formularz.ts).
 
 import { zdecyduj, type Decyzja } from "@/content/formularz";
+import { zbudujZdarzenie } from "@/lib/lead/autoodpowiedz";
 import {
   zbudujFirme,
   zbudujInterakcje,
@@ -23,6 +24,7 @@ import {
   znajdzKontakt,
   type KonfiguracjaCrm,
 } from "./crm-klient";
+import { powiadomAgenta, srodowiskoWdrozenia } from "./agent";
 import { wyslijMail } from "./poczta";
 import { ADRES_AWARYJNY, czyZadanieZWlasnejStrony, kluczKlienta } from "./zadanie";
 
@@ -161,13 +163,34 @@ export async function POST(zadanie: Request): Promise<Response> {
   } catch (przyczyna) {
     const kod = przyczyna instanceof BladCrm ? `${przyczyna.tabela} HTTP ${przyczyna.status}` : "błąd sieci";
     console.error(`[formularz] Zapis do CRM nie powiódł się: ${kod}`);
-    // Zgłoszenie nie może zginąć: mail z odpowiedziami idzie mimo braku zapisu.
-    const mailAwaryjny = await wyslijMail(zbudujMail(zgloszenie, decyzja, podsumowanie, null, { kontaktJuzWCrm: false }), email);
+    // Zgłoszenie nie może zginąć: lead dostaje autoodpowiedź (id = losowy uuid), a mail z odpowiedziami idzie mimo braku zapisu.
+    const autoodpowiedz = await powiadomAgenta(
+      zbudujZdarzenie(zgloszenie, decyzja, null, false, crypto.randomUUID(), new Date().toISOString(), srodowiskoWdrozenia()),
+    );
+    const mailAwaryjny = await wyslijMail(
+      zbudujMail(zgloszenie, decyzja, podsumowanie, null, { kontaktJuzWCrm: false, autoodpowiedz }),
+      email,
+    );
     console.info(`[formularz] Mail awaryjny bez zapisu w CRM: ${mailAwaryjny === null ? "nie" : "tak"}`);
     return blad(502, `Nie udało się zapisać zgłoszenia. Napisz na ${ADRES_AWARYJNY}`, true);
   }
 
-  const mailId = await wyslijMail(zbudujMail(zgloszenie, decyzja, podsumowanie, zapis.identyfikatory, { kontaktJuzWCrm: zapis.kontaktJuzWCrm }), email);
+  // Agent przed mailem do Bartka, żeby mail mógł powiedzieć, czy autoodpowiedź wyszła. Timeout 3 s, nigdy nie rzuca.
+  const autoodpowiedz = await powiadomAgenta(
+    zbudujZdarzenie(
+      zgloszenie,
+      decyzja,
+      zapis.identyfikatory,
+      zapis.kontaktJuzWCrm,
+      zapis.identyfikatory.dealId,
+      new Date().toISOString(),
+      srodowiskoWdrozenia(),
+    ),
+  );
+  const mailId = await wyslijMail(
+    zbudujMail(zgloszenie, decyzja, podsumowanie, zapis.identyfikatory, { kontaktJuzWCrm: zapis.kontaktJuzWCrm, autoodpowiedz }),
+    email,
+  );
   if (mailId !== null) {
     const zapisano = await zaktualizujMetadata(konfiguracja, "crm_interactions", zapis.identyfikatory.interactionId, {
       ...zapis.interakcja.metadata,
@@ -178,7 +201,7 @@ export async function POST(zadanie: Request): Promise<Response> {
     }
   }
 
-  console.info(`[formularz] Zapisano zgłoszenie: droga ${decyzja.trasa}, mail ${mailId === null ? "nie" : "tak"}`);
+  console.info(`[formularz] Zapisano zgłoszenie: droga ${decyzja.trasa}, mail ${mailId === null ? "nie" : "tak"}, autoodpowiedź ${autoodpowiedz}`);
   // Identyfikatory CRM idą tylko w mailu do Bartka. Odpowiedź zawiera co najwyżej token rezerwacji
   // (zaszyfrowany AES-GCM osobnym sekretem, ważny 24 h) do dopisania terminu w /api/formularz/termin. Token
   // dotyczy zawsze świeżo utworzonej szansy, więc nie pozwala sprawdzić, czy adres był już w CRM.
