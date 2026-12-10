@@ -419,3 +419,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Bieżąca pozycja ścieżki: --ink-3 dawał 4,23:1 na tle strony, --ink-2 daje wymagane 4,5:1 (QA 10.12, wada 13). */
+.crumbs [aria-current="page"] {
+  color: var(--ink-2);
+}

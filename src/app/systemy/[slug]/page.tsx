@@ -4,16 +4,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { Plus } from "@/components/site/Icons";
+import { ArrowRight, Plus } from "@/components/site/Icons";
+import { BiezacaStrona } from "@/components/pages/BiezacaStrona";
+import { PrzyciskRozmowy } from "@/components/pages/PrzyciskRozmowy";
+import { FilmSystemu, TrzyObrazki, WarunkiSystemu } from "@/components/home-v4/KartaSystem";
 import { FormCta } from "@/components/pages/FormCta";
 import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { JsonLd } from "@/components/pages/JsonLd";
-import styles from "@/components/pages/pages.module.css";
+import pages from "@/components/pages/pages.module.css";
+import styles from "@/components/pages/systemy.module.css";
+import { HOME_V4 } from "@/content/home-v4";
 import { SITE_URL } from "@/content/site";
 import {
   SYSTEM_PAGES,
   SYSTEM_PAGE_LABELS,
   SYSTEMS_INDEX,
+  SYSTEMY_DZIALOW,
+  WYJASNIENIE_MAPY,
   getSystemPage,
 } from "@/content/systemy";
 import {
@@ -64,6 +71,8 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
   ]);
   const others = SYSTEM_PAGES.filter((item) => item.slug !== page.slug);
   const labels = SYSTEM_PAGE_LABELS;
+  const pokaz =
+    SYSTEMY_DZIALOW.find((system) => system.dzial === page.dzial)?.plakietka ?? HOME_V4.dzialy.plakietkaPokazu;
 
   return (
     <>
@@ -71,100 +80,131 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumb} />
       <SiteHeader />
-      <main className={styles.main}>
-        <div className={`lm-container ${styles.head}`}>
-          <Breadcrumbs
-            items={[
-              { label: "Strona główna", href: "/" },
-              { label: "Systemy", href: "/systemy" },
-              { label: page.card.title },
-            ]}
-          />
-          <h1 className={`${styles.title} ${styles.titleWide}`}>{page.h1}</h1>
-          <p className="lm-lead">{page.lead}</p>
-        </div>
-
-        <section className={`lm-section ${styles.section}`} aria-labelledby="problem">
-          <div className="lm-container">
-            <h2 id="problem" className={styles.h2}>
-              {labels.problem}
-            </h2>
-            <p className="lm-lead">{page.problem}</p>
+      <BiezacaStrona />
+      <main className={pages.main}>
+        <section className={`lm-container ${styles.gora}`}>
+          <div className={styles.goraUklad}>
+            <div className={styles.goraTekst}>
+              <Breadcrumbs
+                items={[
+                  { label: "Strona główna", href: "/" },
+                  { label: "Systemy", href: "/systemy" },
+                  { label: page.h1 },
+                ]}
+              />
+              <p className={styles.stan}>{page.plakietka}</p>
+              <h1 className={styles.h1}>{page.h1}</h1>
+              <p className={styles.lead}>{page.lead}</p>
+              <div className={styles.goraCta}>
+                <PrzyciskRozmowy />
+              </div>
+            </div>
+            {page.karta && page.dzial ? (
+              <div className={styles.film}>
+                <FilmSystemu karta={page.karta} dzial={page.dzial} />
+                <p className={styles.pokaz}>{pokaz}</p>
+              </div>
+            ) : (
+              <div className={styles.efektGora}>
+                <p className={styles.etykieta}>{labels.effect}</p>
+                <p className={styles.efektTekst}>{page.effect}</p>
+              </div>
+            )}
           </div>
         </section>
 
-        <section className={`lm-section ${styles.section}`} aria-labelledby="jak-dziala">
-          <div className="lm-container">
-            <h2 id="jak-dziala" className={styles.h2}>
-              {labels.howItWorks}
-            </h2>
-            <ul className={styles.steps}>
-              {page.howItWorks.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ul>
-            {page.afterList ? <p className={styles.afterList}>{page.afterList}</p> : null}
-          </div>
-        </section>
+        {page.karta && page.dzial ? (
+          <section className={styles.sekcja} aria-label="Przed, system, efekt i czego system nie zrobi">
+            <div className="lm-container">
+              <div className={styles.obrazki}>
+                <TrzyObrazki karta={page.karta} dzial={page.dzial} />
+                <WarunkiSystemu karta={page.karta} />
+              </div>
+            </div>
+          </section>
+        ) : null}
 
-        <section className={`lm-section ${styles.section}`} aria-labelledby="efekt">
+        <section className={styles.sekcja} aria-labelledby="problem">
           <div className="lm-container">
-            <h2 id="efekt" className={styles.h2}>
-              {labels.effect}
-            </h2>
-            <div className={styles.card}>
-              <p className={styles.effectText}>{page.effect}</p>
+            <div className={styles.dwie}>
+              <div>
+                <h2 id="problem" className={styles.h2}>
+                  {labels.problem}
+                </h2>
+                <p className={styles.akapit}>{page.problem}</p>
+              </div>
+              <div>
+                <h2 id="jak-dziala" className={styles.h2}>
+                  {labels.howItWorks}
+                </h2>
+                <ol className={styles.kroki}>
+                  {page.howItWorks.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                {page.afterList ? <p className={styles.poLiscie}>{page.afterList}</p> : null}
+              </div>
             </div>
           </div>
         </section>
 
-        <section className={`lm-section ${styles.section}`} aria-labelledby="pytania">
+        <section className={styles.sekcja} aria-labelledby="pytania">
           <div className="lm-container">
             <h2 id="pytania" className={styles.h2}>
               {labels.faqTitle}
             </h2>
-            <div className={styles.faq}>
+            <div className={pages.faq}>
               {page.faq.map((item) => (
-                <details key={item.q} className={styles.faqItem}>
+                <details key={item.q} className={pages.faqItem}>
                   <summary>
                     <span>{item.q}</span>
-                    <Plus className={styles.faqIcon} />
+                    <Plus className={pages.faqIcon} />
                   </summary>
-                  <p className={styles.faqAnswer}>{item.a}</p>
+                  <p className={pages.faqAnswer}>{item.a}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        <section className={`lm-section lm-section--white ${styles.section}`} aria-labelledby="start">
+        <section className={`${styles.sekcja} ${styles.sekcjaBiala}`} aria-labelledby="start">
           <div className="lm-container">
             <h2 id="start" className={styles.h2}>
               {labels.startTitle}
             </h2>
             <FormCta note={labels.startNote} />
+            <dl className={styles.wyjasnienie}>
+              <div>
+                <dt>{WYJASNIENIE_MAPY.pytanie}</dt>
+                <dd>{WYJASNIENIE_MAPY.odpowiedz}</dd>
+              </div>
+              <div>
+                <dd>{WYJASNIENIE_MAPY.pilot}</dd>
+              </div>
+            </dl>
           </div>
         </section>
 
-        <section className={`lm-section ${styles.section}`} aria-labelledby="inne">
+        <section className={styles.sekcja} aria-labelledby="inne">
           <div className="lm-container">
             <h2 id="inne" className={styles.h2}>
               {labels.otherTitle}
             </h2>
-            <ul className={styles.linkList}>
+            <ul className={styles.inne}>
               {others.map((item) => (
                 <li key={item.slug}>
-                  <Link href={item.path} className="lm-link">
-                    {item.card.title}
+                  <Link href={item.path} className={styles.inneLink}>
+                    {item.h1}
+                    <ArrowRight />
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/systemy" className="lm-link">
-                  Wszystkie systemy
-                </Link>
-              </li>
             </ul>
+            <p className={styles.wszystkie}>
+              <Link href="/systemy" className="lm-link">
+                Wszystkie systemy
+              </Link>
+            </p>
           </div>
         </section>
       </main>

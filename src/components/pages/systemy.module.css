@@ -1,0 +1,469 @@
+/* Podstrony systemów i indeks /systemy w stylu strony głównej (QA 10.12, wada 3): nagłówki 600, karty z --shadow-card,
+   ta sama plakietka z patynową kropką co w panelu systemu. Bez nowych kolorów i krojów, tylko tokeny z globals.css. */
+
+.sekcja {
+  padding-block: 48px;
+}
+
+@media (min-width: 768px) {
+  .sekcja {
+    padding-block: 72px;
+  }
+}
+
+.sekcjaBiala {
+  background: var(--surface);
+}
+
+.h1 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 4.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.h2 {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.h3 {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+/* ---------- Góra podstrony: tekst po lewej, film albo efekt po prawej ---------- */
+.gora {
+  padding-block: 40px 56px;
+}
+
+@media (min-width: 768px) {
+  .gora {
+    padding-block: 64px 72px;
+  }
+}
+
+.goraUklad {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .goraUklad {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: 56px;
+    align-items: center;
+  }
+}
+
+.goraTekst {
+  min-width: 0;
+}
+
+.goraTekst .lead {
+  margin: 0;
+  max-width: 56ch;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.stan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.stan::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--patina);
+  box-shadow: 0 0 10px rgb(63 208 194 / 0.8);
+}
+
+.goraCta {
+  margin-top: 28px;
+}
+
+.film {
+  min-width: 0;
+}
+
+.pokaz {
+  margin: 12px 0 0;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+/* Prawa kolumna Panelu firmy, który nie ma filmu: ta sama karta efektu co obrazek Efekt w panelu. */
+.efektGora {
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 768px) {
+  .efektGora {
+    padding: 40px;
+  }
+}
+
+.etykieta {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+.efektTekst {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ---------- Przed, System, Efekt, Czego nie zrobi (komponenty panelu ze strony głównej) ---------- */
+.obrazki {
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .obrazki {
+    padding: 28px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .obrazki [data-qa="trzy-obrazki"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Problem i Jak działa ---------- */
+.dwie {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .dwie {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 72px;
+  }
+}
+
+.akapit {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* Lista numerowana w rozmiarze akapitu: zdania od wielkiej litery, bez średników (QA 10.12, wada 3). */
+.kroki {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  counter-reset: krok;
+  max-width: 62ch;
+}
+
+.kroki li {
+  position: relative;
+  min-height: 32px;
+  padding-left: 48px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+  counter-increment: krok;
+}
+
+.kroki li::before {
+  content: counter(krok);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  background: var(--patina);
+  color: var(--on-patina);
+}
+
+.poLiscie {
+  margin: 24px 0 0;
+  max-width: 62ch;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---------- Jak zaczynamy: wyjaśnienie Mapy AI i pilota ---------- */
+.wyjasnienie {
+  margin: 28px 0 0;
+  max-width: 68ch;
+  display: grid;
+  gap: 10px;
+}
+
+.wyjasnienie dt {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.wyjasnienie dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---------- Inne systemy ---------- */
+.inne {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .inne {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .inne {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.inneLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  height: 100%;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.inneLink svg {
+  flex: none;
+}
+
+@media (hover: hover) {
+  .inneLink:hover {
+    color: var(--sea);
+  }
+}
+
+.inneLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.wszystkie {
+  margin: 24px 0 0;
+}
+
+/* ---------- Indeks /systemy ---------- */
+.glowaSrodek {
+  padding-block: 48px 40px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .glowaSrodek {
+    padding-block: 72px 56px;
+  }
+}
+
+.glowaSrodek .h1 {
+  max-width: 24ch;
+  margin-inline: auto;
+}
+
+.glowaSrodek .lead {
+  max-width: 60ch;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+.glowaSrodek ol {
+  justify-content: center;
+}
+
+.potwierdzenie {
+  margin: 14px auto 0;
+  max-width: 60ch;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.dzialy {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .dzialy {
+    gap: 48px;
+  }
+}
+
+.dzial {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .dzial {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+.dzial > header .h2 {
+  margin: 0 0 12px;
+}
+
+.plakietka {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.plakietka::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--patina);
+  box-shadow: 0 0 10px rgb(63 208 194 / 0.8);
+  vertical-align: 1px;
+}
+
+.karta {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 768px) {
+  .karta {
+    padding: 32px;
+  }
+}
+
+.karta .stan {
+  margin: 6px 0 0;
+}
+
+.trzy {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .trzy {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.trzy dt {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+.trzy dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.trzy dd.efektDd {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.akcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.tylkoCzytnik {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ścieżka na wyśrodkowanym nagłówku: ostatni element nie rośnie, więc separator stoi przy poprzednim, a nie pośrodku. */
+.glowaSrodek ol li:last-child {
+  flex: none;
+}
