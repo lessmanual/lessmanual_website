@@ -49,6 +49,21 @@ for (const vp of [
       );
     });
 
+    // Uwaga Bartka 10.12: „Mapa AI firmy” w stopce prowadziła donikąd (do samego linku we Współpracy). Teraz z każdej
+    // strony otwiera pytanie, które mówi, czym jest Mapa i jak ją zamówić.
+    for (const start of ["/", "/systemy/odczyt-dokumentow"]) {
+      test(`link „Mapa AI firmy” w stopce z ${start} otwiera pytanie o Mapę AI`, async ({ page }) => {
+        await page.goto(start);
+        const link = page.locator("footer").getByRole("link", { name: "Mapa AI firmy", exact: true });
+        await link.scrollIntoViewIfNeeded();
+        await link.click();
+        const pytanie = page.locator("details#pytanie-mapa-ai");
+        await expect(pytanie).toHaveAttribute("open", "");
+        await expect(pytanie).toBeInViewport();
+        await expect(pytanie).toContainText(HOME_V4.faq.pytania.find((p) => p.id === "mapa-ai")?.a ?? "brak");
+      });
+    }
+
     test("najdłuższe pytanie otwarte: strona nie przewija się w bok", async ({ page }) => {
       await page.goto("/");
       const najdluzsze = HOME_V4.faq.pytania.reduce((a, b) => (b.a.length > a.a.length ? b : a));

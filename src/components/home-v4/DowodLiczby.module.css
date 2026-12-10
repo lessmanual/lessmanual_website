@@ -7,7 +7,7 @@
 
 .liczby {
   margin-inline: auto;
-  padding-block: 32px;
+  padding-block: 32px 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -37,9 +37,54 @@
   text-wrap: balance;
 }
 
+/* Jedno zdanie Marcina pod liczbami: wyśrodkowane, autor ze zdjęciem i gwiazdkami. Krój Inter, bo szeryf zostaje tylko
+   w akcencie H1 (uwaga Bartka 01.12: cytat w wąskim szeryfie odstawał od reszty). */
+.opinia {
+  margin: 28px auto 0;
+  padding-bottom: 32px;
+  max-width: 640px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+
+.cytat {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.autor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.zdjecie {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Gwiazdki w osobnej linii nad imieniem: w jednej linii na 390 px podpis łamał się w „opinia / w Google” (zrzut 10.12). */
+.gwiazdki {
+  display: block;
+  color: var(--copper-em);
+  letter-spacing: 0.08em;
+}
+
 @media (min-width: 768px) {
   .liczby {
-    padding-block: 48px;
+    padding-block: 48px 0;
     gap: 24px;
     max-width: 880px;
   }
@@ -50,5 +95,14 @@
 
   .podpis {
     font-size: 16px;
+  }
+
+  .opinia {
+    margin-top: 36px;
+    padding-bottom: 48px;
+  }
+
+  .cytat {
+    font-size: 22px;
   }
 }

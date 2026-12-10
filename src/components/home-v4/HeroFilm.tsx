@@ -39,7 +39,8 @@ export function HeroFilm({ film, tytul, etykietaPrzycisku }: Props) {
   useWideoPomiar(wideoRef, { film: "hero", wersja: nazwaPliku(zrodlo.src) });
 
   return (
-    <div className={styles.ekranFilmu} data-qa="hero-film-ekran">
+    // data-gra: CSS chowa zachętę „Obejrzyj film” pod ramką, gdy film już ruszył (HeroV4.module.css, .zacheta).
+    <div className={styles.ekranFilmu} data-qa="hero-film-ekran" data-gra={gra ? "tak" : "nie"}>
       <video
         ref={wideoRef}
         className={styles.wideo}

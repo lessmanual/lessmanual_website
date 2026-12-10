@@ -201,8 +201,6 @@ for (const vp of [
       const link = page.locator('[data-qa="link-mapa-ai"]');
       await expect(link).toHaveText(HOME_V4.wspolpraca.mapaLink);
       await expect(link).toHaveAttribute("href", "/?droga=B#formularz");
-      // Cel linku stopki „Mapa AI firmy”.
-      await expect(link).toHaveAttribute("id", "wejscie-mapa");
       await link.click();
       await expect(page.locator("#formularz")).toBeInViewport();
       await expect(page.locator("#formularz-title")).toBeFocused();

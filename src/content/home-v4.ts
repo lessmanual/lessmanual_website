@@ -132,6 +132,17 @@ const HERO = {
     { wartosc: "31", podpis: "wdrożeń" },
     { wartosc: "5,0", podpis: "w Google (4 opinie)" },
   ],
+  // Jedno zdanie klienta pod liczbami, przed pytaniem o czas (uwaga Bartka 10.12: „do hero bym dodał jednak opinię Marcina”).
+  // Zdanie słowo w słowo z jego opinii w Google (pełna treść w rzędzie Opinii), więc liczba „5,0” ma obok siebie człowieka.
+  opinia: {
+    tekst: "To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.",
+    autor: "Marcin Pietrasik",
+    zrodlo: "opinia w Google",
+    gwiazdki: "5 na 5 gwiazdek",
+    zdjecie: { src: "/images/opinie/marcin-pietrasik.jpg", alt: "Zdjęcie profilu Google: Marcin Pietrasik" },
+  },
+  // Zachęta ze strzałką pod filmem hero (uwaga Bartka 10.12). Długość filmu: 39,8 s (ffprobe hero-v2-169.mp4).
+  zachetaFilmu: "Obejrzyj film, 40 s",
   // Film hero z lektorem (seria v2, 09.12), do podmiany na nagranie Bartka: ten sam kształt `FilmHero`, inne pliki.
   // Dwa kadry: 16:9 od 601 px, 9:16 na telefonie do 600 px. Napisy są wypalone w obrazie; ścieżka WebVTT jest dla
   // czytników ekranu i wyszukiwarek. Przyrostek `-v2` w nazwie pliku odróżnia serię w pomiarze GA4 (pole `wersja`).
@@ -738,6 +749,13 @@ const FAQ = {
       q: "Ile mojego czasu to zajmie?",
       a: "Na start rozmowa i kilka przykładowych dokumentów. W trakcie budowy spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał, a sprawy techniczne prowadzimy my.",
     },
+    // Cel linku „Mapa AI firmy” w stopce (uwaga Bartka 10.12: link prowadził do samego linku we Współpracy, bez wyjaśnienia).
+    // Treść z ekranu formularza (formularz.ts, droga „wcześnie”), więc strona mówi o Mapie wszędzie tym samym zdaniem.
+    {
+      id: "mapa-ai",
+      q: "Czym jest Mapa AI firmy?",
+      a: "To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.",
+    },
     // Raty, koszty narzędzi i pilot przeniesione z karty kosztów Współpracy (uwaga Bartka 01.12: karta nieczytelna).
     {
       id: "platnosc",
@@ -787,7 +805,7 @@ const STOPKA = {
   ],
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [
-    { label: "Mapa AI firmy", href: "/#wejscie-mapa" },
+    { label: "Mapa AI firmy", href: "/#pytanie-mapa-ai" },
     { label: "Pytania", href: "/#pytania" },
     { label: "Kim jesteśmy", href: "/o-nas" },
     { label: "Blog", href: "/blog" },

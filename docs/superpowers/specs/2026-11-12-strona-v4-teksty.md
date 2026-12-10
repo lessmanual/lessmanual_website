@@ -93,6 +93,16 @@ Miejsce: Hero → trzy duże liczby w osobnym pasie pod hero (01.12, od 09.12 dr
 
 Notatka: 01.12 pasek liczb nie stoi już jako mały szary tekst. Na stronie są trzy duże liczby z podpisami pod nimi; pasek zostaje w danych jako źródło liczb.
 
+Miejsce: Pas liczb → jedno zdanie opinii pod liczbami, przed pytaniem o czas (uwaga Bartka 10.12) · słowo w słowo z opinii w Google
+
+- To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
+- Marcin Pietrasik
+- opinia w Google
+
+Miejsce: Hero → zachęta ze strzałką pod filmem (uwaga Bartka 10.12), znika po starcie filmu · długość 19 zn.
+
+Obejrzyj film, 40 s
+
 Notatka: 09.12 podpis nad filmem hero („Obejrzyj: kim jesteśmy i jak zaczynamy, 40 s”) usunięty; pod filmem zostaje zwinięte „Co mówi lektor”.
 
 Miejsce: Hero → etykieta przycisku odtwarzania dla czytnika ekranu · długość 13 zn.
@@ -981,6 +991,14 @@ Miejsce: FAQ → odpowiedź 6 · limit 300 zn. · długość 205 zn.
 
 Na start rozmowa i kilka przykładowych dokumentów. W trakcie budowy spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał, a sprawy techniczne prowadzimy my.
 
+Miejsce: FAQ → pytanie o Mapę AI firmy (cel linku „Mapa AI firmy” w stopce, dodane 10.12) · limit 70 zn.
+
+Czym jest Mapa AI firmy?
+
+Miejsce: FAQ → odpowiedź o Mapie AI firmy · limit 300 zn.
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
 Miejsce: FAQ → pytanie o płatność (cel linku z kafli kosztu Współpracy, dodane 01.12) · limit 70 zn.
 
 Jak wygląda płatność?
@@ -1064,7 +1082,7 @@ Miejsce: Stopka → znaki towarowe · limit 90 zn. · długość 61 zn.
 
 Microsoft, Azure i AWS są znakami towarowymi ich właścicieli.
 
-Notatka: „Mapa AI firmy” prowadzi do linku „Zacznij od Mapy AI” we Współpracy (08.12: „Szybki pilot” usunięty razem z cennikiem), „Pytania” do FAQ, „Kim jesteśmy” do `/o-nas`, „Blog” do `/blog`. „Partner technologiczny” znika ze stopki (CSO: klienci nie używają tego słowa). Kolumna „Systemy” z S4 zamieniona na linki do działów, bo podstron systemów nie ma w nowym układzie. Zdanie o limicie 4 firm stoi przy cenach i na końcu strony, w stopce już nie.
+Notatka: od 10.12 „Mapa AI firmy” prowadzi do pytania „Czym jest Mapa AI firmy?” w FAQ (uwaga Bartka: sam link we Współpracy niczego nie wyjaśniał). Wcześniej prowadziła do linku „Zacznij od Mapy AI” we Współpracy (08.12: „Szybki pilot” usunięty razem z cennikiem), „Pytania” do FAQ, „Kim jesteśmy” do `/o-nas`, „Blog” do `/blog`. „Partner technologiczny” znika ze stopki (CSO: klienci nie używają tego słowa). Kolumna „Systemy” z S4 zamieniona na linki do działów, bo podstron systemów nie ma w nowym układzie. Zdanie o limicie 4 firm stoi przy cenach i na końcu strony, w stopce już nie.
 
 ---
 

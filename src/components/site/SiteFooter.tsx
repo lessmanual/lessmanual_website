@@ -58,7 +58,13 @@ export function SiteFooter() {
           <ul className={styles.list}>
             {s.wspolpraca.map((pozycja) => (
               <li key={pozycja.label}>
-                <Link href={pozycja.href}>{pozycja.label}</Link>
+                {/* Kotwice strony głównej jako zwykły <a> z tego samego powodu co działy: <Link> na tej samej stronie nie
+                    wywołuje hashchange, więc OpenDetailsOnHash nie rozwijał pytania „Czym jest Mapa AI firmy?” (10.12). */}
+                {pozycja.href.startsWith("/#") ? (
+                  <a href={pozycja.href}>{pozycja.label}</a>
+                ) : (
+                  <Link href={pozycja.href}>{pozycja.label}</Link>
+                )}
               </li>
             ))}
           </ul>

@@ -95,8 +95,9 @@ for (const vp of EKRANY) {
       expect(new Set(boxy.map((b) => b.y)).size).toBe(1);
       const srodek = (boxy[0].x + boxy[2].x + boxy[2].w) / 2;
       expect(Math.abs(srodek - vp.width / 2)).toBeLessThanOrEqual(24);
-      const pasBox = await pas.boundingBox();
-      expect(pasBox?.height ?? 999).toBeLessThanOrEqual(telefon ? 200 : 240);
+      // Od 10.12 pod liczbami stoi zdanie Marcina, więc niski ma być sam rząd liczb, nie cały pas.
+      const rzad = await pas.locator('[data-qa="hero-liczby"]').boundingBox();
+      expect(rzad?.height ?? 999).toBeLessThanOrEqual(telefon ? 140 : 160);
       const rozmiary = await liczby.evaluateAll((els) =>
         els.map((el) => parseFloat(getComputedStyle(el.firstElementChild ?? el).fontSize)),
       );
@@ -107,6 +108,51 @@ for (const vp of EKRANY) {
         .locator("li span:last-child")
         .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))));
       for (const n of linie) expect(n).toBeLessThanOrEqual(2);
+    });
+
+    // Uwaga Bartka 10.12: opinia Marcina między liczbami a pytaniem „Gdzie u Ciebie ucieka…”. Zdanie musi być słowem
+    // z jego pełnej opinii w Google (rząd Opinii), bo skrót wymyślony przez nas byłby fałszywą opinią.
+    test("pod liczbami jedno zdanie Marcina z jego opinii, nad pytaniem o czas, w Interze", async ({ page }) => {
+      await page.goto("/");
+      const opinia = page.locator('[data-qa="opinia-pod-liczbami"]');
+      await expect(opinia).toBeVisible();
+      await expect(opinia).toContainText(HOME_V4.hero.opinia.tekst);
+      await expect(opinia).toContainText(HOME_V4.hero.opinia.autor);
+      expect(HOME_V4.opinie.karty.some((k) => "tekst" in k && k.tekst.includes(HOME_V4.hero.opinia.tekst))).toBe(true);
+      const liczby = await page.locator('[data-qa="hero-liczby"]').boundingBox();
+      const cytat = await opinia.boundingBox();
+      const pytanie = await page.locator("#gdzie-ucieka-title").boundingBox();
+      if (!liczby || !cytat || !pytanie) throw new Error("brak boundingBox");
+      expect(cytat.y).toBeGreaterThan(liczby.y + liczby.height);
+      expect(pytanie.y).toBeGreaterThan(cytat.y + cytat.height);
+      expect(Math.abs(cytat.x + cytat.width / 2 - vp.width / 2)).toBeLessThanOrEqual(24);
+      expect(await opinia.locator("blockquote").evaluate((el) => getComputedStyle(el).fontFamily)).not.toMatch(/instrument/i);
+    });
+
+    // Uwaga Bartka 10.12: pod filmem mała strzałka i „Obejrzyj film”. Znika po starcie filmu i po otwarciu transkrypcji.
+    test("pod filmem zachęta ze strzałką w jednym rzędzie z „Co mówi lektor”, znika po starcie filmu", async ({ page }) => {
+      await page.goto("/");
+      const film = page.locator('[data-qa="hero-film"]');
+      const zacheta = film.locator('[data-qa="hero-zacheta"]');
+      await expect(zacheta).toBeVisible();
+      await expect(zacheta).toHaveText(HOME_V4.hero.zachetaFilmu);
+      const z = await zacheta.boundingBox();
+      const t = await film.locator('[data-qa="transkrypcja"] summary').boundingBox();
+      const ekran = await film.locator('[data-qa="hero-film-ekran"]').boundingBox();
+      if (!z || !t || !ekran) throw new Error("brak boundingBox");
+      expect(z.y).toBeGreaterThanOrEqual(ekran.y + ekran.height);
+      if (telefon) {
+        // Ramka 260 px: zachęta na środku pod ramką, „Co mówi lektor” pod nią w jednej linii.
+        expect(Math.abs(z.x + z.width / 2 - (ekran.x + ekran.width / 2))).toBeLessThanOrEqual(4);
+        expect(t.y).toBeGreaterThanOrEqual(z.y + z.height - 1);
+        expect(t.height).toBeLessThanOrEqual(48);
+      } else {
+        expect(Math.abs(z.y + z.height / 2 - (t.y + t.height / 2))).toBeLessThanOrEqual(4);
+      }
+      expect(z.x + z.width).toBeLessThanOrEqual(ekran.x + ekran.width + 2);
+      expect(z.height).toBeLessThanOrEqual(48);
+      await film.locator('[data-qa="hero-odtworz"]').click();
+      await expect(zacheta).toBeHidden();
     });
 
     test("film hero z lektorem: plakat, play, start po kliknięciu, plik 9:16 na telefonie", async ({ page }) => {

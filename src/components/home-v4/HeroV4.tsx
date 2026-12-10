@@ -38,7 +38,18 @@ function FilmHero() {
       ) : (
         <>
           <HeroFilm film={film} tytul={NAZWA_FILMU_HERO} etykietaPrzycisku={hero.odtworzFilm} />
-          <Transkrypcja film="hero" />
+          {/* Rząd pod ramką: transkrypcja po lewej, zachęta ze strzałką do filmu po prawej (uwaga Bartka 10.12). Zachęta
+              jest tylko wizualna (aria-hidden): czytnik ekranu ma przycisk „Odtwórz film”, a powtórka byłaby szumem. */}
+          <div className={styles.podFilmem}>
+            <Transkrypcja film="hero" />
+            <p className={styles.zacheta} aria-hidden="true" data-qa="hero-zacheta">
+              <svg className={styles.strzalka} width="28" height="22" viewBox="0 0 28 22" fill="none">
+                <path d="M26 19c-9 1-17-3-21-13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M2 9l3-6 6 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {hero.zachetaFilmu}
+            </p>
+          </div>
         </>
       )}
     </figure>
