@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm prowadzonych przez właściciela. Firmę prowadzi Bartłomiej Chudzik. Budujemy systemy AI i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/o-nas
-> Generated: 2026-12-10T15:28:14.642Z
+> Generated: 2026-12-10T16:01:36.046Z
 
 ---
 
@@ -22,3 +22,27 @@ Część systemów budujemy dla dużych firm razem z partnerem wdrożeniowym. Na
 Formularz zajmuje około 2 minut.
 
 ![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek.jpg&w=2048&q=75)
+
+-   24+ firm
+-   31 wdrożeń
+-   5,0 w Google (4 opinie)
+
+## Co mówią firmy, dla których budujemy systemy
+
+-   ![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/images/opinie/marcin-pietrasik.jpg)Marcin Pietrasik
+
+    Opinia Google
+
+    > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
+
+-   Arek Skuza · CEO and boards advisor on AI Powered Growth
+
+    Rekomendacja na LinkedIn
+
+    > Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.
+
+    Oryginał po angielsku
+
+    Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.
+
+    [Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)

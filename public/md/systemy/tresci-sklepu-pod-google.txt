@@ -3,13 +3,44 @@
 > Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 2 906 kliknięć z Google z artykułów z 2026.
 
 > Source: https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google
-> Generated: 2026-12-09T23:52:38.820Z
+> Generated: 2026-12-10T16:01:35.906Z
 
 ---
 
-# System, który pisze poradniki i rankingi produktów sklepu
+Działa w sklepie z oświetleniem LED od grudnia 2025
 
-Agent AI przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. W sklepie z oświetleniem LED artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google.
+# Treści z pytań Twoich klientów
+
+System przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. W sklepie z oświetleniem LED artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google.
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Co mówi lektor
+
+Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa? System zbiera pytania z maili od Twoich klientów i to, co ludzie wpisują w Google. Z nich powstają wpisy na bloga i posty z grafiką. Do tego scenariusze filmów do nagrania albo od razu gotowe krótkie filmy. Pisze na Twoich produktach i cenach, z przykładami z firmy. Nie wymyśla liczb ani opinii. I nic nie wychodzi bez Twojej akceptacji. Raz w tygodniu zatwierdzasz plan, a co miesiąc widzisz w raporcie, które treści przyniosły ruch. Napisz w formularzu pytanie, które klienci zadają Ci najczęściej.
+
+Działa u klientów, dane przykładowe
+
+Przed
+
+Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
+
+System
+
+System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
+
+Efekt
+
+Nic nie wychodzi bez Twojego „ok”
+
+Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
+
+Czego nie zrobi
+
+-   Nie opublikuje niczego bez Twojej akceptacji.
+-   Nie wymyśli liczb ani opinii. Pisze tylko o produktach, które masz.
+
+-   Gotowe filmy i raport ruchu to rozszerzenie. Raport wymaga dostępu do Google Search Console.
 
 ## Problem
 
@@ -17,14 +48,12 @@ Poradniki i rankingi produktów przyciągają klientów z Google, ale ich pisani
 
 ## Jak działa
 
--   agent sprawdza dane produktów w sklepie, zanim zacznie pisać;
--   przygotowuje plan wpisów, a właściciel go zatwierdza;
--   poradniki i rankingi publikujemy według harmonogramu, pod dotychczasowymi adresami, jeśli wpis już istnieje;
--   co miesiąc pokazujemy, co weszło na stronę.
+1.  System sprawdza dane produktów w sklepie, zanim zacznie pisać.
+2.  Przygotowuje plan wpisów, a właściciel go zatwierdza.
+3.  Poradniki i rankingi publikujemy według harmonogramu, pod dotychczasowymi adresami, jeśli wpis już istnieje.
+4.  Co miesiąc pokazujemy, co weszło na stronę.
 
-## Efekt
-
-Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (raport z 21.09.2026). W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów.
+W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów (raport z 21.09.2026).
 
 ## Pytania o ten system
 
@@ -32,7 +61,7 @@ Czy treści publikują się bez mojej wiedzy?
 
 Nie. Plan wpisów zatwierdzasz Ty, a publikacja idzie według uzgodnionego harmonogramu.
 
-Skąd agent bierze informacje o produktach?
+Skąd system bierze informacje o produktach?
 
 Z danych Twojego sklepu i z kryteriów, które nam przekażesz. Przed publikacją sprawdzamy dane produktów.
 
@@ -46,9 +75,16 @@ Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem pr
 
 Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.
 
+Czym jest Mapa AI firmy?
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
+Szybki pilot to dwa tygodnie budowy jednego procesu na próbce Twoich danych.
+
 ## Inne systemy
 
--   [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
--   [System, który codziennie szuka okazji sprzedażowych](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
--   [Panel: wszystkie boty w jednym miejscu](https://www.lessmanual.ai/systemy/panel-firmy)
--   [Wszystkie systemy](https://www.lessmanual.ai/systemy)
+-   [Dokumenty i maile bez przepisywania](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+-   [Klienci z powodem do rozmowy](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+-   [Panel firmy: jedno miejsce z wynikami wszystkich systemów](https://www.lessmanual.ai/systemy/panel-firmy)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)

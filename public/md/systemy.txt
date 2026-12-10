@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-10T15:28:13.145Z
+> Generated: 2026-12-10T16:01:34.638Z
 
 ---
 
@@ -11,48 +11,145 @@
 
 Każda firma pracuje na innych programach, więc każdy system budujemy pod konkretną firmę. Poniżej przykłady z naszych wdrożeń.
 
-## Przykłady systemów
+Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.
 
--   ### [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+## Systemy według działów
 
-    **Problem:** Ktoś w zakładzie codziennie przepisuje te same pola z dokumentów przyjęcia do arkusza.
+## Recepcja
 
-    **System:** Pracownik wysyła dokument przyjęcia mailem na jeden adres. Bot odczytuje go i wpisuje dane do arkusza właściwego handlowca. Gdy w dokumencie czegoś brakuje, odsyła mail z informacją, co uzupełnić.
+Dane przykładowe
 
-    **Efekt:** 215 dokumentów wpisanych od kwietnia do października 2026, każdy bez błędu przetwarzania. (Zakład recyklingu)
+### Agent głosowy w recepcji
 
-    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+Zbudowany dla poradni medycznej, oddany 21.09.2026
 
--   ### [System, który codziennie szuka okazji sprzedażowych](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+Przed
 
-    **Problem:** Przetargi i informacje o zakupach w firmach są publiczne, ale rozproszone po wielu stronach. Handlowcy dowiadują się o nich za późno albo wcale.
+Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
 
-    **System:** Bot codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z rynku klienta, także z Niemiec i Czech. Trafne sprawy wysyła mailem handlowcom.
+System
 
-    **Efekt:** W tygodniu od 19 do 26 października handlowcy dostali 62 tematy. W kolejnym tygodniu ocenili 11 z 13 sygnałów od firm jako trafne. (Firma recyklingowa)
+Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
 
-    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+Efekt
 
--   ### [Panel: wszystkie boty w jednym miejscu](https://www.lessmanual.ai/systemy/panel-firmy)
+Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
 
-    **Problem:** W firmie pracuje kilka botów, każdy wysyła wyniki gdzie indziej, a właściciel nie widzi, co z nich wynika.
+[Obejrzyj film](https://www.lessmanual.ai/#system-telefony)
 
-    **System:** Jeden panel dla właściciela. Widać w nim, co zrobił każdy bot i które sprawy trafiły do handlowców. Przy każdym handlowcu widać sprawy, które czekają na jego ocenę.
+## Marketing
 
-    **Efekt:** W pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Ocenili 24 z nich, a przy 8 trwa już przygotowanie oferty. (Firma recyklingowa)
+Działa u klientów, dane przykładowe
 
-    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/panel-firmy)
+### Treści z pytań Twoich klientów
 
--   ### [System, który pisze treści sklepu pod Google](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+Działa w sklepie z oświetleniem LED od grudnia 2025
 
-    **Problem:** Ruch z Google spada, a na pisanie poradników i rankingów produktów brakuje czasu.
+Przed
 
-    **System:** Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu. Właściciel zatwierdza plan, a publikacja idzie według harmonogramu.
+Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
 
-    **Efekt:** Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google. W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online. (Sklep z oświetleniem LED)
+System
 
-    [Zobacz, jak działa](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
 
+Efekt
+
+Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-marketing)
+
+## Sprzedaż
+
+Działa u klientów, dane przykładowe
+
+### Klienci z powodem do rozmowy
+
+Działa codziennie od 12.10.2026
+
+Przed
+
+Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.
+
+System
+
+System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
+
+Efekt
+
+Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
+
+## Operacje
+
+Działa u klientów, dane przykładowe
+
+### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
+
+Uruchomiony 15.10.2026
+
+Przed
+
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.
+
+System
+
+System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
+
+Efekt
+
+Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-zamowienia)
+
+## Logistyka
+
+Działa u klientów, dane przykładowe
+
+### Dokumenty i maile bez przepisywania
+
+Działa w zakładzie recyklingu od kwietnia 2026
+
+Przed
+
+Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
+
+System
+
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
+
+Efekt
+
+Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
+
+## Panel firmy
+
+Działa u klientów, dane przykładowe
+
+### Panel firmy: jedno miejsce z wynikami wszystkich systemów
+
+Przed
+
+Gdy w firmie pracuje kilka systemów, każdy wysyła wyniki w inne miejsce. Właściciel nie wie, co faktycznie działa, ile spraw trafiło do handlowców i co się z nimi stało.
+
+System
+
+Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą.
+
+Efekt
+
+W pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Ocenili 24 z nich, a przy 8 trwa już przygotowanie oferty.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/panel-firmy)
 
 ## Umów rozmowę o systemie dla Twojej firmy
 
@@ -60,4 +157,4 @@ Formularz ma 7 pytań i zajmuje około 2 minut. Na końcu wybierasz termin rozmo
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
-Formularz zajmuje około 2 minut.
+Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.

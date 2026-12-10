@@ -3,13 +3,45 @@
 > Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 62 tematy w tydzień, 11 z 13 sygnałów trafnych.
 
 > Source: https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi
-> Generated: 2026-12-10T15:28:13.991Z
+> Generated: 2026-12-10T16:01:35.547Z
 
 ---
 
-# System, który codziennie szuka okazji sprzedażowych dla handlowców
+Działa codziennie od 12.10.2026
 
-Bot codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 62 tematy w tydzień i ocenili 11 z 13 sygnałów od firm jako trafne.
+# Klienci z powodem do rozmowy
+
+System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 62 tematy w tydzień i ocenili 11 z 13 sygnałów od firm jako trafne.
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Co mówi lektor
+
+Twoi handlowcy dzwonią do firm z listy z internetu? Na ślepo i często za późno. Najpierw opisujemy z Tobą profil Twojego klienta i to, gdzie go szukać. Codziennie system przegląda rejestry, przetargi, ogłoszenia o pracę, media społecznościowe i strony firm, także konkurencji. Szuka sygnałów, że firma może teraz kupić. Twój zespół sprzedaży ma w panelu powód kontaktu i ściągawkę przed rozmową. Do tego kontakt do osoby, która decyduje, i to, co rejestry mówią o finansach firmy. Firma bez sygnału nie trafia na listę. Przy każdym sygnale jest źródło i data, więc zespół wie, skąd go mamy. Opisz nam swojego najlepszego klienta, a system codziennie poszuka podobnych.
+
+Działa u klientów, dane przykładowe
+
+Przed
+
+Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.
+
+System
+
+System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
+
+Efekt
+
+Powód kontaktu przy każdej firmie
+
+Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
+
+Czego nie zrobi
+
+-   Nie doda firmy bez sygnału i bez źródła.
+-   Nie pokaże firm, które wykluczysz.
+
+-   Źródła dobieramy do Twojej branży.
+-   Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.
 
 ## Problem
 
@@ -17,16 +49,12 @@ Informacja o zakupie, przetargu albo zmianie w firmie klienta jest publiczna, al
 
 ## Jak działa
 
--   razem ustalamy, jakie sprawy są dla Ciebie okazją i w jakich krajach sprzedajesz;
--   bot codziennie przegląda wskazane źródła, także zagraniczne;
--   trafne sprawy trafiają mailem do handlowca odpowiedzialnego za dany rynek;
--   handlowiec ocenia każdą sprawę, a odrzucone z powodem pomagają zawęzić wyszukiwanie.
+1.  Razem ustalamy, jakie sprawy są dla Ciebie okazją i w jakich krajach sprzedajesz.
+2.  System codziennie przegląda wskazane źródła, także zagraniczne.
+3.  Trafne sprawy trafiają mailem do handlowca odpowiedzialnego za dany rynek.
+4.  Handlowiec ocenia każdą sprawę, a odrzucone z powodem pomagają zawęzić wyszukiwanie.
 
-W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.
-
-## Efekt
-
-W tygodniu od 19 do 26 października 2026 handlowcy dostali 62 tematy. W kolejnym tygodniu ocenili 11 z 13 sygnałów od firm jako trafne (firma recyklingowa).
+W tygodniu od 19 do 26 października 2026 handlowcy dostali 62 tematy. W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.
 
 ## Pytania o ten system
 
@@ -36,9 +64,9 @@ Z publicznych źródeł, które wybieramy razem: serwisów z ogłoszeniami przet
 
 Czy działa poza Polską?
 
-Tak. W przykładzie bot szuka też okazji w Niemczech i w Czechach.
+Tak. W przykładzie system szuka też okazji w Niemczech i w Czechach.
 
-Co, jeśli bot przysyła nietrafione sprawy?
+Co, jeśli system przysyła nietrafione sprawy?
 
 Handlowiec odrzuca sprawę i podaje powód. Na tej podstawie zawężamy wyszukiwanie w ramach opieki.
 
@@ -52,9 +80,16 @@ Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem pr
 
 Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.
 
+Czym jest Mapa AI firmy?
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
+Szybki pilot to dwa tygodnie budowy jednego procesu na próbce Twoich danych.
+
 ## Inne systemy
 
--   [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
--   [Panel: wszystkie boty w jednym miejscu](https://www.lessmanual.ai/systemy/panel-firmy)
--   [System, który pisze treści sklepu pod Google](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
--   [Wszystkie systemy](https://www.lessmanual.ai/systemy)
+-   [Dokumenty i maile bez przepisywania](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+-   [Panel firmy: jedno miejsce z wynikami wszystkich systemów](https://www.lessmanual.ai/systemy/panel-firmy)
+-   [Treści z pytań Twoich klientów](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)

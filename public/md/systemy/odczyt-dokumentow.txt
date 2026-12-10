@@ -3,13 +3,43 @@
 > Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 215 dokumentów w pół roku, każdy bez błędu przetwarzania.
 
 > Source: https://www.lessmanual.ai/systemy/odczyt-dokumentow
-> Generated: 2026-12-10T15:28:13.842Z
+> Generated: 2026-12-10T16:01:35.410Z
 
 ---
 
-# System, który przepisuje dokumenty z maila do arkusza
+Działa w zakładzie recyklingu od kwietnia 2026
 
-Bot odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. U jednego z klientów wpisał 215 dokumentów przyjęcia od kwietnia do października 2026, każdy bez błędu przetwarzania.
+# Dokumenty i maile bez przepisywania
+
+System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. U jednego z klientów wpisał 215 dokumentów przyjęcia od kwietnia do października 2026, każdy bez błędu przetwarzania.
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Co mówi lektor
+
+Ktoś u Ciebie codziennie przepisuje dokumenty z maili i odpisuje na te same pytania? System czyta dokument z maila, na przykład fakturę albo zlecenie, i wpisuje dane do Twojego programu. Gdy czegoś brakuje, prosi nadawcę o uzupełnienie. Na typowe pytania klientów przygotowuje odpowiedź z Twoich danych. Papierowe pismo ze skanera też przeczyta, a potem odłoży z opisem do właściwego folderu. Nie zgaduje. Nieczytelne pole zostawia człowiekowi do sprawdzenia. A maile o pieniądzach i reklamacjach czekają na Twoje kliknięcie. Ty widzisz na jednym ekranie, co już jest w programie, a co czeka na odpowiedź. Wypisz w formularzu dokumenty, które ktoś u Ciebie przepisuje ręcznie.
+
+Działa u klientów, dane przykładowe
+
+Przed
+
+Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
+
+System
+
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
+
+Efekt
+
+Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.
+
+Czego nie zrobi
+
+-   Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.
+-   Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.
+
+-   Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.
+-   Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.
 
 ## Problem
 
@@ -17,16 +47,12 @@ W wielu firmach ktoś codziennie przepisuje te same pola z zamówień, faktur al
 
 ## Jak działa
 
--   pracownik wysyła dokument mailem na jeden adres, tak jak dziś przekazuje go osobie, która go przepisuje;
--   bot odczytuje dokument i wpisuje dane do właściwego arkusza;
--   gdy brakuje danych, bot niczego nie zgaduje: odsyła mail z informacją, co uzupełnić;
--   dokument wysłany drugi raz nie trafia do arkusza ponownie.
+1.  Pracownik wysyła dokument mailem na jeden adres, tak jak dziś przekazuje go osobie, która go przepisuje.
+2.  System odczytuje dokument i wpisuje dane do właściwego arkusza.
+3.  Gdy brakuje danych, system niczego nie zgaduje: odsyła mail z informacją, co uzupełnić.
+4.  Dokument wysłany drugi raz nie trafia do arkusza ponownie.
 
 W przykładzie dane trafiają do arkuszy handlowców i do wspólnego rejestru zakładu. Jeśli Twój program księgowy albo ERP przyjmuje dane z zewnątrz, system można połączyć bezpośrednio z nim; sprawdzamy to na pierwszej rozmowie.
-
-## Efekt
-
-215 dokumentów przyjęcia wpisanych od kwietnia do października 2026, każdy bez błędu przetwarzania (zakład recyklingu).
 
 ## Pytania o ten system
 
@@ -52,9 +78,16 @@ Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem pr
 
 Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.
 
+Czym jest Mapa AI firmy?
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
+Szybki pilot to dwa tygodnie budowy jednego procesu na próbce Twoich danych.
+
 ## Inne systemy
 
--   [System, który codziennie szuka okazji sprzedażowych](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
--   [Panel: wszystkie boty w jednym miejscu](https://www.lessmanual.ai/systemy/panel-firmy)
--   [System, który pisze treści sklepu pod Google](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
--   [Wszystkie systemy](https://www.lessmanual.ai/systemy)
+-   [Klienci z powodem do rozmowy](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+-   [Panel firmy: jedno miejsce z wynikami wszystkich systemów](https://www.lessmanual.ai/systemy/panel-firmy)
+-   [Treści z pytań Twoich klientów](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)
