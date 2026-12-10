@@ -289,11 +289,14 @@ export function slugKalendarza(trasa: TrasaZKalendarzem, znaczniki: readonly Zna
 
 const PRZYGOTUJ_DOKUMENTY = "Na rozmowę przygotuj 2-3 przykładowe dokumenty albo zrzuty z procesu, który opisałeś.";
 
+/** Jedno zdanie o Mapie: ekran drogi i zdanie nad pierwszym pytaniem po wejściu z „Zacznij od Mapy AI” (`?droga=B`). */
+export const OPIS_MAPY = "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok.";
+
 const EKRAN_MAPA: EkranDrogi = {
   podpowiedz: "Wybierz termin rozmowy o Mapie AI firmy, potrwa 30 minut.",
   tytul: "Rozmowa o Mapie AI firmy, 30 minut",
   tekst:
-    "Mapa AI firmy to pełny obraz Twojej firmy i plan systemów na kwartał i rok. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.",
+    `${OPIS_MAPY} Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia.`,
 };
 
 export const DROGI: Readonly<Record<TrasaZKalendarzem, EkranDrogi>> = {

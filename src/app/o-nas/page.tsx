@@ -7,6 +7,8 @@ import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { FormCta } from "@/components/pages/FormCta";
 import { JsonLd } from "@/components/pages/JsonLd";
 import styles from "@/components/pages/pages.module.css";
+import naStronie from "./o-nas.module.css";
+import { DowodONas } from "./DowodONas";
 import { ABOUT, LINKS, SITE_URL } from "@/content/site";
 import { generateAboutPageSchema, generateBreadcrumbSchema } from "@/lib/schema";
 
@@ -59,7 +61,7 @@ export default function ONasPage() {
               </p>
               <FormCta />
             </div>
-            <figure className={styles.photo}>
+            <figure className={`${styles.photo} ${naStronie.zdjeciePierwsze}`}>
               <Image
                 src="/bartek.jpg"
                 alt="Bartłomiej Chudzik, założyciel LessManual"
@@ -71,6 +73,7 @@ export default function ONasPage() {
             </figure>
           </div>
         </div>
+        <DowodONas />
       </main>
       <SiteFooter />
     </>

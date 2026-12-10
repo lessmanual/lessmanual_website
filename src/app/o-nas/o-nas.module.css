@@ -1,0 +1,51 @@
+/* Telefon: zdjęcie nad tekstem (QA 10.12: na 390 stało na samym końcu strony). Od 900 px siatka .about ma tekst
+   po lewej i zdjęcie po prawej, więc kolejność z HTML zostaje. */
+@media (max-width: 899px) {
+  .zdjeciePierwsze {
+    order: -1;
+  }
+}
+
+/* Dowód pod opisem: trzy liczby i dwie opinie z głównej, ten sam materiał co tam (bez nowych tekstów). */
+.dowod {
+  padding-block: 0 64px;
+}
+
+.liczbyBlok {
+  padding-bottom: 32px;
+}
+
+.opinie {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.opinieNaglowek {
+  margin: 48px 0 24px;
+  max-width: 28ch;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.karta {
+  display: flex;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.karta > * {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .opinie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

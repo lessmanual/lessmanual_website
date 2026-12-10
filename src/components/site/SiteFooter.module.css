@@ -18,7 +18,12 @@
 }
 
 .list a {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+}
+
+/* Adres e-mail nigdy nie łamie się w środku („kontakt@lessmanu / al.ai”, QA 10.12); kolumna Kontakt jest szersza. */
+.list a[href^="mailto:"] {
+  white-space: nowrap;
 }
 
 .brand p {
@@ -125,14 +130,16 @@
 /* 768: marka nad czterema równymi kolumnami; od 1024 marka stoi obok nich w tym samym rzędzie. */
 @media (min-width: 768px) {
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px;
+    /* Kontakt szerszy, bo adres e-mail ma się zmieścić w jednej linii. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 32px 24px;
   }
 }
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 40px 32px;
   }
 
   .pelna {

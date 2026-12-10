@@ -21,11 +21,25 @@ type Wartosc = {
 
 const Kontekst = createContext<Wartosc | null>(null);
 
-function przewinDoDzialow() {
-  const cel = document.getElementById("systemy");
-  if (!cel) return;
+// Wysokość pływającego nagłówka plus oddech (jak NAGLOWEK w RzutFirmy).
+const ODSTEP_POD_NAGLOWKIEM = 88;
+
+// Klik w dział ze stopki lądował na nagłówku sekcji, a panel wybranego działu stał ok. 600 px niżej, pod zgięciem
+// (QA 10.12). Panel pojawia się dopiero po aktualizacji stanu, więc przewijamy dwie klatki później do jego góry.
+// Bez panelu w układzie zostaje początek sekcji.
+function przewinDoDzialow(dzial: DzialId) {
   const bezRuchu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  cel.scrollIntoView({ block: "start", behavior: bezRuchu ? "auto" : "smooth" });
+  const zachowanie = bezRuchu ? "auto" : "smooth";
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const panel = document.getElementById(`panel-dzialu-${dzial}`);
+      if (panel && panel.getClientRects().length > 0) {
+        window.scrollBy({ top: panel.getBoundingClientRect().top - ODSTEP_POD_NAGLOWKIEM, behavior: zachowanie });
+        return;
+      }
+      document.getElementById("systemy")?.scrollIntoView({ block: "start", behavior: zachowanie });
+    });
+  });
 }
 
 export function DzialProvider({ children }: { children: ReactNode }) {
@@ -53,7 +67,7 @@ export function DzialProvider({ children }: { children: ReactNode }) {
       const dzial = dzialZHasha(window.location.hash);
       if (!dzial) return;
       wybierz(dzial, "kotwica");
-      przewinDoDzialow();
+      przewinDoDzialow(dzial);
     };
     // Stary link `/#dzialy` (sama sekcja) trafia w alias w HTML; hash przepisujemy na nowy, żeby adres w pasku był aktualny.
     if (window.location.hash === "#dzialy") window.history.replaceState(null, "", "/#systemy");
@@ -69,7 +83,7 @@ export function DzialProvider({ children }: { children: ReactNode }) {
       if (!dzial) return;
       zdarzenie.preventDefault();
       wybierz(dzial, "kotwica");
-      przewinDoDzialow();
+      przewinDoDzialow(dzial);
       window.history.replaceState(null, "", `/#system-${dzial}`);
     };
     naKotwice();

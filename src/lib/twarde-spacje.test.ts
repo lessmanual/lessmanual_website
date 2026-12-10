@@ -36,6 +36,11 @@ describe("twardeSpacje", () => {
     expect(twardeSpacje("9 systemów i 3 minutowe filmy")).toBe(`9 systemów i${N}3 minutowe filmy`);
   });
 
+  it("wiąże krótki przyimek z „który” w dowolnej formie („dla których”)", () => {
+    expect(twardeSpacje("Co mówią firmy, dla których budujemy")).toBe(`Co mówią firmy, dla${N}których budujemy`);
+    expect(twardeSpacje("w której, po którym")).toBe(`w${N}której, po${N}którym`);
+  });
+
   it("jest idempotentna", () => {
     const raz = twardeSpacje("Dziś ktoś o tym i o tamtym");
     expect(twardeSpacje(raz)).toBe(raz);

@@ -664,9 +664,9 @@ Miejsce: Współpraca → podpis ramki filmu · limit 50 zn. · długość 38 zn
 
 Film: jak wygląda współpraca, 57 s
 
-Miejsce: Współpraca → etykieta przycisku play dla czytnika ekranu · limit 50 zn. · długość 36 zn.
+Miejsce: Współpraca → nazwa filmu w etykiecie przycisku play dla czytnika ekranu (komponent dokleja przed nią „Odtwórz film: ”, wynik: „Odtwórz film: jak wygląda współpraca”, 36 zn.)
 
-Odtwórz film: jak wygląda współpraca
+jak wygląda współpraca
 
 Notatka: filmu jeszcze nie ma (animacja trzech kroków, plan w `materialy/cto/strona-2026-12-01-przeglad/PROPOZYCJE.md`). Do tego czasu ramka z nieaktywnym przyciskiem play.
 

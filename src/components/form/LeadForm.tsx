@@ -11,6 +11,7 @@ import {
   KONTAKT,
   KONTAKT_DUZA_FIRMA,
   NIE_TERAZ,
+  OPIS_MAPY,
   PO_WYSLANIU,
   PRZYKLADY_WCZESNIE,
   PYTANIA,
@@ -163,6 +164,9 @@ export function LeadForm() {
   const [ekran, setEkran] = useState<Ekran>({ rodzaj: "pytanie", indeks: 0 });
   const [odpowiedzi, setOdpowiedzi] = useState<Odpowiedzi>({});
   const [bladPytania, setBladPytania] = useState<string | null>(null);
+  // Wejście z „Zacznij od Mapy AI” (`?droga=B`): nad pierwszym pytaniem jedno zdanie o Mapie, żeby formularz
+  // nie milczał o tym, po co kliknięto (QA 10.12).
+  const [zMapa, setZMapa] = useState(false);
   const [kontakt, setKontakt] = useState<SurowyKontakt>(PUSTY_KONTAKT);
   const [bledyKontaktu, setBledyKontaktu] = useState<BledyKontaktu>({});
   const [zgoda, setZgoda] = useState(false);
@@ -220,7 +224,9 @@ export function LeadForm() {
   // użytkownika po kliknięciu dowolnej kotwicy (QA 11.11). Przyciski dróg to zwykłe <a>, które
   // przeładowują stronę, więc nowy parametr i tak trafia tutaj przy montowaniu.
   useEffect(() => {
-    const idOdpowiedzi = odpowiedzDlaDrogi(new URLSearchParams(window.location.search).get("droga"));
+    const droga = new URLSearchParams(window.location.search).get("droga");
+    setZMapa(droga === "B");
+    const idOdpowiedzi = odpowiedzDlaDrogi(droga);
     if (idOdpowiedzi === null) {
       return;
     }
@@ -626,6 +632,11 @@ export function LeadForm() {
       pytanie.odpowiedzi.some((odpowiedz) => wybrane?.ids.includes(odpowiedz.id) === true && odpowiedz.pole !== undefined);
     return (
       <form onSubmit={(zdarzenie) => dalej(indeks, zdarzenie)} noValidate>
+        {indeks === 0 && zMapa ? (
+          <p className={styles.opisMapy} data-qa="formularz-opis-mapy">
+            {twardeSpacje(OPIS_MAPY)}
+          </p>
+        ) : null}
         <fieldset className={styles.zestaw} data-blad={bladPytania !== null ? "tak" : undefined}>
           <legend className={styles.legenda}>
             <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>

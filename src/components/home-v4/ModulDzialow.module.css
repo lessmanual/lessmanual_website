@@ -114,3 +114,10 @@
   text-align: center;
   font-size: 1rem;
 }
+
+/* Cel dotyku min. 44 px także dla samotnego linku (QA 10.12: na 390 miał 20 px wysokości). */
+.wszystkie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

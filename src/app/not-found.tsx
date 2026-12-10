@@ -20,7 +20,8 @@ export default function NotFound() {
           <p className="lm-lead">
             Adres mógł się zmienić albo został wpisany z błędem. Wróć na stronę główną albo zobacz, jakie systemy budujemy.
           </p>
-          <ul className={styles.linkList}>
+          {/* Odstęp od akapitu zrobiony tu, nie w pages.module.css: ten plik współdzielą podstrony systemów. */}
+          <ul className={`${styles.linkList} mt-6`}>
             <li>
               <Link href="/" className="lm-link">
                 Strona główna

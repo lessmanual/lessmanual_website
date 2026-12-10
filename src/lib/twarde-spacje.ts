@@ -16,11 +16,16 @@ const MIESIAC_ROK =
 const LICZBA_JEDNOSTKA =
   /(?<=^|[\s„"(])(\d+(?:[,.]\d+)?) +(?=(?:zł|tys\.|mln|EUR|min|godz\.|godzin|godziny|godzinę|dni|dzień|proc\.)(?![\p{L}\d]))/gu;
 
+// „dla których”, „w których”, „po których”: krótki przyimek przed „który” w dowolnej formie nie zostaje sam na końcu
+// linii (nagłówek opinii „Co mówią firmy, dla / których…”, QA 10.12).
+const PRZYIMEK_PRZED_KTORYM = /(?<=^|[\s„"(])(\p{L}{1,4}) +(?=któr\p{L}*)/gu;
+
 export function twardeSpacje(tekst: string): string {
   return tekst
     .replace(JEDNOLITEROWE, `$1${NBSP}`)
     .replace(MIESIAC_ROK, `$1${NBSP}`)
-    .replace(LICZBA_JEDNOSTKA, `$1${NBSP}`);
+    .replace(LICZBA_JEDNOSTKA, `$1${NBSP}`)
+    .replace(PRZYIMEK_PRZED_KTORYM, `$1${NBSP}`);
 }
 
 // Pola, które nigdy nie są prozą: adresy, ścieżki plików i identyfikatory. Nie mają spacji, więc i tak by się nie

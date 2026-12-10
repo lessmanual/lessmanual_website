@@ -25,8 +25,13 @@
   min-width: 0;
 }
 
+.hero {
+  --hero-nadtytul-wysokosc: 24px;
+}
+
 .nadtytul {
   font-size: 16px;
+  line-height: var(--hero-nadtytul-wysokosc);
   font-weight: 600;
   color: var(--sea);
   margin-bottom: 12px;
@@ -270,7 +275,13 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     grid-template-areas: "tekst film";
     column-gap: 56px;
-    align-items: center;
+    /* Wyrównanie do góry, nie do środka: rozwinięcie „Co mówi lektor” wydłuża kolumnę filmu, a przy `center` przesuwało
+       to całą kolumnę tekstu o ok. 55 px (QA 10.12). Góra ramki filmu stoi na linii góry H1: odstęp = nadtytuł. */
+    align-items: start;
+  }
+
+  .filmObszar {
+    margin-top: calc(var(--hero-nadtytul-wysokosc) + 12px);
   }
 
   /* H1 mniejszy niż globalne 60-72 px: w kolumnie ~600 px większy rozbijał się na pięć linii i spychał przycisk poniżej

@@ -572,7 +572,8 @@ const WSPOLPRACA = {
     podpis: "Film: jak wygląda współpraca, 57 s",
     // Ta sama plakietka jest wypalona w kadrze, ale na telefonie ma tam ok. 5 px (QA 10.12), więc stoi też nad filmem.
     plakietka: "Wzory dokumentów, dane przykładowe",
-    odtworz: "Odtwórz film: jak wygląda współpraca",
+    // Komponent ramki filmu sam dokleja „Odtwórz film: ”, więc tu tylko nazwa filmu (QA 10.12: podwójny prefiks).
+    odtworz: "jak wygląda współpraca",
   },
   etykietaTy: "Ty",
   kroki: KROKI_WSPOLPRACY,

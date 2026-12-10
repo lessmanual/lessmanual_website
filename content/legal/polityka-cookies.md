@@ -36,7 +36,7 @@ Nie używamy cookies reklamowych ani pikseli sieci reklamowych (na przykład Met
 | cookie-consent | localStorage | lessmanual.ai | zapamiętuje Twój wybór kategorii cookies, wersję polityki i datę wyboru | do usunięcia przez Ciebie; o zgodę pytamy ponownie po 12 miesiącach albo po zmianie tej polityki | niezbędne |
 | lm-bzyk-schowany | localStorage | lessmanual.ai | zapamiętuje, że schowałeś przewodnika Bzyka na stronie głównej | do usunięcia przez Ciebie | niezbędne |
 | _ga | cookie | Google (Google Analytics 4, nasze konto) | rozróżnia odwiedzających | 2 lata | analityczne |
-| _ga_[identyfikator] | cookie | Google (Google Analytics 4, nasze konto) | zapamiętuje stan sesji | 2 lata | analityczne |
+| \_ga\_[identyfikator] | cookie | Google (Google Analytics 4, nasze konto) | zapamiętuje stan sesji | 2 lata | analityczne |
 
 ### 4.2. Cookies w ramce kalendarza Cal.com
 

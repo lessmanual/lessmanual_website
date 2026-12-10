@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { LINKS } from "@/content/site";
 import {
   ATRYBUT_ZGODY,
   BRAK_ZGODY,
@@ -12,6 +13,9 @@ import {
   zapiszZgodeCookies,
   type WyborCookies,
 } from "@/lib/consent";
+
+// Zmienna CSS z wysokością banera; `body` w globals.css ma dolny odstęp o tę wysokość.
+const ZMIENNA_WYSOKOSCI_BANERA = "--lm-cookie-h";
 
 type Kategoria = {
   klucz: keyof WyborCookies;
@@ -73,6 +77,26 @@ export function CookieBanner() {
     };
   }, []);
 
+  // Baner leży na dole ekranu (fixed), więc bez rezerwy zasłaniałby dolny pasek stopki z linkami prawnymi, dopóki
+  // ktoś nie wybierze (QA 10.12). Wysokość banera trafia do zmiennej CSS. Baner ukryty (zgoda zapisana, atrybut
+  // z <head>) nie istnieje w DOM po hydratacji albo ma 0 px, więc odstęp znika sam.
+  useEffect(() => {
+    const korzen = document.documentElement;
+    const element = kontener.current;
+    if (!widoczny || !element) {
+      korzen.style.setProperty(ZMIENNA_WYSOKOSCI_BANERA, "0px");
+      return;
+    }
+    const odczytaj = () => korzen.style.setProperty(ZMIENNA_WYSOKOSCI_BANERA, `${element.offsetHeight}px`);
+    odczytaj();
+    const obserwator = new ResizeObserver(odczytaj);
+    obserwator.observe(element);
+    return () => {
+      obserwator.disconnect();
+      korzen.style.setProperty(ZMIENNA_WYSOKOSCI_BANERA, "0px");
+    };
+  }, [widoczny, druga]);
+
   // Po otwarciu z linku w stopce przenosimy fokus na baner, żeby czytnik ekranu i klawiatura go zauważyły.
   useEffect(() => {
     if (widoczny && maZapis) kontener.current?.focus();
@@ -119,10 +143,15 @@ export function CookieBanner() {
                 <Link href="/legal/polityka-cookies" className="lm-link">
                   Polityka cookies
                 </Link>
+                {" · "}
+                <Link href={LINKS.privacy} className="lm-link">
+                  Polityka prywatności
+                </Link>
               </p>
               <p className="text-[15px] leading-snug text-ink-2 md:hidden">
                 Cookies: statystyki i kalendarz tylko za zgodą.{" "}
-                <Link href="/legal/polityka-cookies" className="lm-link">
+                {/* Pionowy padding poszerza pole dotyku do 44 px bez zmiany wysokości linii tekstu. */}
+                <Link href="/legal/polityka-cookies" className="lm-link py-[13px]">
                   Szczegóły
                 </Link>
               </p>
@@ -133,7 +162,8 @@ export function CookieBanner() {
                 onClick={() => zapisz(BRAK_ZGODY)}
                 className="lm-btn lm-btn--secondary lm-btn--sm lm-cookie-btn"
               >
-                Odrzuć opcjonalne
+                <span className="md:hidden">Odrzuć</span>
+                <span className="hidden md:inline">Odrzuć opcjonalne</span>
               </button>
               <button
                 type="button"
@@ -163,6 +193,10 @@ export function CookieBanner() {
                 Wybierz, które kategorie cookies chcesz zaakceptować.{" "}
                 <Link href="/legal/polityka-cookies" className="lm-link">
                   Polityka cookies
+                </Link>
+                {" · "}
+                <Link href={LINKS.privacy} className="lm-link">
+                  Polityka prywatności
                 </Link>
               </p>
             </div>

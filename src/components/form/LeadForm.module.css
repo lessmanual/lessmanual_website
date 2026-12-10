@@ -353,3 +353,11 @@
   align-items: center;
   min-height: 44px;
 }
+
+/* Zdanie o Mapie AI firmy nad pierwszym pytaniem (wejście z ?droga=B). */
+.opisMapy {
+  margin: 0 0 16px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}

@@ -106,3 +106,24 @@
     margin-top: 8px;
   }
 }
+
+/* 1024-1279: kolumna tekstu ma ok. 230-400 px, więc opis obok zdjęcia (14 wierszy po ok. 25 znaków, QA 10.12) idzie
+   pod zdjęcie na całą szerokość kolumny, jak na telefonie. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .osoba {
+    grid-template-areas:
+      "foto imie"
+      "foto rola"
+      "opis opis";
+    align-items: center;
+  }
+
+  .imie {
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .opis {
+    margin-top: 12px;
+  }
+}
