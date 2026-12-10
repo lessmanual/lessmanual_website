@@ -395,6 +395,9 @@ describe("linia o autoodpowiedzi w mailu do Bartka", () => {
     ["duplikat", "Autoodpowiedź: agent już miał to zgłoszenie (wynik w alercie na Telegramie)"],
     ["blad", "Autoodpowiedź: NIE WYSZŁA, odpisz ręcznie"],
     ["pominiete", "Autoodpowiedź: wyłączona"],
+    ["wstrzymana_bot", "Autoodpowiedź: WSTRZYMANA, ochrona przed botami nie potwierdziła człowieka; jeśli to człowiek, odpisz ręcznie"],
+    ["wstrzymana_blad_ochrony", "Autoodpowiedź: WSTRZYMANA, ochrona przed botami nie odpowiedziała (błąd albo limit czasu); odpisz ręcznie, a jeśli to się powtarza, ochrona nie działa"],
+    ["wstrzymana_bez_ochrony", "Autoodpowiedź: WSTRZYMANA, przeglądarka nie przeszła ochrony przed botami (adblock, błąd skryptu albo bot); jeśli to człowiek, odpisz ręcznie, a przy serii takich zgłoszeń ochrona nie działa"],
   ] as const)("stan %s", (autoodpowiedz, linia) => {
     expect(zbudujMail(z, d, "s", IDENTYFIKATORY, { kontaktJuzWCrm: false, autoodpowiedz }).tekst).toContain(linia);
   });

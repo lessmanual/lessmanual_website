@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KALENDARZ_BAZA, PYTANIA, WERSJA_FORMULARZA, zdecyduj, type Decyzja } from "@/content/formularz";
-import { podpisz, zbudujZdarzenie, MAKS_ROZMIAR_CIALA_B, type ZdarzenieLeada } from "./autoodpowiedz";
+import { podpisz, wstrzymanieAutoodpowiedzi, zbudujZdarzenie, MAKS_ROZMIAR_CIALA_B, type ZdarzenieLeada } from "./autoodpowiedz";
 import { KONTAKT_PRZYKLADOWY, odpowiedz, odpowiedziPodstawowe } from "./przyklady";
 import { LIMITY, parsujZgloszenie } from "./parsuj";
 import type { IdentyfikatoryCrm } from "./podsumowanie";
@@ -150,3 +150,18 @@ describe("zdarzenie lead-responder/1", () => {
 function odppodst(): OdpowiedziZgloszenia {
   return odpowiedziPodstawowe();
 }
+
+// Ochrona przed botami (root 10.12): formularz pozwala wpisać cudzy adres, a agent wysyła na niego mail z kontakt@.
+// Zgłoszenie zawsze trafia do CRM i do Bartka; BotID decyduje tylko o tym, czy agent może napisać do wpisanego adresu.
+// Bot i błąd ochrony dają różne stany, bo w mailu do Bartka znaczą co innego: bot = nic do zrobienia,
+// błąd = ochrona nie działa (np. brak OIDC na Vercelu) i autoodpowiedź po cichu przestała wychodzić wszystkim.
+describe("autoodpowiedź tylko po potwierdzeniu człowieka", () => {
+  it.each([
+    ["czlowiek", null],
+    ["bot", "wstrzymana_bot"],
+    ["blad", "wstrzymana_blad_ochrony"],
+    ["bez_ochrony", "wstrzymana_bez_ochrony"],
+  ] as const)("BotID %s -> wstrzymanie %s", (wynik, wstrzymanie) => {
+    expect(wstrzymanieAutoodpowiedzi(wynik)).toBe(wstrzymanie);
+  });
+});

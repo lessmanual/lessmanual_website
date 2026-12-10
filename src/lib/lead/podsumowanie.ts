@@ -194,7 +194,14 @@ function temat(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
 }
 
 /** Wynik powiadomienia agenta autoodpowiedzi na AWS (route.ts). */
-export type StanAutoodpowiedzi = "przyjete" | "duplikat" | "pominiete" | "blad";
+export type StanAutoodpowiedzi =
+  | "przyjete"
+  | "duplikat"
+  | "pominiete"
+  | "blad"
+  | "wstrzymana_bot"
+  | "wstrzymana_blad_ochrony"
+  | "wstrzymana_bez_ochrony";
 
 const LINIE_AUTOODPOWIEDZI: Readonly<Record<StanAutoodpowiedzi, string>> = {
   // 202 znaczy tylko „agent przyjął”: w trybie próbnym, przy limicie albo w DLQ lead nic nie dostaje (QA 10.12),
@@ -203,6 +210,11 @@ const LINIE_AUTOODPOWIEDZI: Readonly<Record<StanAutoodpowiedzi, string>> = {
   duplikat: "Autoodpowiedź: agent już miał to zgłoszenie (wynik w alercie na Telegramie)",
   pominiete: "Autoodpowiedź: wyłączona",
   blad: "Autoodpowiedź: NIE WYSZŁA, odpisz ręcznie",
+  wstrzymana_bot: "Autoodpowiedź: WSTRZYMANA, ochrona przed botami nie potwierdziła człowieka; jeśli to człowiek, odpisz ręcznie",
+  wstrzymana_blad_ochrony:
+    "Autoodpowiedź: WSTRZYMANA, ochrona przed botami nie odpowiedziała (błąd albo limit czasu); odpisz ręcznie, a jeśli to się powtarza, ochrona nie działa",
+  wstrzymana_bez_ochrony:
+    "Autoodpowiedź: WSTRZYMANA, przeglądarka nie przeszła ochrony przed botami (adblock, błąd skryptu albo bot); jeśli to człowiek, odpisz ręcznie, a przy serii takich zgłoszeń ochrona nie działa",
 };
 
 /** Wynik wywołania z kontekstem z zapisu do CRM, którego sam mail nie zna. */

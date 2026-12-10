@@ -1,9 +1,9 @@
 // POST /api/formularz: imperatywna powłoka formularza kwalifikującego.
-// Kolejność: limit -> honeypot -> minimalny czas -> parsowanie -> konfiguracja -> zapis CRM -> agent autoodpowiedzi -> mail.
+// Kolejność: limit -> honeypot -> minimalny czas -> parsowanie -> konfiguracja -> BotID w tle (tylko dla autoodpowiedzi) -> zapis CRM -> agent autoodpowiedzi -> mail.
 // Logika decyzji i budowa rekordów są w czystym rdzeniu (src/lib/lead, src/content/formularz.ts).
 
 import { zdecyduj, type Decyzja } from "@/content/formularz";
-import { zbudujZdarzenie } from "@/lib/lead/autoodpowiedz";
+import { wstrzymanieAutoodpowiedzi, zbudujZdarzenie, type WynikBotId, type ZdarzenieLeada } from "@/lib/lead/autoodpowiedz";
 import {
   zbudujFirme,
   zbudujInterakcje,
@@ -13,9 +13,10 @@ import {
 } from "@/lib/lead/crm";
 import { LIMIT_ZGLOSZEN, wyczyscWygasle, zajmijMiejsce, type StanLimitu } from "@/lib/lead/limit";
 import { odczytajZnacznikiBota, parsujZgloszenie } from "@/lib/lead/parsuj";
-import { zbudujMail, zbudujPodsumowanie, type IdentyfikatoryCrm } from "@/lib/lead/podsumowanie";
+import { zbudujMail, zbudujPodsumowanie, type IdentyfikatoryCrm, type StanAutoodpowiedzi } from "@/lib/lead/podsumowanie";
 import { czytajSekretTokenu, wystawToken } from "@/lib/lead/token";
 import type { Zgloszenie } from "@/lib/lead/typy";
+import { czyDrogaZapasowa } from "@/lib/lead/wysylka";
 import {
   BladCrm,
   czytajKonfiguracjeCrm,
@@ -25,6 +26,7 @@ import {
   type KonfiguracjaCrm,
 } from "./crm-klient";
 import { powiadomAgenta, srodowiskoWdrozenia } from "./agent";
+import { sprawdzBotId } from "./botid";
 import { wyslijMail } from "./poczta";
 import { ADRES_AWARYJNY, czyZadanieZWlasnejStrony, kluczKlienta } from "./zadanie";
 
@@ -95,6 +97,19 @@ async function zapiszWCrm(
   return { identyfikatory: { companyId, contactId, dealId, interactionId }, interakcja, kontaktJuzWCrm: istniejacy !== null };
 }
 
+/** Agent dostaje zgłoszenie tylko po potwierdzeniu człowieka; inaczej Bartek widzi w mailu, że autoodpowiedź wstrzymano. */
+async function autoodpowiedzPoWeryfikacji(
+  weryfikacja: Promise<WynikBotId>,
+  zdarzenie: () => ZdarzenieLeada,
+): Promise<StanAutoodpowiedzi> {
+  const wstrzymanie = wstrzymanieAutoodpowiedzi(await weryfikacja);
+  if (wstrzymanie !== null) {
+    console.info(`[formularz] Autoodpowiedź: ${wstrzymanie}`);
+    return wstrzymanie;
+  }
+  return powiadomAgenta(zdarzenie());
+}
+
 export async function POST(zadanie: Request): Promise<Response> {
   const teraz = Date.now();
   wyczyscWygasle(stanLimitu, teraz);
@@ -133,7 +148,6 @@ export async function POST(zadanie: Request): Promise<Response> {
     console.info("[formularz] Zbyt szybkie wypełnienie: odrzucone bez zapisu");
     return blad(400, "Spróbuj jeszcze raz za chwilę.");
   }
-
   const wynik = parsujZgloszenie(surowe);
   if (!wynik.ok) {
     return blad(400, "Sprawdź wypełnione pola i spróbuj jeszcze raz.");
@@ -153,6 +167,11 @@ export async function POST(zadanie: Request): Promise<Response> {
     return blad(503, `Formularz chwilowo nie działa. Napisz na ${ADRES_AWARYJNY}`, true);
   }
 
+  // BotID nie odrzuca zgłoszenia (pomyłka zgubiłaby leada), tylko wstrzymuje mail agenta na wpisany adres.
+  // Start teraz, wynik dopiero przed agentem: zapis do CRM nie czeka na API Vercela. sprawdzBotId nigdy nie rzuca.
+  // Droga zapasowa (przeglądarka bez wyniku ochrony, src/lib/lead/wysylka.ts) nie pyta API: agent i tak nie odpisze.
+  const botId: Promise<WynikBotId> = czyDrogaZapasowa(zadanie.url) ? Promise.resolve("bez_ochrony") : sprawdzBotId();
+
   const userAgent = zadanie.headers.get("user-agent") ?? "";
   const email = zgloszenie.rodzaj === "odsiew" ? zgloszenie.email : zgloszenie.kontakt.email;
   const podsumowanie = zbudujPodsumowanie(zgloszenie, decyzja);
@@ -164,7 +183,7 @@ export async function POST(zadanie: Request): Promise<Response> {
     const kod = przyczyna instanceof BladCrm ? `${przyczyna.tabela} HTTP ${przyczyna.status}` : "błąd sieci";
     console.error(`[formularz] Zapis do CRM nie powiódł się: ${kod}`);
     // Zgłoszenie nie może zginąć: lead dostaje autoodpowiedź (id = losowy uuid), a mail z odpowiedziami idzie mimo braku zapisu.
-    const autoodpowiedz = await powiadomAgenta(
+    const autoodpowiedz = await autoodpowiedzPoWeryfikacji(botId, () =>
       zbudujZdarzenie(zgloszenie, decyzja, null, false, crypto.randomUUID(), new Date().toISOString(), srodowiskoWdrozenia()),
     );
     const mailAwaryjny = await wyslijMail(
@@ -176,7 +195,7 @@ export async function POST(zadanie: Request): Promise<Response> {
   }
 
   // Agent przed mailem do Bartka, żeby mail mógł powiedzieć, czy autoodpowiedź wyszła. Timeout 3 s, nigdy nie rzuca.
-  const autoodpowiedz = await powiadomAgenta(
+  const autoodpowiedz = await autoodpowiedzPoWeryfikacji(botId, () =>
     zbudujZdarzenie(
       zgloszenie,
       decyzja,

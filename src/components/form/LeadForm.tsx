@@ -45,6 +45,7 @@ import {
   type PrefillFormularza,
 } from "@/lib/home/prefill";
 import { ArrowRight } from "@/components/site/Icons";
+import { wyslijZZapasem } from "@/lib/lead/wysylka";
 import styles from "./LeadForm.module.css";
 
 // Bez ekranu „start”: pierwsze pytanie widać od razu (uwaga Bartka 01.12, pusta karta z jednym przyciskiem).
@@ -98,11 +99,11 @@ async function wyslijTermin(rezerwacja: string, termin: string): Promise<void> {
 
 async function wyslijZgloszenie(tresc: object): Promise<WynikWyslania> {
   try {
-    const odpowiedz = await fetch("/api/formularz", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(tresc),
-    });
+    // Najpierw adres chroniony przez BotID; gdy ochrona w przeglądarce zawiedzie, adres zapasowy (src/lib/lead/wysylka.ts).
+    const cialo = JSON.stringify(tresc);
+    const odpowiedz = await wyslijZZapasem((adres, sygnal) =>
+      fetch(adres, { method: "POST", headers: { "Content-Type": "application/json" }, body: cialo, signal: sygnal }),
+    );
     const json: unknown = await odpowiedz.json().catch(() => null);
     if (odpowiedz.ok && jestObiektem(json) && json.ok === true) {
       if (jestTrasaZKalendarzem(json.route) || json.route === "odsiew" || json.route === "duza_firma") {

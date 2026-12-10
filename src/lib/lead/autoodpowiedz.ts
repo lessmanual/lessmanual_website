@@ -152,3 +152,30 @@ export function zbudujZdarzenie(
 export function podpisz(sekret: string, timestamp: string, cialo: string): string {
   return `v1=${createHmac("sha256", sekret).update(`${timestamp}.${cialo}`).digest("hex")}`;
 }
+
+/** Wynik niewidocznej weryfikacji BotID (tryb podstawowy Vercela, bez Deep Analysis). */
+export type WynikBotId = "czlowiek" | "bot" | "blad" | "bez_ochrony";
+
+/** Powód wstrzymania autoodpowiedzi; trafia do maila Bartka (podsumowanie.ts). */
+export type WstrzymanieAutoodpowiedzi = "wstrzymana_bot" | "wstrzymana_blad_ochrony" | "wstrzymana_bez_ochrony";
+
+/**
+ * Czy agent może napisać do adresu wpisanego w formularz (null = może).
+ *
+ * Formularz pozwala wpisać cudzy adres, a agent wysyła na niego mail z kontakt@ (QA 10.12). Dlatego autoodpowiedź
+ * idzie tylko po potwierdzeniu człowieka; przy bocie i przy błędzie weryfikacji jej nie ma, ale zgłoszenie i tak
+ * trafia do CRM i do Bartka, więc człowiek uznany omyłkowo za bota nie ginie. Błąd ma osobny stan, bo powtarzany
+ * znaczy, że ochrona nie działa i autoodpowiedź po cichu przestała wychodzić wszystkim.
+ */
+export function wstrzymanieAutoodpowiedzi(wynik: WynikBotId): WstrzymanieAutoodpowiedzi | null {
+  switch (wynik) {
+    case "czlowiek":
+      return null;
+    case "bot":
+      return "wstrzymana_bot";
+    case "blad":
+      return "wstrzymana_blad_ochrony";
+    case "bez_ochrony":
+      return "wstrzymana_bez_ochrony";
+  }
+}
