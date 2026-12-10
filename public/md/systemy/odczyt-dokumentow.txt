@@ -3,7 +3,7 @@
 > Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 215 dokumentów w pół roku, każdy bez błędu przetwarzania.
 
 > Source: https://www.lessmanual.ai/systemy/odczyt-dokumentow
-> Generated: 2026-12-10T16:01:35.410Z
+> Generated: 2026-12-10T17:03:39.716Z
 
 ---
 
@@ -19,15 +19,13 @@ Co mówi lektor
 
 Ktoś u Ciebie codziennie przepisuje dokumenty z maili i odpisuje na te same pytania? System czyta dokument z maila, na przykład fakturę albo zlecenie, i wpisuje dane do Twojego programu. Gdy czegoś brakuje, prosi nadawcę o uzupełnienie. Na typowe pytania klientów przygotowuje odpowiedź z Twoich danych. Papierowe pismo ze skanera też przeczyta, a potem odłoży z opisem do właściwego folderu. Nie zgaduje. Nieczytelne pole zostawia człowiekowi do sprawdzenia. A maile o pieniądzach i reklamacjach czekają na Twoje kliknięcie. Ty widzisz na jednym ekranie, co już jest w programie, a co czeka na odpowiedź. Wypisz w formularzu dokumenty, które ktoś u Ciebie przepisuje ręcznie.
 
-Działa u klientów, dane przykładowe
-
 Przed
 
 Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
 
 System
 
-System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
 Efekt
 

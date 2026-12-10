@@ -3,47 +3,63 @@
 > Ile kosztuje system AI, co jeśli nie zadziała, co z danymi i RODO oraz ile zajmie uruchomienie. Odpowiedzi na pytania, które słyszymy od właścicieli firm.
 
 > Source: https://www.lessmanual.ai/faq
-> Generated: 2026-12-09T23:52:42.534Z
+> Generated: 2026-12-10T17:03:40.435Z
 
 ---
 
 # Pytania o systemy AI, które słyszymy najczęściej
 
-Ile kosztuje system AI dla mojej firmy?
+Czy cena będzie rosła przy każdym kolejnym systemie?
 
-Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą odliczamy w całości od pierwszego wdrożenia.
+Każdy system wyceniamy przed startem według tego samego cennika, a cenę każdego etapu dostajesz na piśmie. Zmiana po akceptacji to nowy etap z własną ceną, który zatwierdzasz osobno. Jedna opłata za opiekę obejmuje do trzech systemów.
 
-Moja firma jest specyficzna. Macie gotowe rozwiązanie?
+Skąd mam wiedzieć, że to zadziała u mnie?
 
-Nie sprzedajemy gotowców, bo każda firma pracuje na innych programach. Na pierwszej rozmowie pytamy o Twoje programy i procesy z nazwy, a system budujemy pod nie.
+Efekt zapisujemy liczbą przed startem. Jeśli odebrany system go nie daje, poprawiamy go na nasz koszt. Jeśli chcesz najpierw zobaczyć wynik, zacznij od szybkiego pilota. Przez dwa tygodnie budujemy wtedy jeden proces na próbce Twoich danych.
 
-Co, jeśli system nie zadziała?
+Moja firma pracuje inaczej niż wszystkie. Macie gotowe rozwiązanie?
 
-Efekt zapisujemy liczbą przed startem. Jeżeli odebrany system go nie daje, poprawiamy go na nasz koszt, aż zacznie działać tak, jak zapisaliśmy.
+Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system, który pokazujemy na stronie, powstał dla jednej firmy.
 
-Czego ta obietnica nie obejmuje?
+Czy system nie narobi szkód w bieżącej pracy?
 
-Nowych wymagań dodanych po akceptacji zakresu, bo to nowy etap z własną ceną. Opóźnień z powodu brakujących danych, dostępów albo decyzji po Twojej stronie. Opłat za narzędzia i modele AI, z których korzysta system: pokrywasz je Ty, a ich poziom znasz z oferty.
+Testujemy go na nowych sprawach, a dotychczasowy sposób pracy działa do odbioru. Tam, gdzie błąd kosztuje pieniądze, na przykład kary, system przygotowuje decyzję, a zatwierdza ją człowiek. Takie miejsca ustalamy przed startem.
 
 Co, jeśli zechcę zakończyć współpracę?
 
 System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zakończysz opiekę, przekazujemy Ci całość: kod, dane, dostępy i dokumentację techniczną. Możesz go oddać własnemu informatykowi albo innej firmie.
 
+Ile mojego czasu to zajmie?
+
+Na start rozmowa i kilka przykładowych dokumentów. W trakcie budowy spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał, a sprawy techniczne prowadzimy my.
+
+Czym jest Mapa AI firmy?
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
+Jak wygląda płatność?
+
+Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze. Opieka to stała kwota miesięczna z oferty. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty. Koszt szybkiego pilota podajemy na rozmowie i odliczamy go od wdrożenia.
+
+Czy modele AI pracują na moich danych poza Unią Europejską?
+
+W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem.
+
+Czym różnicie się od agencji AI?
+
+Gotowych rozwiązań nie sprzedajemy. Budujemy system pod programy, na których pracuje Twoja firma, i opiekujemy się nim po wdrożeniu. Efekt zapisujemy liczbą przed startem, a jeśli system go nie daje, poprawiamy go na nasz koszt.
+
+Czego nie obejmuje obietnica efektu?
+
+Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapisaliśmy. Zmiana zakresu po akceptacji to nowa wycena. Nie obejmuje skutków braku danych, dostępów albo decyzji po Twojej stronie w uzgodnionym terminie ani kosztów narzędzi i chmury.
+
+Ile kosztuje system AI dla mojej firmy?
+
+Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą odliczamy w całości od pierwszego wdrożenia.
+
 Ile trwa uruchomienie pierwszego systemu?
 
 Szybki pilot trwa dwa tygodnie. Mapę AI firmy oddajemy w ciągu 5 dni roboczych od ostatniej rozmowy. Termin wdrożenia zapisujemy w zakresie, osobno dla tego, co zależy od nas, i tego, co zależy od Ciebie.
-
-Czy wdrożenie zakłóci bieżącą pracę?
-
-Nie. Nowy system testujemy na nowych sprawach, a obecny sposób pracy działa bez zmian do odbioru.
-
-Ile mojego czasu to zajmie?
-
-Na start rozmowa i kilka przykładowych dokumentów. W trakcie wdrożenia krótkie spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał.
-
-Czy AI nie popełni kosztownego błędu?
-
-Tam, gdzie błąd kosztuje pieniądze, na przykład kary albo reklamacje, system przygotowuje decyzję, a zatwierdza ją człowiek. Takie miejsca ustalamy w zakresie przed startem.
 
 Co z moimi danymi i RODO?
 

@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-10T15:28:12.992Z
+> Generated: 2026-12-10T17:03:39.384Z
 
 ---
 
@@ -340,7 +340,7 @@ Marcin Pietrasik · opinia w Google
 
 Opinia Google
 
-> Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same".
+> Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”.
 
 [Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
 
@@ -684,7 +684,7 @@ Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy
 
 System
 
-System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
 Efekt
 

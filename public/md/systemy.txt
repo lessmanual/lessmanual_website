@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-10T16:01:34.638Z
+> Generated: 2026-12-10T17:03:39.587Z
 
 ---
 
@@ -15,31 +15,9 @@ Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane kl
 
 ## Systemy według działów
 
-## Recepcja
-
-Dane przykładowe
-
-### Agent głosowy w recepcji
-
-Zbudowany dla poradni medycznej, oddany 21.09.2026
-
-Przed
-
-Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
-
-System
-
-Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
-
-Efekt
-
-Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
-
-[Obejrzyj film](https://www.lessmanual.ai/#system-telefony)
+Działa u klientów, dane przykładowe
 
 ## Marketing
-
-Działa u klientów, dane przykładowe
 
 ### Treści z pytań Twoich klientów
 
@@ -63,8 +41,6 @@ Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klie
 
 ## Sprzedaż
 
-Działa u klientów, dane przykładowe
-
 ### Klienci z powodem do rozmowy
 
 Działa codziennie od 12.10.2026
@@ -87,8 +63,6 @@ Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do os
 
 ## Operacje
 
-Działa u klientów, dane przykładowe
-
 ### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
 Uruchomiony 15.10.2026
@@ -105,11 +79,9 @@ Efekt
 
 Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
 
-[Obejrzyj film](https://www.lessmanual.ai/#system-zamowienia)
+Obejrzyj film
 
 ## Logistyka
-
-Działa u klientów, dane przykładowe
 
 ### Dokumenty i maile bez przepisywania
 
@@ -121,7 +93,7 @@ Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy
 
 System
 
-System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
 Efekt
 
@@ -131,7 +103,29 @@ Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do
 
 [Obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
 
-## Panel firmy
+## Recepcja
+
+Dane przykładowe
+
+### Agent głosowy w recepcji
+
+Zbudowany dla poradni medycznej, oddany 21.09.2026
+
+Przed
+
+Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
+
+System
+
+Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
+
+Efekt
+
+Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
+
+Obejrzyj film
+
+## Dla całej firmy
 
 Działa u klientów, dane przykładowe
 
