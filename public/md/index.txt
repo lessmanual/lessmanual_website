@@ -3,7 +3,7 @@
 > Partner technologiczny dla firm 10-100 osób. Budujemy systemy AI etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-10T07:50:09.445Z
+> Generated: 2026-12-10T08:15:28.519Z
 
 ---
 
@@ -841,6 +841,8 @@ Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-
 ## Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym
 
 Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.
+
+Wzory dokumentów, dane przykładowe
 
 Co mówi lektor
 

@@ -108,7 +108,9 @@ export function CookieBanner() {
           // Telefon: niski pasek (delta QA 11.11: pełny baner 314-394 px zasłaniał „Umów rozmowę”).
           // Krótki tekst z linkiem do szczegółów, dwa równorzędne przyciski i „Ustawienia” obok.
           // Desktop: pełna treść pierwszej warstwy z treść-zgód.md § 4.
-          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
+          // Tekst obok przycisków dopiero od 1024 px: na 768 trzy przyciski zabierały rząd, a tekst ściskał się
+          // do ok. 130 px i 15 linii (QA 10.12). Na tablecie przyciski stoją pod tekstem.
+          <div className="flex flex-col gap-2 md:gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex-1">
               <p className="hidden text-[17px] font-semibold text-ink md:block">Ta strona używa plików cookies</p>
               <p className="hidden text-[15px] leading-relaxed text-ink-2 md:mt-1 md:block">

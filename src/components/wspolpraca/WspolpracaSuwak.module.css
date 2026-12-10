@@ -6,10 +6,17 @@
   justify-items: center;
 }
 
+/* Kolumna: plakietka (sama szerokość tekstu, przy lewej krawędzi filmu), pod nią ramka i transkrypcja na całą szerokość. */
 .film {
   width: 100%;
   max-width: 880px;
   margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.film > p:first-child {
+  margin: 0 0 12px;
 }
 
 .kroki {

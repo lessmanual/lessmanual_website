@@ -14,6 +14,12 @@ type DaneFilmu = { opis: string; czasTrwaniaS: number; transkrypcja: string };
 
 // Z godziną i strefą, bo Google zaleca w uploadDate strefę czasową.
 export const DATA_PUBLIKACJI_FILMOW = "2026-12-09T12:00:00+01:00";
+// Film o współpracy doszedł dzień po reszcie serii (akceptacja Bartka i wstawienie 10.12), więc ma własną datę.
+const DATA_PUBLIKACJI_WSPOLPRACY = "2026-12-10T12:00:00+01:00";
+
+function dataPublikacji(id: FilmSeoId): string {
+  return id === "wspolpraca" ? DATA_PUBLIKACJI_WSPOLPRACY : DATA_PUBLIKACJI_FILMOW;
+}
 
 // Zdanie kończące każdy opis (decyzja Bartka 09.12): film nie jest demem, tylko pokazem działającego systemu.
 export const ZDANIE_O_KLIENTACH = "System działa u klientów LessManual; film pokazuje go na przykładowych danych.";
@@ -168,7 +174,7 @@ export function videoObjectSchema(film: FilmSeo) {
     name: film.nazwa,
     description: film.opis,
     thumbnailUrl: absolutny(film.sciezkaPlakatu),
-    uploadDate: DATA_PUBLIKACJI_FILMOW,
+    uploadDate: dataPublikacji(film.id),
     duration: czasIso(film.czasTrwaniaS),
     contentUrl: absolutny(film.sciezkaFilmu),
     inLanguage: "pl",
@@ -185,6 +191,6 @@ export function wideoDoSitemapy(film: FilmSeo) {
     thumbnail_loc: absolutny(film.sciezkaPlakatu),
     content_loc: absolutny(film.sciezkaFilmu),
     duration: film.czasTrwaniaS,
-    publication_date: DATA_PUBLIKACJI_FILMOW,
+    publication_date: dataPublikacji(film.id),
   };
 }

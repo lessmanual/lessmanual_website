@@ -559,6 +559,8 @@ const WSPOLPRACA = {
   film: {
     plik: FILM_WSPOLPRACY,
     podpis: "Film: jak wygląda współpraca, 57 s",
+    // Ta sama plakietka jest wypalona w kadrze, ale na telefonie ma tam ok. 5 px (QA 10.12), więc stoi też nad filmem.
+    plakietka: "Wzory dokumentów, dane przykładowe",
     odtworz: "Odtwórz film: jak wygląda współpraca",
   },
   etykietaTy: "Ty",

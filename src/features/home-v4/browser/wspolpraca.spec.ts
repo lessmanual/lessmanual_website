@@ -115,6 +115,22 @@ for (const vp of [
       await expect(page.locator(SEKCJA)).not.toContainText(/działa u klientów/i);
     });
 
+    // QA 10.12: plakietka wypalona w kadrze ma na telefonie ok. 5 px wysokości. Ta sama informacja stoi więc nad
+    // filmem jako tekst strony, czytelna na każdej szerokości i widoczna dla czytników ekranu.
+    test("nad filmem współpracy stoi czytelna plakietka „Wzory dokumentów, dane przykładowe”", async ({ page }) => {
+      await doSekcji(page);
+      const plakietka = page.locator(`${SEKCJA} [data-qa="plakietka-filmu-wspolpracy"]`);
+      await expect(plakietka).toHaveText(HOME_V4.wspolpraca.film.plakietka);
+      await expect(plakietka).toBeVisible();
+      const rozmiar = await plakietka.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      expect(rozmiar).toBeGreaterThanOrEqual(14);
+      const [yPlakietki, yFilmu] = await Promise.all([
+        plakietka.evaluate((el) => el.getBoundingClientRect().bottom),
+        page.locator(`${SEKCJA} [data-qa="film-ramka"]`).evaluate((el) => el.getBoundingClientRect().y),
+      ]);
+      expect(yPlakietki).toBeLessThanOrEqual(yFilmu);
+    });
+
     test("bez starej osi, kafli kosztu i drobnego druku z cenami", async ({ page }) => {
       await doSekcji(page);
       for (const qa of ["os-krokow", "krok-osi", "kafel-drogi", "luk-powrotu", "polka", "tor-my", "tor-ty", "koszty", "kafel-kosztu", "drobny-druk-kosztow"]) {

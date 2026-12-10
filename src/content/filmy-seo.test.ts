@@ -44,7 +44,7 @@ describe("filmy do VideoObject", () => {
       expect(s["@type"], film.id).toBe("VideoObject");
       expect(s.name, film.id).not.toBe("");
       expect(s.description.length, film.id).toBeGreaterThan(40);
-      expect(s.uploadDate).toBe("2026-12-09T12:00:00+01:00");
+      expect(s.uploadDate, film.id).toBe(film.id === "wspolpraca" ? "2026-12-10T12:00:00+01:00" : "2026-12-09T12:00:00+01:00");
       expect(s.inLanguage).toBe("pl");
       expect(s.thumbnailUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-169(-plakat)?\\.jpg$`));
       expect(s.contentUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-v2-169\\.mp4$`));
@@ -123,8 +123,16 @@ describe("wpis wideo w sitemap", () => {
 
   it("data publikacji w sitemapie ma godzinę i strefę czasową, jak uploadDate w VideoObject", () => {
     for (const film of FILMY) {
-      expect(wideoDoSitemapy(film).publication_date, film.id).toBe("2026-12-09T12:00:00+01:00");
+      expect(wideoDoSitemapy(film).publication_date, film.id).toBe(videoObjectSchema(film).uploadDate);
     }
+  });
+
+  // Film o współpracy Bartek zaakceptował i wstawiliśmy 10.12, dzień po reszcie serii; Google ma dostać prawdziwą datę.
+  it("film o współpracy ma własną datę publikacji z 10.12", () => {
+    const film = FILMY.find((f) => f.id === "wspolpraca");
+    expect(film).toBeDefined();
+    if (film === undefined) return;
+    expect(wideoDoSitemapy(film).publication_date).toBe("2026-12-10T12:00:00+01:00");
   });
 
   it("ma wymagane przez Google title, description, thumbnail_loc i content_loc oraz czas w sekundach", () => {

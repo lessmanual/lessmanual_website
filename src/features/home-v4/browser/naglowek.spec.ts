@@ -240,3 +240,23 @@ test.describe("indeks systemów poza nagłówkiem", () => {
     await expect(page.locator('footer a[href="/systemy"]')).toHaveText("Wszystkie systemy");
   });
 });
+
+// QA 10.12: na 768 px trzy przyciski banera stały obok tekstu i ściskały go do ok. 130 px (15 linii, pół ekranu).
+// Na tablecie tekst ma całą szerokość, a przyciski stoją pod nim.
+test.describe("baner cookies 768", () => {
+  test.use({ viewport: { width: 768, height: 1024 } });
+
+  test("tekst banera ma szerokość kontenera, przyciski pod tekstem", async ({ page }) => {
+    await page.goto("/");
+    const baner = page.locator('[role="region"].lm-cookie-banner');
+    await expect(baner).toBeVisible();
+    const tekst = baner.getByText("Ta strona używa plików cookies");
+    const przycisk = baner.getByRole("button", { name: "Odrzuć opcjonalne" });
+    const [pudloTekstu, pudloPrzycisku] = await Promise.all([tekst.boundingBox(), przycisk.boundingBox()]);
+    expect(pudloTekstu).not.toBeNull();
+    expect(pudloPrzycisku).not.toBeNull();
+    if (pudloTekstu === null || pudloPrzycisku === null) return;
+    expect(pudloTekstu.width).toBeGreaterThan(500);
+    expect(pudloPrzycisku.y).toBeGreaterThan(pudloTekstu.y + pudloTekstu.height);
+  });
+});

@@ -3,6 +3,8 @@ import { LinkMapyAI } from "@/components/home-v4/LinkMapyAI";
 import { RamkaFilmu } from "@/components/home-v4/KartaSystem";
 import { Transkrypcja } from "@/components/home-v4/Transkrypcja";
 import styles from "./Czesci.module.css";
+// Ten sam wygląd plakietki co nad przykładami systemów, żeby informacja o danych wyglądała wszędzie tak samo.
+import kartyStyles from "@/components/home-v4/Karty.module.css";
 
 // Części sekcji Współpraca: nagłówek, film i dół z obietnicami.
 // Teksty zawsze z HOME_V4.wspolpraca, żeby sekcja nie rozjechała się z treścią strony.
@@ -27,6 +29,9 @@ export function FilmWspolpracy({ className }: { className?: string }) {
   if (film.plik === null) return null;
   return (
     <div className={className}>
+      <p className={kartyStyles.plakietkaWspolna} data-qa="plakietka-filmu-wspolpracy">
+        {film.plakietka}
+      </p>
       <RamkaFilmu film={film.plik} tytul={film.odtworz} pomiar="wspolpraca" />
       <Transkrypcja film="wspolpraca" />
     </div>
