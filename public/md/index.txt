@@ -684,7 +684,7 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 
 Efekt
 
-Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.
+Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.
 
 Czego nie zrobi
 

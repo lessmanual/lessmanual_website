@@ -471,7 +471,7 @@ const LOGISTYKA = {
         "Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.",
       rozwiazanie:
         "System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic, a sam wysyła tylko te, które wskażesz.",
-      efekt: "Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.",
+      efekt: "Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.",
       czegoNieZrobi: [
         "Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.",
         "Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.",

@@ -570,7 +570,7 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 
 Miejsce: Logistyka → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
-Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, wszystkie wpisane poprawnie.
+Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.
 
 Miejsce: Logistyka → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
 
