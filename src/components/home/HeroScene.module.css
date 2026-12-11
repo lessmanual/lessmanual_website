@@ -1,5 +1,5 @@
-/* Scena hero. Pętla 5,5 s; klatki 0-4% to powrót do stanu początkowego (211, „czeka”),
-   67-100% to stan końcowy (215, wszystko „wpisano”).
+/* Scena hero. Pętla 5,5 s; klatki 0-4% to powrót do stanu początkowego (321, „czeka”),
+   67-100% to stan końcowy (325, wszystko „wpisano”).
    Stan bez animacji = stan końcowy, więc reduced motion, druk i Google widzą wynik.
    Animujemy tylko transform i opacity. */
 

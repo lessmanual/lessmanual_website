@@ -82,7 +82,7 @@ describe("trzy obrazki", () => {
     expect(etykiety).toEqual([przed, system, efekt, czegoNieZrobi]);
     expect(kontener.textContent).toContain(k.problem);
     expect(kontener.textContent).toContain(k.rozwiazanie);
-    expect(kontener.querySelector('[data-qa="liczba"]')?.textContent).toBe("215");
+    expect(kontener.querySelector('[data-qa="liczba"]')?.textContent).toBe("325");
     const zakazy = [...kontener.querySelectorAll('[data-qa="czego-nie-zrobi"] li')].map((li) => li.textContent);
     expect(zakazy).toEqual([...k.czegoNieZrobi]);
   });

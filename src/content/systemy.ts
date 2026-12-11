@@ -38,9 +38,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     nazwaKrotka: "Dokumenty i maile",
     metaTitle: "OCR dokumentów z maila do arkusza i ERP | LessManual",
     metaDescription:
-      "Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 215 dokumentów w pół roku, każdy bez błędu przetwarzania.",
+      "Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
     h1: "System, który przepisuje dokumenty z maila do arkusza",
-    lead: "System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. U jednego z klientów wpisał 215 dokumentów przyjęcia od kwietnia do października 2026, każdy bez błędu przetwarzania.",
+    lead: "System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. U jednego z klientów wpisał 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
     problem:
       "W wielu firmach ktoś codziennie przepisuje te same pola z zamówień, faktur albo dokumentów przyjęcia. To praca, która nie wymaga decyzji, a zajmuje czas i daje literówki. Gdy ta osoba jest na urlopie, dokumenty czekają.",
     howItWorks: [
@@ -52,7 +52,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     afterList:
       "W przykładzie dane trafiają do arkuszy handlowców i do wspólnego rejestru zakładu. Jeśli Twój program księgowy albo ERP przyjmuje dane z zewnątrz, system można połączyć bezpośrednio z nim; sprawdzamy to na pierwszej rozmowie.",
     effect:
-      "215 dokumentów przyjęcia wpisanych od kwietnia do października 2026, każdy bez błędu przetwarzania (zakład recyklingu).",
+      "325 dokumentów przyjęcia wpisanych od kwietnia do grudnia 2026 (zakład recyklingu).",
     faq: [
       {
         q: "Jakie dokumenty odczyta system?",
@@ -74,9 +74,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     nazwaKrotka: "Klienci z powodem do rozmowy",
     metaTitle: "Wyszukiwanie przetargów z AI dla handlowców | LessManual",
     metaDescription:
-      "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 62 tematy w tydzień, 11 z 13 sygnałów trafnych.",
+      "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.",
     h1: "System, który codziennie szuka okazji sprzedażowych dla handlowców",
-    lead: "System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 62 tematy w tydzień i ocenili 11 z 13 sygnałów od firm jako trafne.",
+    lead: "System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 160 sygnałów od firm w osiem tygodni.",
     problem:
       "Informacja o zakupie, przetargu albo zmianie w firmie klienta jest publiczna, ale rozproszona po wielu stronach. Handlowcy nie mają czasu ich codziennie przeglądać, więc o okazji dowiadują się za późno albo wcale.",
     howItWorks: [
@@ -86,9 +86,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "handlowiec ocenia każdą sprawę, a odrzucone z powodem pomagają zawęzić wyszukiwanie.",
     ],
     afterList:
-      "W tygodniu od 19 do 26 października 2026 handlowcy dostali 62 tematy. W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.",
+      "W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.",
     effect:
-      "W tygodniu od 19 do 26 października 2026 handlowcy dostali 62 tematy. W kolejnym tygodniu ocenili 11 z 13 sygnałów od firm jako trafne (zakład recyklingu).",
+      "Od 19 października do 11 grudnia 2026 handlowcy dostali 160 sygnałów od firm z powodem do rozmowy (zakład recyklingu).",
     faq: [
       {
         q: "Skąd system bierze informacje?",
@@ -110,9 +110,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     nazwaKrotka: "Panel firmy",
     metaTitle: "Panel firmy: wszystkie boty i systemy AI w jednym miejscu",
     metaDescription:
-      "Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 38 spraw w pierwszym tygodniu, 8 ofert w toku.",
+      "Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 283 sprawy, 147 doszło do rozmowy albo oferty.",
     h1: "Panel firmy: jedno miejsce z wynikami wszystkich systemów",
-    lead: "Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. W pierwszym tygodniu u jednego z klientów pokazał 38 spraw przekazanych handlowcom, a przy 8 z nich trwała już praca nad ofertą.",
+    lead: "Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. U jednego z klientów zebrał 283 sprawy, a 147 z nich doszło do rozmowy albo oferty.",
     problem:
       "Gdy w firmie pracuje kilka systemów, każdy wysyła wyniki w inne miejsce. Właściciel nie wie, co faktycznie działa, ile spraw trafiło do handlowców i co się z nimi stało.",
     howItWorks: [
@@ -122,7 +122,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "właściciel widzi stan bez pytania zespołu.",
     ],
     effect:
-      "U klienta z branży recyklingu: w pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Handlowcy ocenili 24 z nich: przy 8 trwa przygotowanie oferty, 10 odrzucili z podanym powodem.",
+      "U klienta z branży recyklingu: od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty, a odrzucone mają podany powód.",
     faq: [
       {
         q: "Kiedy warto zbudować panel?",

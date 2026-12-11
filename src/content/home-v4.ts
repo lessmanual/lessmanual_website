@@ -384,7 +384,7 @@ const SPRZEDAZ = {
       zakladki: PRZYKLADY.sprzedaz,
       plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod:
-        "W pomiarze z 20.10.2026 trafnych było 131 ze 134 sprawdzonych firm. Podobny bot szuka przetargów dla zakładu recyklingu.",
+        "Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.",
     },
     {
       rodzaj: "opinia",
@@ -482,7 +482,7 @@ const LOGISTYKA = {
         "Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.",
       rozwiazanie:
         "System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.",
-      efekt: "Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.",
+      efekt: "Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
       czegoNieZrobi: [
         "Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.",
         "Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.",
@@ -491,7 +491,7 @@ const LOGISTYKA = {
         "Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
         "Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.",
       ],
-      wyroznienie: { rodzaj: "liczba", tekst: "215" },
+      wyroznienie: { rodzaj: "liczba", tekst: "325" },
       film: filmSystemu("logistyka"),
     },
     {

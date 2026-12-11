@@ -453,9 +453,9 @@ Działa u klientów, dane przykładowe
 
 Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 09.12 (TEKSTY-PANELI-V2; zgoda partnera do rozstrzygnięcia, sekcja 5 tamtego pliku)
 
-W pomiarze z 20.10.2026 trafnych było 131 ze 134 sprawdzonych firm. Podobny bot szuka przetargów dla zakładu recyklingu.
+Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.
 
-Notatka: 62 = 20 tematów z przetargów (w. 7) i 42 z sygnałów (w. 8). Zakładka „Ogłoszenie o pracę” potwierdzona w dokumentacji tego systemu (przegląd faktów 12.11).
+Notatka: liczby z odczytu danych klienta z 11.12.2026 (967 firm, ponad 50 osób w panelu).
 
 Miejsce: Sprzedaż → karta 3 → rekomendacja w wyglądzie LinkedIn, oryginał · 1:1 · długość 131 zn.
 
@@ -580,7 +580,7 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 
 Miejsce: Logistyka → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
 
-Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.
+Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
 
 Miejsce: Logistyka → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
 

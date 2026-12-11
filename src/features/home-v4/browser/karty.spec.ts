@@ -68,7 +68,7 @@ for (const vp of [
       await expect(obrazki).toContainText(karta.problem);
       await expect(obrazki).toContainText(karta.rozwiazanie);
       const liczba = obrazki.locator('[data-qa="liczba"]');
-      await expect(liczba).toHaveText("215");
+      await expect(liczba).toHaveText("325");
       expect(await liczba.evaluate((el) => getComputedStyle(el).fontSize)).toBe(telefon ? "56px" : "48px");
       // Telefony, Marketing, Sprzedaż i Zamówienia nie mają liczby w efekcie (09.12): ikona i krótki opis.
       await pokazZakladke(page, "telefony", "przyklad");

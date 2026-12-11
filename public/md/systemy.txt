@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-10T17:03:39.587Z
+> Generated: 2026-12-11T10:39:13.790Z
 
 ---
 
@@ -97,7 +97,7 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 
 Efekt
 
-Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.
+Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
 
 [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
 
@@ -141,7 +141,7 @@ Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co s
 
 Efekt
 
-W pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Ocenili 24 z nich, a przy 8 trwa już przygotowanie oferty.
+Od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty.
 
 [Zobacz opis systemu](https://www.lessmanual.ai/systemy/panel-firmy)
 

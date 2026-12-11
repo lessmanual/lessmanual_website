@@ -1,9 +1,9 @@
 # Wyszukiwanie przetargów z AI dla handlowców | LessManual
 
-> Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 62 tematy w tydzień, 11 z 13 sygnałów trafnych.
+> Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.
 
 > Source: https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi
-> Generated: 2026-12-10T17:03:39.867Z
+> Generated: 2026-12-11T10:39:14.257Z
 
 ---
 
@@ -11,7 +11,7 @@ Działa codziennie od 12.10.2026
 
 # Klienci z powodem do rozmowy
 
-System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 62 tematy w tydzień i ocenili 11 z 13 sygnałów od firm jako trafne.
+System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 160 sygnałów od firm w osiem tygodni.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
@@ -52,7 +52,7 @@ Informacja o zakupie, przetargu albo zmianie w firmie klienta jest publiczna, al
 3.  Trafne sprawy trafiają mailem do handlowca odpowiedzialnego za dany rynek.
 4.  Handlowiec ocenia każdą sprawę, a odrzucone z powodem pomagają zawęzić wyszukiwanie.
 
-W tygodniu od 19 do 26 października 2026 handlowcy dostali 62 tematy. W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.
+W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.
 
 ## Pytania o ten system
 

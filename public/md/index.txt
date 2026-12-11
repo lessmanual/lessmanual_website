@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-10T17:56:41.251Z
+> Generated: 2026-12-11T10:39:13.034Z
 
 ---
 
@@ -486,7 +486,7 @@ Obserwować, wrócić w grudniu
 
 Działa codziennie u klienta pod NDA od 12.10.2026
 
-W pomiarze z 20.10.2026 trafnych było 131 ze 134 sprawdzonych firm. Podobny bot szuka przetargów dla zakładu recyklingu.
+Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.
 
 Arek Skuza · CEO and boards advisor on AI Powered Growth
 
@@ -688,7 +688,7 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 
 Efekt
 
-Dane są w programie bez przepisywania. U klienta 215 dokumentów od kwietnia do października 2026, każdy bez błędu przetwarzania.
+Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
 
 Czego nie zrobi
 

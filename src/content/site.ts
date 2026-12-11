@@ -88,18 +88,18 @@ export const HERO = {
   ctaNote: "Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.",
 } as const;
 
-/** Scena hero: prawdziwy system z karty 2 (215 dokumentów). Nazwy wierszy są przykładowe (notatka CSO). */
+/** Scena hero: prawdziwy system z karty 2 (325 dokumentów). Nazwy wierszy są przykładowe (notatka CSO). */
 export const HERO_SCENE = {
   title: "Dokumenty przyjęcia",
   subtitle: "Arkusz zakładu, wpisuje system",
-  counterFrom: 211,
-  counterTo: 215,
+  counterFrom: 321,
+  counterTo: 325,
   counterLabel: "dokumentów wpisanych",
-  errors: "0 błędów przetwarzania",
+  period: "od kwietnia do grudnia 2026",
   rows: ["Zamówienie Kowalski", "PZ 0412", "Przyjęcia, listopad", "WZ 1187"],
   docs: ["Zamówienie od Kowalskiego", "PZ 0412.pdf", "przyjęcia_listopad.xlsx", "zdjęcie WZ 1187.jpg"],
   caption:
-    "Przykład z wdrożenia: bot wpisał do arkusza zakładu 215 dokumentów przyjęcia od kwietnia do października 2026, każdy bez błędu przetwarzania.",
+    "Przykład z wdrożenia: bot wpisał do arkusza zakładu 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
 } as const;
 
 export const FOR_WHOM = {
@@ -196,7 +196,7 @@ export const SYSTEMS = {
         "Ktoś w zakładzie codziennie przepisuje te same pola z dokumentów przyjęcia do arkusza.",
       system:
         "Pracownik wysyła dokument przyjęcia mailem na jeden adres. Bot odczytuje go i wpisuje dane do arkusza właściwego handlowca. Gdy w dokumencie czegoś brakuje, odsyła mail z informacją, co uzupełnić.",
-      effect: "215 dokumentów wpisanych od kwietnia do października 2026, każdy bez błędu przetwarzania.",
+      effect: "325 dokumentów wpisanych od kwietnia do grudnia 2026.",
       company: "Zakład recyklingu",
       visible: true,
       pageHref: "/systemy/odczyt-dokumentow",
@@ -209,7 +209,7 @@ export const SYSTEMS = {
       system:
         "Bot codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z rynku klienta, także z Niemiec i Czech. Trafne sprawy wysyła mailem handlowcom.",
       effect:
-        "W tygodniu od 19 do 26 października handlowcy dostali 62 tematy. W kolejnym tygodniu ocenili 11 z 13 sygnałów od firm jako trafne.",
+        "Od 19 października do 11 grudnia 2026 handlowcy dostali 160 sygnałów od firm z powodem do rozmowy.",
       company: "Firma recyklingowa",
       visible: true,
       pageHref: "/systemy/okazje-sprzedazowe-i-przetargi",
@@ -222,7 +222,7 @@ export const SYSTEMS = {
       system:
         "Jeden panel dla właściciela. Widać w nim, co zrobił każdy bot i które sprawy trafiły do handlowców. Przy każdym handlowcu widać sprawy, które czekają na jego ocenę.",
       effect:
-        "W pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Ocenili 24 z nich, a przy 8 trwa już przygotowanie oferty.",
+        "Od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty.",
       company: "Firma recyklingowa",
       visible: true,
       pageHref: "/systemy/panel-firmy",

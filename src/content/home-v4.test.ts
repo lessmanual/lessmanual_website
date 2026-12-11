@@ -151,7 +151,7 @@ describe("teksty v4 1:1", () => {
       { rodzaj: "wiersz", tekst: "Nic nie wychodzi bez Twojego „ok”", ikona: "pioro" },
       { rodzaj: "wiersz", tekst: "Powód kontaktu przy każdej firmie", ikona: "lupa" },
       { rodzaj: "wiersz", tekst: "Zamówienie dopiero po „tak” klienta", ikona: "koszyk" },
-      { rodzaj: "liczba", tekst: "215" },
+      { rodzaj: "liczba", tekst: "325" },
     ]);
   });
 

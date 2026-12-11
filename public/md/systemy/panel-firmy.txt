@@ -1,9 +1,9 @@
 # Panel firmy: wszystkie boty i systemy AI w jednym miejscu
 
-> Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 38 spraw w pierwszym tygodniu, 8 ofert w toku.
+> Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 283 sprawy, 147 doszło do rozmowy albo oferty.
 
 > Source: https://www.lessmanual.ai/systemy/panel-firmy
-> Generated: 2026-12-10T17:03:40.064Z
+> Generated: 2026-12-11T10:39:15.093Z
 
 ---
 
@@ -11,13 +11,13 @@ Działa u klientów, dane przykładowe
 
 # Panel firmy: jedno miejsce z wynikami wszystkich systemów
 
-Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. W pierwszym tygodniu u jednego z klientów pokazał 38 spraw przekazanych handlowcom, a przy 8 z nich trwała już praca nad ofertą.
+Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. U jednego z klientów zebrał 283 sprawy, a 147 z nich doszło do rozmowy albo oferty.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
 Efekt
 
-U klienta z branży recyklingu: w pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom. Handlowcy ocenili 24 z nich: przy 8 trwa przygotowanie oferty, 10 odrzucili z podanym powodem.
+U klienta z branży recyklingu: od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty, a odrzucone mają podany powód.
 
 ## Problem
 

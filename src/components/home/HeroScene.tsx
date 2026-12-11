@@ -3,9 +3,9 @@ import { HERO_SCENE } from "@/content/site";
 import { ScenePauseButton } from "./ScenePauseButton";
 import styles from "./HeroScene.module.css";
 
-// Scena „ręczna robota znika”: prawdziwy system z karty 2 (215 dokumentów, 0 błędów).
+// Scena „ręczna robota znika”: prawdziwy system z karty 2 (325 dokumentów).
 // Cały ruch w CSS (transform i opacity, pętla 5,5 s), bez JS poza przyciskiem pauzy.
-// Stan końcowy (215, wszystko „wpisano”) jest pierwszą klatką i stanem bez ruchu,
+// Stan końcowy (325, wszystko „wpisano”) jest pierwszą klatką i stanem bez ruchu,
 // więc czytnik ekranu, Google i prefers-reduced-motion widzą ten sam przekaz.
 // Bez Bzyka w scenie (uwaga Bartka 12.11): w pierwszym ekranie jest jeden Bzyk, przy przycisku.
 export function HeroScene() {
@@ -41,7 +41,7 @@ export function HeroScene() {
           <span className={styles.counterLabel}>{HERO_SCENE.counterLabel}</span>
           <span className={styles.errors}>
             <Check size={16} />
-            {HERO_SCENE.errors}
+            {HERO_SCENE.period}
           </span>
         </div>
         <ul className={styles.rows}>
