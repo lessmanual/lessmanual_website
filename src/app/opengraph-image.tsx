@@ -24,7 +24,14 @@ export default async function Image() {
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 36, fontWeight: 600, letterSpacing: "-0.02em" }}>
+        <div style={{ display: "flex", alignItems: "center", fontSize: 36, fontWeight: 600, letterSpacing: "-0.02em" }}>
+          {/* Znak z wizjerem Bzyka jak w Logo.tsx (oczy turkus #3FD0C2): podgląd linku pokazuje to samo logo co strona. */}
+          <svg width="62" height="48" viewBox="0 0 44 34" style={{ marginRight: 16 }}>
+            <rect x="0" y="0" width="44" height="34" rx="17" fill="#B87333" />
+            <rect x="6" y="7" width="32" height="20" rx="10" fill="#141414" />
+            <rect x="14" y="11.5" width="5" height="11" rx="2.5" fill="#3FD0C2" />
+            <rect x="25" y="11.5" width="5" height="11" rx="2.5" fill="#3FD0C2" />
+          </svg>
           <span>LessManual</span>
           <span style={{ color: "#B87333" }}>.ai</span>
         </div>
