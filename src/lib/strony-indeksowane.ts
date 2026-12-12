@@ -1,6 +1,13 @@
 import { SYSTEM_PAGES } from "@/content/systemy";
 
 /**
+ * Dzień startu nowej strony (wt 15.12.2026). Z tej jednej stałej biorą datę strony publiczne (/, /systemy, podstrony
+ * systemów, /o-nas, /faq, /kontakt) oraz `uploadDate` i `publication_date` wszystkich filmów (filmy-seo.ts). Przy
+ * przesunięciu startu zmienia się TYLKO ta stała. Strony prawne i blog mają własne daty, bo ich treść nie zależy od startu.
+ */
+export const DATA_STARTU_STRONY = "2026-12-15";
+
+/**
  * Strony statyczne w mapie witryny. `lastModified` to data ostatniej REALNEJ zmiany treści strony
  * (commit z treścią, nie z samą techniką): wytyczne Google traktują datę zmienioną bez zmiany
  * treści jako sygnał ostrzegawczy (kanon SEO/GEO 12.2026, sekcja 3.6). Przed 08.12.2026 wszystkie
@@ -11,12 +18,12 @@ import { SYSTEM_PAGES } from "@/content/systemy";
 export type StronaIndeksowana = { path: string; lastModified: string | null };
 
 export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
-  { path: "", lastModified: "2026-12-09" },
-  { path: "/systemy", lastModified: "2026-12-08" },
-  ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: "2026-12-08" })),
-  { path: "/o-nas", lastModified: "2026-11-11" },
-  { path: "/faq", lastModified: "2026-12-08" },
-  { path: "/kontakt", lastModified: "2026-12-08" },
+  { path: "", lastModified: DATA_STARTU_STRONY },
+  { path: "/systemy", lastModified: DATA_STARTU_STRONY },
+  ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: DATA_STARTU_STRONY })),
+  { path: "/o-nas", lastModified: DATA_STARTU_STRONY },
+  { path: "/faq", lastModified: DATA_STARTU_STRONY },
+  { path: "/kontakt", lastModified: DATA_STARTU_STRONY },
   { path: "/blog", lastModified: null },
   { path: "/legal/regulamin", lastModified: "2026-11-30" },
   { path: "/legal/polityka-prywatnosci", lastModified: "2026-12-08" },

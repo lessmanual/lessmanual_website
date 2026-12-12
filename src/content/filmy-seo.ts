@@ -5,6 +5,8 @@
 import { FILM_HERO, HOME_V4, type DzialId } from "./home-v4";
 import { SITE_URL } from "./site";
 import { ORGANIZATION_ID } from "@/lib/schema";
+import { DATA_STARTU_STRONY } from "@/lib/strony-indeksowane";
+import { SYSTEM_PAGES } from "./systemy";
 
 export type FilmSeoId = "hero" | "wspolpraca" | DzialId;
 
@@ -12,14 +14,9 @@ export type FilmSeoId = "hero" | "wspolpraca" | DzialId;
 // (film-seo.test.ts porównuje je z plikami), czas trwania z ffprobe zaokrąglony do sekundy (test sprawdza z plikiem mp4).
 type DaneFilmu = { opis: string; czasTrwaniaS: number; transkrypcja: string };
 
-// Z godziną i strefą, bo Google zaleca w uploadDate strefę czasową.
-export const DATA_PUBLIKACJI_FILMOW = "2026-12-09T12:00:00+01:00";
-// Film o współpracy doszedł dzień po reszcie serii (akceptacja Bartka i wstawienie 10.12), więc ma własną datę.
-const DATA_PUBLIKACJI_WSPOLPRACY = "2026-12-10T12:00:00+01:00";
-
-function dataPublikacji(id: FilmSeoId): string {
-  return id === "wspolpraca" ? DATA_PUBLIKACJI_WSPOLPRACY : DATA_PUBLIKACJI_FILMOW;
-}
+// Wszystkie filmy dostają dzień startu strony (jedna stała, DATA_STARTU_STRONY) z godziną i strefą, bo Google zaleca w
+// uploadDate strefę czasową. Film o współpracy nie ma własnej daty: przed startem nie ma „prawdziwej” publikacji.
+export const DATA_PUBLIKACJI_FILMOW = `${DATA_STARTU_STRONY}T09:00:00+01:00`;
 
 // Zdanie kończące każdy opis (decyzja Bartka 09.12): film nie jest demem, tylko pokazem działającego systemu.
 export const ZDANIE_O_KLIENTACH = "System działa u klientów LessManual; film pokazuje go na przykładowych danych.";
@@ -157,6 +154,15 @@ export function filmSeo(id: FilmSeoId): FilmSeo | null {
   return filmySeo().find((film) => film.id === id) ?? null;
 }
 
+// Filmy, które stoją na stronie o danym adresie (sitemap): strona główna ma wszystkie, podstrona systemu film swojego działu.
+// Inne adresy nie mają filmu, więc nie dostają wpisu `videos` (Google wymaga, żeby film był na wskazanej stronie).
+export function filmyNaStronie(sciezka: string): readonly FilmSeo[] {
+  if (sciezka === "") return filmySeo();
+  const strona = SYSTEM_PAGES.find((page) => page.path === sciezka);
+  const film = strona?.dzial ? filmSeo(strona.dzial) : null;
+  return film ? [film] : [];
+}
+
 // Czas trwania w ISO 8601 (np. 39 s = PT39S, 95 s = PT1M35S).
 export function czasIso(sekundy: number): string {
   const minuty = Math.floor(sekundy / 60);
@@ -174,7 +180,7 @@ export function videoObjectSchema(film: FilmSeo) {
     name: film.nazwa,
     description: film.opis,
     thumbnailUrl: absolutny(film.sciezkaPlakatu),
-    uploadDate: dataPublikacji(film.id),
+    uploadDate: DATA_PUBLIKACJI_FILMOW,
     duration: czasIso(film.czasTrwaniaS),
     contentUrl: absolutny(film.sciezkaFilmu),
     inLanguage: "pl",
@@ -191,6 +197,6 @@ export function wideoDoSitemapy(film: FilmSeo) {
     thumbnail_loc: absolutny(film.sciezkaPlakatu),
     content_loc: absolutny(film.sciezkaFilmu),
     duration: film.czasTrwaniaS,
-    publication_date: dataPublikacji(film.id),
+    publication_date: DATA_PUBLIKACJI_FILMOW,
   };
 }

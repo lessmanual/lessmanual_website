@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/pages/JsonLd";
 import pages from "@/components/pages/pages.module.css";
 import styles from "@/components/pages/systemy.module.css";
 import { SITE_URL } from "@/content/site";
+import { filmSeo, videoObjectSchema } from "@/content/filmy-seo";
 import {
   SYSTEM_PAGES,
   SYSTEM_PAGE_LABELS,
@@ -66,6 +67,8 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
     { name: "Systemy", url: SYSTEMS_INDEX.url },
     { name: page.h1, url: page.url },
   ]);
+  // Film działu stoi też na tej podstronie (FilmSystemu), więc ma tu własny VideoObject; bez niego Google nie połączy filmu ze stroną.
+  const film = page.dzial ? filmSeo(page.dzial) : null;
   const others = SYSTEM_PAGES.filter((item) => item.slug !== page.slug);
   const labels = SYSTEM_PAGE_LABELS;
 
@@ -74,6 +77,7 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
       <JsonLd data={service} />
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumb} />
+      {film ? <JsonLd data={videoObjectSchema(film)} /> : null}
       <SiteHeader />
       <main className={pages.main}>
         <section className={`lm-container ${styles.gora}`}>
@@ -95,7 +99,7 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
             </div>
             {page.karta && page.dzial ? (
               <div className={styles.film}>
-                <FilmSystemu karta={page.karta} dzial={page.dzial} />
+                <FilmSystemu karta={page.karta} dzial={page.dzial} naGorze />
               </div>
             ) : (
               <div className={styles.efektGora}>

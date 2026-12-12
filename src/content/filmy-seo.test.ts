@@ -3,8 +3,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DZIALY, HOME_V4 } from "./home-v4";
-import { czasIso, DANE_FILMOW, filmySeo, videoObjectSchema, wideoDoSitemapy, zdanieOKlientach } from "./filmy-seo";
+import { czasIso, DANE_FILMOW, filmyNaStronie, filmySeo, videoObjectSchema, wideoDoSitemapy, zdanieOKlientach } from "./filmy-seo";
 import { SITE_URL } from "./site";
+import { SYSTEM_PAGES } from "./systemy";
+import { DATA_STARTU_STRONY } from "@/lib/strony-indeksowane";
 
 const PUBLIC = join(process.cwd(), "public");
 
@@ -44,7 +46,7 @@ describe("filmy do VideoObject", () => {
       expect(s["@type"], film.id).toBe("VideoObject");
       expect(s.name, film.id).not.toBe("");
       expect(s.description.length, film.id).toBeGreaterThan(40);
-      expect(s.uploadDate, film.id).toBe(film.id === "wspolpraca" ? "2026-12-10T12:00:00+01:00" : "2026-12-09T12:00:00+01:00");
+      expect(s.uploadDate, film.id).toBe(`${DATA_STARTU_STRONY}T09:00:00+01:00`);
       expect(s.inLanguage).toBe("pl");
       expect(s.thumbnailUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-169(-plakat)?\\.jpg$`));
       expect(s.contentUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-v2-169\\.mp4$`));
@@ -127,12 +129,31 @@ describe("wpis wideo w sitemap", () => {
     }
   });
 
-  // Film o współpracy Bartek zaakceptował i wstawiliśmy 10.12, dzień po reszcie serii; Google ma dostać prawdziwą datę.
-  it("film o współpracy ma własną datę publikacji z 10.12", () => {
-    const film = FILMY.find((f) => f.id === "wspolpraca");
-    expect(film).toBeDefined();
-    if (film === undefined) return;
-    expect(wideoDoSitemapy(film).publication_date).toBe("2026-12-10T12:00:00+01:00");
+  // Przesunięcie startu strony ma zmieniać jedną stałą, więc żaden film (także o współpracy) nie może mieć własnej daty.
+  it("wszystkie filmy mają datę publikacji z dnia startu strony, 15.12.2026", () => {
+    expect(DATA_STARTU_STRONY).toBe("2026-12-15");
+    for (const film of FILMY) {
+      expect(wideoDoSitemapy(film).publication_date, film.id).toBe("2026-12-15T09:00:00+01:00");
+    }
+  });
+
+  // Google łączy film ze stroną tylko wtedy, gdy ma na niej VideoObject i wpis w sitemapie; podstrona systemu miała film bez obu.
+  it("każda podstrona systemu z filmem ma wpis wideo swojego filmu w sitemapie", () => {
+    const zFilmem = SYSTEM_PAGES.filter((strona) => strona.dzial !== null);
+    expect(zFilmem.length).toBeGreaterThan(0);
+    for (const strona of zFilmem) {
+      const filmy = filmyNaStronie(strona.path);
+      expect(filmy.map((f) => f.id), strona.path).toEqual([strona.dzial]);
+      const [film] = filmy;
+      expect(videoObjectSchema(film).contentUrl, strona.path).toBe(`${SITE_URL}${strona.karta?.film.src}`);
+      expect(wideoDoSitemapy(film).content_loc, strona.path).toBe(videoObjectSchema(film).contentUrl);
+    }
+  });
+
+  it("strona główna ma w sitemapie wszystkie filmy, a strona bez filmu żadnego", () => {
+    expect(filmyNaStronie("")).toHaveLength(FILMY.length);
+    expect(filmyNaStronie("/faq")).toEqual([]);
+    expect(filmyNaStronie("/systemy")).toEqual([]);
   });
 
   it("ma wymagane przez Google title, description, thumbnail_loc i content_loc oraz czas w sekundach", () => {
