@@ -366,7 +366,7 @@ export const NIE_TERAZ = {
   zgoda: "Proszę o jednorazowe wysłanie przykładów systemów LessManual na ten adres e-mail.",
   pomylka: "Uważasz, że to pomyłka? Napisz na kontakt@lessmanual.ai, Bartek przeczyta Twoje odpowiedzi.",
   klauzula:
-    "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Adres e-mail i Twoje odpowiedzi wykorzystamy, żeby raz wysłać przykłady (art. 6 ust. 1 lit. b RODO). Wiadomość przygotowuje nasz agent AI w usłudze Amazon Bedrock w UE. Przechowujemy je najdłużej 12 miesięcy. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
+    "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Adres e-mail i Twoje odpowiedzi wykorzystamy, żeby raz wysłać przykłady (art. 6 ust. 1 lit. b RODO). Przechowujemy je najdłużej 12 miesięcy. Wiadomość z przykładami przygotowuje nasz agent AI w usłudze Amazon Bedrock w UE. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
   przycisk: "Wyślij mi przykłady",
   potwierdzeniePodpowiedz: "Dzięki. Przykłady przyjdą na podany adres w kilka minut.",
 } as const;
