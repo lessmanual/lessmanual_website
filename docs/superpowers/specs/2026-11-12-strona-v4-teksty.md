@@ -935,6 +935,34 @@ Na rozmowie zaczniemy od tego, co poprzednio nie zadziałało. W szybkim pilocie
 
 Notatka: CSO pisał „żebyś zobaczył”; zmieniłem na formę bez rodzaju. Pozostałe ekrany wyniku (A, B, C, duża firma, „Nie teraz”) bez zmian z `FORMULARZ.md`, sekcja 2.
 
+### Teksty po wysłaniu zależne od autoodpowiedzi (12.12)
+
+Notatka: obietnica maila „w kilka minut” pokazuje się tylko wtedy, gdy odpowiedź API formularza ma `autoodpowiedz: "przyjeta"`, czyli agent pierwszej odpowiedzi faktycznie przyjął zgłoszenie. W pozostałych przypadkach (droga zapasowa `/api/formularz/zapasowy`, ochrona BotID nie potwierdziła człowieka, limit 1 maila na adres na dobę albo limit dobowy, błąd wywołania agenta, brak pola w odpowiedzi) obowiązuje wariant bez „kilka minut”, czyli brzmienie sprzed 12.12. Ogólne zdanie przy formularzu („Pierwszą odpowiedź dostajesz mailem w kilka minut…”) zostaje bez zmian.
+
+Miejsce: Formularz → ekran dużej firmy → tekst · wariant „przyjeta” (agent przyjął zgłoszenie)
+
+Za kilka minut dostaniesz mail z kontakt@lessmanual.ai, a Bartek odpisze Ci osobiście w ciągu 1 dnia roboczego.
+
+Miejsce: Formularz → ekran dużej firmy → tekst · wariant „brak”
+
+Przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego. Mail przyjdzie z adresu kontakt@lessmanual.ai.
+
+Miejsce: Formularz → podpowiedź po wysłaniu na ekranie rozmowy (drogi A, B, C) · wariant „przyjeta”
+
+Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową. Za kilka minut przyjdzie też mail z kontakt@lessmanual.ai.
+
+Miejsce: Formularz → podpowiedź po wysłaniu na ekranie rozmowy (drogi A, B, C) · wariant „brak”
+
+Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową.
+
+Miejsce: Formularz → dymek po wysłaniu e-maila na przykłady („Nie teraz” i „Wcześnie”) · wariant „przyjeta”
+
+Dzięki. Przykłady przyjdą na podany adres w kilka minut.
+
+Miejsce: Formularz → dymek po wysłaniu e-maila na przykłady („Nie teraz” i „Wcześnie”) · wariant „brak”
+
+Dzięki. Przykłady wyślemy na podany adres.
+
 ---
 
 ## 9. Pytania (FAQ)

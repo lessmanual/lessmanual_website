@@ -24,6 +24,7 @@ import {
   zdecyduj,
   type OdpowiedzKonfig,
   type PytanieKonfig,
+  type StanAutoodpowiedziKlienta,
   type Trasa,
   type TrasaZKalendarzem,
 } from "@/content/formularz";
@@ -37,6 +38,7 @@ import {
   zapiszZgodeCookies,
 } from "@/lib/consent";
 import { adresKalendarza, terminZKomunikatu } from "@/lib/lead/kalendarz";
+import { czytajStanAutoodpowiedzi } from "@/lib/lead/odpowiedz-api";
 import { jestPoprawnymEmailem, sprawdzKontakt, sprawdzOpis, type SurowyKontakt } from "@/lib/lead/parsuj";
 import type { PoleKontaktu, WybranaOdpowiedz } from "@/lib/lead/typy";
 import {
@@ -82,7 +84,7 @@ function jestTrasaZKalendarzem(wartosc: unknown): wartosc is TrasaZKalendarzem {
 }
 
 type WynikWyslania =
-  | { ok: true; trasa: Trasa; rezerwacja: string | null }
+  | { ok: true; trasa: Trasa; rezerwacja: string | null; autoodpowiedz: StanAutoodpowiedziKlienta }
   | { ok: false; komunikat: string };
 
 /** Fire-and-forget: brak zapisu terminu nie może psuć rezerwacji, którą klient już zrobił w Cal.com. */
@@ -108,7 +110,12 @@ async function wyslijZgloszenie(tresc: object): Promise<WynikWyslania> {
     const json: unknown = await odpowiedz.json().catch(() => null);
     if (odpowiedz.ok && jestObiektem(json) && json.ok === true) {
       if (jestTrasaZKalendarzem(json.route) || json.route === "odsiew" || json.route === "duza_firma") {
-        return { ok: true, trasa: json.route, rezerwacja: typeof json.rezerwacja === "string" ? json.rezerwacja : null };
+        return {
+          ok: true,
+          trasa: json.route,
+          rezerwacja: typeof json.rezerwacja === "string" ? json.rezerwacja : null,
+          autoodpowiedz: czytajStanAutoodpowiedzi(json),
+        };
       }
     }
     // Jedna kwestia błędu dla każdej przyczyny (TEKSTY v3, sekcja 13); szczegół jest w logu serwera.
@@ -184,6 +191,11 @@ export function LeadForm() {
   const [pulapka, setPulapka] = useState("");
   const [wysylanie, setWysylanie] = useState(false);
   const [bladSerwera, setBladSerwera] = useState<string | null>(null);
+  // Mail „w kilka minut” tylko wtedy, gdy agent faktycznie przyjął zgłoszenie (odpowiedź API, src/lib/lead/odpowiedz-api.ts).
+  const [autoodpowiedz, setAutoodpowiedz] = useState<StanAutoodpowiedziKlienta>("brak");
+  // Licznik nieudanych prób wysyłki na ekranie „Nie teraz”: po jego zmianie (po renderze) idzie fokus i ogłoszenie błędu.
+  const [probyOdsiewu, setProbyOdsiewu] = useState(0);
+  const celFokusuOdsiewuRef = useRef<string | null>(null);
   const startRef = useRef(0);
   const rozpoczetoRef = useRef(false);
   const przejscieRef = useRef<number | null>(null);
@@ -499,6 +511,9 @@ export function LeadForm() {
       zrodlo: zrodloRef.current,
     });
     setWysylanie(false);
+    if (wynik.ok) {
+      setAutoodpowiedz(wynik.autoodpowiedz);
+    }
     if (wynik.ok && jestTrasaZKalendarzem(wynik.trasa)) {
       trackEvent("form_submit", { route: wynik.trasa });
       setRezerwacja(wynik.rezerwacja);
@@ -524,9 +539,11 @@ export function LeadForm() {
     setBladEmailaOdsiewu(bladEmaila);
     setBladZgody(zgoda ? null : KOMUNIKATY.brakZgodyOdsiew);
     if (bladEmaila !== null || !zgoda) {
-      // Ekran „Nie teraz” nie ma nagłówka z komunikatem błędu jak ekran danych: bez przeniesienia fokusu czytnik
-      // ekranu nie ogłosiłby, że wysyłka się nie udała. Fokus idzie na pierwsze pole z błędem (opis w aria-describedby).
-      document.getElementById(bladEmaila !== null ? idEmailaOdsiewu : idZgody)?.focus();
+      // Ekran „Nie teraz” nie ma nagłówka z komunikatem błędu jak ekran danych. Fokus na pierwsze pole z błędem idzie
+      // dopiero po renderze (efekt na liczniku prób), bo wcześniej pole nie ma jeszcze aria-invalid ani aria-describedby;
+      // a gdy fokus już stoi w tym polu (Enter z e-maila), ogłasza błąd region role="alert" z nowym kluczem.
+      celFokusuOdsiewuRef.current = bladEmaila !== null ? idEmailaOdsiewu : idZgody;
+      setProbyOdsiewu((poprzednie) => poprzednie + 1);
       return;
     }
     setWysylanie(true);
@@ -544,6 +561,7 @@ export function LeadForm() {
     });
     setWysylanie(false);
     if (wynik.ok) {
+      setAutoodpowiedz(wynik.autoodpowiedz);
       // Odsiew to nie lead: osobna nazwa, żeby zdarzenie kluczowe GA4 `form_submit` nie liczyło odmów (R6 P7).
       trackEvent(ZDARZENIE_ODSIEWU, { route: "odsiew" });
       przejdzDo({ rodzaj: "odsiew_gotowe" });
@@ -559,6 +577,28 @@ export function LeadForm() {
     }
     return NIE_TERAZ;
   }
+
+  // Po nieudanej próbie wysyłki na „Nie teraz”: fokus na pole z błędem dopiero po zatwierdzeniu renderu, gdy pole ma już
+  // aria-invalid i aria-describedby (w handlerze ich jeszcze nie było).
+  useEffect(() => {
+    if (probyOdsiewu === 0) {
+      return;
+    }
+    const cel = celFokusuOdsiewuRef.current;
+    if (cel !== null) {
+      document.getElementById(cel)?.focus();
+    }
+  }, [probyOdsiewu]);
+
+  // Region alertu z nowym kluczem przy każdej próbie: ogłasza błąd także wtedy, gdy fokus już stał w polu e-mail
+  // (wysyłka Enterem) i `focus()` niczego nie zmienia, oraz przy powtórzeniu tego samego błędu.
+  const trescOgloszeniaOdsiewu = [bladEmailaOdsiewu, bladZgody].filter((blad) => blad !== null).join(" ");
+  const ogloszenieOdsiewu =
+    probyOdsiewu > 0 && trescOgloszeniaOdsiewu !== "" ? (
+      <p key={probyOdsiewu} role="alert" className={styles.ogloszenie}>
+        {trescOgloszeniaOdsiewu}
+      </p>
+    ) : null;
 
   // --- podpowiedź nad pytaniem (jedyny region aria-live; zmienia się razem z ekranem) ---
   // Duża firma nie dostaje kalendarza: dymek i przycisk nie mogą zapowiadać terminu (GHOST 08.12).
@@ -587,7 +627,7 @@ export function LeadForm() {
       case "wczesnie":
         return EKRAN_WCZESNIE.podpowiedz;
       case "odsiew_gotowe":
-        return tekstyOdsiewu().potwierdzeniePodpowiedz;
+        return tekstyOdsiewu().potwierdzeniePodpowiedz[autoodpowiedz];
       case "duza_firma_gotowe":
         return EKRAN_DUZA_FIRMA.podpowiedz;
       case "droga":
@@ -904,6 +944,7 @@ export function LeadForm() {
         {renderZgoda(NIE_TERAZ.zgoda)}
         {renderMarketing()}
         {pulapkaPole}
+        {ogloszenieOdsiewu}
         <div className={styles.akcje}>
           {przyciskWstecz}
           <button type="submit" className={`lm-btn lm-btn--primary ${styles.naprzod}`} aria-disabled={wysylanie}>
@@ -949,7 +990,7 @@ export function LeadForm() {
           {droga.tytul}
         </h2>
         <p className={styles.tekst}>{droga.tekst}</p>
-        <p className={styles.tekst}>{PO_WYSLANIU}</p>
+        <p className={styles.tekst}>{PO_WYSLANIU[autoodpowiedz]}</p>
         {pokazKalendarz ? (
           <iframe
             ref={ramkaRef}
@@ -1000,7 +1041,7 @@ export function LeadForm() {
             <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
               {EKRAN_DUZA_FIRMA.naglowek}
             </h2>
-            <p className={styles.tekst}>{EKRAN_DUZA_FIRMA.tekst}</p>
+            <p className={styles.tekst}>{EKRAN_DUZA_FIRMA.tekst[autoodpowiedz]}</p>
           </div>
         );
       case "droga":

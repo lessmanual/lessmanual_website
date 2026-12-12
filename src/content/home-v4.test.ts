@@ -5,7 +5,7 @@ import { REVIEWS } from "@/lib/constants";
 import { DZIALY, FILM_HERO, HOME_V4, inicjal, opiniaDzialu, type DzialId } from "./home-v4";
 import { PRZYKLADY } from "./home-v4-przyklady";
 import { FLAGI_TRESCI, ukrywaneTeksty } from "./flagi-tresci";
-import { EKRAN_PROBA_NIEUDANA, PYTANIA, START } from "./formularz";
+import { EKRAN_DUZA_FIRMA, EKRAN_PROBA_NIEUDANA, NIE_TERAZ, PO_WYSLANIU, PRZYKLADY_WCZESNIE, PYTANIA, START } from "./formularz";
 import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 
 const DECK = resolve(process.cwd(), "docs/superpowers/specs/2026-11-12-strona-v4-teksty.md");
@@ -61,6 +61,11 @@ function korpus(): Set<string> {
     ...wszystkieNapisy(PRZYKLADY),
     ...wszystkieNapisy(PYTANIA),
     ...wszystkieNapisy(EKRAN_PROBA_NIEUDANA),
+    // Teksty po wysłaniu w dwóch wariantach (przyjęcie przez agenta albo brak): sekcja 8, „Teksty po wysłaniu”.
+    ...wszystkieNapisy(EKRAN_DUZA_FIRMA.tekst),
+    ...wszystkieNapisy(PO_WYSLANIU),
+    ...wszystkieNapisy(PRZYKLADY_WCZESNIE.potwierdzeniePodpowiedz),
+    ...wszystkieNapisy(NIE_TERAZ.potwierdzeniePodpowiedz),
     // Podpowiedź nad pierwszym pytaniem (od 01.12 bez ekranu „Zaczynamy”).
     ...wszystkieNapisy(START),
   ];

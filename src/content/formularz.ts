@@ -339,19 +339,33 @@ export const EKRAN_WCZESNIE = {
   przyciskPrzyklady: "Najpierw wyślij mi przykłady",
 } as const;
 
+/**
+ * Czy agent pierwszej odpowiedzi przyjął zgłoszenie (pole `autoodpowiedz` w odpowiedzi /api/formularz). Obietnica maila
+ * „w kilka minut” pojawia się tylko przy „przyjeta”; w pozostałych przypadkach (droga zapasowa, ochrona przed botami
+ * nie potwierdziła człowieka, limit 1 maila na adres na dobę albo dobowy, awaria agenta, brak pola) obowiązuje
+ * brzmienie sprzed 12.12, które niczego nie obiecuje (E3, poprawka z przeglądu przed startem).
+ */
+export type StanAutoodpowiedziKlienta = "przyjeta" | "brak";
+
 /** E-mail i zgoda jednorazowa po wyborze „Najpierw wyślij mi przykłady” na ekranie WCZEŚNIE. */
 export const PRZYKLADY_WCZESNIE = {
   podpowiedz: "Dobrze, wyślemy Ci przykłady.",
   naglowek: "Przykłady na maila",
   tekst: "Zostaw maila, a wyślemy Ci przykłady naszych systemów.",
-  potwierdzeniePodpowiedz: "Dzięki. Przykłady przyjdą na podany adres w kilka minut.",
+  potwierdzeniePodpowiedz: {
+    przyjeta: "Dzięki. Przykłady przyjdą na podany adres w kilka minut.",
+    brak: "Dzięki. Przykłady wyślemy na podany adres.",
+  },
 } as const;
 
 /** Ekran DUŻA FIRMA (R1): dane kontaktowe bez kalendarza, odpowiedź Bartka mailem w 1 dzień roboczy. */
 export const EKRAN_DUZA_FIRMA = {
   podpowiedz: "Gotowe, Twoje odpowiedzi są już u Bartka.",
   naglowek: "Bartek odpisze Ci osobiście",
-  tekst: "Za kilka minut dostaniesz mail z kontakt@lessmanual.ai, a Bartek odpisze Ci osobiście w ciągu 1 dnia roboczego.",
+  tekst: {
+    przyjeta: "Za kilka minut dostaniesz mail z kontakt@lessmanual.ai, a Bartek odpisze Ci osobiście w ciągu 1 dnia roboczego.",
+    brak: "Przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego. Mail przyjdzie z adresu kontakt@lessmanual.ai.",
+  },
 } as const;
 
 export const NIE_TERAZ = {
@@ -368,12 +382,18 @@ export const NIE_TERAZ = {
   klauzula:
     "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Adres e-mail i Twoje odpowiedzi wykorzystamy, żeby raz wysłać przykłady (art. 6 ust. 1 lit. b RODO). Przechowujemy je najdłużej 12 miesięcy. Wiadomość z przykładami przygotowuje nasz agent AI w usłudze Amazon Bedrock w UE. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
   przycisk: "Wyślij mi przykłady",
-  potwierdzeniePodpowiedz: "Dzięki. Przykłady przyjdą na podany adres w kilka minut.",
+  potwierdzeniePodpowiedz: {
+    przyjeta: "Dzięki. Przykłady przyjdą na podany adres w kilka minut.",
+    brak: "Dzięki. Przykłady wyślemy na podany adres.",
+  },
 } as const;
 
-/** Podpowiedź po wysłaniu formularza (TEKSTY v3, sekcja 13). Zdanie o mailu w kilka minut: agent pierwszej odpowiedzi (E3, 12.12). */
-export const PO_WYSLANIU =
-  "Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową. Za kilka minut przyjdzie też mail z kontakt@lessmanual.ai.";
+/** Podpowiedź po wysłaniu formularza (TEKSTY v3, sekcja 13). Zdanie o mailu w kilka minut: agent pierwszej odpowiedzi (E3, 12.12), tylko przy „przyjeta”. */
+export const PO_WYSLANIU = {
+  przyjeta:
+    "Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową. Za kilka minut przyjdzie też mail z kontakt@lessmanual.ai.",
+  brak: "Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową.",
+} as const;
 
 export const KOMUNIKATY = {
   brakOdpowiedziSingle: "Wybierz jedną odpowiedź.",

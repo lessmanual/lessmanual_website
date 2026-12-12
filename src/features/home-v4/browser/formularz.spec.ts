@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import {
   DROGI,
   EKRAN_DUZA_FIRMA,
+  PO_WYSLANIU,
   EKRAN_PROBA_NIEUDANA,
   EKRAN_WCZESNIE,
   KALENDARZ_ZGODA,
@@ -89,11 +90,16 @@ async function zDecyzjaOCookies(page: Page) {
 }
 
 // Zapisu do CRM nie ma: żądanie przechwytujemy i zwracamy odpowiedź jak z serwera; Cal.com też nie ładuje się naprawdę.
-async function podstawSerwer(page: Page, trasa: string): Promise<unknown[]> {
+// `autoodpowiedz` odtwarza pole z route.ts: „przyjeta” = agent przyjął zgłoszenie; brak pola = stara wersja, droga zapasowa albo wstrzymanie.
+async function podstawSerwer(page: Page, trasa: string, autoodpowiedz?: "przyjeta"): Promise<unknown[]> {
   const wyslane: unknown[] = [];
   await page.route("**/api/formularz", async (route) => {
     wyslane.push(route.request().postDataJSON());
-    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, route: trasa }) });
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: true, route: trasa, ...(autoodpowiedz === undefined ? {} : { autoodpowiedz }) }),
+    });
   });
   await page.route("https://cal.com/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "" }));
   return wyslane;
@@ -139,8 +145,8 @@ async function odpowiedzNaPytania(page: Page, profil: Profil, opis = OPIS_PELNY)
   }
 }
 
-async function przejdzDoWyniku(page: Page, profil: Profil, trasa: string) {
-  const wyslane = await podstawSerwer(page, trasa);
+async function przejdzDoWyniku(page: Page, profil: Profil, trasa: string, autoodpowiedz?: "przyjeta") {
+  const wyslane = await podstawSerwer(page, trasa, autoodpowiedz);
   await doPierwszegoPytania(page);
   await odpowiedzNaPytania(page, profil);
   await wypelnijKontakt(page, trasa === "duza_firma" ? KONTAKT_DUZA_FIRMA.przycisk : KONTAKT.przycisk);
@@ -308,7 +314,7 @@ for (const vp of [
     });
 
     test("WCZEŚNIE: „Najpierw wyślij mi przykłady” prosi tylko o e-mail i zgodę", async ({ page }) => {
-      const wyslane = await podstawSerwer(page, "wczesnie");
+      const wyslane = await podstawSerwer(page, "wczesnie", "przyjeta");
       await doPierwszegoPytania(page);
       await odpowiedzNaPytania(page, WCZESNIE);
       await page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskPrzyklady) }).click();
@@ -319,9 +325,22 @@ for (const vp of [
       await page.getByLabel(NIE_TERAZ.zgoda).check();
       await page.getByRole("button", { name: new RegExp(NIE_TERAZ.przycisk) }).click();
       await expect(krok(page, "odsiew_gotowe")).toBeVisible();
-      await expect(page.locator(DYMEK)).toContainText(PRZYKLADY_WCZESNIE.potwierdzeniePodpowiedz);
+      await expect(page.locator(DYMEK)).toContainText(PRZYKLADY_WCZESNIE.potwierdzeniePodpowiedz.przyjeta);
       const tresc = wyslane[0];
       expect(typeof tresc === "object" && tresc !== null && "rodzaj" in tresc && tresc.rodzaj).toBe("odsiew");
+    });
+
+    test("WCZEŚNIE bez przyjęcia przez agenta (brak pola w odpowiedzi): potwierdzenie bez „kilka minut”", async ({ page }) => {
+      await podstawSerwer(page, "wczesnie");
+      await doPierwszegoPytania(page);
+      await odpowiedzNaPytania(page, WCZESNIE);
+      await page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskPrzyklady) }).click();
+      await page.getByRole("textbox", { name: NIE_TERAZ.poleEmail }).fill("test@testowa-firma.example");
+      await page.getByLabel(NIE_TERAZ.zgoda).check();
+      await page.getByRole("button", { name: new RegExp(NIE_TERAZ.przycisk) }).click();
+      await expect(krok(page, "odsiew_gotowe")).toBeVisible();
+      await expect(page.locator(DYMEK)).toContainText(PRZYKLADY_WCZESNIE.potwierdzeniePodpowiedz.brak);
+      await expect(page.locator(DYMEK)).not.toContainText("kilka minut");
     });
 
     // P1 z QA 08.12: ekran danych mówił „potem wybierzesz termin” i miał przycisk „Wybierz termin”, a kalendarza nie ma.
@@ -351,12 +370,31 @@ for (const vp of [
     });
 
     test("DUŻA FIRMA: dane bez kalendarza i obietnica odpowiedzi mailem w 1 dzień roboczy", async ({ page }) => {
-      await przejdzDoWyniku(page, DUZA_FIRMA, "duza_firma");
+      await przejdzDoWyniku(page, DUZA_FIRMA, "duza_firma", "przyjeta");
       await expect(krok(page, "duza_firma_gotowe")).toBeVisible();
-      await expect(page.locator(KROK)).toContainText(EKRAN_DUZA_FIRMA.tekst);
+      await expect(page.locator(KROK)).toContainText(EKRAN_DUZA_FIRMA.tekst.przyjeta);
       await expect(page.locator(DYMEK)).toContainText(EKRAN_DUZA_FIRMA.podpowiedz);
       await expect(page.locator(`${KROK} iframe`)).toHaveCount(0);
       await expect(page.getByRole("button", { name: new RegExp(KALENDARZ_ZGODA.przycisk) })).toHaveCount(0);
+    });
+
+    // Agent nie przyjął zgłoszenia (droga zapasowa, BotID, limit, błąd): odpowiedź API bez pola `autoodpowiedz`.
+    test("DUŻA FIRMA bez przyjęcia przez agenta: bez „za kilka minut”, z odpowiedzią Bartka w 1 dzień roboczy", async ({ page }) => {
+      await przejdzDoWyniku(page, DUZA_FIRMA, "duza_firma");
+      await expect(krok(page, "duza_firma_gotowe")).toBeVisible();
+      await expect(page.locator(KROK)).toContainText(EKRAN_DUZA_FIRMA.tekst.brak);
+      await expect(page.locator(KROK)).not.toContainText("kilka minut");
+    });
+
+    test("droga A po przyjęciu przez agenta obiecuje mail w kilka minut", async ({ page }) => {
+      await przejdzDoWyniku(page, ZDECYDOWANY, "A", "przyjeta");
+      await expect(page.locator(KROK)).toContainText(PO_WYSLANIU.przyjeta);
+    });
+
+    test("droga A bez przyjęcia przez agenta (brak pola w odpowiedzi) nie obiecuje maila w kilka minut", async ({ page }) => {
+      await przejdzDoWyniku(page, ZDECYDOWANY, "A");
+      await expect(page.locator(KROK)).toContainText(PO_WYSLANIU.brak);
+      await expect(page.locator(KROK)).not.toContainText("kilka minut");
     });
 
     test("SZUM: ekran „Na razie przykłady zamiast rozmowy” bez kalendarza, tylko e-mail na przykłady", async ({ page }) => {

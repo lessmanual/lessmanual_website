@@ -281,7 +281,7 @@ test.describe("formularz z klawiatury i czytnik ekranu", () => {
     await wypelnijKontaktKlawiatura(page, KONTAKT_DUZA_FIRMA.przycisk);
     await expect(krok(page, "duza_firma_gotowe")).toBeVisible();
     await expect(krok(page, "duza_firma_gotowe").locator("h2")).toBeFocused();
-    await expect(page.locator(KROK)).toContainText(EKRAN_DUZA_FIRMA.tekst);
+    await expect(page.locator(KROK)).toContainText(EKRAN_DUZA_FIRMA.tekst.brak);
     expect(serwer.wyslane).toHaveLength(1);
     expect(serwer.bezOdpowiedziStubu()).toBe(0);
   });
@@ -328,6 +328,60 @@ test.describe("formularz z klawiatury i czytnik ekranu", () => {
     await expect(krok(page, "odsiew_gotowe").locator("h2")).toBeFocused();
     expect(serwer.wyslane).toHaveLength(1);
     expect(serwer.bezOdpowiedziStubu()).toBe(0);
+  });
+
+  // (b2) Fokus po błędzie na „Nie teraz” idzie po zatwierdzeniu renderu, a ogłoszenie błędu nie zależy od ruchu fokusu.
+  test("b2) „Nie teraz”: pole z błędem ma aria-invalid i opis w chwili fokusu, a Enter z pola e-mail ogłasza błąd w role=alert", async ({
+    page,
+  }) => {
+    const serwer = await podstawSerwer(page, "odsiew");
+    await wejdzKlawiatura(page);
+    await doKonca(page, SZUM);
+    const ekran = krok(page, "nie_teraz");
+    await expect(ekran).toBeVisible();
+    await fokusNaNaglowku(page, "nie_teraz");
+    const email = ekran.getByRole("textbox", { name: NIE_TERAZ.poleEmail });
+    const alert = ekran.getByRole("alert");
+    await expect(alert).toHaveCount(0);
+
+    // Zapis stanu atrybutów w momencie, gdy e-mail dostaje fokus (focusin), czyli to, co zobaczyłby czytnik ekranu.
+    await page.evaluate(() => {
+      const zapis: { invalid: string | null; opis: string | null }[] = [];
+      Object.assign(window, { __fokusEmaila: zapis });
+      document.addEventListener("focusin", (zdarzenie) => {
+        const cel = zdarzenie.target;
+        if (cel instanceof HTMLInputElement && cel.type === "email") {
+          zapis.push({ invalid: cel.getAttribute("aria-invalid"), opis: cel.getAttribute("aria-describedby") });
+        }
+      });
+    });
+
+    // Próba 1: Enter na przycisku z pustym formularzem. Fokus przechodzi na e-mail dopiero po renderze błędu.
+    const odczytajZapisy = () =>
+      page.evaluate(() => {
+        const zapis: unknown = Reflect.get(window, "__fokusEmaila");
+        return Array.isArray(zapis) ? zapis : [];
+      });
+    await tabDo(page, (f) => f.tag === "button" && new RegExp(NIE_TERAZ.przycisk).test(f.tekst), NIE_TERAZ.przycisk);
+    // Tab przez pola przed próbą też zapisał fokus e-maila (jeszcze bez błędu); liczy się wpis dopisany po Enterze.
+    const przedProba = (await odczytajZapisy()).length;
+    await page.keyboard.press("Enter");
+    await expect(email).toBeFocused();
+    const zapisy = await odczytajZapisy();
+    expect(zapisy.length, "e-mail nie dostał fokusu po próbie wysyłki").toBeGreaterThan(przedProba);
+    const poProbie = zapisy[zapisy.length - 1];
+    expect(poProbie).toMatchObject({ invalid: "true" });
+    expect(poProbie.opis, "fokus na e-mailu bez aria-describedby").not.toBeNull();
+    await expect(alert).toContainText(KOMUNIKATY.bladEmaila);
+
+    // Próba 2: fokus już stoi w polu e-mail, Enter z pola wysyła formularz. Fokus się nie rusza, błąd ogłasza alert.
+    await page.keyboard.type("zly-adres");
+    await page.keyboard.press("Enter");
+    await expect(email).toBeFocused();
+    await expect(alert).toHaveCount(1);
+    await expect(alert).toContainText(KOMUNIKATY.bladEmaila);
+    await expect(alert).toContainText(KOMUNIKATY.brakZgodyOdsiew);
+    expect(serwer.wyslane).toHaveLength(0);
   });
 
   // (c) Wstecz i walidacja pytań.

@@ -13,6 +13,7 @@ import {
 } from "@/lib/lead/crm";
 import { LIMIT_ZGLOSZEN, wyczyscWygasle, zajmijMiejsce, type StanLimitu } from "@/lib/lead/limit";
 import { odczytajZnacznikiBota, parsujZgloszenie } from "@/lib/lead/parsuj";
+import { stanDlaKlienta } from "@/lib/lead/odpowiedz-api";
 import { zbudujMail, zbudujPodsumowanie, type IdentyfikatoryCrm, type StanAutoodpowiedzi } from "@/lib/lead/podsumowanie";
 import { czytajSekretTokenu, wystawToken } from "@/lib/lead/token";
 import type { Zgloszenie } from "@/lib/lead/typy";
@@ -233,8 +234,9 @@ export async function POST(zadanie: Request): Promise<Response> {
     return Response.json({
       ok: true,
       route: decyzja.trasa,
+      autoodpowiedz: stanDlaKlienta(autoodpowiedz),
       rezerwacja: sekretTokenu === null ? null : wystawToken(zapis.identyfikatory.dealId, teraz, sekretTokenu),
     });
   }
-  return Response.json({ ok: true, route: decyzja.trasa });
+  return Response.json({ ok: true, route: decyzja.trasa, autoodpowiedz: stanDlaKlienta(autoodpowiedz) });
 }
