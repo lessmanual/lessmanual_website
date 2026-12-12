@@ -47,9 +47,12 @@ describe("FAQ public copy", () => {
     }
   });
 
-  it("shows no amounts: Bartek 08.12 dropped the public price list, price comes in writing after the call", () => {
+  // Bartek 08.12: bez cennika jawnego. Bartek 12.12: jedyny wyjątek to jedno zdanie „od kilkunastu tys. zł netto”
+  // (to samo co przy pytaniu o budżet w formularzu i we wpisach kosztowych), w jednym pytaniu FAQ.
+  it("shows no amounts except the single agreed sentence about the first system", () => {
     const text = FAQ.items.map((item) => item.a).join("\n");
     expect(text.match(/\d[\d ]*\s?(zł|PLN)/g) ?? []).toEqual([]);
-    expect(text).not.toMatch(/kilkunastu/);
+    expect(text.match(/kilkunastu/g) ?? []).toHaveLength(1);
+    expect(text).toContain("Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto.");
   });
 });

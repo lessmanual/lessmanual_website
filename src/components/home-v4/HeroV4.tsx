@@ -78,6 +78,9 @@ export function HeroV4() {
               {hero.przyciskGlowny}
             </a>
             <p className={styles.linia}>{hero.liniaPodPrzyciskiem}</p>
+            <p className={styles.linia} data-qa="hero-obietnica">
+              {hero.obietnicaEfektu}
+            </p>
           </div>
         </div>
         <div className={styles.filmObszar}>

@@ -432,8 +432,9 @@ const FAQ_DAWNE = {
 // Strona /faq ma jedno źródło z FAQ głównej (QA 10.12 runda 2, N1): najpierw wszystkie pytania z głównej, potem tylko
 // te z dawnej listy, których temat nie stoi na głównej. Pozostałe pytania dawnej listy (specyficzna firma, brak
 // efektu, zakres obietnicy, koniec współpracy, wpływ na pracę, czas, błąd AI) mają na głównej swoje odpowiedniki.
+// „Ile kosztuje system AI dla mojej firmy?” wypadło 12.12: zastąpiło je pytanie „koszt” ze strony głównej, żeby /faq
+// nie miało dwóch odpowiedzi o cenie.
 const PYTANIA_TYLKO_NA_FAQ: readonly string[] = [
-  "Ile kosztuje system AI dla mojej firmy?",
   "Ile trwa uruchomienie pierwszego systemu?",
   "Co z moimi danymi i RODO?",
   "Czym różni się Mapa AI firmy od szybkiego pilota?",

@@ -204,7 +204,9 @@ describe("teksty v4 1:1", () => {
   // 10.12: pytanie o Mapę AI firmy, bo link stopki „Mapa AI firmy” prowadził do samego linku bez wyjaśnienia.
   it("FAQ ma pytania o płatność i Mapę AI, o modele AI tylko przy fladze, a ostatnie to obietnica, do której linkuje karta Gwarancja", () => {
     const id = HOME_V4.faq.pytania.map((p) => p.id);
-    expect(id).toHaveLength(FLAGI_TRESCI.POKAZ_MODELE_AI_W_UE ? 11 : 10);
+    // 12.12: pytanie „koszt” (jedna cena na stronie i blogu, decyzja Bartka).
+    expect(id).toHaveLength(FLAGI_TRESCI.POKAZ_MODELE_AI_W_UE ? 12 : 11);
+    expect(id).toContain("koszt");
     expect(id).toContain("platnosc");
     expect(id).toContain("mapa-ai");
     expect(id).toContain("agencja-ai");

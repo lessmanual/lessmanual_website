@@ -4,7 +4,7 @@
 
 Strona: https://www.lessmanual.ai/
 Firmę prowadzi Bartłomiej Chudzik (założyciel). Dane firmy: LessManual Bartłomiej Chudzik, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, NIP 1231589909. Kontakt: kontakt@lessmanual.ai.
-Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie). Budujemy systemy etapami, a cenę każdego etapu podajemy przed startem.
+Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie). Budujemy systemy etapami, a cenę każdego etapu podajemy przed startem. Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto.
 
 ## Dla kogo
 
@@ -35,6 +35,7 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 ## Najczęstsze pytania (skrót, pełne odpowiedzi: https://www.lessmanual.ai/faq)
 
+- Ile kosztuje pierwszy system? Zwykle od kilkunastu tys. zł netto. Zakres i cenę każdego etapu podajemy na piśmie po rozmowie, przed startem prac.
 - Czy cena rośnie przy każdym kolejnym systemie? Każdy system wyceniamy przed startem według tego samego cennika, a zmiana po akceptacji to nowy etap z własną ceną.
 - Skąd wiadomo, że to zadziała? Efekt zapisujemy liczbą przed startem, a szybki pilot pozwala zobaczyć wynik na próbce własnych danych.
 - Czy system zaszkodzi bieżącej pracy? Nie, testujemy go na nowych sprawach. Tam, gdzie błąd kosztuje, system przygotowuje decyzję, a zatwierdza ją człowiek.

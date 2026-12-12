@@ -124,6 +124,9 @@ const HERO = {
   klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
   przyciskGlowny: "Umów rozmowę z Bartkiem",
   liniaPodPrzyciskiem: "Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.",
+  // Plan x10 pkt 6 (Bartek 12.12): obietnica efektu z oferty (context/oferta.md, § 5) stała dotąd tylko przy systemach,
+  // a to najmocniejszy argument przed rozmową. Osobna linia, żeby obie myśli dało się przeczytać na telefonie.
+  obietnicaEfektu: "Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.",
   paskLiczb: "24+ firm · 31 wdrożeń · 5,0 w Google (4 opinie)",
   // Te same liczby co w pasku, rozbite na trzy duże wartości (uwaga Bartka 01.12). Pasek zostaje źródłem,
   // a home-v4.test.ts pilnuje, żeby liczby się z nim zgadzały.
@@ -720,6 +723,12 @@ const FORMULARZ = {
 const FAQ = {
   h2: "Pytania, które słyszymy przed pierwszą rozmową",
   pytania: [
+    // Jedna cena na stronie i blogu (decyzja Bartka 12.12, plan x10 pkt 3): to samo zdanie co przy pytaniu o budżet w formularzu.
+    {
+      id: "koszt",
+      q: "Ile kosztuje pierwszy system?",
+      a: "Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą w całości odliczamy od pierwszego wdrożenia.",
+    },
     {
       id: "cena",
       q: "Czy cena będzie rosła przy każdym kolejnym systemie?",
