@@ -6,7 +6,7 @@ Ta strona jest dla osób, do których piszemy pierwsi, a których danych nie mam
 
 - Twoje służbowe dane znaleźliśmy w publicznych źródłach: na stronie Twojej firmy, w Krajowym Rejestrze Sądowym, w ogłoszeniu o pracę albo w publicznym wpisie.
 - Wysyłamy jedną wiadomość w sprawie współpracy B2B związanej z publicznym zdarzeniem w Twojej firmie (na LinkedIn zaproszenie z krótką notką i jedną wiadomość). Pierwsza wiadomość nie zawiera oferty ani ceny. Jeśli nie odpowiesz, w tej sprawie nie piszemy ponownie.
-- Pierwszą wiadomość przygotowuje i wysyła program, według zasad ustalonych przez człowieka. Każdą odpowiedź czyta człowiek.
+- Pierwszą wiadomość e-mail przygotowuje i wysyła program, według zasad ustalonych przez człowieka. Wiadomości na LinkedIn wysyła człowiek. Każdą odpowiedź czyta człowiek.
 - Jeśli nie chcesz kontaktu, odpisz „nie”. Usuniemy Twoje dane w ciągu 7 dni i nie napiszemy ponownie.
 
 ## Prawo sprzeciwu
@@ -50,7 +50,7 @@ W wiadomości piszemy, z którego źródła pochodzi Twój adres.
 ## 5. Czy decyduje automat
 
 1. Program wyszukuje w publicznych źródłach firmy ze świeżym zdarzeniem i sprawdza dane firmy: wielkość, wynik finansowy z publicznych sprawozdań finansowych, wcześniejszy kontakt z nami. Model sztucznej inteligencji ocenia publiczne informacje i przygotowuje pierwszą wiadomość.
-2. Ocena dotyczy firmy, nie Ciebie jako osoby. Zasady wyboru firm, wzór pierwszej wiadomości i dzienny limit wysyłek ustala człowiek: Bartłomiej Chudzik. Pierwszą wiadomość program wysyła sam, gdy przejdzie ona kontrolę zgodności z tymi zasadami. Każdą odpowiedź czyta Bartłomiej Chudzik i to on prowadzi dalszą rozmowę. Odpowiedź „nie” program obsługuje od razu: wstrzymuje kontakt i usuwa Twoje dane z rejestru. Pozostałe kopie usuwamy w terminie z pkt 8.
+2. Ocena dotyczy firmy, nie Ciebie jako osoby. Zasady wyboru firm, wzór pierwszej wiadomości i dzienny limit wysyłek ustala człowiek: Bartłomiej Chudzik. Pierwszą wiadomość e-mail program wysyła sam, gdy przejdzie ona kontrolę zgodności z tymi zasadami. Każdą odpowiedź czyta Bartłomiej Chudzik i to on prowadzi dalszą rozmowę. Odpowiedź „nie” program obsługuje od razu: wstrzymuje kontakt i usuwa Twoje dane z rejestru. Pozostałe kopie usuwamy w terminie z pkt 8.
 3. Pierwsza wiadomość to jedno pytanie bez oferty i ceny. Nie wywołuje wobec Ciebie skutków prawnych ani w podobny sposób istotnie na Ciebie nie wpływa. Decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu, w rozumieniu art. 22 RODO wobec Ciebie nie podejmujemy.
 
 ## 6. Komu przekazujemy dane
