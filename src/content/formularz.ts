@@ -239,11 +239,12 @@ export const KONTAKT = {
     "Zgadzam się na kontakt e-mailowy i telefoniczny od LessManual w sprawie mojego zgłoszenia, w tym na przesłanie zakresu i wyceny.",
   zgodaLink: "Polityka prywatności",
   klauzula:
-    "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Dane z formularza wykorzystamy, żeby odpowiedzieć na zgłoszenie, dobrać rodzaj rozmowy i ją umówić (art. 6 ust. 1 lit. b i f RODO). Rodzaj rozmowy dobierają automatycznie Twoje odpowiedzi, a każde zgłoszenie czyta człowiek. Przed rozmową zgłoszenie analizują też nasze narzędzia AI oparte na modelu Claude (Anthropic). Dane przekazujemy naszym dostawcom, w tym Vercel, Supabase, Resend, Google, Cal.com i Anthropic, także w USA. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
+    "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Dane z formularza wykorzystamy, żeby odpowiedzieć na zgłoszenie, dobrać rodzaj rozmowy i ją umówić (art. 6 ust. 1 lit. b i f RODO). Rodzaj rozmowy dobierają automatycznie Twoje odpowiedzi, a każde zgłoszenie czyta człowiek. Pierwszą odpowiedź mailem przygotowuje nasz agent AI w usłudze Amazon Bedrock w UE; nie decyduje on o współpracy. Przed rozmową zgłoszenie analizują też nasze narzędzia AI oparte na modelu Claude (Anthropic). Dane przekazujemy naszym dostawcom, w tym Vercel, Supabase, Resend, Google, Amazon Web Services, Cal.com i Anthropic, także w USA. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
 } as const;
 
 /** Wersja treści zgód zapisywana w CRM przy każdej zgodzie (treść-zgód.md, początek). */
-export const WERSJA_ZGOD = "2026-11-11";
+// 12.12.2026: klauzule opisują agenta pierwszej odpowiedzi na AWS, więc CRM zapisuje nową wersję tekstu.
+export const WERSJA_ZGOD = "2026-12-12";
 
 /** Opcjonalna zgoda marketingowa: niezaznaczona, nie blokuje wysłania (treść-zgód.md, zasada 2). */
 export const ZGODA_MARKETING =
@@ -343,14 +344,14 @@ export const PRZYKLADY_WCZESNIE = {
   podpowiedz: "Dobrze, wyślemy Ci przykłady.",
   naglowek: "Przykłady na maila",
   tekst: "Zostaw maila, a wyślemy Ci przykłady naszych systemów.",
-  potwierdzeniePodpowiedz: "Dzięki. Przykłady wyślemy na podany adres.",
+  potwierdzeniePodpowiedz: "Dzięki. Przykłady przyjdą na podany adres w kilka minut.",
 } as const;
 
 /** Ekran DUŻA FIRMA (R1): dane kontaktowe bez kalendarza, odpowiedź Bartka mailem w 1 dzień roboczy. */
 export const EKRAN_DUZA_FIRMA = {
   podpowiedz: "Gotowe, Twoje odpowiedzi są już u Bartka.",
   naglowek: "Bartek odpisze Ci osobiście",
-  tekst: "Przeczyta Twoje odpowiedzi i odpisze w ciągu 1 dnia roboczego. Mail przyjdzie z adresu kontakt@lessmanual.ai.",
+  tekst: "Za kilka minut dostaniesz mail z kontakt@lessmanual.ai, a Bartek odpisze Ci osobiście w ciągu 1 dnia roboczego.",
 } as const;
 
 export const NIE_TERAZ = {
@@ -365,13 +366,14 @@ export const NIE_TERAZ = {
   zgoda: "Proszę o jednorazowe wysłanie przykładów systemów LessManual na ten adres e-mail.",
   pomylka: "Uważasz, że to pomyłka? Napisz na kontakt@lessmanual.ai, Bartek przeczyta Twoje odpowiedzi.",
   klauzula:
-    "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Adres e-mail i Twoje odpowiedzi wykorzystamy, żeby raz wysłać przykłady (art. 6 ust. 1 lit. b RODO). Przechowujemy je najdłużej 12 miesięcy. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
+    "Administratorem danych jest Bartłomiej Chudzik, LessManual, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria. Adres e-mail i Twoje odpowiedzi wykorzystamy, żeby raz wysłać przykłady (art. 6 ust. 1 lit. b RODO). Wiadomość przygotowuje nasz agent AI w usłudze Amazon Bedrock w UE. Przechowujemy je najdłużej 12 miesięcy. Masz prawo do dostępu, poprawienia i usunięcia danych, sprzeciwu oraz skargi do Prezesa UODO. Więcej w",
   przycisk: "Wyślij mi przykłady",
-  potwierdzeniePodpowiedz: "Dzięki. Przykłady wyślemy na podany adres.",
+  potwierdzeniePodpowiedz: "Dzięki. Przykłady przyjdą na podany adres w kilka minut.",
 } as const;
 
-/** Podpowiedź po wysłaniu formularza (TEKSTY v3, sekcja 13). */
-export const PO_WYSLANIU = "Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową.";
+/** Podpowiedź po wysłaniu formularza (TEKSTY v3, sekcja 13). Zdanie o mailu w kilka minut: agent pierwszej odpowiedzi (E3, 12.12). */
+export const PO_WYSLANIU =
+  "Bartek dostał Twoje odpowiedzi i przeczyta je przed rozmową. Za kilka minut przyjdzie też mail z kontakt@lessmanual.ai.";
 
 export const KOMUNIKATY = {
   brakOdpowiedziSingle: "Wybierz jedną odpowiedź.",

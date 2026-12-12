@@ -26,6 +26,7 @@ export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
   { path: "/kontakt", lastModified: DATA_STARTU_STRONY },
   { path: "/blog", lastModified: null },
   { path: "/legal/regulamin", lastModified: "2026-11-30" },
-  { path: "/legal/polityka-prywatnosci", lastModified: "2026-12-08" },
+  // Wersja 1.2 polityki (agent pierwszej odpowiedzi) obowiązuje od dnia startu.
+  { path: "/legal/polityka-prywatnosci", lastModified: DATA_STARTU_STRONY },
   { path: "/legal/polityka-cookies", lastModified: "2026-11-30" },
 ];

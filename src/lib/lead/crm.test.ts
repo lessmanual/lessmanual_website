@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WERSJA_FORMULARZA, WERSJA_PROGOW, slugKalendarza, zdecyduj } from "@/content/formularz";
+import { WERSJA_FORMULARZA, WERSJA_PROGOW, WERSJA_ZGOD, slugKalendarza, zdecyduj } from "@/content/formularz";
 import {
   tytulSzansy,
   zbudujFirme,
@@ -288,8 +288,8 @@ describe("zgody w CRM (treść-zgód.md § 5)", () => {
   it("zapisuje zgodę na kontakt i niezaznaczoną marketingową z wersją i czasem, bo to dowód z art. 7 RODO", () => {
     const szansa = zbudujSzanse(zgloszenie(), zdecyduj(zgloszenie().odpowiedzi), null, "k", "ua", TERAZ);
     expect(szansa.metadata.zgody).toEqual([
-      { rodzaj: "kontakt_zgloszenie", wersja: "2026-11-11", udzielona: true, czas: TERAZ },
-      { rodzaj: "marketing_email", wersja: "2026-11-11", udzielona: false, czas: TERAZ },
+      { rodzaj: "kontakt_zgloszenie", wersja: WERSJA_ZGOD, udzielona: true, czas: TERAZ },
+      { rodzaj: "marketing_email", wersja: WERSJA_ZGOD, udzielona: false, czas: TERAZ },
     ]);
   });
 

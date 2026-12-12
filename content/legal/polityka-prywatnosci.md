@@ -1,6 +1,6 @@
 # Polityka prywatności serwisu lessmanual.ai
 
-Wersja 1.1 z 27.11.2026. Obowiązuje od 30.11.2026.
+Wersja 1.2 z 12.12.2026. Obowiązuje od 15.12.2026.
 
 Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po co, jak długo je trzymamy, komu je przekazujemy i jakie masz prawa. Spełnia obowiązek informacyjny z art. 13 i 14 RODO. Piszemy „my”, mając na myśli administratora wskazanego w § 1.
 
@@ -9,6 +9,7 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 - Administratorem jest Bartłomiej Chudzik, LessManual. Kontakt: kontakt@lessmanual.ai.
 - Dane z formularza „Umów rozmowę” wykorzystujemy, żeby odpowiedzieć na zgłoszenie, dobrać rodzaj rozmowy i ją umówić.
 - Formularz automatycznie dobiera rodzaj rozmowy na podstawie odpowiedzi. Każde zgłoszenie czyta też człowiek. Szczegóły w § 8.
+- Pierwszą odpowiedź na zgłoszenie przygotowuje nasz agent AI w usłudze Amazon Bedrock w regionach UE, a wysyłamy ją z adresu kontakt@lessmanual.ai. Agent nie decyduje o współpracy (§ 4.12, § 8).
 - Przy przygotowaniu rozmowy zgłoszenie analizują nasze narzędzia AI oparte na modelu Claude firm Anthropic Ireland, Limited i Anthropic PBC (USA) (§ 4.5).
 - Nie sprzedajemy danych. Przekazujemy je tylko dostawcom usług, z których korzystamy (§ 6). Część z nich ma siedzibę w USA (§ 7).
 - Google Analytics włącza się tylko po Twojej zgodzie. Zgodę zmienisz w każdej chwili w ustawieniach cookies.
@@ -46,7 +47,8 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 
 1. Dane: adres IP, data i godzina wizyty, adres podstrony, typ przeglądarki i urządzenia (logi serwera hostingu).
 2. Cel: wyświetlenie strony, wykrywanie błędów i nadużyć, ochrona przed atakami. Adres IP służy też do ograniczenia liczby zgłoszeń z formularza z jednego adresu. Ten licznik działa tylko w pamięci serwera i nie trafia do bazy.
-3. Podstawa: art. 6 ust. 1 lit. f RODO, czyli nasz prawnie uzasadniony interes opisany w § 5 pkt 1.
+3. Przy wysłaniu formularza przeglądarka rozwiązuje niewidoczne zadanie ochrony przed botami (Vercel BotID, poziom podstawowy). Vercel sprawdza tylko, czy rozwiązanie jest poprawne. Wynik nie trafia do bazy zgłoszeń; widzimy go tylko w powiadomieniu o zgłoszeniu. Od niego zależy, czy wyślemy automatyczną pierwszą odpowiedź (§ 4.12), żeby bot nie mógł zlecić wysłania wiadomości na cudzy adres.
+4. Podstawa: art. 6 ust. 1 lit. f RODO, czyli nasz prawnie uzasadniony interes opisany w § 5 pkt 1.
 
 ### 4.2. Formularz „Umów rozmowę”
 
@@ -95,7 +97,7 @@ Adresy zapisane wcześniej na wstrzymany newsletter AI Insider przechowujemy na 
 
 ### 4.9. Statystyki odwiedzin (Google Analytics)
 
-1. Dane: identyfikator z pliku cookie, informacje o odwiedzonych podstronach i zdarzeniach (rozpoczęcie formularza, numer kroku, wysłanie formularza z rodzajem rozmowy), przybliżona lokalizacja, typ urządzenia i przeglądarki.
+1. Dane: identyfikator z pliku cookie, informacje o odwiedzonych podstronach i zdarzeniach (rozpoczęcie formularza, numer kroku, wysłanie formularza z rodzajem rozmowy, oglądanie filmów: start, postęp, czas oglądania i włączenie dźwięku, czasy ładowania i reakcji strony), przybliżona lokalizacja, typ urządzenia i przeglądarki.
 2. Cel: zrozumienie, jak ludzie korzystają ze strony, i poprawianie jej.
 3. Podstawa: art. 6 ust. 1 lit. a RODO, czyli Twoja zgoda wyrażona w ustawieniach cookies. Bez zgody Google Analytics się nie ładuje.
 4. Google Analytics 4 według dostawcy nie zapisuje adresów IP. Nie łączymy danych z Google Analytics z danymi z formularza.
@@ -111,6 +113,15 @@ Adresy zapisane wcześniej na wstrzymany newsletter AI Insider przechowujemy na 
 1. Dane: dane potrzebne do udowodnienia faktów, w tym zapis udzielonych zgód (treść, data, wersja).
 2. Cel: ustalenie, dochodzenie albo obrona roszczeń i wykazanie, że przestrzegamy przepisów o ochronie danych.
 3. Podstawa: art. 6 ust. 1 lit. f RODO (§ 5 pkt 4) oraz art. 6 ust. 1 lit. c w związku z art. 5 ust. 2 i art. 7 ust. 1 RODO.
+
+### 4.12. Pierwsza odpowiedź mailem (agent AI)
+
+1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail, telefon (jeśli go podasz), odpowiedzi z formularza, wybrany ekran i punktacja z § 8, termin rozmowy, jeśli go zarezerwujesz, oraz wcześniejsza korespondencja i notatki z naszego CRM, jeśli już się kontaktowaliśmy. Przy ekranie „Nie teraz” agent dostaje tylko adres e-mail i odpowiedzi z formularza.
+2. Cel: wysłanie w ciągu kilku minut pierwszej odpowiedzi na zgłoszenie albo przykładów, o które prosisz na ekranie „Nie teraz”. Odpowiedź potwierdza zgłoszenie, odnosi się do opisanego problemu, wskazuje pasujący system z naszej strony i podaje następny krok, na przykład link do kalendarza albo potwierdzenie terminu.
+3. Podstawa: jak w pkt 4.2 ust. 3, a przy ekranie „Nie teraz” jak w pkt 4.3 ust. 3.
+4. Odpowiedź pisze model AI Claude uruchamiany w usłudze Amazon Bedrock na naszym koncie Amazon Web Services, w regionach Unii Europejskiej. Według dokumentacji AWS dostawca modelu (Anthropic) nie ma dostępu do treści zapytań i odpowiedzi w Bedrock. Przed wysłaniem treść sprawdza automatyczna kontrola w naszym kodzie: odpowiedź nie może zawierać kwot, terminów wdrożenia, nazw innych klientów ani linków spoza naszej strony. Gdy model nie działa albo odpowiedź nie przejdzie kontroli, wysyłamy krótszą odpowiedź z gotowego wzoru.
+5. Odpowiedź wysyłamy z adresu kontakt@lessmanual.ai (Google Workspace). Zostaje w naszej skrzynce jak inna korespondencja (§ 11). Na jeden adres e-mail wysyłamy najwyżej jedną taką wiadomość na dobę. Nie wysyłamy jej, gdy ochrona przed botami (pkt 4.1 ust. 3) nie potwierdzi, że formularz wysłał człowiek. Zgłoszenie i tak do nas trafia, a odpowiada na nie człowiek.
+6. Agent nie decyduje o współpracy, cenie ani terminie. Dlaczego nie jest to decyzja z art. 22 RODO, wyjaśniamy w § 8 ust. 6.
 
 ## § 5. Nasze prawnie uzasadnione interesy
 
@@ -133,13 +144,13 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 | Vercel Inc. (USA) | hosting strony i obsługa formularza | wszystkie dane przesyłane przez stronę, logi serwera |
 | Supabase Pte. Ltd. (Singapur) | baza danych: zgłoszenia i CRM, adresy zapisane wcześniej na newsletter, treści i obrazy bloga | dane z formularza i ekranu „Nie teraz”, adresy z § 4.7; adres IP przy pobieraniu obrazów bloga |
 | PLUS FIVE FIVE, Inc. (Resend, USA) | wysyłka powiadomienia o zgłoszeniu na naszą skrzynkę | dane z formularza |
-| Google Ireland Limited i Google LLC | poczta kontakt@lessmanual.ai, kalendarz i rozmowy wideo w Google Meet (Google Workspace) | korespondencja, terminy rozmów |
+| Google Ireland Limited i Google LLC | poczta kontakt@lessmanual.ai, w tym wysyłka pierwszej odpowiedzi na zgłoszenie (§ 4.12), kalendarz i rozmowy wideo w Google Meet (Google Workspace) | korespondencja, w tym pierwsza odpowiedź, terminy rozmów |
 | Google Ireland Limited i Google LLC | statystyki odwiedzin (Google Analytics 4), tylko po zgodzie | dane z § 4.9 |
 | Cal.com, Inc. (USA) | kalendarz rezerwacji rozmów | dane z § 4.4 |
 | inFakt spółka z ograniczoną odpowiedzialnością z siedzibą w Krakowie | wystawianie faktur | dane z § 4.10 |
 | osoba prowadząca księgowość, w systemie inFakt | księgowość | dane z § 4.10 |
 | Anthropic Ireland, Limited i Anthropic PBC (USA) | model AI Claude, z którego korzystają nasi agenci przy przygotowaniu rozmowy (§ 4.5) | dane ze zgłoszenia i notatki z CRM |
-| Amazon Web Services | obsługa poczty przychodzącej kontakt@lessmanual.ai i jej archiwum na serwerach w Unii Europejskiej oraz modele AI w usłudze Amazon Bedrock w regionach UE | korespondencja e-mail |
+| Amazon Web Services | obsługa poczty przychodzącej kontakt@lessmanual.ai i jej archiwum na serwerach w Unii Europejskiej, przygotowanie pierwszej odpowiedzi na zgłoszenie (kolejka, krótki zapis stanu wysyłki i logi w regionie eu-central-1) oraz modele AI w usłudze Amazon Bedrock w regionach UE | korespondencja e-mail; dane z formularza i dane z § 4.12 ust. 1 |
 
 2. Cal.com w ramce kalendarza używa też własnych narzędzi statystycznych (Google Analytics Cal.com). W tym zakresie Cal.com działa jako osobny administrator według własnej polityki prywatności (cal.com/privacy). Ramka ładuje się dopiero po Twojej zgodzie (zobacz Politykę cookies).
 3. Jeśli po pierwszej rozmowie uznamy, że projekt najlepiej poprowadzić razem z partnerem wdrożeniowym, przekażemy mu Twoje dane dopiero po uzgodnieniu tego z Tobą.
@@ -176,6 +187,7 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 3. To jest ocena oparta na Twoich odpowiedziach, więc traktujemy ją jak profilowanie. Uważamy jednak, że nie jest to decyzja, o której mówi art. 22 RODO. Nie wywołuje skutków prawnych i nie wpływa na Ciebie w podobnie istotny sposób. Wybór dotyczy tylko rodzaju i długości pierwszej rozmowy.
 4. Każde zgłoszenie, także z ekranu „Nie teraz”, trafia do nas i czyta je człowiek. Jeśli uważasz, że formularz źle dobrał rozmowę, napisz na kontakt@lessmanual.ai. Przeczytamy Twoje odpowiedzi i odpowiemy bez udziału reguł formularza.
 5. Masz prawo sprzeciwu wobec tego profilowania (art. 21 RODO).
+6. Pierwszą odpowiedź mailem (§ 4.12) pisze agent AI na podstawie Twoich odpowiedzi i wybranego ekranu. To nie jest decyzja oparta wyłącznie na zautomatyzowanym przetwarzaniu w rozumieniu art. 22 RODO. Odpowiedź nie rozstrzyga o współpracy, cenie, terminie ani żadnych Twoich prawach i obowiązkach, więc nie wywołuje wobec Ciebie skutków prawnych ani nie wpływa na Ciebie w podobnie istotny sposób. O tym, czy i na jakich warunkach będziemy współpracować, decyduje człowiek po rozmowie. Jeśli odpowiedź agenta Ci nie pasuje, odpisz na nią albo napisz na kontakt@lessmanual.ai, a odpowie Ci człowiek.
 
 ## § 9. Twoje prawa
 
@@ -215,6 +227,10 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 | Kopie powiadomień w Resend | 30 dni (plany Free, Pro i Scale według dokumentacji Resend) |
 | Wiadomości w archiwum poczty w AWS (baza DynamoDB) | najdłużej 24 miesiące od otrzymania wiadomości (automatyczne wygaszanie); korespondencję usuwamy wcześniej według wiersza „Korespondencja e-mail” |
 | Kopie zapasowe poczty w AWS | do 35 dni (przywracanie bazy do punktu w czasie); nieaktualne wersje plików w archiwum do 90 dni |
+| Zgłoszenie w kolejce AWS czekające na pierwszą odpowiedź (§ 4.12) | do 4 dni, zwykle kilka minut; gdy wysyłka się nie uda, w kolejce błędów do 14 dni |
+| Stan wysyłek pierwszej odpowiedzi w AWS (skrót adresu e-mail zamiast adresu, identyfikator zgłoszenia) | 30 dni (automatyczne wygaszanie); kopie zapasowe tej bazy do 35 dni |
+| Logi agenta pierwszej odpowiedzi w AWS (identyfikator zgłoszenia, ścieżka, wynik kontroli, czasy; bez danych kontaktowych i treści) | 14 dni |
+| Zapytania i odpowiedzi modelu AI w Amazon Bedrock | nie zapisujemy ich poza wysłanym mailem; według dokumentacji AWS mogą być przechowane przez AWS wyłącznie w celu wykrywania nadużyć, bez przekazania dostawcy modelu |
 | Dane przekazane do Anthropic | do 30 dni od otrzymania lub wygenerowania, z wyjątkami m.in. dla wymogów prawa i egzekwowania zasad korzystania z usługi Anthropic |
 | Zapis zgód i ich cofnięcia | 3 lata od cofnięcia zgody albo od końca przetwarzania, liczone do końca roku kalendarzowego |
 
@@ -224,8 +240,9 @@ Po upływie okresu usuwamy dane albo nieodwracalnie je anonimizujemy.
 
 1. Strona działa wyłącznie przez szyfrowane połączenie HTTPS.
 2. Zgłoszenia zapisuje do bazy tylko serwer. Klucz z pełnym dostępem do bazy nie trafia do przeglądarki.
-3. Formularz ma zabezpieczenia przed botami i masowymi zgłoszeniami. Adres IP nie trafia do bazy zgłoszeń.
-4. Dostęp do danych z formularza ma wyłącznie Bartłomiej Chudzik.
+3. Formularz ma zabezpieczenia przed botami i masowymi zgłoszeniami (pkt 4.1). Adres IP nie trafia do bazy zgłoszeń.
+4. Agent pierwszej odpowiedzi działa na naszym koncie AWS z osobnymi uprawnieniami dla każdej funkcji, a dane w kolejce i w bazie stanu są szyfrowane. Treść formularza traktuje jak dane, a nie polecenia. Powiadomienie o zgłoszeniu w komunikatorze Telegram nie zawiera danych osobowych: jest w nim ocena zgłoszenia, proponowany następny krok, nazwa firmy (tylko gdy nie jest to jednoosobowa działalność) i link do wiadomości w naszej skrzynce.
+5. Dostęp do danych z formularza ma wyłącznie Bartłomiej Chudzik.
 
 ## § 13. Pliki cookies
 

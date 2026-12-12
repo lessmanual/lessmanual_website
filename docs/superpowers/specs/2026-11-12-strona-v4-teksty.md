@@ -878,7 +878,7 @@ Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zm
 
 Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · limit 80 zn. · długość 56 zn. · nowe 08.12 (R1)
 
-Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
 Miejsce: Formularz → imię i rola pod zdjęciem · bez zmian · najdłuższy punkt 21 zn.
 

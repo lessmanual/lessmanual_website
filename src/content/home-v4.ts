@@ -711,7 +711,10 @@ const FORMULARZ = {
     "7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.",
   // R1 (decyzja Bartka 08.12): obietnica czasu odpowiedzi stoi obok formularza, bo dotyczy też firm bez kalendarza.
   // Zdanie o limicie firm przeniesione z usuniętego wezwania końcowego (09.12): to jedyne miejsce strony głównej z tym faktem.
-  odpowiedz: "Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
+  // 12.12 (E3, decyzja Bartka): pierwszą odpowiedź pisze agent w kilka minut; gdy agent stoi dłużej niż do końca dnia,
+  // to zdanie wraca do wersji „Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.” (PLAN-X10, wycofanie agenta).
+  odpowiedz:
+    "Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
   imie: "Bartłomiej Chudzik",
   rola: "Założyciel LessManual",
   opis: "Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.",
