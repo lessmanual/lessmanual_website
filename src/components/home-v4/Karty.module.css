@@ -78,6 +78,12 @@
   object-fit: cover;
 }
 
+/* Plakat nad filmem (z-index 2 jak film), pod przyciskiem; poza tym samym kadrem co wcześniej atrybut `poster`. */
+.plakat {
+  z-index: 2;
+  object-fit: cover;
+}
+
 /* Miedziany przycisk odtwarzania z szkicu S4 (.play): połysk z góry, ciepły cień. Nieaktywny, dopóki nie ma filmu. */
 .play {
   position: absolute;

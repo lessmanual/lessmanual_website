@@ -40,11 +40,23 @@ describe("film systemu z plikiem", () => {
     expect(przycisk?.getAttribute("aria-label")).toBe(`${HOME_V4.dzialy.dostepnosc.odtworzFilm}: ${karta.tytul}`);
   });
 
-  it("plakat i napisy z pola film trafiają do odtwarzacza", () => {
+  // Atrybut `poster` pobierałby surowy JPG 1920x1080; plakat jako obraz Next idzie przez /_next/image (AVIF/WebP) i leniwie.
+  it("plakat jest leniwym obrazem Next, a nie atrybutem poster, i znika po starcie filmu", () => {
     const z: KartaFilm = { ...karta, film: { src: "/film.mp4", poster: "/poster.jpg", napisy: "/napisy.vtt" } };
-    const wideo = film(z).querySelector("video");
-    expect(wideo?.getAttribute("poster")).toBe("/poster.jpg");
-    expect(wideo?.querySelector("track")?.getAttribute("src")).toBe("/napisy.vtt");
+    const kontener = film(z);
+    expect(kontener.querySelector("video")?.hasAttribute("poster")).toBe(false);
+    const plakat = kontener.querySelector("img");
+    expect(plakat?.getAttribute("src")).toContain("/_next/image?url=%2Fposter.jpg");
+    expect(plakat?.getAttribute("loading")).toBe("lazy");
+    const przycisk = kontener.querySelector('[data-qa="odtworz"]');
+    if (!(przycisk instanceof HTMLButtonElement)) throw new Error("brak przycisku odtwarzania");
+    act(() => przycisk.click());
+    expect(kontener.querySelector("img")).toBeNull();
+  });
+
+  it("napisy z pola film trafiają do odtwarzacza", () => {
+    const z: KartaFilm = { ...karta, film: { src: "/film.mp4", poster: "/poster.jpg", napisy: "/napisy.vtt" } };
+    expect(film(z).querySelector("video track")?.getAttribute("src")).toBe("/napisy.vtt");
   });
 
   it("ścieżka napisów jest kind=captions bez default, bo napisy są wypalone w obrazie i nie mogą się dublować", () => {

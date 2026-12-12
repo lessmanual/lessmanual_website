@@ -1,6 +1,7 @@
 "use client";
 
 import { Ban, CircleAlert, FileText, Phone, PenLine, Play, Search, ShoppingCart, TrendingUp, type LucideIcon } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { HOME_V4, type DzialId, type Film, type IkonaWyroznienia, type KartaFilm } from "@/content/home-v4";
 import { nazwaPliku, useWideoPomiar } from "@/lib/use-wideo-pomiar";
@@ -16,11 +17,16 @@ const IKONY_WYROZNIENIA: Record<IkonaWyroznienia, LucideIcon> = {
   pioro: PenLine,
 };
 
+// Ramka filmu ma ok. 700 px w panelu (od 768 px), a na telefonie szerokość ekranu minus marginesy.
+const SIZES_PLAKATU = "(min-width: 768px) 700px, calc(100vw - 32px)";
+
 // Film 16:9: preload="none", start dopiero kliknięciem.
 // `film.poster` to plakat 16:9, `film.napisy` to plik WebVTT bez `default`: napisy są wypalone w obrazie, więc ścieżka służy
 // czytnikom ekranu i wyszukiwarkom, a przeglądarka nie rysuje drugich napisów na pierwszych.
+// `naGorze`: film w pierwszym ekranie (podstrona systemu); jego plakat to element LCP, więc ładuje się od razu z wysokim
+// priorytetem. Panele na stronie głównej są poniżej zgięcia i zostają leniwe.
 // `pomiar` to stały identyfikator filmu w GA4 (`system_<dział>`, `wspolpraca`).
-function Wideo({ film, tytul, pomiar }: { film: Film; tytul: string; pomiar: string }) {
+function Wideo({ film, tytul, pomiar, naGorze = false }: { film: Film; tytul: string; pomiar: string; naGorze?: boolean }) {
   const wideoRef = useRef<HTMLVideoElement>(null);
   useWideoPomiar(wideoRef, { film: pomiar, wersja: nazwaPliku(film.src) });
   const [gra, setGra] = useState(false);
@@ -31,7 +37,6 @@ function Wideo({ film, tytul, pomiar }: { film: Film; tytul: string; pomiar: str
         ref={wideoRef}
         className={styles.wideo}
         src={film.src}
-        poster={film.poster}
         preload="none"
         playsInline
         // tabIndex -1: film bez kontrolek nie przyjmuje fokusu, a focus() rusza przed nadaniem `controls` w renderze.
@@ -42,21 +47,26 @@ function Wideo({ film, tytul, pomiar }: { film: Film; tytul: string; pomiar: str
         {film.napisy ? <track kind="captions" src={film.napisy} srcLang="pl" label="Polski" /> : null}
       </video>
       {gra ? null : (
-        <button
-          type="button"
-          className={styles.play}
-          data-qa="odtworz"
-          aria-label={`${HOME_V4.dzialy.dostepnosc.odtworzFilm}: ${tytul}`}
-          onClick={() => {
-            setGra(true);
-            const wideo = wideoRef.current;
-            // Przycisk znika po kliknięciu, więc fokus przechodzi na film (z kontrolkami), a nie na body.
-            wideo?.focus();
-            void wideo?.play();
-          }}
-        >
-          <Play size={26} aria-hidden="true" />
-        </button>
+        <>
+          {/* Plakat jako obraz Next, a nie atrybut `poster`: `poster` pobierałby surowy JPG 1920x1080 (ok. 160 kB), a tu
+              dostajemy AVIF/WebP w rozmiarze ramki, leniwie. Znika po starcie filmu, żeby nie zasłaniał odtwarzacza. */}
+          <Image src={film.poster} alt="" fill sizes={SIZES_PLAKATU} loading={naGorze ? "eager" : "lazy"} fetchPriority={naGorze ? "high" : "auto"} className={styles.plakat} />
+          <button
+            type="button"
+            className={styles.play}
+            data-qa="odtworz"
+            aria-label={`${HOME_V4.dzialy.dostepnosc.odtworzFilm}: ${tytul}`}
+            onClick={() => {
+              setGra(true);
+              const wideo = wideoRef.current;
+              // Przycisk znika po kliknięciu, więc fokus przechodzi na film (z kontrolkami), a nie na body.
+              wideo?.focus();
+              void wideo?.play();
+            }}
+          >
+            <Play size={26} aria-hidden="true" />
+          </button>
+        </>
       )}
     </>
   );
@@ -74,12 +84,12 @@ export function RamkaFilmu({ film, tytul, pomiar, className }: { film: Film; tyt
 
 // Duża ramka filmu 16:9 u góry panelu systemu (uwaga Bartka 08.12: „przy każdym systemie miał być film”).
 // Każdy system ma film w treści (`film: { src, poster, napisy }`, 16:9), więc nie ma stanu „bez filmu”.
-export function FilmSystemu({ karta, dzial }: { karta: KartaFilm; dzial: DzialId }) {
+export function FilmSystemu({ karta, dzial, naGorze = false }: { karta: KartaFilm; dzial: DzialId; naGorze?: boolean }) {
   return (
     <div>
       <div className={styles.ramka} data-qa="film-ramka" data-film="jest">
         <span className={styles.poswiata} aria-hidden="true" />
-        <Wideo film={karta.film} tytul={karta.tytul} pomiar={`system_${dzial}`} />
+        <Wideo film={karta.film} tytul={karta.tytul} pomiar={`system_${dzial}`} naGorze={naGorze} />
       </div>
       <Transkrypcja film={dzial} />
     </div>

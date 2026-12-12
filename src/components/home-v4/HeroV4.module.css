@@ -136,10 +136,6 @@
   color: var(--ink-2);
 }
 
-.plakatPionowy {
-  display: none;
-}
-
 /* Rząd pod filmem: „Co mówi lektor” po lewej, zachęta ze strzałką po prawej. Po otwarciu transkrypcji albo po starcie
    filmu zachęta znika, a transkrypcja dostaje całą szerokość. */
 .podFilmem {
@@ -242,14 +238,6 @@
 
   .ekranFilmu {
     aspect-ratio: 9 / 16;
-  }
-
-  .plakatSzeroki {
-    display: none;
-  }
-
-  .plakatPionowy {
-    display: block;
   }
 }
 
