@@ -1,4 +1,4 @@
-Wersja 1.0 z 30.11.2026.
+Wersja 1.1 z 14.12.2026.
 
 Ta strona jest dla osób, do których piszemy pierwsi, a których danych nie mamy od nich samych. Wyjaśniamy tu, skąd je mamy, po co je przetwarzamy i jak możesz to zatrzymać. To informacja z art. 14 RODO. Piszemy „my”, mając na myśli administratora z pkt 1.
 
@@ -6,7 +6,7 @@ Ta strona jest dla osób, do których piszemy pierwsi, a których danych nie mam
 
 - Twoje służbowe dane znaleźliśmy w publicznych źródłach: na stronie Twojej firmy, w Krajowym Rejestrze Sądowym, w ogłoszeniu o pracę albo w publicznym wpisie.
 - Wysyłamy jedną wiadomość w sprawie współpracy B2B związanej z publicznym zdarzeniem w Twojej firmie (na LinkedIn zaproszenie z krótką notką i jedną wiadomość). Pierwsza wiadomość nie zawiera oferty ani ceny. Jeśli nie odpowiesz, w tej sprawie nie piszemy ponownie.
-- Każdą wiadomość czyta i wysyła człowiek.
+- Pierwszą wiadomość e-mail przygotowuje i wysyła program, według zasad ustalonych przez człowieka. Wiadomości na LinkedIn wysyła człowiek. Każdą odpowiedź czyta człowiek.
 - Jeśli nie chcesz kontaktu, odpisz „nie”. Usuniemy Twoje dane w ciągu 7 dni i nie napiszemy ponownie.
 
 ## Prawo sprzeciwu
@@ -49,9 +49,9 @@ W wiadomości piszemy, z którego źródła pochodzi Twój adres.
 
 ## 5. Czy decyduje automat
 
-1. Program wyszukuje w publicznych źródłach firmy ze świeżym zdarzeniem i sprawdza dane firmy: wielkość, wynik finansowy z publicznych sprawozdań finansowych, wcześniejszy kontakt z nami. Model sztucznej inteligencji pomaga ocenić publiczne informacje i przygotować szkic wiadomości.
-2. Ocena dotyczy firmy, nie Ciebie jako osoby. O tym, czy i co napiszemy, decyduje człowiek: Bartłomiej Chudzik czyta każdą wiadomość i sam ją wysyła.
-3. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu, w rozumieniu art. 22 RODO.
+1. Program wyszukuje w publicznych źródłach firmy ze świeżym zdarzeniem i sprawdza dane firmy: wielkość, wynik finansowy z publicznych sprawozdań finansowych, wcześniejszy kontakt z nami. Model sztucznej inteligencji ocenia publiczne informacje i przygotowuje pierwszą wiadomość.
+2. Ocena dotyczy firmy, nie Ciebie jako osoby. Zasady wyboru firm, wzór pierwszej wiadomości i dzienny limit wysyłek ustala człowiek: Bartłomiej Chudzik. Pierwszą wiadomość e-mail program wysyła sam, gdy przejdzie ona kontrolę zgodności z tymi zasadami. Każdą odpowiedź czyta Bartłomiej Chudzik i to on prowadzi dalszą rozmowę. Odpowiedź „nie” program obsługuje od razu: wstrzymuje kontakt i usuwa Twoje dane z rejestru. Pozostałe kopie usuwamy w terminie z pkt 8.
+3. Pierwsza wiadomość to jedno pytanie bez oferty i ceny. Nie wywołuje wobec Ciebie skutków prawnych ani w podobny sposób istotnie na Ciebie nie wpływa. Decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu, w rozumieniu art. 22 RODO wobec Ciebie nie podejmujemy.
 
 ## 6. Komu przekazujemy dane
 
@@ -66,7 +66,7 @@ W wiadomości piszemy, z którego źródła pochodzi Twój adres.
 | Amazon Web Services | serwery w Unii Europejskiej, na których działa obsługa naszej poczty przychodzącej i jej archiwum, oraz modele sztucznej inteligencji w usłudze Amazon Bedrock | dane z pkt 2 i treść Twojej odpowiedzi |
 | Supabase Pte. Ltd. (Singapur) | baza kontaktów (CRM), tylko gdy odpowiesz na wiadomość | dane z pkt 2 i historia korespondencji |
 
-2. Model sztucznej inteligencji, który pomaga ocenić publiczne informacje i przygotować szkic wiadomości (pkt 5), dostarcza Anthropic Ireland, Limited (Irlandia). Anthropic przetwarza przekazane mu dane z pkt 2 jako osobny administrator, na zasadach swojej polityki prywatności (anthropic.com/legal/privacy), także co do okresu przechowywania.
+2. Model sztucznej inteligencji, który pomaga ocenić publiczne informacje i przygotować pierwszą wiadomość (pkt 5), dostarcza Anthropic Ireland, Limited (Irlandia). Anthropic przetwarza przekazane mu dane z pkt 2 jako osobny administrator, na zasadach swojej polityki prywatności (anthropic.com/legal/privacy), także co do okresu przechowywania.
 3. Jeśli piszemy do Ciebie przez LinkedIn, wiadomość przechodzi przez serwis LinkedIn. LinkedIn Ireland Unlimited Company przetwarza ją jako osobny administrator, na zasadach swojej polityki prywatności.
 4. Dane możemy przekazać organom publicznym, gdy wymaga tego prawo.
 5. Nie sprzedajemy danych i nie udostępniamy ich innym firmom do ich własnego marketingu.
