@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-11T10:39:13.034Z
+> Generated: 2026-12-12T14:16:02.212Z
 
 ---
 
@@ -17,7 +17,9 @@ Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu s
 
 Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-169-plakat.jpg&w=2048&q=75)![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-916-plakat.jpg&w=2048&q=75)
+Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-169-plakat.jpg&w=2048&q=75)
 
 Co mówi lektor
 
@@ -68,6 +70,8 @@ Zbudowany dla poradni medycznej, oddany 21.09.2026
 Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Frecepcja%2Frecepcja-v2-169.jpg&w=2048&q=75)
 
 Co mówi lektor
 
@@ -221,6 +225,8 @@ Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Fmarketing%2Fmarketing-v2-169.jpg&w=2048&q=75)
+
 Co mówi lektor
 
 Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa? System zbiera pytania z maili od Twoich klientów i to, co ludzie wpisują w Google. Z nich powstają wpisy na bloga i posty z grafiką. Do tego scenariusze filmów do nagrania albo od razu gotowe krótkie filmy. Pisze na Twoich produktach i cenach, z przykładami z firmy. Nie wymyśla liczb ani opinii. I nic nie wychodzi bez Twojej akceptacji. Raz w tygodniu zatwierdzasz plan, a co miesiąc widzisz w raporcie, które treści przyniosły ruch. Napisz w formularzu pytanie, które klienci zadają Ci najczęściej.
@@ -367,6 +373,8 @@ Działa codziennie od 12.10.2026
 Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Fsprzedaz%2Fsprzedaz-v2-169.jpg&w=2048&q=75)
 
 Co mówi lektor
 
@@ -524,6 +532,8 @@ Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Foperacje%2Foperacje-v2-169.jpg&w=2048&q=75)
+
 Co mówi lektor
 
 Klient pisze wieczorem, że potrzebuje towaru na jutro. U Ciebie odpisze ktoś rano. Jeśli pamięta. System czyta SMS-a albo maila i składa zamówienie z produktów z Twojej kartoteki. Czegoś brakuje? Dopytuje klienta. Zamówienie powstaje dopiero, gdy klient je potwierdzi, i trafia do Twojego programu. Pytania o ceny i dostępność też bierze na siebie. Ma twarde zasady. Nie da rabatu i nie obieca terminu. Produktu też nie podmieni bez pytania. Reklamację albo nietypową prośbę od razu przekazuje człowiekowi, z całą rozmową. Widzisz każde zamówienie i każdą rozmowę. Nikt niczego nie przepisuje. Daj znać, jaką drogą dziś przychodzą do Ciebie zamówienia.
@@ -673,6 +683,8 @@ Działa w zakładzie recyklingu od kwietnia 2026
 Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Flogistyka%2Flogistyka-v2-169.jpg&w=2048&q=75)
 
 Co mówi lektor
 
@@ -848,6 +860,8 @@ Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, �
 
 Wzory dokumentów, dane przykładowe
 
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fwspolpraca%2Fwspolpraca-v2-169-plakat.jpg&w=2048&q=75)
+
 Co mówi lektor
 
 Oddajesz komuś proces w firmie i chcesz wiedzieć, kto za co odpowiada? U nas masz to na piśmie, zanim zaczniemy. Po rozmowie Bartek sam spisuje zakres. Jest w nim efekt zapisany liczbą i to, jak go zmierzymy. Do tego etapy z ceną każdego i podział: co robimy my, a co Ty. Płacisz etapami. Część przy zamówieniu, część, gdy zobaczysz działający system, resztę po odbiorze. W trakcie budowy widzimy się raz w tygodniu, a Twoje zadania są na jednej liście. Dotychczasowy sposób pracy działa do odbioru. Odbierasz system po sprawdzeniu na swoich danych. Jeśli nie daje zapisanego efektu, poprawiamy go na nasz koszt. Po odbiorze system zostaje pod naszą opieką. Co miesiąc dostajesz raport. Co kwartał siadamy z Tobą i mówimy, co dalej i ile to kosztuje. A jeśli kiedyś zakończysz współpracę, dostajesz aktualną dokumentację, wszystkie dostępy i eksport danych. Wypełnij krótki formularz. Bartek odpisuje w ciągu jednego dnia roboczego.
@@ -966,6 +980,10 @@ Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko t
 
 ## Pytania, które słyszymy przed pierwszą rozmową
 
+Ile kosztuje pierwszy system?
+
+Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą w całości odliczamy od pierwszego wdrożenia.
+
 Czy cena będzie rosła przy każdym kolejnym systemie?
 
 Każdy system wyceniamy przed startem według tego samego cennika, a cenę każdego etapu dostajesz na piśmie. Zmiana po akceptacji to nowy etap z własną ceną, który zatwierdzasz osobno. Jedna opłata za opiekę obejmuje do trzech systemów.
@@ -1014,7 +1032,7 @@ Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapis
 
 7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
-Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
 ![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek.jpg&w=2048&q=75)
 

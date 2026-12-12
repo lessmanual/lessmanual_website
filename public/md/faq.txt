@@ -3,11 +3,15 @@
 > Ile kosztuje system AI, co jeśli nie zadziała, co z danymi i RODO oraz ile zajmie uruchomienie. Odpowiedzi na pytania, które słyszymy od właścicieli firm.
 
 > Source: https://www.lessmanual.ai/faq
-> Generated: 2026-12-10T17:03:40.435Z
+> Generated: 2026-12-12T14:16:03.148Z
 
 ---
 
 # Pytania o systemy AI, które słyszymy najczęściej
+
+Ile kosztuje pierwszy system?
+
+Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą w całości odliczamy od pierwszego wdrożenia.
 
 Czy cena będzie rosła przy każdym kolejnym systemie?
 
@@ -52,10 +56,6 @@ Gotowych rozwiązań nie sprzedajemy. Budujemy system pod programy, na których 
 Czego nie obejmuje obietnica efektu?
 
 Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapisaliśmy. Zmiana zakresu po akceptacji to nowa wycena. Nie obejmuje skutków braku danych, dostępów albo decyzji po Twojej stronie w uzgodnionym terminie ani kosztów narzędzi i chmury.
-
-Ile kosztuje system AI dla mojej firmy?
-
-Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą odliczamy w całości od pierwszego wdrożenia.
 
 Ile trwa uruchomienie pierwszego systemu?
 
