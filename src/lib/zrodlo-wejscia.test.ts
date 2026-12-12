@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { polacz, zapamietajZrodlo, zrodloDoFormularza, zrodloZAdresu, type ZrodloWejscia } from "./zrodlo-wejscia";
+import {
+  KLUCZ_ZRODLA_WEJSCIA,
+  polacz,
+  zapamietajZrodlo,
+  zapamietajZrodloZaZgoda,
+  zrodloDoFormularza,
+  zrodloZAdresu,
+  type ZrodloWejscia,
+} from "./zrodlo-wejscia";
 
 function magazyn(): Storage {
   const dane = new Map<string, string>();
@@ -24,8 +32,9 @@ describe("źródło pierwszego wejścia", () => {
     expect(z).toEqual({ utm_source: "linkedin", utm_medium: "post", utm_campaign: "grudzien", referrer: null, strona_wejscia: null });
   });
 
-  it("zewnętrzna odsyłająca zostaje", () => {
-    expect(zrodloZAdresu("", "https://www.google.com/", HOST).referrer).toBe("https://www.google.com/");
+  it("zewnętrzna odsyłająca zostaje, ale tylko jako początek adresu (bez ścieżki i zapytania)", () => {
+    expect(zrodloZAdresu("", "https://www.google.com/", HOST).referrer).toBe("https://www.google.com");
+    expect(zrodloZAdresu("", "https://www.google.com/search?q=wdrozenie+ai", HOST).referrer).toBe("https://www.google.com");
   });
 
   it("pierwsze źródło wygrywa nad późniejszym", () => {
@@ -82,5 +91,30 @@ describe("strona wejścia (pierwsza ścieżka w karcie)", () => {
     const m = magazyn();
     m.setItem("lm_zrodlo_wejscia", JSON.stringify({ utm_source: "x" }));
     expect(zrodloDoFormularza(m, PUSTE)).toEqual({ ...PUSTE, utm_source: "x" });
+  });
+});
+
+// Art. 399 PKE: pierwsza podstrona i źródło łączą się ze zgłoszeniem, więc nie są „niezbędne”. Bez zgody na cookies
+// analityczne nic nie może leżeć w karcie, a cofnięcie zgody ma usunąć to, co zapisano wcześniej (QA polityki 12.12).
+describe("zapis źródła tylko po zgodzie analitycznej", () => {
+  const WEJSCIE: ZrodloWejscia = { ...PUSTE, utm_source: "linkedin", strona_wejscia: "/blog/x" };
+
+  it("bez zgody niczego nie zapisuje", () => {
+    const m = magazyn();
+    zapamietajZrodloZaZgoda(m, WEJSCIE, false);
+    expect(m.getItem(KLUCZ_ZRODLA_WEJSCIA)).toBeNull();
+  });
+
+  it("ze zgodą zapisuje pierwsze wejście", () => {
+    const m = magazyn();
+    zapamietajZrodloZaZgoda(m, WEJSCIE, true);
+    expect(zrodloDoFormularza(m, PUSTE)).toEqual(WEJSCIE);
+  });
+
+  it("cofnięcie zgody usuwa wcześniejszy wpis", () => {
+    const m = magazyn();
+    zapamietajZrodloZaZgoda(m, WEJSCIE, true);
+    zapamietajZrodloZaZgoda(m, { ...PUSTE, strona_wejscia: "/systemy" }, false);
+    expect(m.getItem(KLUCZ_ZRODLA_WEJSCIA)).toBeNull();
   });
 });

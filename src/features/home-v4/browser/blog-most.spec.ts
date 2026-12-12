@@ -9,20 +9,20 @@ import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent"
 
 const MOST = '[data-qa="blog-most"]';
 
-async function zDecyzjaOCookies(page: Page) {
+async function zDecyzjaOCookies(page: Page, analityczne = false) {
   await page.addInitScript(
-    ({ klucz, wersja }) => {
+    ({ klucz, wersja, analityczne }) => {
       window.localStorage.setItem(
         klucz,
-        JSON.stringify({ wersja, czas: new Date().toISOString(), analityczne: false, kalendarz: false }),
+        JSON.stringify({ wersja, czas: new Date().toISOString(), analityczne, kalendarz: false }),
       );
     },
-    { klucz: KLUCZ_ZGODY_COOKIES, wersja: WERSJA_ZGODY_COOKIES },
+    { klucz: KLUCZ_ZGODY_COOKIES, wersja: WERSJA_ZGODY_COOKIES, analityczne },
   );
 }
 
-async function otworzWpisKosztowy(page: Page): Promise<string> {
-  await zDecyzjaOCookies(page);
+async function otworzWpisKosztowy(page: Page, analityczne = false): Promise<string> {
+  await zDecyzjaOCookies(page, analityczne);
   for (const slug of WPISY_KOSZTOWE) {
     const odpowiedz = await page.goto(`/blog/${slug}`);
     if (odpowiedz?.status() === 200) return slug;
@@ -111,7 +111,9 @@ for (const vp of [
           zdarzenia.push(args);
         };
       });
-      const slug = await otworzWpisKosztowy(page);
+      // Pierwsza ścieżka trafia do karty tylko po zgodzie analitycznej (Polityka cookies § 4.1); GA się nie pobiera.
+      await page.route(/googletagmanager\.com|google-analytics\.com/, (trasa) => trasa.abort());
+      const slug = await otworzWpisKosztowy(page, true);
       await page.waitForFunction(() => window.sessionStorage.getItem("lm_zrodlo_wejscia") !== null);
       const zapisane = await page.evaluate(() => window.sessionStorage.getItem("lm_zrodlo_wejscia"));
       expect(zapisane).toContain(`"strona_wejscia":"/blog/${slug}"`);

@@ -11,6 +11,9 @@ describe("kanał zgłoszenia", () => {
     ["https://www.perplexity.ai/search?q=x", "perplexity.ai"],
     ["https://gemini.google.com/app", "gemini.google.com"],
     ["https://www.google.com/", "google"],
+    // Przeglądarka wysyła od 12.12 sam origin (bez końcowego „/”), zrodlo-wejscia.ts.
+    ["https://www.google.com", "google"],
+    ["https://www.linkedin.com", "linkedin"],
     ["https://www.google.pl/search?q=x", "google"],
     ["https://www.linkedin.com/feed/", "linkedin"],
     ["https://lnkd.in/abc", "linkedin"],

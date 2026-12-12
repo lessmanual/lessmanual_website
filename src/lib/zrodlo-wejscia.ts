@@ -46,7 +46,10 @@ export function zrodloZAdresu(
   let zewnetrzny: string | null = niepusty(referrer);
   if (zewnetrzny !== null) {
     try {
-      zewnetrzny = new URL(zewnetrzny).host === host ? null : zewnetrzny;
+      // Sam początek adresu (`https://www.google.com`): do kanału wystarczy host, a pełny adres strony odsyłającej
+      // (ścieżka, zapytanie z wyszukiwarki) nie ma po co leżeć w karcie ani iść do serwera (QA polityki 12.12, uwaga 5).
+      const adres = new URL(zewnetrzny);
+      zewnetrzny = adres.host === host ? null : adres.origin;
     } catch {
       zewnetrzny = null;
     }
@@ -113,6 +116,23 @@ export function zapamietajZrodlo(magazyn: Storage, biezace: ZrodloWejscia): void
   } catch {
     // Brak miejsca albo tryb prywatny: formularz użyje źródła z bieżącego adresu.
   }
+}
+
+/**
+ * Zapis w karcie tylko po zgodzie na cookies analityczne (Polityka cookies § 4.1, art. 399 PKE): pierwsza podstrona i
+ * źródło nie są niezbędne do usługi, o którą prosi odwiedzający, a łączą się z jego zgłoszeniem. Bez zgody (albo po jej
+ * cofnięciu) wpis znika, a formularz bierze źródło i ścieżkę z bieżącej strony (QA polityki 12.12, uwaga 1).
+ */
+export function zapamietajZrodloZaZgoda(magazyn: Storage, biezace: ZrodloWejscia, zgodaAnalityczna: boolean): void {
+  if (!zgodaAnalityczna) {
+    try {
+      magazyn.removeItem(KLUCZ_ZRODLA_WEJSCIA);
+    } catch {
+      // Zablokowany magazyn: i tak nic w nim nie zapisaliśmy.
+    }
+    return;
+  }
+  zapamietajZrodlo(magazyn, biezace);
 }
 
 /** Źródło do wysłania z formularzem: zapamiętane z pierwszego wejścia, a przy jego braku to z bieżącej strony. */

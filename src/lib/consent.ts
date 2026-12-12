@@ -3,7 +3,7 @@
 // (`analytics`, `marketing`, bez wersji) traktujemy jako brak zgody, bo nie dowodzi, na co zgodzono się.
 
 // Zmień przy każdej zmianie treści banera albo Polityki cookies: baner wróci wszystkim użytkownikom.
-export const WERSJA_ZGODY_COOKIES = "2026-11-11";
+export const WERSJA_ZGODY_COOKIES = "2026-12-12";
 
 export const KLUCZ_ZGODY_COOKIES = "cookie-consent";
 export const ZDARZENIE_ZGODY_COOKIES = "cookie-consent-updated";

@@ -28,7 +28,7 @@ const KATEGORIE_OPCJONALNE: readonly Kategoria[] = [
   {
     klucz: "analityczne",
     tytul: "Analityczne",
-    opis: "Statystyki odwiedzin w Google Analytics 4. Pomagają nam poprawiać stronę.",
+    opis: "Statystyki odwiedzin w Google Analytics 4 oraz zapamiętanie, skąd przyszedłeś i od której podstrony zacząłeś wizytę, żeby dołączyć to do zgłoszenia z formularza. Pomagają nam poprawiać stronę.",
   },
   {
     klucz: "kalendarz",

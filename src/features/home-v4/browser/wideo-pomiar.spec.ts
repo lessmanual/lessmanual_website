@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { kliknijPokoj } from "./pokoj-klik";
 
 const KLUCZ = "cookie-consent";
-const WERSJA_ZGODY = "2026-11-11";
+const WERSJA_ZGODY = "2026-12-12";
 
 type ZdarzenieWideo = { nazwa: string; params: Record<string, unknown> };
 

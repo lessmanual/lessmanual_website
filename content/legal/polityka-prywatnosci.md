@@ -52,18 +52,19 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 
 ### 4.2. Formularz „Umów rozmowę”
 
-1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail służbowy, telefon (opcjonalnie), odpowiedzi na 7 pytań o firmę (co najbardziej przeszkadza w pracy, rola w firmie, wielkość firmy, co musi się stać, żebyś zdecydował się na współpracę, planowany budżet na pierwszy system, termin startu oraz opis własnymi słowami, jak to dziś wygląda) i teksty wpisane w polach „inne”. Do zgłoszenia dołączamy wersję formularza, czas wysłania, skrócony opis przeglądarki (user agent, do 120 znaków) oraz nazwę kanału, z którego trafiłeś na stronę (na podstawie parametru utm_source w adresie albo strony odsyłającej; zapisujemy samą nazwę kanału, na przykład „linkedin”, bez pełnego adresu) oraz adres pierwszej podstrony naszej strony, którą otworzyłeś w tej karcie przeglądarki, bez parametrów (na przykład „/blog/ile-kosztuje-wdrozenie-ai-2026”).
-2. Cel: odpowiedź na zgłoszenie, przygotowanie do rozmowy, umówienie rozmowy i przedstawienie zakresu z ceną.
+1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail służbowy, telefon (opcjonalnie), odpowiedzi na 7 pytań o firmę (co najbardziej przeszkadza w pracy, rola w firmie, wielkość firmy, co musi się stać, żebyś zdecydował się na współpracę, planowany budżet na pierwszy system, termin startu oraz opis własnymi słowami, jak to dziś wygląda) i teksty wpisane w polach „inne”. Do zgłoszenia dołączamy wersję formularza, czas wysłania, skrócony opis przeglądarki (user agent, do 120 znaków) oraz nazwę kanału, z którego trafiłeś na stronę (na podstawie parametru utm_source w adresie albo strony odsyłającej; zapisujemy samą nazwę kanału, na przykład „linkedin”, bez pełnego adresu) oraz adres pierwszej podstrony naszej strony, którą otworzyłeś w tej karcie przeglądarki, bez parametrów (na przykład „/blog/ile-kosztuje-wdrozenie-ai-2026”). Kanał i pierwszą podstronę z wcześniejszych stron tej karty znamy tylko wtedy, gdy zgodziłeś się na cookies analityczne (Polityka cookies, § 4.1), i liczymy je od strony, na której tę zgodę wyraziłeś. Bez tej zgody bierzemy je wyłącznie ze strony, na której wysyłasz formularz.
+2. Cel: odpowiedź na zgłoszenie, przygotowanie do rozmowy, umówienie rozmowy i przedstawienie zakresu z ceną. Nazwę kanału i pierwszą podstronę zapisujemy też po to, żeby wiedzieć, które kanały i treści naszej strony prowadzą do zgłoszeń.
 3. Podstawa:
    1. art. 6 ust. 1 lit. b RODO, czyli działania na Twoje żądanie przed zawarciem umowy, gdy umowę miałbyś zawrzeć Ty sam (na przykład jako przedsiębiorca prowadzący jednoosobową działalność),
-   2. art. 6 ust. 1 lit. f RODO, gdy wypełniasz formularz w imieniu firmy, którą reprezentujesz. Interes opisujemy w § 5 pkt 2.
+   2. art. 6 ust. 1 lit. f RODO, gdy wypełniasz formularz w imieniu firmy, którą reprezentujesz. Interes opisujemy w § 5 pkt 2,
+   3. art. 6 ust. 1 lit. f RODO dla nazwy kanału i pierwszej podstrony, niezależnie od tego, w czyim imieniu wypełniasz formularz. Interes opisujemy w § 5 pkt 6.
 4. Zgoda zaznaczana pod formularzem dotyczy kontaktu e-mailowego i telefonicznego w sprawie zgłoszenia (art. 398 Prawa komunikacji elektronicznej). Nie jest podstawą przetwarzania danych z formularza w rozumieniu RODO.
 
 ### 4.3. Ekran „Nie teraz” i wysyłka przykładów
 
 1. Dane: adres e-mail i odpowiedzi z formularza, które doprowadziły do tego ekranu, oraz nazwa kanału i pierwsza otwarta podstrona, jak w pkt 4.2 ust. 1.
-2. Cel: jednorazowe wysłanie krótkich filmów z przykładami systemów, o które prosisz.
-3. Podstawa: art. 6 ust. 1 lit. b RODO (wykonanie Twojej prośby, czyli usługi wysyłki przykładów opisanej w Regulaminie). Na wysłanie tej wiadomości e-mail zbieramy zgodę z art. 398 Prawa komunikacji elektronicznej.
+2. Cel: jednorazowe wysłanie krótkich filmów z przykładami systemów, o które prosisz. Nazwę kanału i pierwszą podstronę zapisujemy, żeby wiedzieć, które kanały i treści naszej strony prowadzą do zgłoszeń.
+3. Podstawa: art. 6 ust. 1 lit. b RODO (wykonanie Twojej prośby, czyli usługi wysyłki przykładów opisanej w Regulaminie). Na wysłanie tej wiadomości e-mail zbieramy zgodę z art. 398 Prawa komunikacji elektronicznej. Nazwę kanału i pierwszą podstronę przetwarzamy na podstawie art. 6 ust. 1 lit. f RODO (§ 5 pkt 6).
 
 ### 4.4. Umawianie rozmowy w kalendarzu
 
@@ -116,7 +117,7 @@ Adresy zapisane wcześniej na wstrzymany newsletter AI Insider przechowujemy na 
 
 ### 4.12. Pierwsza odpowiedź mailem (agent AI)
 
-1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail, telefon (jeśli go podasz), odpowiedzi z formularza, wybrany ekran i punktacja z § 8, termin rozmowy, jeśli go zarezerwujesz, oraz wcześniejsza korespondencja i notatki z naszego CRM, jeśli już się kontaktowaliśmy. Przy ekranie „Nie teraz” agent dostaje adres e-mail, odpowiedzi z formularza, wybrany ekran i punktację, a jeśli już się kontaktowaliśmy, także wcześniejsze wpisy z naszego CRM.
+1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail, telefon (jeśli go podasz), odpowiedzi z formularza, wybrany ekran i punktacja z § 8, nazwa kanału, z którego trafiłeś na stronę (pkt 4.2 ust. 1), informacja, czy zaznaczyłeś zgodę na informacje o naszych usługach, termin rozmowy, jeśli go zarezerwujesz, oraz wcześniejsza korespondencja i notatki z naszego CRM, jeśli już się kontaktowaliśmy. Przy ekranie „Nie teraz” agent dostaje adres e-mail, odpowiedzi z formularza, wybrany ekran, punktację i nazwę kanału, a jeśli już się kontaktowaliśmy, także wcześniejsze wpisy z naszego CRM.
 2. Cel: wysłanie w ciągu kilku minut pierwszej odpowiedzi na zgłoszenie albo przykładów, o które prosisz na ekranie „Nie teraz”. Odpowiedź potwierdza zgłoszenie, odnosi się do opisanego problemu, wskazuje pasujący system z naszej strony i podaje następny krok, na przykład link do kalendarza albo potwierdzenie terminu.
 3. Podstawa: jak w pkt 4.2 ust. 3, a przy ekranie „Nie teraz” jak w pkt 4.3 ust. 3.
 4. Odpowiedź pisze model AI Claude uruchamiany w usłudze Amazon Bedrock na naszym koncie Amazon Web Services, w regionach Unii Europejskiej. Według dokumentacji AWS dostawca modelu (Anthropic) nie ma dostępu do treści zapytań i odpowiedzi w Bedrock. Przed wysłaniem treść sprawdza automatyczna kontrola w naszym kodzie: odpowiedź nie może zawierać kwot, terminów wdrożenia, nazw innych klientów ani linków spoza naszej strony i naszego kalendarza rozmów. Gdy model nie działa albo odpowiedź nie przejdzie kontroli, wysyłamy krótszą odpowiedź z gotowego wzoru. Gdy i ona nie przejdzie kontroli, nie wysyłamy nic, a na zgłoszenie odpowiada człowiek.
@@ -132,6 +133,7 @@ Tam, gdzie podstawą jest art. 6 ust. 1 lit. f RODO, nasze interesy są następu
 3. Prowadzenie korespondencji. Gdy do nas piszesz, odpowiadamy i trzymamy historię rozmowy, żeby nie pytać drugi raz o to samo.
 4. Ochrona przed roszczeniami. Musimy móc pokazać, co ustaliliśmy i na co ktoś się zgodził.
 5. Marketing własnych usług. Wysyłamy informacje o naszych usługach tylko osobom, które zaznaczyły na to osobną zgodę. Możesz wnieść sprzeciw w każdej chwili, a wtedy przestajemy.
+6. Wiedza, skąd przychodzą zgłoszenia. Przy zgłoszeniu zapisujemy nazwę kanału i pierwszą podstronę, którą otworzyłeś. Dzięki temu wiemy, które kanały i treści naszej strony prowadzą do rozmów, i rozwijamy te, które pomagają firmom do nas trafić. To tylko dwie krótkie informacje bez pełnych adresów, przechowywane razem ze zgłoszeniem.
 
 Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). Przy marketingu sprzeciw zawsze kończy przetwarzanie w tym celu.
 

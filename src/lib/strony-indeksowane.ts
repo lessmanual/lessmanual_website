@@ -3,9 +3,9 @@ import { SYSTEM_PAGES } from "@/content/systemy";
 /**
  * Dzień startu nowej strony (wt 15.12.2026). Z tej jednej stałej biorą datę strony publiczne (/, /systemy, podstrony
  * systemów, /o-nas, /faq, /kontakt), `uploadDate` i `publication_date` wszystkich filmów (filmy-seo.ts) oraz data
- * polityki prywatności w mapie witryny. Przy przesunięciu startu zmień tę stałą ORAZ zdanie „Obowiązuje od …”
- * w `content/legal/polityka-prywatnosci.md` (wersja 1.2 obowiązuje od dnia startu; plik jest poza kodem, więc stała
- * go nie zmieni). Regulamin i polityka cookies mają własne, stałe daty (30.11.2026), podobnie blog, bo ich treść
+ * obu polityk w mapie witryny. Przy przesunięciu startu zmień tę stałą ORAZ zdania „Obowiązuje od …”
+ * w `content/legal/polityka-prywatnosci.md` i `content/legal/polityka-cookies.md` (wersje 1.2 i 1.1 obowiązują od dnia startu; pliki są poza kodem, więc stała
+ * ich nie zmieni). Regulamin ma własną, stałą datę (30.11.2026), podobnie blog, bo ich treść
  * nie zależy od startu.
  */
 export const DATA_STARTU_STRONY = "2026-12-15";
@@ -31,5 +31,5 @@ export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
   { path: "/legal/regulamin", lastModified: "2026-11-30" },
   // Wersja 1.2 polityki (agent pierwszej odpowiedzi) obowiązuje od dnia startu.
   { path: "/legal/polityka-prywatnosci", lastModified: DATA_STARTU_STRONY },
-  { path: "/legal/polityka-cookies", lastModified: "2026-11-30" },
+  { path: "/legal/polityka-cookies", lastModified: DATA_STARTU_STRONY },
 ];

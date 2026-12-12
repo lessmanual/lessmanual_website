@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 // Bloker z fresh QA 08.12: na 1440 pierwszy klik w „Umów rozmowę” lądował w sekcji Współpraca, a formularz zostawał
 // 3000 px niżej. Płynne przewijanie przelatywało przez sekcję przejścia, ta skracała się z ok. 2070 do 900 px
 // i kompensacja przewinięcia przerywała ruch w połowie drogi. Te testy sprawdzają cel PO PIERWSZYM kliknięciu.
-const ZGODA = JSON.stringify({ wersja: "2026-11-11", czas: "2026-12-08T00:00:00.000Z", analityczne: false, kalendarz: false });
+const ZGODA = JSON.stringify({ wersja: "2026-12-12", czas: "2026-12-08T00:00:00.000Z", analityczne: false, kalendarz: false });
 
 async function zZgoda(page: Page) {
   // Decyzja o cookies z góry: baner zgody nie zasłania celu ani przycisków.

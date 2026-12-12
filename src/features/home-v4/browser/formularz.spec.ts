@@ -83,15 +83,18 @@ function dokladnie(tekst: string): RegExp {
 }
 
 // Decyzja o cookies zapisana przed załadowaniem: baner zgody nie przykrywa przycisków pod obciążeniem całego zestawu.
-async function zDecyzjaOCookies(page: Page) {
+// Pierwsza decyzja w teście wygrywa (skrypt działa przy każdej nawigacji, a nie nadpisuje zapisanej), żeby test
+// ze zgodą analityczną nie tracił jej po `doPierwszegoPytania`.
+async function zDecyzjaOCookies(page: Page, analityczne = false) {
   await page.addInitScript(
-    ({ klucz, wersja }) => {
+    ({ klucz, wersja, analityczne }) => {
+      if (window.localStorage.getItem(klucz) !== null) return;
       window.localStorage.setItem(
         klucz,
-        JSON.stringify({ wersja, czas: new Date().toISOString(), analityczne: false, kalendarz: false }),
+        JSON.stringify({ wersja, czas: new Date().toISOString(), analityczne, kalendarz: false }),
       );
     },
-    { klucz: KLUCZ_ZGODY_COOKIES, wersja: WERSJA_ZGODY_COOKIES },
+    { klucz: KLUCZ_ZGODY_COOKIES, wersja: WERSJA_ZGODY_COOKIES, analityczne },
   );
 }
 
@@ -363,6 +366,9 @@ for (const vp of [
 
     // P3 z QA 08.12: utm_source z pierwszego wejścia (np. /systemy) ginął po przejściu na stronę z formularzem.
     test("źródło z pierwszego wejścia na podstronie trafia do żądania formularza ze strony głównej", async ({ page }) => {
+      // Zapis w karcie wymaga zgody na cookies analityczne (Polityka cookies § 4.1); skrypt GA nie ma się pobrać.
+      await page.route(/googletagmanager\.com|google-analytics\.com/, (trasa) => trasa.abort());
+      await zDecyzjaOCookies(page, true);
       await page.goto("/systemy?utm_source=linkedin&utm_medium=post&utm_campaign=grudzien");
       await page.waitForFunction(() => window.sessionStorage.getItem("lm_zrodlo_wejscia") !== null);
       const wyslane = await przejdzDoWyniku(page, ZDECYDOWANY, "A");
@@ -373,6 +379,23 @@ for (const vp of [
         utm_campaign: "grudzien",
         referrer: null,
         strona_wejscia: "/systemy",
+      });
+    });
+
+    // Art. 399 PKE: bez zgody analitycznej karta nic nie trzyma, a formularz zna tylko stronę, na której go wysłano.
+    test("bez zgody analitycznej źródło z podstrony nie przechodzi, idzie tylko bieżąca strona", async ({ page }) => {
+      await zDecyzjaOCookies(page);
+      await page.goto("/systemy?utm_source=linkedin&utm_medium=post&utm_campaign=grudzien");
+      await expect(page.locator("h1").first()).toBeVisible();
+      expect(await page.evaluate(() => window.sessionStorage.getItem("lm_zrodlo_wejscia"))).toBeNull();
+      const wyslane = await przejdzDoWyniku(page, ZDECYDOWANY, "A");
+      const tresc = wyslane[0];
+      expect(jestZgloszeniem(tresc) && tresc.zrodlo).toEqual({
+        utm_source: null,
+        utm_medium: null,
+        utm_campaign: null,
+        referrer: null,
+        strona_wejscia: "/",
       });
     });
 

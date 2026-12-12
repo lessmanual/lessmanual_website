@@ -256,9 +256,10 @@ export function LeadForm() {
 
   useEffect(() => {
     // Źródło z pierwszego wejścia w tej karcie (zapisuje je `ZapamietajZrodlo`), a gdy go brak, z bieżącego adresu.
+    // Bez zgody analitycznej karty nawet nie czytamy (art. 399 PKE obejmuje też dostęp); źródło z bieżącego adresu.
     let magazyn: Storage | null = null;
     try {
-      magazyn = window.sessionStorage;
+      magazyn = czytajZgodeCookies().analityczne ? window.sessionStorage : null;
     } catch {
       magazyn = null;
     }

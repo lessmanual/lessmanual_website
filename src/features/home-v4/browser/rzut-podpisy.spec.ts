@@ -49,7 +49,7 @@ for (const [width, height] of [[768, 900], [768, 1024], [820, 900], [820, 1180],
       await page.addInitScript(() => {
         window.localStorage.setItem(
           "cookie-consent",
-          JSON.stringify({ wersja: "2026-11-11", czas: new Date().toISOString(), analityczne: false, kalendarz: false }),
+          JSON.stringify({ wersja: "2026-12-12", czas: new Date().toISOString(), analityczne: false, kalendarz: false }),
         );
       });
       await page.goto("/");

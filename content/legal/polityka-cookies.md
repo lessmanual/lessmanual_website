@@ -1,13 +1,13 @@
 # Polityka cookies serwisu lessmanual.ai
 
-Wersja 1.0 z 11.11.2026. Obowiązuje od 30.11.2026.
+Wersja 1.1 z 12.12.2026. Obowiązuje od 15.12.2026.
 
 Ta polityka wyjaśnia, jakie informacje serwis lessmanual.ai zapisuje w Twoim urządzeniu, po co i jak możesz zmienić swój wybór. Administratorem serwisu jest Bartłomiej Chudzik, LessManual Bartłomiej Chudzik, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, NIP 1231589909, kontakt@lessmanual.ai.
 
 ## § 1. Czym są cookies i pamięć przeglądarki
 
 1. Cookies (ciasteczka) to małe pliki tekstowe, które strona zapisuje w Twojej przeglądarce. Przy kolejnej wizycie przeglądarka odsyła je do strony.
-2. Pamięć przeglądarki (localStorage) działa podobnie. Zapisane w niej dane zostają w Twoim urządzeniu i nie są wysyłane do serwera.
+2. Pamięć przeglądarki (localStorage i sessionStorage) działa podobnie. Zapisane w niej dane zostają w Twoim urządzeniu. Do naszego serwera trafiają tylko wtedy, gdy tabela w § 4.1 tak mówi (dziś jedna pozycja: lm_zrodlo_wejscia, wysyłana razem z formularzem).
 3. Te same zasady stosujemy do cookies i do pamięci przeglądarki. Dalej nazywamy je razem „cookies”.
 
 ## § 2. Kiedy pytamy o zgodę
@@ -22,7 +22,7 @@ Ta polityka wyjaśnia, jakie informacje serwis lessmanual.ai zapisuje w Twoim ur
 | Kategoria | Po co | Czy wymaga zgody |
 |---|---|---|
 | Niezbędne | zapamiętanie Twojego wyboru cookies i ustawień, które sam wybierasz na stronie | nie |
-| Analityczne | statystyki odwiedzin w Google Analytics 4 | tak |
+| Analityczne | statystyki odwiedzin w Google Analytics 4 oraz zapamiętanie, skąd przyszedłeś i od której podstrony zacząłeś wizytę, żeby dołączyć to do zgłoszenia z formularza | tak |
 | Treści zewnętrzne: kalendarz | wyświetlenie kalendarza rezerwacji Cal.com w ramce na stronie | tak |
 
 Nie używamy cookies reklamowych ani pikseli sieci reklamowych (na przykład Meta albo LinkedIn).
@@ -35,6 +35,7 @@ Nie używamy cookies reklamowych ani pikseli sieci reklamowych (na przykład Met
 |---|---|---|---|---|---|
 | cookie-consent | localStorage | lessmanual.ai | zapamiętuje Twój wybór kategorii cookies, wersję polityki i datę wyboru | do usunięcia przez Ciebie; o zgodę pytamy ponownie po 12 miesiącach albo po zmianie tej polityki | niezbędne |
 | lm-bzyk-schowany | localStorage | lessmanual.ai | zapamiętuje, że schowałeś przewodnika Bzyka na stronie głównej | do usunięcia przez Ciebie | niezbędne |
+| lm_zrodlo_wejscia | sessionStorage | lessmanual.ai | zapamiętuje pierwszą podstronę, którą otworzyłeś w tej karcie (bez parametrów), oraz źródło wejścia: parametry utm z adresu i stronę, z której przyszedłeś (sam jej adres główny, na przykład google.com). Gdy wyślesz formularz, trafia razem z nim do nas; dalej postępujemy jak w Polityce prywatności, § 4.2 i 4.3. Cofnięcie zgody usuwa ten zapis | do zamknięcia karty | analityczne |
 | _ga | cookie | Google (Google Analytics 4, nasze konto) | rozróżnia odwiedzających | 2 lata | analityczne |
 | \_ga\_[identyfikator] | cookie | Google (Google Analytics 4, nasze konto) | zapamiętuje stan sesji | 2 lata | analityczne |
 
@@ -58,14 +59,14 @@ Za te cookies odpowiada Cal.com. Szczegóły podaje polityka prywatności Cal.co
 
 ## § 5. Jak zmienić albo cofnąć zgodę
 
-1. Kliknij „Ustawienia cookies” w stopce strony. Otworzy się baner, w którym zmienisz wybór. Cofnięcie zgody wyłącza Google Analytics i usuwa jego cookies z domeny lessmanual.ai.
+1. Kliknij „Ustawienia cookies” w stopce strony. Otworzy się baner, w którym zmienisz wybór. Cofnięcie zgody wyłącza Google Analytics, usuwa jego cookies z domeny lessmanual.ai i usuwa zapis lm_zrodlo_wejscia.
 2. Możesz też usunąć cookies i pamięć przeglądarki w ustawieniach przeglądarki albo zablokować cookies dla wybranych stron. Instrukcje znajdziesz w pomocy swojej przeglądarki.
 3. Zablokowanie cookies niezbędnych może sprawić, że baner będzie się pokazywał przy każdej wizycie.
 4. Cofnięcie zgody nie wpływa na zgodność z prawem tego, co działo się przed cofnięciem.
 
 ## § 6. Dane osobowe w cookies
 
-Część informacji z cookies analitycznych może być danymi osobowymi. Kto je przetwarza, na jakiej podstawie, jak długo i czy trafiają poza Europejski Obszar Gospodarczy, opisuje Polityka prywatności (lessmanual.ai/legal/polityka-prywatnosci), § 4.9, § 6 i § 7.
+Część informacji z cookies analitycznych może być danymi osobowymi. Kto je przetwarza, na jakiej podstawie, jak długo i czy trafiają poza Europejski Obszar Gospodarczy, opisuje Polityka prywatności (lessmanual.ai/legal/polityka-prywatnosci), § 4.2, § 4.3, § 4.9, § 6 i § 7.
 
 ## § 7. Zmiany polityki
 
