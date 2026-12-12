@@ -58,7 +58,40 @@ export function stronaWejscia(surowa: unknown): string | null {
   if (!sciezka.startsWith("/") || sciezka.startsWith("//") || /[\s\u0000-\u001f\u007f]/.test(sciezka)) {
     return null;
   }
-  return sciezka.slice(0, MAKS_STRONA_WEJSCIA);
+  return bezDanychOsobowych(sciezka).slice(0, MAKS_STRONA_WEJSCIA);
+}
+
+const EMAIL_W_SEGMENCIE = /[^/\s@]+@[^/\s@]+/g;
+// Telefon albo PESEL: 7+ cyfr ciągiem (z opcjonalnym „+” i spacjami między cyframi) albo grupy 3-3-3 przez kreskę.
+// Daty w slugach („2026-12-12”) i lata („-2026”) mają krótsze grupy, więc zostają.
+const NUMER_W_SEGMENCIE = /\+?\d(?:[\d ]{5,})\d|\d{3}-\d{3}-\d{3}/g;
+
+function zdekodowany(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
+/**
+ * Ścieżkę wpisuje odwiedzający albo autor linku, więc może nieść dane osoby (`/x/jan@firma.pl`, `/x/600123456`).
+ * Taki fragment zastępujemy znacznikiem, zanim ścieżka trafi do karty, CRM i maila (QA polityki 12.12, uwaga 6).
+ * Segment sprawdzamy po zdekodowaniu (`%40` to `@`) i zapisujemy w postaci zdekodowanej tylko wtedy, gdy coś maskujemy.
+ */
+export function bezDanychOsobowych(sciezka: string): string {
+  return sciezka
+    .split("/")
+    .map((segment) => {
+      const jawny = zdekodowany(segment);
+      const zamaskowany = jawny
+        .replace(EMAIL_W_SEGMENCIE, "[e-mail]")
+        .replace(NUMER_W_SEGMENCIE, "[numer]")
+        // Bez białych znaków po zdekodowaniu: drugi przebieg `stronaWejscia` (serwer po przeglądarce) odrzuciłby całość.
+        .replace(/[\s\u0000-\u001f\u007f]+/g, "-");
+      return zamaskowany === jawny ? segment : zamaskowany;
+    })
+    .join("/");
 }
 
 /** `utm_source` wygrywa nad stroną odsyłającą; brak obu daje null (źródło zostaje samym `formularz_www`). */
