@@ -172,19 +172,25 @@ export function czasIso(sekundy: number): string {
 
 const absolutny = (sciezka: string): string => `${SITE_URL}${sciezka}`;
 
+// Twarde spacje (U+00A0, U+202F) z funkcji typograficznej łamią linie na stronie, ale w danych strukturalnych i w mapie
+// witryny są szumem: wyszukiwarki i modele porównują napisy znak po znaku. Tu wracają do zwykłej spacji.
+export function zwykleSpacje(tekst: string): string {
+  return tekst.replace(/[\u00A0\u202F]/g, " ");
+}
+
 // VideoObject wg wymagań Google (name, thumbnailUrl, uploadDate) plus contentUrl, duration, inLanguage, transcript.
 export function videoObjectSchema(film: FilmSeo) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: film.nazwa,
-    description: film.opis,
+    name: zwykleSpacje(film.nazwa),
+    description: zwykleSpacje(film.opis),
     thumbnailUrl: absolutny(film.sciezkaPlakatu),
     uploadDate: DATA_PUBLIKACJI_FILMOW,
     duration: czasIso(film.czasTrwaniaS),
     contentUrl: absolutny(film.sciezkaFilmu),
     inLanguage: "pl",
-    transcript: film.transkrypcja,
+    transcript: zwykleSpacje(film.transkrypcja),
     publisher: { "@id": ORGANIZATION_ID },
   };
 }
@@ -192,8 +198,8 @@ export function videoObjectSchema(film: FilmSeo) {
 // Wpis wideo w sitemap.xml (format Next: pole `videos` przy adresie strony, na której film stoi).
 export function wideoDoSitemapy(film: FilmSeo) {
   return {
-    title: film.nazwa,
-    description: film.opis,
+    title: zwykleSpacje(film.nazwa),
+    description: zwykleSpacje(film.opis),
     thumbnail_loc: absolutny(film.sciezkaPlakatu),
     content_loc: absolutny(film.sciezkaFilmu),
     duration: film.czasTrwaniaS,

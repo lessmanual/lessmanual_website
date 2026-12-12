@@ -2,8 +2,11 @@ import { SYSTEM_PAGES } from "@/content/systemy";
 
 /**
  * Dzień startu nowej strony (wt 15.12.2026). Z tej jednej stałej biorą datę strony publiczne (/, /systemy, podstrony
- * systemów, /o-nas, /faq, /kontakt) oraz `uploadDate` i `publication_date` wszystkich filmów (filmy-seo.ts). Przy
- * przesunięciu startu zmienia się TYLKO ta stała. Strony prawne i blog mają własne daty, bo ich treść nie zależy od startu.
+ * systemów, /o-nas, /faq, /kontakt), `uploadDate` i `publication_date` wszystkich filmów (filmy-seo.ts) oraz data
+ * polityki prywatności w mapie witryny. Przy przesunięciu startu zmień tę stałą ORAZ zdanie „Obowiązuje od …”
+ * w `content/legal/polityka-prywatnosci.md` (wersja 1.2 obowiązuje od dnia startu; plik jest poza kodem, więc stała
+ * go nie zmieni). Regulamin i polityka cookies mają własne, stałe daty (30.11.2026), podobnie blog, bo ich treść
+ * nie zależy od startu.
  */
 export const DATA_STARTU_STRONY = "2026-12-15";
 

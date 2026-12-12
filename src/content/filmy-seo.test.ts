@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DZIALY, HOME_V4 } from "./home-v4";
-import { czasIso, DANE_FILMOW, filmyNaStronie, filmySeo, videoObjectSchema, wideoDoSitemapy, zdanieOKlientach } from "./filmy-seo";
+import { czasIso, DANE_FILMOW, zwykleSpacje, filmyNaStronie, filmySeo, videoObjectSchema, wideoDoSitemapy, zdanieOKlientach } from "./filmy-seo";
 import { SITE_URL } from "./site";
 import { SYSTEM_PAGES } from "./systemy";
 import { DATA_STARTU_STRONY } from "@/lib/strony-indeksowane";
@@ -129,11 +129,27 @@ describe("wpis wideo w sitemap", () => {
     }
   });
 
+  // Dane strukturalne i mapa witryny nie mogą nieść twardych spacji z funkcji typograficznej strony.
+  it("zwykleSpacje zamienia twarde spacje (U+00A0, U+202F) na zwykłe i nic poza nimi", () => {
+    expect(zwykleSpacje("Umów rozmowę o\u00A0systemie, 3\u202Fgodziny")).toBe("Umów rozmowę o systemie, 3 godziny");
+  });
+
+  it("VideoObject i wpis wideo w sitemapie nie mają twardych spacji w nazwie ani opisie, także gdy film je dostał z tekstów", () => {
+    for (const film of filmySeo()) {
+      const zTwardymi = { ...film, nazwa: `${film.nazwa} o\u00A0twardej`, opis: `${film.opis} i\u00A0jeszcze` };
+      const schema = videoObjectSchema(zTwardymi);
+      const wpis = wideoDoSitemapy(zTwardymi);
+      for (const tekst of [schema.name, schema.description, schema.transcript, wpis.title, wpis.description]) {
+        expect(tekst, film.id).not.toMatch(/[\u00A0\u202F]/);
+      }
+      expect(schema.name, film.id).toBe(`${zwykleSpacje(film.nazwa)} o twardej`);
+    }
+  });
+
   // Przesunięcie startu strony ma zmieniać jedną stałą, więc żaden film (także o współpracy) nie może mieć własnej daty.
-  it("wszystkie filmy mają datę publikacji z dnia startu strony, 15.12.2026", () => {
-    expect(DATA_STARTU_STRONY).toBe("2026-12-15");
+  it("wszystkie filmy mają datę publikacji z dnia startu strony (DATA_STARTU_STRONY)", () => {
     for (const film of FILMY) {
-      expect(wideoDoSitemapy(film).publication_date, film.id).toBe("2026-12-15T09:00:00+01:00");
+      expect(wideoDoSitemapy(film).publication_date, film.id).toBe(`${DATA_STARTU_STRONY}T09:00:00+01:00`);
     }
   });
 
