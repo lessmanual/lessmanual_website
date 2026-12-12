@@ -161,6 +161,9 @@ function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete,
 export function LeadForm() {
   const reduce = useReducedMotion() === true;
   const identyfikator = useId();
+  const idKwestii = `${identyfikator}-kwestia`;
+  const idEmailaOdsiewu = `${identyfikator}-email-odsiew`;
+  const idZgody = `${identyfikator}-zgoda`;
   const [ekran, setEkran] = useState<Ekran>({ rodzaj: "pytanie", indeks: 0 });
   const [odpowiedzi, setOdpowiedzi] = useState<Odpowiedzi>({});
   const [bladPytania, setBladPytania] = useState<string | null>(null);
@@ -521,6 +524,9 @@ export function LeadForm() {
     setBladEmailaOdsiewu(bladEmaila);
     setBladZgody(zgoda ? null : KOMUNIKATY.brakZgodyOdsiew);
     if (bladEmaila !== null || !zgoda) {
+      // Ekran „Nie teraz” nie ma nagłówka z komunikatem błędu jak ekran danych: bez przeniesienia fokusu czytnik
+      // ekranu nie ogłosiłby, że wysyłka się nie udała. Fokus idzie na pierwsze pole z błędem (opis w aria-describedby).
+      document.getElementById(bladEmaila !== null ? idEmailaOdsiewu : idZgody)?.focus();
       return;
     }
     setWysylanie(true);
@@ -641,7 +647,13 @@ export function LeadForm() {
             {twardeSpacje(OPIS_MAPY)}
           </p>
         ) : null}
-        <fieldset className={styles.zestaw} data-blad={bladPytania !== null ? "tak" : undefined}>
+        {/* Błąd pytania stoi w regionie aria-live nad kartą; aria-describedby wiąże go z grupą, żeby czytnik ekranu
+            czytał go razem z pytaniem, a nie tylko jako luźną zapowiedź. */}
+        <fieldset
+          className={styles.zestaw}
+          data-blad={bladPytania !== null ? "tak" : undefined}
+          aria-describedby={bladPytania !== null ? idKwestii : undefined}
+        >
           <legend className={styles.legenda}>
             <h2 ref={naglowekRef} tabIndex={-1} className={styles.naglowek}>
               {twardeSpacje(pytanie.tekst)}
@@ -664,6 +676,7 @@ export function LeadForm() {
                 placeholder={pytanie.opis.przyklad}
                 value={wybrane?.teksty[ID_OPISU] ?? ""}
                 aria-invalid={bladPytania !== null ? true : undefined}
+                aria-describedby={bladPytania !== null ? idKwestii : undefined}
                 className={styles.wejscie}
                 onChange={(zdarzenie) => ustawOpis(pytanie, zdarzenie.target.value)}
               />
@@ -850,6 +863,7 @@ export function LeadForm() {
         <label className={styles.zgodaEtykieta}>
           <input
             type="checkbox"
+            id={idZgody}
             checked={zgoda}
             aria-invalid={bladZgody ? true : undefined}
             aria-describedby={bladZgody ? opisId : undefined}
@@ -879,7 +893,7 @@ export function LeadForm() {
         <p className={styles.tekst}>{tekstyOdsiewu().tekst}</p>
         {tekstyOdsiewu().pomylka === null ? null : <p className={styles.tekst}>{tekstyOdsiewu().pomylka}</p>}
         <PoleTekstowe
-          id={`${identyfikator}-email-odsiew`}
+          id={idEmailaOdsiewu}
           etykieta={NIE_TERAZ.poleEmail}
           wartosc={emailOdsiewu}
           blad={bladEmailaOdsiewu ?? undefined}
@@ -1018,6 +1032,7 @@ export function LeadForm() {
         {/* Podpowiedź to zwykły drobny tekst (decyzja Bartka 09.12: w formularzu nie ma postaci Bzyka). Pytanie bez
             podpowiedzi nic nie pokazuje, ale region aria-live zostaje w DOM, żeby czytnik ogłosił błąd. */}
         <p
+          id={idKwestii}
           className={`${styles.kwestia} ${jestBlad ? styles.kwestiaBlad : ""} ${kwestia === "" ? "lm-sr" : ""}`}
           aria-live="polite"
         >
