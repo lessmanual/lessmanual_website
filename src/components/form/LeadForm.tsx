@@ -203,7 +203,13 @@ export function LeadForm() {
   const naglowekRef = useRef<HTMLHeadingElement | null>(null);
   const poprzedniKluczRef = useRef<string | null>(null);
   // Źródło wejścia (R1): `utm_source` z adresu i strona odsyłająca, bez pytania w formularzu; do CRM idzie kanał.
-  const zrodloRef = useRef<ZrodloWejscia>({ utm_source: null, utm_medium: null, utm_campaign: null, referrer: null });
+  const zrodloRef = useRef<ZrodloWejscia>({
+    utm_source: null,
+    utm_medium: null,
+    utm_campaign: null,
+    referrer: null,
+    strona_wejscia: null,
+  });
 
   // Czas wypełnienia (antyspam po stronie serwera) liczymy od montażu, a od pierwszej odpowiedzi, gdy ta padnie.
   useEffect(() => {
@@ -258,7 +264,7 @@ export function LeadForm() {
     }
     zrodloRef.current = zrodloDoFormularza(
       magazyn,
-      zrodloZAdresu(window.location.search, document.referrer, window.location.host),
+      zrodloZAdresu(window.location.search, document.referrer, window.location.host, window.location.pathname),
     );
   }, []);
 

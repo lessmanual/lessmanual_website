@@ -1,5 +1,5 @@
 import { ID_OPISU, PYTANIA, type PytanieKonfig } from "@/content/formularz";
-import { kanalZrodla } from "./zrodlo";
+import { kanalZrodla, stronaWejscia } from "./zrodlo";
 import type {
   DaneKontaktowe,
   OdpowiedziZgloszenia,
@@ -233,6 +233,7 @@ export function parsujZgloszenie(surowe: unknown): Wynik<Zgloszenie> {
   }
   const zgodaMarketing = surowe.zgodaMarketing === true;
   const kanal = parsujKanal(surowe.zrodlo);
+  const wejscie = jestObiektem(surowe.zrodlo) ? stronaWejscia(surowe.zrodlo.strona_wejscia) : null;
 
   if (surowe.rodzaj === "odsiew") {
     const email = tekst(surowe.email);
@@ -241,7 +242,7 @@ export function parsujZgloszenie(surowe: unknown): Wynik<Zgloszenie> {
     }
     return {
       ok: true,
-      wartosc: { rodzaj: "odsiew", wersja, odpowiedzi: odpowiedzi.wartosc, email: email.toLowerCase(), zgodaMarketing, kanal },
+      wartosc: { rodzaj: "odsiew", wersja, odpowiedzi: odpowiedzi.wartosc, email: email.toLowerCase(), zgodaMarketing, kanal, stronaWejscia: wejscie },
     };
   }
   if (surowe.rodzaj === "zgloszenie") {
@@ -251,7 +252,7 @@ export function parsujZgloszenie(surowe: unknown): Wynik<Zgloszenie> {
     }
     return {
       ok: true,
-      wartosc: { rodzaj: "zgloszenie", wersja, odpowiedzi: odpowiedzi.wartosc, kontakt: kontakt.wartosc, zgodaMarketing, kanal },
+      wartosc: { rodzaj: "zgloszenie", wersja, odpowiedzi: odpowiedzi.wartosc, kontakt: kontakt.wartosc, zgodaMarketing, kanal, stronaWejscia: wejscie },
     };
   }
   return { ok: false, blad: "Nieznany rodzaj zgłoszenia." };

@@ -56,7 +56,13 @@ const SZUM: Profil = {
 type Zgloszenie = {
   wersja: string;
   odpowiedzi: Record<string, { ids: string[] }>;
-  zrodlo?: { utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; referrer: string | null };
+  zrodlo?: {
+    utm_source: string | null;
+    utm_medium: string | null;
+    utm_campaign: string | null;
+    referrer: string | null;
+    strona_wejscia: string | null;
+  };
 };
 
 function jestZgloszeniem(x: unknown): x is Zgloszenie {
@@ -366,6 +372,7 @@ for (const vp of [
         utm_medium: "post",
         utm_campaign: "grudzien",
         referrer: null,
+        strona_wejscia: "/systemy",
       });
     });
 

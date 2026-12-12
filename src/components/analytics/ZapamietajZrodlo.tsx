@@ -9,7 +9,7 @@ export function ZapamietajZrodlo() {
     try {
       zapamietajZrodlo(
         window.sessionStorage,
-        zrodloZAdresu(window.location.search, document.referrer, window.location.host),
+        zrodloZAdresu(window.location.search, document.referrer, window.location.host, window.location.pathname),
       );
     } catch {
       // sessionStorage zablokowany przez przeglądarkę: formularz użyje źródła z bieżącego adresu.

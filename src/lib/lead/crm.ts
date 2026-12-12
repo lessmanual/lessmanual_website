@@ -27,6 +27,8 @@ export type MetadataZgloszenia = {
   user_agent: string;
   /** Dowód zgód (art. 7 ust. 1 RODO): treść-zgód.md § 5. */
   zgody: readonly ZgodaWpis[];
+  /** Pierwsza ścieżka w karcie (np. `/blog/ile-kosztuje-...`): skąd w serwisie przyszedł lead. Bez nowej kolumny, w istniejącym JSON. */
+  strona_wejscia: string | null;
 };
 
 export type MetadataOceny = {
@@ -166,6 +168,7 @@ export function zbudujMetadata(
     ),
     user_agent: userAgent.slice(0, 120),
     zgody: zbudujZgody(zgloszenie, terazIso),
+    strona_wejscia: zgloszenie.stronaWejscia,
   };
 }
 

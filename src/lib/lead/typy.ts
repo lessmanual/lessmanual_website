@@ -28,6 +28,8 @@ export type ZgloszeniePelne = {
   zgodaMarketing: boolean;
   /** Kanał wejścia (`utm_source` albo strona odsyłająca), już znormalizowany; null = brak danych. */
   kanal: string | null;
+  /** Pierwsza ścieżka w karcie (bez query), np. `/blog/ile-kosztuje-wdrozenie-ai-2026`; null = brak danych. Idzie do `metadata` w CRM. */
+  stronaWejscia: string | null;
 };
 
 export type ZgloszenieOdsiew = {
@@ -38,6 +40,8 @@ export type ZgloszenieOdsiew = {
   zgodaMarketing: boolean;
   /** Kanał wejścia (`utm_source` albo strona odsyłająca), już znormalizowany; null = brak danych. */
   kanal: string | null;
+  /** Pierwsza ścieżka w karcie (bez query), np. `/blog/ile-kosztuje-wdrozenie-ai-2026`; null = brak danych. Idzie do `metadata` w CRM. */
+  stronaWejscia: string | null;
 };
 
 export type Zgloszenie = ZgloszeniePelne | ZgloszenieOdsiew;

@@ -257,7 +257,9 @@ export function zbudujMail(
   wiersze.push(
     `Sygnały: e-mail w domenie firmy: ${jestAdresemWDomenieFirmy(email) ? "tak" : "nie"} · w CRM: ${
       kontekst.kontaktJuzWCrm ? "tak" : "nie"
-    } · polecenie: brak danych · kanał: ${zgloszenie.kanal ?? "brak danych"}`,
+    } · polecenie: brak danych · kanał: ${zgloszenie.kanal ?? "brak danych"} · strona wejścia: ${
+      zgloszenie.stronaWejscia ?? "brak danych"
+    }`,
     `Znaczniki: ${decyzja.znaczniki.length > 0 ? decyzja.znaczniki.join(", ") : "brak"}`,
     `Droga: ${etykietaTrasy(decyzja.trasa)}`,
   );

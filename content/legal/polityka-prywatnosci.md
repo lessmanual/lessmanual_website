@@ -52,7 +52,7 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 
 ### 4.2. Formularz „Umów rozmowę”
 
-1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail służbowy, telefon (opcjonalnie), odpowiedzi na 7 pytań o firmę (co najbardziej przeszkadza w pracy, rola w firmie, wielkość firmy, co musi się stać, żebyś zdecydował się na współpracę, planowany budżet na pierwszy system, termin startu oraz opis własnymi słowami, jak to dziś wygląda) i teksty wpisane w polach „inne”. Do zgłoszenia dołączamy wersję formularza, czas wysłania, skrócony opis przeglądarki (user agent, do 120 znaków) oraz nazwę kanału, z którego trafiłeś na stronę (na podstawie parametru utm_source w adresie albo strony odsyłającej; zapisujemy samą nazwę kanału, na przykład „linkedin”, bez pełnego adresu).
+1. Dane: imię i nazwisko, nazwa firmy, adres strony firmy, e-mail służbowy, telefon (opcjonalnie), odpowiedzi na 7 pytań o firmę (co najbardziej przeszkadza w pracy, rola w firmie, wielkość firmy, co musi się stać, żebyś zdecydował się na współpracę, planowany budżet na pierwszy system, termin startu oraz opis własnymi słowami, jak to dziś wygląda) i teksty wpisane w polach „inne”. Do zgłoszenia dołączamy wersję formularza, czas wysłania, skrócony opis przeglądarki (user agent, do 120 znaków) oraz nazwę kanału, z którego trafiłeś na stronę (na podstawie parametru utm_source w adresie albo strony odsyłającej; zapisujemy samą nazwę kanału, na przykład „linkedin”, bez pełnego adresu) oraz adres pierwszej podstrony naszej strony, którą otworzyłeś w tej karcie przeglądarki, bez parametrów (na przykład „/blog/ile-kosztuje-wdrozenie-ai-2026”).
 2. Cel: odpowiedź na zgłoszenie, przygotowanie do rozmowy, umówienie rozmowy i przedstawienie zakresu z ceną.
 3. Podstawa:
    1. art. 6 ust. 1 lit. b RODO, czyli działania na Twoje żądanie przed zawarciem umowy, gdy umowę miałbyś zawrzeć Ty sam (na przykład jako przedsiębiorca prowadzący jednoosobową działalność),
@@ -61,7 +61,7 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 
 ### 4.3. Ekran „Nie teraz” i wysyłka przykładów
 
-1. Dane: adres e-mail i odpowiedzi z formularza, które doprowadziły do tego ekranu.
+1. Dane: adres e-mail i odpowiedzi z formularza, które doprowadziły do tego ekranu, oraz nazwa kanału i pierwsza otwarta podstrona, jak w pkt 4.2 ust. 1.
 2. Cel: jednorazowe wysłanie krótkich filmów z przykładami systemów, o które prosisz.
 3. Podstawa: art. 6 ust. 1 lit. b RODO (wykonanie Twojej prośby, czyli usługi wysyłki przykładów opisanej w Regulaminie). Na wysłanie tej wiadomości e-mail zbieramy zgodę z art. 398 Prawa komunikacji elektronicznej.
 
@@ -97,7 +97,7 @@ Adresy zapisane wcześniej na wstrzymany newsletter AI Insider przechowujemy na 
 
 ### 4.9. Statystyki odwiedzin (Google Analytics)
 
-1. Dane: identyfikator z pliku cookie, informacje o odwiedzonych podstronach i zdarzeniach (rozpoczęcie formularza, numer kroku, wysłanie formularza z rodzajem rozmowy, oglądanie filmów: start, postęp, czas oglądania i włączenie dźwięku, otwarcie zakładek, kliknięcie w opinie, czasy ładowania i reakcji strony), przybliżona lokalizacja, typ urządzenia i przeglądarki.
+1. Dane: identyfikator z pliku cookie, informacje o odwiedzonych podstronach i zdarzeniach (rozpoczęcie formularza, numer kroku, wysłanie formularza z rodzajem rozmowy, oglądanie filmów: start, postęp, czas oglądania i włączenie dźwięku, otwarcie zakładek, kliknięcie w opinie i w przyciski pod wpisami bloga, czasy ładowania i reakcji strony), przybliżona lokalizacja, typ urządzenia i przeglądarki.
 2. Cel: zrozumienie, jak ludzie korzystają ze strony, i poprawianie jej.
 3. Podstawa: art. 6 ust. 1 lit. a RODO, czyli Twoja zgoda wyrażona w ustawieniach cookies. Bez zgody Google Analytics się nie ładuje.
 4. Google Analytics 4 według dostawcy nie zapisuje adresów IP. Nie łączymy danych z Google Analytics z danymi z formularza.

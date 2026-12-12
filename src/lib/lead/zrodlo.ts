@@ -3,6 +3,7 @@
 // serwer je normalizuje (nic z przeglądarki nie trafia do CRM w surowej postaci).
 
 const MAKS_KANAL = 40;
+const MAKS_STRONA_WEJSCIA = 200;
 const WLASNA_DOMENA = "lessmanual.ai";
 
 /** Hosty odsyłające, którym nadajemy krótką nazwę kanału (R1: chatgpt.com, perplexity.ai, gemini.google.com, google, linkedin). */
@@ -42,6 +43,22 @@ function kanalZReferrera(referrer: string | null): string | null {
   }
   const znany = NAZWY_HOSTOW.find((wpis) => wpis.pasuje(host));
   return (znany?.kanal ?? host).slice(0, MAKS_KANAL);
+}
+
+/**
+ * Pierwsza ścieżka w karcie (`/blog/ile-kosztuje-...`), do karty leada: tylko ścieżka z `/` na początku, bez query i
+ * fragmentu (nie przenosimy tokenów z adresu), bez białych znaków i znaków sterujących, do 200 znaków. Inne wartości = null.
+ * Używają jej przeglądarka (przed zapisem w karcie) i serwer (przed zapisem do CRM), więc obie strony tną tak samo.
+ */
+export function stronaWejscia(surowa: unknown): string | null {
+  if (typeof surowa !== "string") {
+    return null;
+  }
+  const sciezka = surowa.trim().split(/[?#]/)[0] ?? "";
+  if (!sciezka.startsWith("/") || sciezka.startsWith("//") || /[\s\u0000-\u001f\u007f]/.test(sciezka)) {
+    return null;
+  }
+  return sciezka.slice(0, MAKS_STRONA_WEJSCIA);
 }
 
 /** `utm_source` wygrywa nad stroną odsyłającą; brak obu daje null (źródło zostaje samym `formularz_www`). */

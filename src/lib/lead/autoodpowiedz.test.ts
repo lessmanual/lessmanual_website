@@ -24,7 +24,7 @@ function pelne(odpowiedzi: OdpowiedziZgloszenia, zmiany: Partial<ZgloszeniePelne
 }
 
 function odsiewZ(odpowiedzi: OdpowiedziZgloszenia): Zgloszenie {
-  return { rodzaj: "odsiew", wersja: WERSJA_FORMULARZA, email: "ola@firma.pl", zgodaMarketing: false, kanal: null, odpowiedzi };
+  return { rodzaj: "odsiew", wersja: WERSJA_FORMULARZA, email: "ola@firma.pl", zgodaMarketing: false, kanal: null, stronaWejscia: null, odpowiedzi };
 }
 
 function zdarzenie(

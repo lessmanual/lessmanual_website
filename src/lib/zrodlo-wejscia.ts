@@ -5,6 +5,8 @@
 // wtedy parametrów, więc źródło ginęło (QA 08.12, P3). Zapis żyje tylko w karcie i znika z jej zamknięciem.
 // Pierwsze źródło wygrywa: późniejsze wejścia w tej samej karcie (wewnętrzne linki, powrót) niczego nie nadpisują.
 
+import { stronaWejscia } from "@/lib/lead/zrodlo";
+
 export const KLUCZ_ZRODLA_WEJSCIA = "lm_zrodlo_wejscia";
 
 export type ZrodloWejscia = {
@@ -12,16 +14,34 @@ export type ZrodloWejscia = {
   utm_medium: string | null;
   utm_campaign: string | null;
   referrer: string | null;
+  /**
+   * Pierwsza ścieżka w karcie (bez query), np. `/blog/ile-kosztuje-wdrozenie-ai-2026`. Znacznik UTM na linku wewnętrznym
+   * nie zadziała (pierwsze źródło wygrywa, a osoba z bloga weszła z Google), więc karta leada pokazuje stąd, z którego
+   * wpisu przyszedł. To nie jest „źródło” w sensie `maZrodlo`: samo wejście bez utm i odsyłającej nie blokuje
+   * późniejszego wejścia z kampanii, ale sama ścieżka też zostaje z pierwszego wejścia.
+   */
+  strona_wejscia: string | null;
 };
 
-const PUSTE_ZRODLO: ZrodloWejscia = { utm_source: null, utm_medium: null, utm_campaign: null, referrer: null };
+const PUSTE_ZRODLO: ZrodloWejscia = {
+  utm_source: null,
+  utm_medium: null,
+  utm_campaign: null,
+  referrer: null,
+  strona_wejscia: null,
+};
 
 function niepusty(wartosc: unknown): string | null {
   return typeof wartosc === "string" && wartosc.trim().length > 0 ? wartosc.trim() : null;
 }
 
 /** Odczyt z adresu strony i `document.referrer`; odsyłająca z tego samego hosta (nawigacja wewnętrzna) jest pomijana. */
-export function zrodloZAdresu(search: string, referrer: string, host: string): ZrodloWejscia {
+export function zrodloZAdresu(
+  search: string,
+  referrer: string,
+  host: string,
+  sciezka: string | null = null,
+): ZrodloWejscia {
   const parametry = new URLSearchParams(search);
   let zewnetrzny: string | null = niepusty(referrer);
   if (zewnetrzny !== null) {
@@ -36,19 +56,27 @@ export function zrodloZAdresu(search: string, referrer: string, host: string): Z
     utm_medium: niepusty(parametry.get("utm_medium")),
     utm_campaign: niepusty(parametry.get("utm_campaign")),
     referrer: zewnetrzny,
+    strona_wejscia: stronaWejscia(sciezka),
   };
 }
 
+/** Czy wejście niesie źródło ruchu (utm albo odsyłająca); sama ścieżka strony go nie tworzy. */
 export function maZrodlo(zrodlo: ZrodloWejscia): boolean {
-  return Object.values(zrodlo).some((wartosc) => wartosc !== null);
+  return zrodlo.utm_source !== null || zrodlo.utm_medium !== null || zrodlo.utm_campaign !== null || zrodlo.referrer !== null;
 }
 
-/** Pierwsze źródło wygrywa: zapisane wcześniej zostaje, nowe liczy się tylko wtedy, gdy czegokolwiek dotyczy. */
+/**
+ * Pierwsze źródło wygrywa: zapisane wcześniej zostaje, nowe liczy się tylko wtedy, gdy czegokolwiek dotyczy.
+ * Ścieżka wejścia ma własną regułę „pierwsza wygrywa”: zostaje ta z najwcześniejszego wejścia w karcie, także gdy
+ * utm pojawi się dopiero na późniejszej stronie.
+ */
 export function polacz(zapisane: ZrodloWejscia | null, biezace: ZrodloWejscia): ZrodloWejscia | null {
-  if (zapisane !== null && maZrodlo(zapisane)) {
-    return zapisane;
+  const strona = zapisane?.strona_wejscia ?? biezace.strona_wejscia;
+  const ruch = zapisane !== null && maZrodlo(zapisane) ? zapisane : maZrodlo(biezace) ? biezace : null;
+  if (ruch === null) {
+    return strona === null ? null : { ...PUSTE_ZRODLO, strona_wejscia: strona };
   }
-  return maZrodlo(biezace) ? biezace : null;
+  return { ...ruch, strona_wejscia: strona };
 }
 
 function zParsowanego(surowe: unknown): ZrodloWejscia | null {
@@ -60,6 +88,7 @@ function zParsowanego(surowe: unknown): ZrodloWejscia | null {
     utm_medium: niepusty(Reflect.get(surowe, "utm_medium")),
     utm_campaign: niepusty(Reflect.get(surowe, "utm_campaign")),
     referrer: niepusty(Reflect.get(surowe, "referrer")),
+    strona_wejscia: stronaWejscia(Reflect.get(surowe, "strona_wejscia")),
   };
 }
 

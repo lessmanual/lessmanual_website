@@ -723,6 +723,9 @@ const FORMULARZ = {
     "Od 2017 do 2025 roku pracował w transporcie i logistyce, od dyspozytora po specjalistę. Każdą pierwszą rozmowę prowadzi sam i sam spisuje po niej zakres.",
 } as const;
 
+// Zdanie o cenie jest jedno dla FAQ i mostu z bloga (src/content/blog-most.ts), żeby zmiana kwoty zmieniała oba miejsca.
+export const CENA_PIERWSZEGO_SYSTEMU = "Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto.";
+
 const FAQ = {
   h2: "Pytania, które słyszymy przed pierwszą rozmową",
   pytania: [
@@ -730,7 +733,7 @@ const FAQ = {
     {
       id: "koszt",
       q: "Ile kosztuje pierwszy system?",
-      a: "Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą w całości odliczamy od pierwszego wdrożenia.",
+      a: `${CENA_PIERWSZEGO_SYSTEMU} Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą w całości odliczamy od pierwszego wdrożenia.`,
     },
     {
       id: "cena",

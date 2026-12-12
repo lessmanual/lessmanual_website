@@ -23,7 +23,7 @@ const IDENTYFIKATORY = { companyId: "f1", contactId: "k1", dealId: "d1", interac
 
 function zgloszenie(
   zmiany: Parameters<typeof odpowiedziPodstawowe>[0] = {},
-  zrodlo?: { utm_source?: string; referrer?: string },
+  zrodlo?: { utm_source?: string; referrer?: string; strona_wejscia?: string },
 ): ZgloszeniePelne {
   const wynik = parsujZgloszenie({
     rodzaj: "zgloszenie",
@@ -46,6 +46,7 @@ function odsiew(zmiany: Parameters<typeof odpowiedziPodstawowe>[0] = {}, zgodaMa
     email: "ola@firma.pl",
     zgodaMarketing,
     kanal: null,
+    stronaWejscia: null,
     odpowiedzi: odpowiedziPodstawowe(zmiany),
   };
 }
@@ -212,6 +213,34 @@ describe("źródło zgłoszenia", () => {
   it("surowe wartości z przeglądarki nie trafiają do CRM: serwer zapisuje tylko znormalizowany kanał", () => {
     const z = zgloszenie({}, { utm_source: "Moj Kanał;DROP" });
     expect(z.kanal).toBe("moj-kana-drop");
+  });
+});
+
+describe("strona wejścia (most z bloga)", () => {
+  // Znacznik UTM na linku wewnętrznym nic nie zapisze, więc karta leada ma pokazać wpis, z którego ktoś przyszedł.
+  // Pole idzie do istniejącego JSON `metadata` (bez nowej kolumny w Supabase).
+  it("trafia do metadata szansy i interakcji oraz do maila do Bartka", () => {
+    const z = zgloszenie({}, { referrer: "https://www.google.com/", strona_wejscia: "/blog/ile-kosztuje-wdrozenie-ai-2026" });
+    const d = zdecyduj(z.odpowiedzi);
+    expect(z.stronaWejscia).toBe("/blog/ile-kosztuje-wdrozenie-ai-2026");
+    expect(zbudujSzanse(z, d, null, "k", "ua", TERAZ).metadata.strona_wejscia).toBe("/blog/ile-kosztuje-wdrozenie-ai-2026");
+    expect(zbudujMetadata(z, d, "ua", TERAZ).strona_wejscia).toBe("/blog/ile-kosztuje-wdrozenie-ai-2026");
+    const mail = zbudujMail(z, d, "s", IDENTYFIKATORY, BEZ_CRM);
+    expect(mail.tekst).toContain("kanał: google · strona wejścia: /blog/ile-kosztuje-wdrozenie-ai-2026");
+  });
+
+  it("serwer tnie wartość z przeglądarki: bez query, fragmentu i adresów spoza serwisu", () => {
+    expect(zgloszenie({}, { strona_wejscia: "/blog/x?token=abc#sekcja" }).stronaWejscia).toBe("/blog/x");
+    expect(zgloszenie({}, { strona_wejscia: "https://obca.pl/blog" }).stronaWejscia).toBeNull();
+    expect(zgloszenie({}, { strona_wejscia: "//obca.pl/blog" }).stronaWejscia).toBeNull();
+    expect(zgloszenie({}, { strona_wejscia: `/${"a".repeat(500)}` }).stronaWejscia).toHaveLength(200);
+  });
+
+  it("brak pola daje null, a mail mówi „brak danych”", () => {
+    const z = zgloszenie();
+    expect(z.stronaWejscia).toBeNull();
+    expect(zbudujMetadata(z, zdecyduj(z.odpowiedzi), "ua", TERAZ).strona_wejscia).toBeNull();
+    expect(zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, BEZ_CRM).tekst).toContain("strona wejścia: brak danych");
   });
 });
 
