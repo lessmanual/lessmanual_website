@@ -5,7 +5,11 @@
  * converts to markdown via turndown, writes to public/md/.
  *
  * Prereq: npm i -D turndown jsdom
- * Run: npm run md:gen (requires `next start -p 3000` or `next dev` running)
+ * Run: npm run md:gen (requires `npm run dev` on port 3000, albo MD_GEN_BASE=<adres serwera `next dev --webpack`>)
+ *
+ * Tylko serwer `next dev --webpack`: selektory w przygotujDom() szukają nazw klas modułów CSS z webpacka
+ * („Karty_efekt__…”). Build produkcyjny (turbopack) nazywa je „Karty-module__…__efekt”, selektory nic nie łapią
+ * i słowa się zlepiają (12.12.2026). Dlatego generate() przerywa, gdy widzi nazwy klas turbopacka.
  */
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -85,6 +89,9 @@ async function generate(route) {
     return { route, status: "skip", reason: `HTTP ${res.status}` };
   }
   const html = await res.text();
+  if (/class="[^"]*-module__/.test(html)) {
+    throw new Error("serwer daje nazwy klas turbopacka (build produkcyjny); uruchom `next dev --webpack` i podaj MD_GEN_BASE");
+  }
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   const main = doc.querySelector("main") || doc.body;
