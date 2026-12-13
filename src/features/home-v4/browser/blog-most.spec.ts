@@ -23,9 +23,13 @@ async function zDecyzjaOCookies(page: Page, analityczne = false) {
 
 async function otworzWpisKosztowy(page: Page, analityczne = false): Promise<string> {
   await zDecyzjaOCookies(page, analityczne);
+  // Sprawdzenie bez otwierania karty: wejście na wpis, którego jeszcze nie ma w bazie (nowy adres przed zmianą slugu
+  // w godzinie 0, 13.12), zapisałoby 404 jako pierwszą stronę sesji i test źródła porównywałby zły adres.
   for (const slug of WPISY_KOSZTOWE) {
-    const odpowiedz = await page.goto(`/blog/${slug}`);
-    if (odpowiedz?.status() === 200) return slug;
+    const proba = await page.request.get(`/blog/${slug}`, { maxRedirects: 0 });
+    if (proba.status() !== 200) continue;
+    await page.goto(`/blog/${slug}`);
+    return slug;
   }
   throw new Error("Żaden wpis kosztowy nie otwiera się lokalnie (brak zmiennych Supabase albo wpisu).");
 }
