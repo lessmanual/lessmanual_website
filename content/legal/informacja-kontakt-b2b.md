@@ -1,4 +1,4 @@
-Wersja 1.1 z 14.12.2026.
+Wersja 1.2 z 14.12.2026.
 
 Ta strona jest dla osób, do których piszemy pierwsi, a których danych nie mamy od nich samych. Wyjaśniamy tu, skąd je mamy, po co je przetwarzamy i jak możesz to zatrzymać. To informacja z art. 14 RODO. Piszemy „my”, mając na myśli administratora z pkt 1.
 
@@ -59,7 +59,7 @@ W wiadomości piszemy, z którego źródła pochodzi Twój adres.
 
 | Dostawca | Co robi | Jakie dane |
 |---|---|---|
-| Google Ireland Limited i Google LLC (Google Workspace) | poczta kontakt@lessmanual.ai, w której przygotowujemy i wysyłamy wiadomość | dane z pkt 2 i treść korespondencji |
+| Google Ireland Limited i Google LLC (Google Workspace) | poczta kontakt@lessmanual.ai i bartek.chudzik@lessmanual.ai, w których przygotowujemy i wysyłamy wiadomości | dane z pkt 2 i treść korespondencji |
 | Hunter Web Services, Inc. (USA) | wyszukanie i sprawdzenie służbowego adresu e-mail | imię, nazwisko, domena firmy; zwracany adres e-mail |
 | Apify Technologies s.r.o. (Czechy) | pobieranie publicznych ogłoszeń o pracę | dane kontaktowe osoby wskazanej w ogłoszeniu, jeśli ogłoszenie je zawiera |
 | Exa Labs, Inc. (USA) | wyszukiwanie publicznych wpisów i profili zawodowych | imię, nazwisko, firma |
