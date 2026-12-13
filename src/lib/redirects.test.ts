@@ -55,6 +55,8 @@ describe("redirects from the retired offer pages", () => {
     ["/blog/ile-kosztuje-agent-ai-cennik-2026", "/blog/ile-kosztuje-agent-ai"],
     ["/blog/ile-kosztuje-agenta-ai-cennik-2026", "/blog/ile-kosztuje-agent-ai"],
     ["/blog/ile-kgosztuje-agent-ai-cennik-2026", "/blog/ile-kosztuje-agent-ai"],
+    // Literówka z Search Console (404) do wpisu o koszcie wdrożenia; treść wpisu bez zmian (CEO 13.12).
+    ["/blog/ile-kosztuje-wdrozenie-ai-v-firmie-cennik-2026", "/blog/ile-kosztuje-wdrozenie-ai-2026"],
   ])("sends %s to %s", async (from, to) => {
     expect(resolve(await redirectMap(), from)).toBe(to);
   });

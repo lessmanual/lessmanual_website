@@ -96,6 +96,12 @@ const nextConfig: NextConfig = {
       { source: "/blog/ile-kosztuje-agent-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
       { source: "/blog/ile-kosztuje-agenta-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
       { source: "/blog/ile-kgosztuje-agent-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
+      // Literówka z Search Console (404) do wpisu o koszcie wdrożenia; adres i treść wpisu bez zmian (CEO 13.12).
+      {
+        source: "/blog/ile-kosztuje-wdrozenie-ai-v-firmie-cennik-2026",
+        destination: "/blog/ile-kosztuje-wdrozenie-ai-2026",
+        statusCode: 301,
+      },
     ];
   },
   // Pliki dla agentów AI (api-catalog, openapi, agent-skills, mcp, oauth) opisywały usunięte
