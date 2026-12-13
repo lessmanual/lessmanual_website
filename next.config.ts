@@ -90,6 +90,12 @@ const nextConfig: NextConfig = {
       { source: "/safedraft/:path*", destination: "/", statusCode: 301 },
       { source: "/ai-growth-opportunity-map", destination: "/", statusCode: 301 },
       { source: "/ai-growth-opportunity-map/:path*", destination: "/", statusCode: 301 },
+      // Wpis kosztowy bez roku w adresie (decyzja Bartka 13.12, wariant B z materialy/cmo/blog-2026-12/PUBLIKACJA.md):
+      // rok postarza wpis co roku, a 301 przenosi pozycję. Slug w bazie zmienia CTO w godzinie 0 zaraz po wdrożeniu.
+      // Dwie literówki to adresy, które Search Console pokazuje jako 404.
+      { source: "/blog/ile-kosztuje-agent-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
+      { source: "/blog/ile-kosztuje-agenta-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
+      { source: "/blog/ile-kgosztuje-agent-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
     ];
   },
   // Pliki dla agentów AI (api-catalog, openapi, agent-skills, mcp, oauth) opisywały usunięte

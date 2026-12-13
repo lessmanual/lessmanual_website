@@ -2,7 +2,8 @@
 // a szablon wpisu nie linkował do systemów. Lista jest jawna, bo wpis „ile-kosztuje-artykul-seo” jest poza personą
 // i R2 każe go nie wiązać z podstronami systemów.
 export const WPISY_KOSZTOWE: readonly string[] = [
-  "ile-kosztuje-agent-ai-cennik-2026",
+  // Adres bez roku od 15.12 (stary przekierowuje 301, next.config.ts).
+  "ile-kosztuje-agent-ai",
   "ile-kosztuje-chatbot-ai-polska",
   "ile-kosztuje-chatbot-ai-firma-2026",
   "ile-kosztuje-wdrozenie-ai-2026",

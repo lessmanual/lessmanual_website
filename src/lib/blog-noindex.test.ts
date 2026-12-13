@@ -8,6 +8,6 @@ describe("blog noindex", () => {
   });
 
   it("nie ukrywa pozostałych wpisów", () => {
-    expect(isNoindexBlogSlug("ile-kosztuje-agent-ai-cennik-2026")).toBe(false);
+    expect(isNoindexBlogSlug("ile-kosztuje-agent-ai")).toBe(false);
   });
 });

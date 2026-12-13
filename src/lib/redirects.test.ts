@@ -50,7 +50,16 @@ describe("redirects from the retired offer pages", () => {
     ["/safedraft/cokolwiek", "/"],
     ["/ai-growth-opportunity-map", "/"],
     ["/ai-growth-opportunity-map/x/y", "/"],
+    // Wpis kosztowy dostał adres bez roku (decyzja Bartka 13.12, wariant B): stary adres niesie 44% kliknięć bloga,
+    // a dwie literówki Google pokazuje w Search Console jako 404.
+    ["/blog/ile-kosztuje-agent-ai-cennik-2026", "/blog/ile-kosztuje-agent-ai"],
+    ["/blog/ile-kosztuje-agenta-ai-cennik-2026", "/blog/ile-kosztuje-agent-ai"],
+    ["/blog/ile-kgosztuje-agent-ai-cennik-2026", "/blog/ile-kosztuje-agent-ai"],
   ])("sends %s to %s", async (from, to) => {
     expect(resolve(await redirectMap(), from)).toBe(to);
+  });
+
+  it("nie przekierowuje nowego adresu wpisu kosztowego, bo powstałaby pętla", async () => {
+    expect(resolve(await redirectMap(), "/blog/ile-kosztuje-agent-ai")).toBeUndefined();
   });
 });
