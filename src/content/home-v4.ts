@@ -154,7 +154,7 @@ const HERO = {
     pionowy: { src: "/wideo/hero/hero-v2-916.mp4", plakat: "/wideo/hero/hero-v2-916-plakat.jpg" },
     napisy: "/wideo/hero/hero-v2.vtt",
   },
-  plakatFilmu: { src: "/bartek.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
+  plakatFilmu: { src: "/bartek-2026-12.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
   odtworzFilm: "Odtwórz film",
 } as const;
 

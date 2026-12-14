@@ -90,7 +90,7 @@ export const PERSON_NODE = {
   givenName: "Bartłomiej",
   familyName: "Chudzik",
   jobTitle: "Założyciel",
-  image: `${SITE_URL}/bartek.jpg`,
+  image: `${SITE_URL}/bartek-2026-12.jpg`,
   url: `${SITE_URL}/o-nas`,
   sameAs: [LINKS.linkedinBartek],
   worksFor: { "@id": ORGANIZATION_ID },

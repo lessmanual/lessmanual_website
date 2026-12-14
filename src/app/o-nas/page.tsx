@@ -64,10 +64,10 @@ export default function ONasPage() {
             </div>
             <figure className={`${styles.photo} ${naStronie.zdjeciePierwsze}`}>
               <Image
-                src="/bartek.jpg"
+                src="/bartek-2026-12.jpg"
                 alt="Bartłomiej Chudzik, założyciel LessManual"
                 width={640}
-                height={960}
+                height={800}
                 sizes="(min-width: 900px) 320px, 100vw"
                 priority
               />
