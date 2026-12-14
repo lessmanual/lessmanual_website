@@ -504,7 +504,9 @@ const LOGISTYKA = {
       opis: "Wybierz dokument i zobacz pola, które system z niego odczytał.",
       zakladki: PRZYKLADY.logistyka,
       plakietkaWspolna: PLAKIETKA_POKAZU,
-      drugiDowod: "U klienta pod NDA system uporządkował 9 674 z 9 674 plików dokumentacji technicznej (lipiec 2026).",
+      // Warunek Arka ze statusu 14.12: z tekstu nie da się wywnioskować klienta. Dokładna liczba plików, miesiąc
+      // i „dokumentacja techniczna” wskazywały jeden projekt, więc zdanie opisuje archiwa u klientów (dwa wdrożenia).
+      drugiDowod: "U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.",
     },
     {
       rodzaj: "opinia",

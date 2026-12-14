@@ -828,7 +828,7 @@ Brak w dokumencie. System nie zgaduje, tylko wysyła mail z prośbą o uzupełni
 
 Ten sam mechanizm, przykład możliwości
 
-U klienta pod NDA system uporządkował 9 674 z 9 674 plików dokumentacji technicznej (lipiec 2026).
+U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
 
 Dawid Kar · opinia w Google
 

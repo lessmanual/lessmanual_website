@@ -624,9 +624,9 @@ Miejsce: Logistyka → karta 2 → plakietka wspólna · limit 60 zn. · długo�
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 98 zn.
+Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 118 zn.
 
-U klienta pod NDA system uporządkował 9 674 z 9 674 plików dokumentacji technicznej (lipiec 2026).
+U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
 
 Miejsce: Logistyka → karta 3 → fragment opinii w wyglądzie Google · 1:1, jedno zdanie · długość 88 zn.
 
