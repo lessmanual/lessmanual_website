@@ -398,6 +398,7 @@ const SPRZEDAZ = {
         tlumaczenie:
           "Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.",
         podpis: "Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn",
+        zdjecie: { src: "/images/opinie/arek-skuza.jpg", alt: "Zdjęcie: Arek Skuza" },
       },
     },
     {
@@ -640,6 +641,7 @@ const OPINIE_KARTY_PELNE = [
     tlumaczenie:
       "Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.",
     podpis: "Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn",
+    zdjecie: { src: "/images/opinie/arek-skuza.jpg", alt: "Zdjęcie: Arek Skuza" },
   },
   {
     zrodlo: "google",
