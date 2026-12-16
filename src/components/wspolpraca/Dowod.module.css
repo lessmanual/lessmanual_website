@@ -1,0 +1,41 @@
+/* Dwie liczby dowodu: duża wartość obok podpisu, bez rzędów kropek (audyt 09.12: kropki wyglądały jak zabawka).
+   Telefon: jedna pod drugą, od 768 px dwie kolumny obok siebie. */
+.liczniki {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.licznik {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.liczba {
+  min-width: 1ch;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--copper-strong);
+}
+
+.podpis {
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+@media (min-width: 768px) {
+  .liczniki {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

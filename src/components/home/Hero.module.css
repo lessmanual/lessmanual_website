@@ -1,0 +1,156 @@
+.hero {
+  padding-block: 36px 56px;
+}
+
+.grid {
+  display: grid;
+  gap: 40px;
+}
+
+.line {
+  display: block;
+}
+
+.subtitle {
+  margin-top: 24px;
+}
+
+.ctaRow {
+  margin-top: 32px;
+  display: grid;
+  gap: 14px;
+}
+
+/* Mobile: przycisk nie na całą szerokość (patyna poniżej 5% pierwszego ekranu, QA 11.11). */
+.cta {
+  width: auto;
+  justify-self: start;
+  min-height: 48px;
+}
+
+.note {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.guide {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guideBzyk {
+  flex: none;
+}
+
+.bubble {
+  max-width: 34ch;
+}
+
+.proof {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .cta {
+    width: auto;
+  }
+
+  .ctaRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  .cta {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .guide {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 72px 96px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .visual {
+    margin-top: 12px;
+  }
+}
+
+/* Pasek dowodów: ocena Google (link do wizytówki) i liczby, jak w projekcie v3. */
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.rating strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rating:hover .ratingLabel {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--copper);
+}
+
+/* Niski ekran telefonu (np. 375 x 553 z paskami przeglądarki): zwarty hero, żeby „Umów rozmowę”
+   był widoczny nad paskiem cookies (delta QA 11.11). */
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero {
+    padding-block: 14px 40px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .ctaRow {
+    margin-top: 16px;
+  }
+}

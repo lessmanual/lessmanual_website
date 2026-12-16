@@ -1,81 +1,84 @@
 import type { Metadata } from "next";
-import { V2ShellStyles, v2FontClasses } from "@/components/v2/V2ShellStyles";
-import { WebMCPProvider } from "@/components/webmcp-provider";
-import { HeaderV2 } from "@/components/v2/HeaderV2";
-import { HeroV2 } from "@/components/v2/HeroV2";
-import { ArekBadgeV2 } from "@/components/v2/ArekBadgeV2";
-import { ProblemV2 } from "@/components/v2/ProblemV2";
-import { ProductsV2 } from "@/components/v2/ProductsV2";
-import { ControlledWorkflowV2 } from "@/components/v2/ControlledWorkflowV2";
-import { TestimonialsV2 } from "@/components/v2/TestimonialsV2";
-import { WhoWeAreCard } from "@/components/v2/WhoWeAreCard";
-import { ProcessV2 } from "@/components/v2/ProcessV2";
-import { PricingV2 } from "@/components/v2/PricingV2";
-import { HomepageFAQV2 } from "@/components/v2/HomepageFAQV2";
-import { FinalCTAV2 } from "@/components/v2/FinalCTAV2";
-import { FooterV2 } from "@/components/v2/FooterV2";
-import { HOME_FAQ_ITEMS } from "@/lib/homepage-faq";
-import { generateFAQSchema, serializeJsonLd } from "@/lib/schema";
-
-const title = "Automatyzacja AI dla firm B2B | LessManual";
-const description =
-  "Wdrażamy agentów AI do sprzedaży, contentu i obsługi klienta. Zaczynamy od diagnozy procesu, potem budujemy, uruchamiamy i utrzymujemy system.";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { DzialProvider } from "@/components/home-v4/DzialProvider";
+import { HeroV4 } from "@/components/home-v4/HeroV4";
+import { DowodLiczby } from "@/components/home-v4/DowodLiczby";
+import { GdzieUciekaCzas } from "@/components/home-v4/GdzieUciekaCzas";
+import { ModulDzialow } from "@/components/home-v4/ModulDzialow";
+import { WspolpracaSuwak } from "@/components/wspolpraca/WspolpracaSuwak";
+import { Bezpieczenstwo } from "@/components/home-v4/Bezpieczenstwo";
+import { OpinieRzad } from "@/components/home-v4/OpinieRzad";
+import { FaqV4 } from "@/components/home-v4/FaqV4";
+import { PasekMobilny } from "@/components/home-v4/PasekMobilny";
+import { FormSection } from "@/components/home/FormSection";
+import { JsonLd } from "@/components/pages/JsonLd";
+import { filmySeo, videoObjectSchema } from "@/content/filmy-seo";
+import { HOME_V4 } from "@/content/home-v4";
+import { META, SITE_URL } from "@/content/site";
+import { generateFaqPageSchema, generateServiceSchema, serializeJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  keywords: [
-    "automatyzacja AI dla firm",
-    "automatyzacja procesów w firmie",
-    "wdrożenia AI dla firm",
-    "agenci AI dla firm",
-    "automatyzacja sprzedaży B2B",
-    "automatyzacja obsługi klienta",
-  ],
+  title: { absolute: META.title },
+  description: META.description,
   alternates: {
-    canonical: "https://www.lessmanual.ai",
+    canonical: SITE_URL,
   },
   openGraph: {
-    title,
-    description,
-    url: "https://www.lessmanual.ai",
+    title: META.ogTitle,
+    description: META.ogDescription,
+    url: SITE_URL,
     siteName: "LessManual.ai",
     locale: "pl_PL",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
+    title: META.ogTitle,
+    description: META.ogDescription,
   },
 };
 
-const homepageFaqSchema = generateFAQSchema(HOME_FAQ_ITEMS);
+// Jedyny FAQPage na stronie: pytania v4, te same, które widać w FaqV4.
+const faqSchema = generateFaqPageSchema(HOME_V4.faq.pytania);
+const serviceSchema = generateServiceSchema({
+  name: "Systemy AI dla firm: wdrożenie etapami i opieka co miesiąc",
+  description: META.description,
+  url: SITE_URL,
+});
 
 export default function Home() {
   return (
-    <div className={`v2-scope ${v2FontClasses}`}>
+    <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homepageFaqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
-      <V2ShellStyles />
-      <WebMCPProvider />
-      <HeaderV2 />
-      <main>
-        <HeroV2 />
-        <ArekBadgeV2 />
-        <ProblemV2 />
-        <ProductsV2 />
-        <ControlledWorkflowV2 />
-        <TestimonialsV2 />
-        <WhoWeAreCard />
-        <ProcessV2 />
-        <PricingV2 />
-        <HomepageFAQV2 />
-        <FinalCTAV2 />
-      </main>
-      <FooterV2 />
-    </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceSchema) }}
+      />
+      {/* VideoObject każdego filmu na stronie (hero i panele systemów), z transkrypcją widoczną też pod filmem. */}
+      {filmySeo().map((film) => (
+        <JsonLd key={film.id} data={videoObjectSchema(film)} />
+      ))}
+      <SiteHeader />
+      <DzialProvider>
+        <main>
+          <HeroV4 />
+          <DowodLiczby />
+          <GdzieUciekaCzas />
+          <ModulDzialow />
+          <WspolpracaSuwak />
+          <Bezpieczenstwo />
+          <OpinieRzad />
+          <FaqV4 />
+          {/* Formularz stoi na końcu, pod pytaniami: kto doczytał, nie przewija w górę (09.12, wezwanie końcowe usunięte). */}
+          <FormSection />
+        </main>
+      </DzialProvider>
+      <SiteFooter />
+      <PasekMobilny />
+    </>
   );
 }

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { HeaderV2 } from "@/components/v2/HeaderV2";
-import { FooterV2 } from "@/components/v2/FooterV2";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
+import { FormCta } from "@/components/pages/FormCta";
+import styles from "@/components/pages/pages.module.css";
 import { BlogContent } from "@/components/sections/blog/BlogContent";
+import { BlogMost } from "@/components/sections/blog/BlogMost";
 import { getPostBySlug, getAllSlugs } from "@/lib/supabase";
 import {
   generateBlogPostSchema,
@@ -12,6 +16,9 @@ import {
 } from "@/lib/schema";
 import { extractFaqSchema } from "@/lib/blog-faq-schema";
 import { normalizePublicProse } from "@/lib/public-prose";
+import { categoryLabel } from "@/lib/blog-category";
+import { isNoindexBlogSlug } from "@/lib/blog-noindex";
+import { czyWpisKosztowy } from "@/lib/blog-koszty";
 
 export const revalidate = 60;
 
@@ -43,6 +50,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    ...(isNoindexBlogSlug(post.slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: socialTitle,
       description,
@@ -111,34 +119,7 @@ export default async function BlogPostPage({
   const faqSchema = post.content_pl ? extractFaqSchema(post.content_pl) : null;
 
   return (
-    <div className="v2-scope">
-      <style>{`
-        .v2-scope {
-          background: #FAFAFA;
-          color: #0A0A0A;
-          font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-          min-height: 100vh;
-        }
-        .v2-scope h1 {
-          font-family: var(--font-inter), system-ui, sans-serif;
-          font-weight: 600;
-          letter-spacing: -0.035em;
-          line-height: 1.05;
-          color: #0A0A0A;
-          font-size: clamp(2.75rem, 6vw, 4.75rem);
-        }
-        .v2-scope h2 {
-          font-family: var(--font-inter), system-ui, sans-serif;
-          font-weight: 600;
-          letter-spacing: -0.02em;
-          line-height: 1.25;
-          color: #0A0A0A;
-          font-size: clamp(1.5rem, 3vw, 2rem);
-        }
-        .v2-scope .font-mono { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; }
-        .v2-scope .v2-link { color: #0A0A0A; transition: color 150ms ease; }
-        .v2-scope .v2-link:hover { color: #B87333; }
-      `}</style>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogSchema) }}
@@ -153,46 +134,37 @@ export default async function BlogPostPage({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
         />
       )}
-      <HeaderV2 />
-      <main className="pt-16 pb-16 md:pb-0">
-        <article className="py-20 md:py-28">
-          <div className="max-w-[760px] mx-auto px-6">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-accent transition-colors mb-8"
-            >
-              &larr; Blog
-            </Link>
+      <SiteHeader />
+      <main className={styles.main}>
+        <article className={`lm-container ${styles.head}`}>
+          <div className={styles.narrow}>
+            <Breadcrumbs
+              items={[
+                { label: "Strona główna", href: "/" },
+                { label: "Blog", href: "/blog" },
+                { label: normalizePublicProse(post.title_pl) },
+              ]}
+            />
 
-            <header className="mb-12">
-              {post.category && (
-                <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent bg-accent/10 rounded-full mb-4">
-                  {post.category}
-                </span>
-              )}
+            <header className={styles.articleHead}>
+              {post.category && <span className={styles.category}>{categoryLabel(post.category)}</span>}
 
-              <h1 className="font-serif text-text mb-6">
-                {normalizePublicProse(post.title_pl)}
-              </h1>
+              <h1>{normalizePublicProse(post.title_pl)}</h1>
 
-              <div className="flex flex-wrap items-center gap-3 text-sm text-text-muted">
+              <div className={styles.meta}>
                 <span>Redaktor: Bartłomiej Chudzik</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-text-muted/70">Founder & CTO, LessManual.ai</span>
+                <span>Założyciel, LessManual</span>
                 {post.published_at && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <time dateTime={post.published_at}>
-                      {formatDate(post.published_at)}
-                    </time>
+                    <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
                   </>
                 )}
                 {post.updated_at && post.updated_at !== post.published_at && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span>
-                      Zaktualizowano: {formatDate(post.updated_at)}
-                    </span>
+                    <span>Zaktualizowano: {formatDate(post.updated_at)}</span>
                   </>
                 )}
                 {post.reading_time_minutes && (
@@ -205,20 +177,38 @@ export default async function BlogPostPage({
             </header>
 
             {post.featured_image && (
-              <div className="mb-12 rounded-[6px] overflow-hidden">
-                <img
+              <div className={styles.cover}>
+                {/* Okładki w Supabase mają ok. 7 MB (PNG); next/image zmniejsza je do WebP pod szerokość
+                    ekranu, a wymiary 16:9 rezerwują miejsce (bez skoku treści). Lighthouse 11.11: LCP 60 s. */}
+                <Image
                   src={post.featured_image}
                   alt={normalizePublicProse(post.title_pl)}
-                  className="w-full"
+                  width={1600}
+                  height={900}
+                  sizes="(min-width: 840px) 760px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+                  quality={70}
+                  loading="eager"
+                  fetchPriority="high"
+                  style={{ width: "100%", height: "auto" }}
                 />
               </div>
             )}
 
             {post.content_pl && <BlogContent html={post.content_pl} />}
+
+            {czyWpisKosztowy(slug) && <BlogMost slug={slug} />}
+
+            <aside className={styles.ctaBox} aria-labelledby="blog-cta">
+              <h2 id="blog-cta">Umów rozmowę</h2>
+              <p>
+                Opowiedz nam, jakie programy i procesy masz w firmie. Po rozmowie dostajesz spisany zakres: efekt, etapy i cenę każdego etapu.
+              </p>
+              <FormCta />
+            </aside>
           </div>
         </article>
       </main>
-      <FooterV2 />
-    </div>
+      <SiteFooter />
+    </>
   );
 }

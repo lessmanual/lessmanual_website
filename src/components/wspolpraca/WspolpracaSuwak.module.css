@@ -1,0 +1,91 @@
+/* Trzy kroki współpracy widoczne naraz (audyt 09.12). Telefon: jeden pod drugim. Od 1024 px trzy kolumny, a numer,
+   tytuł, karta „My”, karta „Ty” i dopisek leżą w tych samych rzędach siatki (subgrid), więc karty różnych kroków
+   zaczynają się na jednej wysokości mimo różnej długości tekstów. */
+.gora {
+  display: grid;
+  justify-items: center;
+}
+
+/* Kolumna: plakietka (sama szerokość tekstu, przy lewej krawędzi filmu), pod nią ramka i transkrypcja na całą szerokość. */
+.film {
+  width: 100%;
+  max-width: 880px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.film > p:first-child {
+  margin: 0 0 12px;
+}
+
+.kroki {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 32px;
+}
+
+.krok {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.tytul {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Karty „My” i „Ty” jednakowe: cienka ramka, bez brązowego bloku (uwaga Bartka 09.12 o poważnym wyglądzie). */
+.karta {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  width: 100%;
+  padding: 16px 20px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.etykieta {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.tekst {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.dopisek {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.dowod {
+  margin-top: 40px;
+}
+
+@media (min-width: 1024px) {
+  .kroki {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .krok {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}

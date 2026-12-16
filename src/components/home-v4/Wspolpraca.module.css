@@ -1,0 +1,17 @@
+/* Link „Zacznij od Mapy AI” (LinkMapyAI); reszta dawnej sekcji Współpraca przeszła do components/wspolpraca/. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--sea-hover);
+  }
+}

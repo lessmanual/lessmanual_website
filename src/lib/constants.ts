@@ -15,7 +15,6 @@ export const CALENDLY_URL =
   "https://cal.com/bart%C5%82omiej-chudzik-2en6pt/30min";
 export const EMAIL = "kontakt@lessmanual.ai";
 export const GOOGLE_REVIEWS_URL = "https://g.page/r/lessmanual/review";
-export const AI_GROWTH_MAP_URL = "/ai-growth-opportunity-map";
 
 export const HERO_ROTATOR_WORDS = ["klienci", "wyniki", "zyski"];
 
@@ -188,7 +187,7 @@ export const REVIEWS = [
     meta: "Lokalny przewodnik · 129 opinii",
     before: "Godziny na ręczne publikacje",
     after: "Automatyzacja social media",
-    text: `Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.`,
+    text: `Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”. Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.`,
   },
   {
     name: "Dawid Kar",

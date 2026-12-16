@@ -1,0 +1,65 @@
+# Panel firmy: wszystkie boty i systemy AI w jednym miejscu
+
+> Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 283 sprawy, 147 doszło do rozmowy albo oferty.
+
+> Source: https://www.lessmanual.ai/systemy/panel-firmy
+> Generated: 2026-12-12T14:16:02.779Z
+
+---
+
+Działa u klientów, dane przykładowe
+
+# Panel firmy: jedno miejsce z wynikami wszystkich systemów
+
+Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. U jednego z klientów zebrał 283 sprawy, a 147 z nich doszło do rozmowy albo oferty.
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Efekt
+
+U klienta z branży recyklingu: od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty, a odrzucone mają podany powód.
+
+## Problem
+
+Gdy w firmie pracuje kilka systemów, każdy wysyła wyniki w inne miejsce. Właściciel nie wie, co faktycznie działa, ile spraw trafiło do handlowców i co się z nimi stało.
+
+## Jak działa
+
+1.  Panel zbiera wyniki ze wszystkich systemów połączonych z nim.
+2.  Przy każdej sprawie widać handlowca i jego ocenę: oferta, kontakt albo odrzucenie z powodem.
+3.  Sprawy, które czekają na ocenę, są widoczne przy konkretnej osobie.
+4.  Właściciel widzi stan bez pytania zespołu.
+
+## Pytania o ten system
+
+Kiedy warto zbudować panel?
+
+Gdy w firmie działa więcej niż jeden system i chcesz widzieć ich wyniki w jednym miejscu. U naszego klienta panel powstał jako kolejny etap po pierwszych systemach.
+
+Czy panel pokazuje tylko liczby?
+
+Pokazuje konkretne sprawy z oceną handlowca, więc widać, co z nich wynikło.
+
+Ile kosztuje taki system?
+
+Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac.
+
+## Jak zaczynamy
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.
+
+Czym jest Mapa AI firmy?
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
+Szybki pilot to dwa tygodnie budowy jednego procesu na próbce Twoich danych.
+
+## Inne systemy
+
+-   [Dokumenty i maile bez przepisywania](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+-   [Klienci z powodem do rozmowy](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+-   [Treści z pytań Twoich klientów](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)

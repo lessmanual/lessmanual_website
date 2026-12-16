@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
-import { trackEvent } from "@/lib/analytics";
+import { nazwyCookiesGa, trackEvent, zbudujSkryptGa, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
 
 describe("trackEvent", () => {
   afterEach(() => {
@@ -33,5 +34,42 @@ describe("trackEvent", () => {
         },
       ],
     ]);
+  });
+});
+
+describe("zbudujSkryptGa", () => {
+  it("denies all consent types by default before config and never uses anonymize_ip", () => {
+    const skrypt = zbudujSkryptGa("G-TEST123");
+    expect(skrypt.indexOf("'consent','default'")).toBeLessThan(skrypt.indexOf("'config'"));
+    for (const klucz of ["analytics_storage", "ad_storage", "ad_user_data", "ad_personalization"]) {
+      expect(skrypt).toContain(`${klucz}:'denied'`);
+    }
+    expect(skrypt).not.toContain("anonymize_ip");
+    expect(skrypt).toContain('"G-TEST123"');
+  });
+});
+
+describe("nazwyCookiesGa", () => {
+  it("picks only Google Analytics cookie names", () => {
+    expect(nazwyCookiesGa("a=1; _ga=GA1.1.2; _ga_ABC123=x; _gid=3; inne=4")).toEqual([
+      "_ga",
+      "_ga_ABC123",
+      "_gid",
+    ]);
+    expect(nazwyCookiesGa("")).toEqual([]);
+  });
+});
+
+// Zdarzenie kluczowe GA4 to `form_submit`. Gdy trasa odsiewu je wysyła, raport liczy odmowy jako leady.
+describe("zdarzenie odsiewu", () => {
+  it("ma własną nazwę, różną od form_submit", () => {
+    expect(ZDARZENIE_ODSIEWU).toBe("form_odsiew");
+    expect(ZDARZENIE_ODSIEWU).not.toBe("form_submit");
+  });
+
+  it("LeadForm wysyła form_submit tylko dla tras z rozmową lub dużej firmy, nigdy dla odsiewu", () => {
+    const zrodlo = readFileSync("src/components/form/LeadForm.tsx", "utf-8");
+    expect(zrodlo).not.toMatch(/trackEvent\("form_submit",\s*\{\s*route:\s*"odsiew"/);
+    expect(zrodlo).toContain("trackEvent(ZDARZENIE_ODSIEWU");
   });
 });

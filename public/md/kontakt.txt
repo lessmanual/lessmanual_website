@@ -1,73 +1,44 @@
-# Kontakt | LessManual
+# Umów rozmowę | LessManual
 
-> Porozmawiajmy o procesie, który zabiera czas Twojemu zespołowi. Zarezerwuj rozmowę lub napisz na kontakt@lessmanual.ai.
+> Odpowiedz na 7 krótkich pytań o firmę i wybierz termin rozmowy z Bartkiem. Formularz zajmuje około 2 minut.
 
 > Source: https://www.lessmanual.ai/kontakt
-> Generated: 2026-07-27T08:27:42.947Z
+> Generated: 2026-12-12T14:16:03.252Z
 
 ---
 
-KONTAKT
+# Umów rozmowę
 
-# Porozmawiajmy
-o Twoim projekcie.
+Wolisz napisać? [kontakt@lessmanual.ai](mailto:kontakt@lessmanual.ai)
 
-Zarezerwuj rozmowę. Sprawdzimy, który proces zabiera najwięcej czasu i czy automatyzacja ma w nim sens.
+[Wizytówka w Google](https://www.google.com/maps?cid=10191824326439953363)
 
-DANE KONTAKTOWE
+[LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197)
 
-## Napisz lub zarezerwuj slot.
+Pytanie 1 z 7
 
-Wolisz maila? Napisz bezpośrednio. Wolisz rozmowę? Wybierz termin w kalendarzu po prawej.
+## Co dziś zabiera Wam najwięcej ręcznej pracy?
 
-EMAIL
+Możesz zaznaczyć kilka. Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.
 
-[kontakt@lessmanual.ai](mailto:kontakt@lessmanual.ai)
+Przepisywanie dokumentów i faktur
 
-ADRES
+Maile i korespondencja
 
-Cendrowice, ul. Długa 33
+Zamówienia i zapytania od klientów
 
-LINKEDIN
+Przygotowanie ofert i wycen
 
-[linkedin.com/in/bartlomiej-chudzik-7aa740197](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197)
+Raporty i zestawienia dla mnie
 
-CZAS ODPOWIEDZI
+Szukanie informacji w mailach, plikach i programach
 
-Odpowiadam osobiście
+Szukanie klientów, zleceń i przetargów
 
-LessManual Bartłomiej Chudzik
-NIP 1231589909
-JDG od 09.10.2025
+Odbieranie telefonów
 
-[Zarezerwuj rozmowę (15 min)→](https://cal.com/bart%C5%82omiej-chudzik-2en6pt/30min)
+Programy, które się nie łączą
 
-REZERWACJA ROZMOWY
+Inne
 
-SZYBKIE ODPOWIEDZI
-
-## Najczęściej pytasz o...
-
-Kilka pytań które pojawiają się na każdej rozmowie. Pełna lista odpowiedzi dostępna na stronie FAQ.
-
-Czy to zadziała w mojej branży?+
-
-Jak szybko zobaczę wyniki?+
-
-Czy potrzebuję wiedzy technicznej?+
-
-[Wszystkie pytania i odpowiedzi →](/faq)
-
-Masz inne pytanie? Napisz na kontakt@lessmanual.ai lub zarezerwuj rozmowę wyżej.
-
-Pierwszy krok: diagnoza procesu
-
-## Zacznij od procesu, który zabiera najwięcej czasu.
-
-Mapa pokaże pierwszy proces do automatyzacji, źródła potrzebne do działania agenta i sposób kontroli wyniku. Jeśli wdrożenie nie ma sensu, powiem Ci to wprost.
-
-[Sprawdź pierwszy proces do automatyzacji→](/ai-growth-opportunity-map)[Umów rozmowę o wdrożeniu](https://cal.com/bart%C5%82omiej-chudzik-2en6pt/30min)
-
-LessManual.ai · Bartłomiej Chudzik
-
-[Oferta](/oferta)[Blog](/blog)[FAQ](/faq)[Polityka prywatności](/legal/polityka-prywatnosci)[Cookies](/legal/polityka-cookies)[Regulamin](/legal/regulamin)
+Dalej

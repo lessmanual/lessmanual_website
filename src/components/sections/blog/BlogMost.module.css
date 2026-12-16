@@ -1,0 +1,47 @@
+/* Most z wpisu o kosztach do oferty: ten sam wygląd pudełka co „Umów rozmowę” pod nim (pages.module.css .ctaBox). */
+.most {
+  margin-top: 64px;
+  padding: 32px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.most h2 {
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+
+.plakietka {
+  margin: 0 0 12px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.most p {
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+.most .akapit {
+  margin: 20px 0 0;
+}
+
+.przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 520px) {
+  .most {
+    padding: 24px 20px;
+  }
+
+  .przyciski > a {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}

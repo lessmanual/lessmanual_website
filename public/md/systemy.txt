@@ -1,0 +1,154 @@
+# Wdrożenie AI w firmie: przykłady systemów | LessManual
+
+> Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
+
+> Source: https://www.lessmanual.ai/systemy
+> Generated: 2026-12-12T14:16:02.366Z
+
+---
+
+# Systemy AI dla firm, które już pracują u klientów
+
+Każda firma pracuje na innych programach, więc każdy system budujemy pod konkretną firmę. Poniżej przykłady z naszych wdrożeń.
+
+Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.
+
+## Systemy według działów
+
+Działa u klientów, dane przykładowe
+
+## Marketing
+
+### Treści z pytań Twoich klientów
+
+Działa w sklepie z oświetleniem LED od grudnia 2025
+
+Przed
+
+Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
+
+System
+
+System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
+
+Efekt
+
+Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-marketing)
+
+## Sprzedaż
+
+### Klienci z powodem do rozmowy
+
+Działa codziennie od 12.10.2026
+
+Przed
+
+Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.
+
+System
+
+System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
+
+Efekt
+
+Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
+
+## Operacje
+
+### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
+
+Uruchomiony 15.10.2026
+
+Przed
+
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.
+
+System
+
+System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
+
+Efekt
+
+Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
+
+Obejrzyj film
+
+## Logistyka
+
+### Dokumenty i maile bez przepisywania
+
+Działa w zakładzie recyklingu od kwietnia 2026
+
+Przed
+
+Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
+
+System
+
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
+
+Efekt
+
+Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
+
+## Recepcja
+
+Dane przykładowe
+
+### Agent głosowy w recepcji
+
+Zbudowany dla poradni medycznej, oddany 21.09.2026
+
+Przed
+
+Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
+
+System
+
+Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
+
+Efekt
+
+Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
+
+Obejrzyj film
+
+## Dla całej firmy
+
+Działa u klientów, dane przykładowe
+
+### Panel firmy: jedno miejsce z wynikami wszystkich systemów
+
+Przed
+
+Gdy w firmie pracuje kilka systemów, każdy wysyła wyniki w inne miejsce. Właściciel nie wie, co faktycznie działa, ile spraw trafiło do handlowców i co się z nimi stało.
+
+System
+
+Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą.
+
+Efekt
+
+Od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty.
+
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/panel-firmy)
+
+## Umów rozmowę o systemie dla Twojej firmy
+
+Formularz ma 7 pytań i zajmuje około 2 minut. Na końcu wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem.
+
+[Umów rozmowę](https://www.lessmanual.ai/#formularz)
+
+Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.

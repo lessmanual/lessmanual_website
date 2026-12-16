@@ -1,0 +1,59 @@
+/* FAQ v4: jedna kolumna z wyśrodkowanym nagłówkiem (audyt 09.12: tytuł w lewej kolumnie łamał oś reszty strony).
+   Nagłówek i odstępy sekcji: wspólne klasy .lm-h2 i .lm-sekcja. */
+.sekcja > div {
+  display: grid;
+  gap: 32px;
+}
+
+.lista {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  border-top: 1px solid var(--line);
+}
+
+.pytanie {
+  border-bottom: 1px solid var(--line);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary svg {
+  flex: none;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Plus zamienia się w minus przez ukrycie pionowej kreski. */
+.pytanie[open] .summary :global(.lm-plus-v) {
+  opacity: 0;
+}
+
+.odpowiedz {
+  margin: 0;
+  max-width: 66ch;
+  padding: 0 0 22px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,61 @@
+/* Części sekcji Współpraca. Nagłówek i lead biorą styl ze wspólnych klas (.lm-h2, .lm-lead--srodek w globals.css):
+   audyt 09.12 wykazał, że wstępy sekcji stały raz po lewej, raz na środku. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  /* Cel dotyku min. 44 px (audyt 09.12: link miał 27 px). */
+  min-height: 44px;
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--sea-hover);
+  }
+}
+
+.obietnice {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.obietnica {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.obietnicaH3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.obietnicaTekst {
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+
+/* Link Mapy AI stoi na środku jak wstęp sekcji, nie przy lewej krawędzi (audyt 09.12). */
+.mapa {
+  margin-top: 24px;
+  text-align: center;
+  font-size: var(--fs-body);
+}
+
+@media (min-width: 768px) {
+  .obietnice {
+    grid-template-columns: 1fr 1fr;
+  }
+}

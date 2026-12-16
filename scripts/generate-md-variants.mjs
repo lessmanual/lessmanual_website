@@ -5,27 +5,31 @@
  * converts to markdown via turndown, writes to public/md/.
  *
  * Prereq: npm i -D turndown jsdom
- * Run: npm run md:gen (requires `next start -p 3000` or `next dev` running)
+ * Run: npm run md:gen (requires `npm run dev` on port 3000, albo MD_GEN_BASE=<adres serwera `next dev --webpack`>)
+ *
+ * Tylko serwer `next dev --webpack`: selektory w przygotujDom() szukają nazw klas modułów CSS z webpacka
+ * („Karty_efekt__…”). Build produkcyjny (turbopack) nazywa je „Karty-module__…__efekt”, selektory nic nie łapią
+ * i słowa się zlepiają (12.12.2026). Dlatego generate() przerywa, gdy widzi nazwy klas turbopacka.
  */
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import { JSDOM } from "jsdom";
 import TurndownService from "turndown";
 
+// Te same trasy co MARKDOWNABLE_ROUTES w src/middleware.ts i ALLOWED w src/app/md/[[...slug]]/route.ts.
+// /blog celowo poza listą (R6 P6, 10.12): lista wpisów zmienia się z bazy, a statyczna kopia z 27.07 linkowała wpisy z noindex.
+// Do 08.12.2026 lista zawierała nieistniejące /oferta/*, a warianty markdown zostały z wersji 3 strony
+// (10 pytań w formularzu, stara ocena), więc boty z Accept: text/markdown dostawały nieaktualny tekst.
 const ROUTES = [
   "/",
-  "/faq",
+  "/systemy",
+  "/systemy/odczyt-dokumentow",
+  "/systemy/okazje-sprzedazowe-i-przetargi",
+  "/systemy/panel-firmy",
+  "/systemy/tresci-sklepu-pod-google",
   "/o-nas",
+  "/faq",
   "/kontakt",
-  "/ai-growth-opportunity-map",
-  "/oferta",
-  "/oferta/hot-lead-catcher",
-  "/oferta/pipeline-machine",
-  "/oferta/content-machine",
-  "/oferta/obsluga-klienta",
-  "/oferta/generator-ofert",
-  "/oferta/indywidualne-wdrozenia",
-  "/blog",
 ];
 
 const BASE = process.env.MD_GEN_BASE || "http://localhost:3000";
@@ -38,6 +42,44 @@ const turndown = new TurndownService({
   bulletListMarker: "-",
 });
 turndown.remove(["script", "style", "noscript", "nav", "footer", "aside"]);
+// Kafle i pokoje działów to przyciski jeden obok drugiego bez tekstu między nimi; bez reguły turndown skleja je w jedno
+// słowo („RecepcjaMarketingSprzedażOperacjeLogistyka”). Każdy dział jako osobny punkt listy.
+turndown.addRule("przyciskDzialu", {
+  filter: (node) => node.nodeName === "BUTTON" && ["hero-klawisz", "pokoj"].includes(node.getAttribute("data-qa") ?? ""),
+  replacement: (tresc) => `\n- ${tresc.trim()}\n`,
+});
+// Zakładki panelu (Przykład / Opinia / Pomysły oraz wybór rozmowy) to też przyciski jeden obok drugiego: lista, nie jedno słowo.
+turndown.addRule("zakladka", {
+  filter: (node) => node.nodeName === "BUTTON" && node.getAttribute("role") === "tab",
+  replacement: (tresc) => `\n- ${tresc.trim()}\n`,
+});
+
+/**
+ * Przygotowanie DOM przed konwersją. Na stronie spacje i zawijanie robi CSS (flex, display:block na spanach),
+ * a turndown widzi sąsiednie <span> bez tekstu między nimi i skleja je w jedno słowo („AgentDzień dobry”).
+ * Zmiany dotyczą tylko wersji dla botów; treść widoczna dla człowieka zostaje ta sama.
+ */
+function przygotujDom(root) {
+  const doc = root.ownerDocument;
+  // Inicjał awatara („D” przed „Dawid Kar”) jest dekoracją z aria-hidden i dla czytnika też nie istnieje.
+  // Skrócona wersja podpisu zakładki („Pytanie”) dubluje pełną („Pytanie klienta”): na stronie przełącza je CSS.
+  for (const el of root.querySelectorAll('[aria-hidden="true"], [class*="Karty_krotka"]')) el.remove();
+  // Etykieta rozmowy i pola dokumentu: „Agent: Dzień dobry…”.
+  for (const el of root.querySelectorAll('[class*="zrodloEtykieta"]')) el.after(doc.createTextNode(": "));
+  // Nagłówek opinii: „imię · podpis”.
+  for (const kto of root.querySelectorAll('[class*="Karty_kto"]')) {
+    for (const dziecko of Array.from(kto.children).slice(1)) dziecko.before(doc.createTextNode(" · "));
+  }
+  // Nagłówek efektu i jego opis to dwa spany obok siebie: każdy własnym akapitem.
+  for (const el of root.querySelectorAll('[class*="Karty_efekt"]')) {
+    for (const span of [el.previousElementSibling, el]) {
+      if (span?.tagName !== "SPAN") continue;
+      const akapit = doc.createElement("p");
+      akapit.innerHTML = span.innerHTML;
+      span.replaceWith(akapit);
+    }
+  }
+}
 
 async function generate(route) {
   const url = `${BASE}${route}`;
@@ -47,12 +89,21 @@ async function generate(route) {
     return { route, status: "skip", reason: `HTTP ${res.status}` };
   }
   const html = await res.text();
+  if (/class="[^"]*-module__/.test(html)) {
+    throw new Error("serwer daje nazwy klas turbopacka (build produkcyjny); uruchom `next dev --webpack` i podaj MD_GEN_BASE");
+  }
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   const main = doc.querySelector("main") || doc.body;
+  przygotujDom(main);
   const md = turndown
     .turndown(main.innerHTML)
-    .replace(/\]\(([^)\n]+)\)(?=\[)/g, "]($1)\n\n");
+    .replace(/\]\(([^)\n]+)\)(?=\[)/g, "]($1)\n\n")
+    // Wersja dla botów jest czytana poza stroną: adresy względne i obrazki z /_next/image nic im nie dają.
+    .replace(/\]\(\/(?!\/)/g, `](${PUBLIC_BASE}/`)
+    // Twarde spacje po jednoliterowych spójnikach (src/lib/twarde-spacje.ts) służą łamaniu linii na stronie; w tekście
+    // dla botów nic nie dają, a utrudniałyby wyszukiwanie fraz, więc wracają do zwykłych spacji.
+    .replaceAll("\u00A0", " ");
 
   const title = doc.querySelector("title")?.textContent || "LessManual";
   const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";

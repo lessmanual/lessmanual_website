@@ -1,406 +1,1045 @@
-# Automatyzacja AI dla firm B2B | LessManual
+# Automatyzacja AI dla firm: systemy na miarę | LessManual
 
-> Wdrażamy agentów AI do sprzedaży, contentu i obsługi klienta. Zaczynamy od diagnozy procesu, potem budujemy, uruchamiamy i utrzymujemy system.
+> Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-07-29T11:34:07.012Z
+> Generated: 2026-12-12T14:16:02.212Z
 
 ---
 
-Automatyzacja AI dla firm B2B
+Dla właścicieli firm, którzy wszystkiego pilnują sami
 
-# Zdejmujemy ręczną pracę ze sprzedaży, contentu i obsługi klienta.
+# Mniej ręcznej pracy, _więcej kontroli_ nad firmą.
 
-Audytujemy proces i KPI, porządkujemy źródła, dobieramy integracje, budujemy system i testujemy go na realnych danych. Potem uruchamiamy całość, przekazujemy dokumentację i możemy odpowiadać za dalszą opiekę. System pracuje na zatwierdzonych danych i przekazuje wyjątki człowiekowi.
+Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy.
 
-dane Twojej firmy·jasne reguły·kontrola człowieka·wdrożenie i utrzymanie
+[Umów rozmowę z Bartkiem](https://www.lessmanual.ai/#formularz)
 
-[Sprawdź pierwszy proces do automatyzacji→](/ai-growth-opportunity-map)
+Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 
-[Porozmawiaj o wdrożeniu](https://cal.com/bart%C5%82omiej-chudzik-2en6pt/30min)
+Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.
 
-MDMPCA
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-1-169-plakat.jpg&w=2048&q=75)
 
-5.0·6 opinii Google · 20\+ firm B2B · 24 wdrożenia
+Co mówi lektor
 
-lessmanual-cli · hot-lead-catcher● live
+Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Twojej głowie? LessManual buduje systemy AI, które przejmują tę pracę. Każdy pod Twoje programy i według Twoich zasad. Robimy to dla firm od 10 do 100 osób. System odbiera telefony, odpisuje na maile, przyjmuje zamówienia i szuka klientów. Na danych Twojej firmy. Ty ustalasz, czego mu nie wolno, na przykład obiecywać rabatów. A każdy jego ruch widzisz w panelu. Zaczynamy od rozmowy z Bartkiem, bez opłat. Potem dostajesz na piśmie zakres i efekt. Pierwszy system testujemy na nowych sprawach, a po starcie dalej się nim opiekujemy. Napisz, co dziś zabiera Ci najwięcej czasu.
 
-$
+-   24+ firm
+-   31 wdrożeń
+-   5,0 w Google (4 opinie)
 
-Mapa pierwszego procesu AIdiagnoza przed wdrożeniem
+> „To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.”
 
-![Arek Skuza](/_next/image?url=%2Farek-skuza.jpg&w=96&q=75)
+![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/_next/image?url=%2Fimages%2Fopinie%2Fmarcin-pietrasik.jpg&w=64&q=75)★★★★★ Marcin Pietrasik, opinia w Google
 
-LinkedIn · 2026
+## Gdzie u Ciebie ucieka najwięcej czasu?
 
-“Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.” \- Arek Skuza, CEO and boards advisor on AI Powered Growth
+Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
 
-Gdzie znika czas
+- Recepcja
+- Marketing
+- Sprzedaż
+- Operacje
+- Logistyka
 
-## Firma rośnie. Ręczna praca rośnie razem z nią.
+## Systemy, które już pracują u naszych klientów
 
-Automatyzujemy jeden proces na raz, zaczynając tam, gdzie powtarzalna praca kosztuje najwięcej czasu albo tworzy największe ryzyko błędu.
+Każdy z tych systemów zbudowaliśmy pod programy i sposób pracy jednej firmy.
 
-### Sprzedaż
+Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.
 
-Handlowcy uzupełniają CRM, składają podsumowania i poprawiają wyceny zamiast rozmawiać z klientami.
+1.  Kliknij pokój
+2.  Obejrzyj film
+3.  Zobacz przykład
 
-### Obsługa klienta
+Pokażę system, który pracuje w wybranym pokoju.
 
-Te same pytania wracają przez email, chat i telefon, a trudne sprawy giną między kanałami.
+- Recepcja
+- Marketing
+- Sprzedaż
+- Operacje
+- Logistyka
 
-### Content i SEO
+### Recepcja
 
-Pomysły czekają w notatkach, publikacje są nieregularne, a tekst z AI wymaga pisania od nowa.
+Agent głosowy w recepcji
 
-### Operacje
+Zbudowany dla poradni medycznej, oddany 21.09.2026
 
-Dane z maili i dokumentów są ręcznie przepisywane do systemów, choć reguły procesu są powtarzalne.
+Inny system
 
-Obszary wdrożeń AI
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-## System dopasowany do procesu, nie gotowy bot do wszystkiego.
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Frecepcja%2Frecepcja-v2-169.jpg&w=2048&q=75)
 
-Najczęściej pomagamy firmom w regularnym contencie, obsłudze zapytań i sprzedaży B2B. Inne procesy bierzemy na warsztat, gdy diagnoza pokazuje większą oszczędność czasu albo mniejsze ryzyko błędu.
+Co mówi lektor
 
-· GŁÓWNY OBSZAR
+Dzwoni klient, a wszyscy są zajęci. Po czwartym sygnale dzwoni już gdzie indziej. Dzień dobry, tu asystentka AI. W czym mogę pomóc? Chciałam przełożyć wizytę z czwartku. W piątek mam wolne o 10:30 albo o 14:00. Która godzina Pani pasuje? 10:30. Przełożone na piątek, 10:30. Agent umawia i przekłada wizyty w Twoim kalendarzu. Na pytania o usługi odpowiada z wiedzy Twojej firmy. Od razu mówi, że jest asystentem AI. Nie udziela porad i nie obiecuje rabatów. Sprawę spoza swojej listy przekazuje zespołowi, już opisaną. Odbiera w godzinach, które ustalisz, także wieczorem. A rano masz listę rozmów i spraw do załatwienia. Zacznij od listy spraw, które dziś załatwiacie przez telefon.
 
-### Content i SEO
+Przed
 
-System przygotowuje treści na podstawie źródeł firmy, sprawdza fakty i prowadzi materiał do akceptacji oraz publikacji.
-
-regularnośćźródła, publikacja, dystrybucja
-
-[Zobacz system→](/oferta/content-machine)
-
-· GŁÓWNY OBSZAR
-
-online · 23:47
-
-Czy muszę zatrudnić kolejną osobę?
-
-Najpierw sprawdzimy wolumen spraw i kanały. Potem dobierzemy proces.
-
-### Obsługa klienta
-
-Agent odpowiada na podstawie bazy wiedzy, zbiera kontekst sprawy i przekazuje człowiekowi to, co wymaga decyzji.
-
-mniej kolejekemail, chat, telefon, eskalacje
-
-[Zobacz system→](/oferta/obsluga-klienta)
-
-· GŁÓWNY OBSZAR
-
-kontekst-konta.json
-
-sygnał firmy: potwierdzony
-
-powód kontaktu: konkretny
-
-→ wiadomość oparta na źródle
-
-→ redakcja języka
-
-→ gotowe do kontroli
-
-### Sprzedaż B2B
-
-System wybiera właściwe firmy, sprawdza publiczny powód kontaktu i przygotowuje wiadomość do kontroli przed wysyłką.
-
-trafnośćwłaściwa firma, powód kontaktu, źródło
-
-[Zobacz system→](/oferta/pipeline-machine)
-
-diagnoza-procesu.yml
-
-proces: niestandardowyzakres
-
-integracje: ERP + CRM + bazazmapowane
-
-wycena: po diagnoziegotowa
-
-→ jasny zakres i cena
-
-### Inne procesy w firmie
-
-Jeśli największy problem leży w ofertowaniu, obiegu dokumentów, danych lub integracji systemów, zaczynamy od diagnozy i projektujemy rozwiązanie pod ten proces.
-
-[Zobacz wszystkie możliwości→](/oferta)
-
-Jak agent dochodzi do wyniku
-
-## Agent AI nie powinien zgadywać. Powinien działać według reguł firmy.
-
-Nie oddajemy Ci kolejnego okna do wpisywania promptów. Budujemy kontrolowany proces, który łączy dane, reguły i odpowiedzialność.
-
-01
-
-### Źródła
-
-Agent korzysta z bazy wiedzy, cennika, CRM i innych zatwierdzonych źródeł firmy.
-
-02
-
-### Reguły
-
-Proces określa, co system może zrobić sam, kiedy ma dopytać i czego nie wolno mu zgadywać.
-
-03
-
-### Kontrola
-
-Wynik przechodzi sprawdzenie faktów, danych i ustalonych kryteriów jakości.
-
-04
-
-### Człowiek
-
-Wyjątki, decyzje i działania o większym ryzyku trafiają do właściwej osoby.
-
-5.0 · Google Reviews · 6 opinii
-
-## Klienci chcą wiedzieć, co system zmieni w codziennej pracy.
-
-M
-
-Marcin Pietrasik
-
-Google Review · Lokalny przewodnik · 129 opinii
-
-Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same". Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
-
-D
-
-Dawid Kar
-
-Google Review · 1 opinia
-
-Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.
-
-M
-
-Maciej Osiecki
-
-Google Review · 7 opinii
-
-Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!
-
-P
-
-Paweł Muchewicz
-
-Google Review · 3 opinie
-
-Pełen profesjonalizm i konkretne podejście do biznesu – współpraca z Bartkiem to czysta przyjemność. Dzięki wdrożeniom LessManual.ai zaoszczędziliśmy mnóstwo czasu, który wcześniej marnowaliśmy na powtarzalne zadania. Zdecydowanie polecam każdemu, kto chce usprawnić swoją firmę!
-
-C
-
-CreativeDanceRumia
-
-Google Review · 15 opinii
-
-Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.
-
-KTO BUDUJE
-
-![Bartłomiej Chudzik - LessManual](/_next/image?url=%2Fbartek.jpg&w=256&q=75)
-
-Bartłomiej Chudzik
-
-CEO & Solution Architect
-
-LessManual prowadzę osobiście. Łączę doświadczenie z operacji B2B z projektowaniem agentów AI, które mają działać w codziennej pracy firmy, a nie tylko dobrze wyglądać na prezentacji.
-
-Każde wdrożenie zaczynam od procesu i kosztu błędu. Dopiero potem dobieram technologię, zakres pilota i sposób utrzymania. Przez 8 lat w logistyce B2B widziałem, ile czasu zjada ręczne przenoszenie danych i pilnowanie powtarzalnych kroków.
-
-20+firm B2B
-
-24wdrożeń
-
-5★ Google
-
-8 latoperacji B2B
-
-[Więcej o firmie →](/o-nas)
-
-Proces
-
-## Od procesu do działającego systemu.
-
-Wdrożenie ma zamknięty zakres i wynik, który da się sprawdzić. Każdy etap kończy się konkretną decyzją albo materiałem do odbioru.
-
-01diagnoza
-
-### Audyt procesu i KPI
-
-Liczymy koszt obecnej pracy, ryzyko błędu i ustalamy mierzalne kryteria odbioru.
-
-02dane
-
-### Źródła i baza wiedzy
-
-Zbieramy zatwierdzone materiały, porządkujemy dostęp i zapisujemy granice działania systemu.
-
-03projekt
-
-### Narzędzia i integracje
-
-Dobieramy technologię do procesu i łączymy tylko systemy potrzebne w uzgodnionym zakresie.
-
-04wdrożenie
-
-### Budowa systemu
-
-Budujemy działający przepływ z regułami, kontrolą wyniku i bezpiecznym przekazaniem wyjątków.
-
-05odbiór
-
-### Testy na realnych danych
-
-Sprawdzamy typowe sprawy, błędy i wyjątki na przykładach z firmy, a wynik porównujemy z KPI.
-
-06start
-
-### Uruchomienie i dokumentacja
-
-Włączamy system do codziennej pracy, opisujemy obsługę i przekazujemy plan miesięcznej opieki.
-
-Model współpracy
-
-## Zakres i wycena po diagnozie procesu.
-
-Jednorazowe wdrożenie kupuje działający i przetestowany system. Miesięczna opieka kupuje ciągłość działania w ustalonym zakresie. Konkretne warunki i cenę podajemy po diagnozie.
-
-Jednorazowe wdrożenie
-
-### Działający system z zamkniętym zakresem
-
--   ✓Audyt procesu, kosztu obecnej pracy i KPI
--   ✓Zatwierdzone źródła, baza wiedzy i reguły
--   ✓Dobór narzędzi oraz istniejących integracji
--   ✓Budowa, testy na realnych danych i uruchomienie
--   ✓Dokumentacja oraz kryteria odbioru
-
-Miesięczna opieka
-
-### Ciągłość i jakość istniejącego systemu
-
--   ✓Monitoring i naprawy w istniejącym zakresie
--   ✓Aktualizacje wiedzy i zatwierdzonych źródeł
--   ✓Zmiany w API dla istniejących integracji
--   ✓Kontrola jakości i wyjątków
--   ✓Optymalizacja i raport z działania
+Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
 
 System
 
-Start
+Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
 
-Dalej
+Efekt
 
-Kiedy pasuje
+Odbiera i umawia, także wieczorem
 
-Content Machine
+Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
 
-content i SEO
+Czego nie zrobi
 
-wdrożenie
+-   Nie udziela porad i nie daje rabatów.
+-   Nie wpisze terminu, którego nie ma w Twoim kalendarzu.
 
-miesięczna obsługa
+-   Przełożenie wpisuje sam, gdy program na to pozwala. Jeśli nie, przekazuje je recepcji gotowe do kliknięcia.
+-   Agent mówi na początku, że rozmowa może być nagrywana. Zbiera tylko dane potrzebne do wizyty.
 
-dla firm, które chcą stały content bez zatrudniania zespołu
+- Przykład
+- Opinia
+- Pomysły
 
-Customer Operations AI
+Dane przykładowe
 
-obsługa zapytań i spraw
+### Rozmowa zamienia się w zgłoszenie
 
-wdrożenie
+Wybierz rozmowę i zobacz, co agent zapisał dla zespołu.
 
-miesięczna obsługa
+- Umówienie wizyty
+- Przełożenie wizyty
+- Status zamówienia
 
-dla firm z rosnącym wolumenem pytań, maili i spraw
+Rozmowa po godzinach, 18:42
 
-Premium Cold Email+
+Agent: Dzień dobry, w czym mogę pomóc?
 
-sprzedaż B2B
+Klient: Mówi Anna Kowalczyk. Chcę umówić pierwszą wizytę u dermatologa.
 
-wdrożenie
+Agent: Mam wolny wtorek o 9:30. Zapisać?
 
-miesięczna obsługa
+Klient: Tak, poproszę.
 
-dla kampanii, gdzie jakość listy i personalizacji ma wygrać z wolumenem
+Zgłoszenie dla zespołu
 
-Indywidualne wdrożenie
+Dzwoni
 
-niestandardowy proces
+Anna Kowalczyk
 
-po diagnozie
+Sprawa
 
-utrzymanie
+Pierwsza wizyta, dermatolog
 
-gdy trzeba połączyć dane, narzędzia i decyzje w jeden proces
+Termin
 
-Po wdrożeniu bierzemy odpowiedzialność za działanie i rozwój rozwiązania. Utrzymujemy hosting oraz uzgodnione narzędzia, monitorujemy jakość, naprawiamy błędy, aktualizujemy bazę wiedzy i ulepszamy istniejący workflow. Koszty mieszczą się w miesięcznej opiece do limitów zapisanych w ofercie. Nowy moduł, kanał lub integracja dostaje osobny zakres i wycenę.
+Wtorek, 9:30, wpisany do kalendarza
 
-**Granica zakresu:** Nowe funkcje, kanały, integracje, migracje i większe przebudowy wyceniamy osobno.
+Zrobione
 
-Dokładną częstotliwość monitoringu i raportowania, czas reakcji, limity narzędzi oraz zakres zmian zapisujemy w indywidualnej ofercie i umowie.
+Potwierdzenie wysłane SMS-em
 
-Próbkę testową, progi jakości, wolumen i definicję błędu krytycznego ustalamy przed startem.
+Zbudowany dla poradni medycznej, oddany 21.09.2026
 
-Jasny zakres · cena po diagnozie · utrzymanie systemu w zakresie
+Agent: Dzień dobry, w czym mogę pomóc?
 
-[Sprawdź pierwszy proces do automatyzacji→](/ai-growth-opportunity-map)
+Klient: Chcę przełożyć wizytę z czwartku. Mówi Jan Wiśniewski.
 
-Pytania przed wdrożeniem
+Agent: Mam wolny poniedziałek o 10:00. Pasuje?
 
-## Co warto wiedzieć, zanim wybierzesz pierwszy proces.
+Zgłoszenie dla zespołu
 
-Technologia jest dopiero drugim krokiem. Najpierw trzeba ustalić źródła, granice działania i wynik, który da się sprawdzić.
+Dzwoni
 
-Ile kosztuje wdrożenie AI w firmie?+
+Jan Wiśniewski
 
-Wycena powstaje po diagnozie procesu. Na koszt wpływają źródła danych, integracje, wolumen spraw, ryzyko błędu i zakres utrzymania. Przed startem dostajesz konkretny zakres, termin i cenę.
+Sprawa
 
-Od którego procesu zacząć automatyzację?+
+Przełożenie wizyty
 
-Najlepszy pierwszy proces jest powtarzalny, zabiera mierzalny czas i ma jasny wynik. AI Growth Opportunity Map pomaga porównać możliwości i wybrać miejsce, w którym wdrożenie ma największy sens.
+Nowy termin
 
-Czy agent AI może pracować na danych naszej firmy?+
+Poniedziałek, 10:00
 
-Tak. Przed wdrożeniem ustalamy zatwierdzone źródła, dostęp i granice działania. Agent korzysta z danych potrzebnych do danego procesu, a uprawnienia dobieramy do jego roli.
+Do kogo
 
-Co dzieje się, gdy AI nie zna odpowiedzi?+
+Recepcja, mail z prośbą o zmianę
 
-System nie powinien zgadywać. Może dopytać, oznaczyć brak danych albo przekazać sprawę człowiekowi. Zasady eskalacji ustalamy przed uruchomieniem na produkcji.
+Zbudowany dla poradni medycznej, oddany 21.09.2026
 
-Ile czasu zespół musi poświęcić na wdrożenie?+
+Klient: Mówi Ewa Lis. Kiedy przyjdzie zamówienie 5120?
 
-Zespół dostarcza materiały źródłowe, dostęp do potrzebnych systemów i feedback z pilota. LessManual odpowiada za projekt procesu, budowę, testy, uruchomienie i późniejsze utrzymanie.
+Agent: Wyjechało dziś rano, kurier będzie jutro do 14:00. Wysłać numer przesyłki SMS?
 
-Co obejmuje miesięczna opieka po wdrożeniu?+
+Klient: Tak, poproszę.
 
-Po wdrożeniu bierzemy odpowiedzialność za działanie i rozwój rozwiązania. Utrzymujemy hosting oraz uzgodnione narzędzia, monitorujemy jakość, naprawiamy błędy, aktualizujemy bazę wiedzy i ulepszamy istniejący workflow. Koszty mieszczą się w miesięcznej opiece do limitów zapisanych w ofercie. Nowy moduł, kanał lub integracja dostaje osobny zakres i wycenę.
+Zgłoszenie dla zespołu
 
-Pierwszy krok: diagnoza procesu
+Dzwoni
 
-## Zacznij od procesu, który zabiera najwięcej czasu.
+Ewa Lis
 
-Mapa pokaże pierwszy proces do automatyzacji, źródła potrzebne do działania agenta i sposób kontroli wyniku. Jeśli wdrożenie nie ma sensu, powiem Ci to wprost.
+Sprawa
 
-[Sprawdź pierwszy proces do automatyzacji→](/ai-growth-opportunity-map)
+Status zamówienia 5120
 
-[Umów rozmowę o wdrożeniu](https://cal.com/bart%C5%82omiej-chudzik-2en6pt/30min)
+Odpowiedź
 
-LessManual.ai · Bartłomiej Chudzik
+Dostawa jutro do 14:00
 
-[Oferta](/oferta)
+Zrobione
 
-[Blog](/blog)
+Numer przesyłki wysłany SMS
 
-[FAQ](/faq)
+W budowie dla sklepu internetowego
 
-[Polityka prywatności](/legal/polityka-prywatnosci)
+Bartosz Łaskawiec · CEO Eighteen Studio
 
-[Cookies](/legal/polityka-cookies)
+Referencja
 
-[Regulamin](/legal/regulamin)
+> Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. (…) Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.
+
+### Co możemy zbudować u Ciebie
+
+Możliwe u Ciebie
+
+-   oddzwonienie do klienta, który rozłączył się przed odebraniem
+-   zamówienie przyjęte przez telefon prosto do programu sprzedaży
+-   przypomnienie o wizycie dzień wcześniej, SMS-em albo telefonem
+-   rozmowa po angielsku albo niemiecku z klientem z zagranicy
+-   podsumowanie dnia z listą rozmów i spraw do załatwienia
+
+System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
+
+Chcę taki system
+
+### Marketing
+
+Treści z pytań Twoich klientów
+
+Działa w sklepie z oświetleniem LED od grudnia 2025
+
+Inny system
+
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Fmarketing%2Fmarketing-v2-169.jpg&w=2048&q=75)
+
+Co mówi lektor
+
+Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa? System zbiera pytania z maili od Twoich klientów i to, co ludzie wpisują w Google. Z nich powstają wpisy na bloga i posty z grafiką. Do tego scenariusze filmów do nagrania albo od razu gotowe krótkie filmy. Pisze na Twoich produktach i cenach, z przykładami z firmy. Nie wymyśla liczb ani opinii. I nic nie wychodzi bez Twojej akceptacji. Raz w tygodniu zatwierdzasz plan, a co miesiąc widzisz w raporcie, które treści przyniosły ruch. Napisz w formularzu pytanie, które klienci zadają Ci najczęściej.
+
+Przed
+
+Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
+
+System
+
+System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
+
+Efekt
+
+Nic nie wychodzi bez Twojego „ok”
+
+Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
+
+Czego nie zrobi
+
+-   Nie opublikuje niczego bez Twojej akceptacji.
+-   Nie wymyśli liczb ani opinii. Pisze tylko o produktach, które masz.
+
+-   Gotowe filmy i raport ruchu to rozszerzenie. Raport wymaga dostępu do Google Search Console.
+
+- Przykład
+- Opinia
+- Pomysły
+
+Działa u klientów, dane przykładowe
+
+### Plan wpisów do zatwierdzenia
+
+Wybierz źródło tematu i zobacz plan, który dostajesz do akceptacji.
+
+- Pytanie klienta
+- Nowy produkt
+- Stary wpis do odświeżenia
+
+Od: klient sklepu
+
+Czy lampy biurowe można podłączyć do czujnika ruchu? Ile to oszczędza w miesiącu?
+
+Plan do zatwierdzenia
+
+Wpis na bloga
+
+Czujnik ruchu w biurze: jak podłączyć
+
+Film, 30 s
+
+Ile oszczędza czujnik w miesiącu
+
+Publikacja
+
+Czwartek, po zatwierdzeniu
+
+Działa w dwóch sklepach, w pierwszym od grudnia 2025
+
+Nowy produkt w sklepie
+
+Nazwa: Panel LED 60×60, 36 W
+
+Kategoria: Oświetlenie biurowe
+
+Cecha: Barwa neutralna 4000 K
+
+Plan do zatwierdzenia
+
+Opis produktu
+
+Panel LED 60×60, 36 W
+
+Ranking
+
+Dopisany do „Oświetlenie biurowe”
+
+Film, 30 s
+
+Barwa 4000 K w biurze
+
+Działa w dwóch sklepach, w pierwszym od grudnia 2025
+
+Wpis na blogu sklepu
+
+Tytuł: Jak dobrać żarówki LED do salonu
+
+Ostatnia zmiana: marzec 2024
+
+W tekście: modele, których nie ma już w ofercie
+
+Z Google: coraz mniej wejść od pół roku
+
+Plan do zatwierdzenia
+
+Wpis do odświeżenia
+
+Jak dobrać żarówki LED do salonu
+
+Zmiana
+
+Modele z aktualnego katalogu sklepu
+
+Powód
+
+Temat nadal szukany, wpis traci wejścia
+
+Publikacja
+
+Po zatwierdzeniu, z nową datą
+
+Działa w dwóch sklepach, w pierwszym od grudnia 2025
+
+Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).
+
+Marcin Pietrasik · opinia w Google
+
+Opinia Google
+
+> Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”.
+
+[Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
+
+### Co możemy zbudować u Ciebie
+
+Możliwe u Ciebie
+
+-   filmy do mediów społecznościowych z jednego nagrania właściciela
+-   opisy produktów pisane na danych z katalogu albo hurtowni
+-   newsletter z nowościami do zatwierdzenia jednym kliknięciem
+-   odpowiedzi na opinie w Google w tonie Twojej firmy
+-   raport co miesiąc o tym, które wpisy dały ruch i zapytania
+
+System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
+
+Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
+### Sprzedaż
+
+Klienci z powodem do rozmowy
+
+Działa codziennie od 12.10.2026
+
+Inny system
+
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Fsprzedaz%2Fsprzedaz-v2-169.jpg&w=2048&q=75)
+
+Co mówi lektor
+
+Twoi handlowcy dzwonią do firm z listy z internetu? Na ślepo i często za późno. Najpierw opisujemy z Tobą profil Twojego klienta i to, gdzie go szukać. Codziennie system przegląda rejestry, przetargi, ogłoszenia o pracę, media społecznościowe i strony firm, także konkurencji. Szuka sygnałów, że firma może teraz kupić. Twój zespół sprzedaży ma w panelu powód kontaktu i ściągawkę przed rozmową. Do tego kontakt do osoby, która decyduje, i to, co rejestry mówią o finansach firmy. Firma bez sygnału nie trafia na listę. Przy każdym sygnale jest źródło i data, więc zespół wie, skąd go mamy. Opisz nam swojego najlepszego klienta, a system codziennie poszuka podobnych.
+
+Przed
+
+Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.
+
+System
+
+System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
+
+Efekt
+
+Powód kontaktu przy każdej firmie
+
+Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
+
+Czego nie zrobi
+
+-   Nie doda firmy bez sygnału i bez źródła.
+-   Nie pokaże firm, które wykluczysz.
+
+-   Źródła dobieramy do Twojej branży.
+-   Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.
+
+- Przykład
+- Opinia
+- Pomysły
+
+Działa u klientów, dane przykładowe
+
+### Sygnał zakupu zamienia się w kartę firmy
+
+Wybierz sygnał i zobacz ocenę firmy oraz następny krok.
+
+- Wiadomość z rynku
+- Rejestr firm
+- Ogłoszenie o pracę
+
+Przykładowa wiadomość z portalu regionalnego
+
+Stolarnia spod Ostrowa buduje nową halę produkcyjną, start w marcu 2027
+
+Firma zatrudni 40 osób i planuje zakup nowej linii jeszcze w tym roku.
+
+Karta firmy dla handlowca
+
+Firma
+
+Stolarnia spod Ostrowa
+
+Sygnał
+
+Nowa hala produkcyjna
+
+Ocena
+
+9/10
+
+Następny krok
+
+Telefon do właściciela w tym tygodniu
+
+Działa codziennie u klienta pod NDA od 12.10.2026
+
+Przykładowy wpis w rejestrze firm
+
+Firma instalacyjna z Lublina
+
+Podwyższenie kapitału zakładowego, nowy wspólnik.
+
+Karta firmy dla handlowca
+
+Firma
+
+Firma instalacyjna z Lublina
+
+Sygnał
+
+Wyższy kapitał, nowy wspólnik
+
+Ocena
+
+7/10
+
+Następny krok
+
+Mail z krótką ofertą
+
+Działa codziennie u klienta pod NDA od 12.10.2026
+
+Przykładowe ogłoszenie o pracę
+
+Magazyn pod Łodzią szuka 12 magazynierów
+
+Praca od grudnia na nowej zmianie nocnej w drugim magazynie.
+
+Karta firmy dla handlowca
+
+Firma
+
+Magazyn pod Łodzią
+
+Sygnał
+
+Nowa zmiana, drugi magazyn
+
+Ocena
+
+6/10
+
+Następny krok
+
+Obserwować, wrócić w grudniu
+
+Działa codziennie u klienta pod NDA od 12.10.2026
+
+Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.
+
+Arek Skuza · CEO and boards advisor on AI Powered Growth
+
+Rekomendacja na LinkedIn
+
+> Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.
+
+Oryginał po angielsku
+
+Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.
+
+[Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)
+
+### Co możemy zbudować u Ciebie
+
+Możliwe u Ciebie
+
+-   szkic oferty z zapytania klienta, liczony z Twojego cennika
+-   przypomnienie o kliencie, który od miesiąca nie zamawiał
+-   notatka ze spotkania wpisana do CRM bez przepisywania
+-   ocena zapytań ze strony z oznaczeniem pilnych
+-   odpowiedź na zapytanie z formularza w kilka minut, także w weekend
+
+System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
+
+Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+
+### Operacje
+
+Zamówienia z SMS-a i maila, odpowiedzi dla klientów
+
+Uruchomiony 15.10.2026
+
+Inny system
+
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Foperacje%2Foperacje-v2-169.jpg&w=2048&q=75)
+
+Co mówi lektor
+
+Klient pisze wieczorem, że potrzebuje towaru na jutro. U Ciebie odpisze ktoś rano. Jeśli pamięta. System czyta SMS-a albo maila i składa zamówienie z produktów z Twojej kartoteki. Czegoś brakuje? Dopytuje klienta. Zamówienie powstaje dopiero, gdy klient je potwierdzi, i trafia do Twojego programu. Pytania o ceny i dostępność też bierze na siebie. Ma twarde zasady. Nie da rabatu i nie obieca terminu. Produktu też nie podmieni bez pytania. Reklamację albo nietypową prośbę od razu przekazuje człowiekowi, z całą rozmową. Widzisz każde zamówienie i każdą rozmowę. Nikt niczego nie przepisuje. Daj znać, jaką drogą dziś przychodzą do Ciebie zamówienia.
+
+Przed
+
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.
+
+System
+
+System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
+
+Efekt
+
+Zamówienie dopiero po „tak” klienta
+
+Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
+
+Czego nie zrobi
+
+-   Nie da rabatu i nie potwierdzi terminu, którego nie ustaliłeś.
+-   Nie podmieni produktu bez pytania. Reklamację przekaże człowiekowi.
+
+-   O dostępności mówi, gdy podłączymy Twój stan magazynu.
+
+- Przykład
+- Pomysły
+
+Działa u klientów, dane przykładowe
+
+### Wiadomość klienta staje się zamówieniem
+
+Wybierz wiadomość i zobacz zamówienie, które system z niej złożył.
+
+- SMS
+- Mail
+- PDF
+
+SMS od +48 600 \*\*\* 214
+
+Dzień dobry, na czwartek proszę 12 kartonów soku jabłkowego 1 l i 5 zgrzewek wody gazowanej 0,5. Sklep przy Długiej, Marek
+
+Zamówienie gotowe do importu
+
+Klient
+
+Sklep przy Długiej
+
+Pozycja 1
+
+Sok jabłkowy 1 l, 12 kart.
+
+Pozycja 2
+
+Woda gazowana 0,5 l, 5 zgrz.
+
+Dostawa
+
+czwartek
+
+Uruchomiony u dystrybutora napojów 15.10.2026
+
+Od: Delikatesy na Osiedlu
+
+Temat: Zamówienie tygodniowe
+
+Proszę o 40 szt. kawy ziarnistej 1 kg i 24 szt. herbaty czarnej. Dostawa do piątku, faktura na firmę jak zawsze.
+
+Zamówienie gotowe do importu
+
+Klient
+
+Delikatesy na Osiedlu
+
+Pozycja 1
+
+Kawa ziarnista 1 kg, 40 szt.
+
+Pozycja 2
+
+Herbata czarna, 24 szt.
+
+Dostawa
+
+do piątku
+
+Faktura
+
+dane z kartoteki klienta
+
+Uruchomiony u dystrybutora napojów 15.10.2026
+
+Zamówienie od klienta (PDF)
+
+Numer: 2026/311
+
+Zamawiający: Warsztat ślusarski spod Kielc
+
+Blacha ocynkowana 1,0 mm, 1250×2500: 20 ark.
+
+Blacha nierdzewna 2,0 mm, 1000×2000: 6 ark.
+
+Cięcie na wymiar: 400×600 mm
+
+Dostawa: 20.11.2026
+
+Zamówienie gotowe do importu
+
+Numer
+
+2026/311
+
+Klient
+
+Warsztat ślusarski spod Kielc
+
+Pozycje
+
+2 rodzaje blachy, 26 arkuszy, cięcie 400×600 mm
+
+Dostawa
+
+20.11.2026
+
+Zbudowany dla hurtowni blach, przekazany 04.09.2026
+
+### Co możemy zbudować u Ciebie
+
+Możliwe u Ciebie
+
+-   potwierdzenie zamówienia do klienta z terminem dostawy
+-   sprawdzenie stanu magazynu przed przyjęciem zamówienia
+-   poranne zestawienie tego, co dziś idzie do wysyłki i czego brakuje
+-   odpowiedzi na powtarzalne maile o terminy i faktury
+-   połączenie programów, które dziś się nie łączą, np. sklepu z fakturami
+
+System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
+
+Chcę taki system
+
+### Logistyka
+
+Dokumenty i maile bez przepisywania
+
+Działa w zakładzie recyklingu od kwietnia 2026
+
+Inny system
+
+Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Flogistyka%2Flogistyka-v2-169.jpg&w=2048&q=75)
+
+Co mówi lektor
+
+Ktoś u Ciebie codziennie przepisuje dokumenty z maili i odpisuje na te same pytania? System czyta dokument z maila, na przykład fakturę albo zlecenie, i wpisuje dane do Twojego programu. Gdy czegoś brakuje, prosi nadawcę o uzupełnienie. Na typowe pytania klientów przygotowuje odpowiedź z Twoich danych. Papierowe pismo ze skanera też przeczyta, a potem odłoży z opisem do właściwego folderu. Nie zgaduje. Nieczytelne pole zostawia człowiekowi do sprawdzenia. A maile o pieniądzach i reklamacjach czekają na Twoje kliknięcie. Ty widzisz na jednym ekranie, co już jest w programie, a co czeka na odpowiedź. Wypisz w formularzu dokumenty, które ktoś u Ciebie przepisuje ręcznie.
+
+Przed
+
+Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
+
+System
+
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
+
+Efekt
+
+Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
+
+Czego nie zrobi
+
+-   Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.
+-   Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.
+
+-   Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.
+-   Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.
+
+- Przykład
+- Opinia
+- Pomysły
+
+Działa u klientów, dane przykładowe
+
+### Dokument z maila trafia do arkusza
+
+Wybierz dokument i zobacz pola, które system z niego odczytał.
+
+- Dokument przyjęcia
+- Faktura
+- Zlecenie transportowe
+
+Dokument przyjęcia PZ
+
+Nr: PZ/0412/10/26
+
+Data: 14.10.2026
+
+Dostawca: Skup złomu spod Radomia
+
+Kabel miedziany kat. 2: 1 284 kg
+
+Aluminium, profile: 362 kg
+
+Przyjął: A. Nowak
+
+Wiersz w arkuszu handlowca
+
+Numer
+
+PZ/0412/10/26
+
+Data przyjęcia
+
+14.10.2026
+
+Dostawca
+
+Skup złomu spod Radomia
+
+Materiał
+
+2 pozycje, 1 646 kg
+
+Handlowiec
+
+A. Nowak
+
+Działa u klienta od kwietnia 2026
+
+Faktura VAT
+
+Nr: FV/2026/10/118
+
+Sprzedawca: Hurtownia budowlana spod Płocka
+
+Pozycje: cement, klej, siatka
+
+Termin płatności: 23.10.2026
+
+Wiersz w rejestrze kosztów
+
+Numer
+
+FV/2026/10/118
+
+Sprzedawca
+
+Hurtownia budowlana spod Płocka
+
+Pozycje
+
+3, materiały budowlane
+
+Termin płatności
+
+23.10.2026
+
+Ten sam mechanizm, przykład możliwości
+
+Zlecenie transportowe
+
+Nr: ZT/77/10/26
+
+Trasa: Poznań → Ostrava (CZ)
+
+Załadunek: 21.10.2026, 7:00
+
+Ładunek: 18,4 t, 33 palety
+
+Nr rejestracyjny: nie wpisano
+
+Wiersz w planie transportów
+
+Numer
+
+ZT/77/10/26
+
+Trasa
+
+Poznań → Ostrava
+
+Załadunek
+
+21.10.2026, 7:00
+
+Ładunek
+
+18,4 t, 33 palety
+
+Nr rejestracyjny
+
+Brak w dokumencie. System nie zgaduje, tylko wysyła mail z prośbą o uzupełnienie.
+
+Ten sam mechanizm, przykład możliwości
+
+U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
+
+Dawid Kar · opinia w Google
+
+Opinia Google
+
+> Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow.
+
+[Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
+
+### Co możemy zbudować u Ciebie
+
+Możliwe u Ciebie
+
+-   faktury kosztowe z maila prosto do programu księgowego
+-   zlecenia transportowe z maila do planu tras
+-   porównanie dokumentu dostawy z zamówieniem i lista różnic
+-   przypomnienia o kończących się umowach i przeglądach pojazdów
+-   wycena trasy dla oferty z giełdy transportowej
+
+System budujemy pod programy, na których pracujesz. Na rozmowie sprawdzamy, od którego zacząć.
+
+Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+
+[Zobacz wszystkie systemy](https://www.lessmanual.ai/systemy)
+
+## Budujemy kolejne systemy w Twojej firmie i opiekujemy się każdym
+
+Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, żeby działał. Ty decydujesz, technika i pilnowanie są po naszej stronie.
+
+Wzory dokumentów, dane przykładowe
+
+![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fwspolpraca%2Fwspolpraca-v2-169-plakat.jpg&w=2048&q=75)
+
+Co mówi lektor
+
+Oddajesz komuś proces w firmie i chcesz wiedzieć, kto za co odpowiada? U nas masz to na piśmie, zanim zaczniemy. Po rozmowie Bartek sam spisuje zakres. Jest w nim efekt zapisany liczbą i to, jak go zmierzymy. Do tego etapy z ceną każdego i podział: co robimy my, a co Ty. Płacisz etapami. Część przy zamówieniu, część, gdy zobaczysz działający system, resztę po odbiorze. W trakcie budowy widzimy się raz w tygodniu, a Twoje zadania są na jednej liście. Dotychczasowy sposób pracy działa do odbioru. Odbierasz system po sprawdzeniu na swoich danych. Jeśli nie daje zapisanego efektu, poprawiamy go na nasz koszt. Po odbiorze system zostaje pod naszą opieką. Co miesiąc dostajesz raport. Co kwartał siadamy z Tobą i mówimy, co dalej i ile to kosztuje. A jeśli kiedyś zakończysz współpracę, dostajesz aktualną dokumentację, wszystkie dostępy i eksport danych. Wypełnij krótki formularz. Bartek odpisuje w ciągu jednego dnia roboczego.
+
+1.  ### Rozmowa i zakres na piśmie
+
+    My
+
+    Czytamy Twoje odpowiedzi przed rozmową, a potem spisujemy efekt liczbą, etapy, cenę każdego etapu i podział zadań.
+
+    Ty
+
+    Rozmowa i kilka przykładowych dokumentów
+
+2.  ### Pierwszy system
+
+    My
+
+    Budujemy możliwie prosty pierwszy etap i testujemy go na Twoich nowych sprawach, a stary sposób pracy działa do odbioru.
+
+    Ty
+
+    Dostępy i spotkanie raz w tygodniu, na końcu odbiór
+
+3.  ### Opieka i kolejne systemy
+
+    My
+
+    Co miesiąc pilnujemy systemu i wysyłamy raport, a co kwartał proponujemy następny system z ceną.
+
+    Ty
+
+    Spotkanie raz na kwartał i decyzja
+
+    Jedna opłata za opiekę, do trzech systemów
+
+
+-   9 systemów uruchomiliśmy u jednego klienta od grudnia 2025
+-   8 firm, dla których zbudowaliśmy co najmniej dwa systemy
+
+### Efekt zapisany przed startem
+
+Zanim zaczniemy, zapisujemy liczbą, jaki efekt ma dawać system i jak go zmierzymy. Jeżeli odebrany system tego efektu nie daje, poprawiamy go na nasz koszt, aż zacznie go dawać.
+
+[Czego ta obietnica nie obejmuje](#pytanie-obietnica)
+
+### Dane i kod
+
+System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zakończysz opiekę, przekazujemy Ci całość: kod, dane, dostępy i dokumentację techniczną.
+
+[Nie wiesz, od czego zacząć? Zacznij od Mapy AI](https://www.lessmanual.ai/?droga=B#formularz)
+
+## Serwery w Unii Europejskiej
+
+-   ### Centra danych w UE
+
+    Systemy stawiamy w Unii Europejskiej, zwykle we Frankfurcie, w chmurze AWS albo Microsoft Azure.
+
+-   ### Umowa powierzenia danych
+
+    Gdy system przetwarza dane osobowe, podpisujemy ją przed startem.
+
+-   ### Hasła w sejfie haseł
+
+    Hasła trzymamy w sejfie, a bazy danych mają kopie zapasowe.
+
+
+Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
+
+## Co mówią firmy, dla których budujemy systemy
+
+5,0 w Google · 4 opinie[Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
+
+-   ![Zdjęcie profilu Google: Marcin Pietrasik](https://www.lessmanual.ai/images/opinie/marcin-pietrasik.jpg)Marcin Pietrasik
+
+    Opinia Google
+
+    > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”. Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
+
+-   Arek Skuza · CEO and boards advisor on AI Powered Growth
+
+    Rekomendacja na LinkedIn
+
+    > Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.
+
+    Oryginał po angielsku
+
+    Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.
+
+    [Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)
+
+-   Dawid Kar
+
+    Opinia Google
+
+    > Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.
+
+-   Bartosz Łaskawiec · CEO Eighteen Studio
+
+    Referencja
+
+    > W Eighteen Studio zleciliśmy LessManual budowę asystentki głosowej dla poradni Pain Clinic. Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. Bartek koordynował całość, od konfiguracji po poprawki po testach poradni. Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.
+
+-   ![Zdjęcie profilu Google: CreativeDanceRumia](https://www.lessmanual.ai/images/opinie/creativedancerumia.jpg)CreativeDanceRumia · 15 opinii
+
+    Opinia Google
+
+    > Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.
+
+-   Maciej Osiecki · 8 opinii
+
+    Opinia Google
+
+    > Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!
+
+
+## Pytania, które słyszymy przed pierwszą rozmową
+
+Ile kosztuje pierwszy system?
+
+Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Zakres i cenę każdego etapu dostajesz na piśmie po rozmowie, przed startem prac. Jeśli nie wiesz, od czego zacząć, możesz zacząć od Mapy AI firmy, którą w całości odliczamy od pierwszego wdrożenia.
+
+Czy cena będzie rosła przy każdym kolejnym systemie?
+
+Każdy system wyceniamy przed startem według tego samego cennika, a cenę każdego etapu dostajesz na piśmie. Zmiana po akceptacji to nowy etap z własną ceną, który zatwierdzasz osobno. Jedna opłata za opiekę obejmuje do trzech systemów.
+
+Skąd mam wiedzieć, że to zadziała u mnie?
+
+Efekt zapisujemy liczbą przed startem. Jeśli odebrany system go nie daje, poprawiamy go na nasz koszt. Jeśli chcesz najpierw zobaczyć wynik, zacznij od szybkiego pilota. Przez dwa tygodnie budujemy wtedy jeden proces na próbce Twoich danych.
+
+Moja firma pracuje inaczej niż wszystkie. Macie gotowe rozwiązanie?
+
+Gotowych rozwiązań nie sprzedajemy. Na pierwszej rozmowie pytamy, na jakich programach pracujesz i jak dziś sprawa przechodzi przez firmę. System budujemy pod to. Każdy system, który pokazujemy na stronie, powstał dla jednej firmy.
+
+Czy system nie narobi szkód w bieżącej pracy?
+
+Testujemy go na nowych sprawach, a dotychczasowy sposób pracy działa do odbioru. Tam, gdzie błąd kosztuje pieniądze, na przykład kary, system przygotowuje decyzję, a zatwierdza ją człowiek. Takie miejsca ustalamy przed startem.
+
+Co, jeśli zechcę zakończyć współpracę?
+
+System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zakończysz opiekę, przekazujemy Ci całość: kod, dane, dostępy i dokumentację techniczną. Możesz go oddać własnemu informatykowi albo innej firmie.
+
+Ile mojego czasu to zajmie?
+
+Na start rozmowa i kilka przykładowych dokumentów. W trakcie budowy spotkanie raz w tygodniu, a Twoje zadania są na jednej liście. Po odbiorze jedno spotkanie na kwartał, a sprawy techniczne prowadzimy my.
+
+Czym jest Mapa AI firmy?
+
+To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
+Jak wygląda płatność?
+
+Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze. Opieka to stała kwota miesięczna z oferty. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty. Koszt szybkiego pilota podajemy na rozmowie i odliczamy go od wdrożenia.
+
+Czy modele AI pracują na moich danych poza Unią Europejską?
+
+W systemach na AWS i Azure używamy modeli AI w regionach Unii Europejskiej. Jeśli system korzysta z usługi spoza UE, na przykład modelu AI albo telefonii, wskazujemy ją w umowie przed startem.
+
+Czym różnicie się od agencji AI?
+
+Gotowych rozwiązań nie sprzedajemy. Budujemy system pod programy, na których pracuje Twoja firma, i opiekujemy się nim po wdrożeniu. Efekt zapisujemy liczbą przed startem, a jeśli system go nie daje, poprawiamy go na nasz koszt.
+
+Czego nie obejmuje obietnica efektu?
+
+Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapisaliśmy. Zmiana zakresu po akceptacji to nowa wycena. Nie obejmuje skutków braku danych, dostępów albo decyzji po Twojej stronie w uzgodnionym terminie ani kosztów narzędzi i chmury.
+
+## Umów rozmowę o systemie dla Twojej firmy
+
+7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
+
+Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+
+![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek-2026-12.jpg&w=2048&q=75)
+
+Bartłomiej Chudzik
+
+Założyciel LessManual
+
+Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
+
+Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.

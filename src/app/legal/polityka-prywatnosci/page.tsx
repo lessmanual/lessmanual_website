@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { LegalPageContent } from "@/components/legal/LegalPageContent";
 
-export const metadata: Metadata = {
-  title: "Polityka prywatności",
+export const metadata: Metadata = pageMetadata({
+  title: "Polityka prywatności | LessManual",
   description:
-    "Polityka Prywatnosci LessManual.ai zgodna z RODO i polskim prawem ochrony danych osobowych.",
-  alternates: {
-    canonical: "https://www.lessmanual.ai/legal/polityka-prywatnosci",
-  },
-};
+    "Polityka prywatności serwisu lessmanual.ai: administrator, cele, odbiorcy, okresy przechowywania i Twoje prawa.",
+  path: "/legal/polityka-prywatnosci",
+});
 
 export default function PolitykaPrywatnosciPage() {
-  return (
-    <LegalPageContent
-      title="Polityka Prywatnosci"
-      filename="polityka-prywatnosci.md"
-    />
-  );
+  return <LegalPageContent title="Polityka prywatności" filename="polityka-prywatnosci.md" />;
 }

@@ -2,12 +2,6 @@ import type { NextConfig } from "next";
 import path from "path";
 import { buildSecurityHeaders } from "./src/lib/security-headers";
 
-const AGENT_LINK_HEADER = [
-  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
-  '</.well-known/agent-skills/index.json>; rel="https://agentskills.io/rel/index"',
-  '</openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1"',
-  '</.well-known/mcp/server-card.json>; rel="https://modelcontextprotocol.io/rel/server-card"',
-].join(", ");
 const SECURITY_HEADERS = buildSecurityHeaders(
   process.env.NODE_ENV === "development",
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -17,72 +11,106 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
-  async redirects() {
-    return [
+  // Okładki bloga z Supabase Storage (PNG ok. 7 MB) idą przez optymalizację obrazów Next.
+  images: {
+    // Okładka wpisu to element LCP na telefonie (Paczka 4, 11.11). AVIF jest ok. 20-30% lżejszy
+    // od WebP; przeglądarka bez AVIF dostaje WebP. Mniejsze szerokości (360-680) pozwalają
+    // telefonowi pobrać plik pod swój ekran zamiast domyślnego minimum 640/750. 828 zostaje dla
+    // obrazów w treści (blog-content.ts). Jakości: 70 dla okładki, 75 domyślna (Next 16 wymaga listy).
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 420, 480, 560, 640, 680, 750, 828, 1080, 1200, 1920, 2048],
+    qualities: [70, 75],
+    remotePatterns: [
       {
-        source: "/oferta/ai-sdr",
-        destination: "/oferta/pipeline-machine",
-        permanent: true,
+        protocol: "https",
+        hostname: "mpshzmbgsupznnyhpyyl.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
+  async redirects() {
+    // Stara oferta (/oferta/*) zastąpiona stroną systemów (11.11.2026). Kolejność ma znaczenie:
+    // konkretne adresy przed catch-allem /oferta/:path*.
+    return [
+      { source: "/oferta", destination: "/systemy", statusCode: 301 },
+      {
+        source: "/oferta/hot-lead-catcher",
+        destination: "/systemy/okazje-sprzedazowe-i-przetargi",
+        statusCode: 301,
+      },
+      {
+        source: "/oferta/content-machine",
+        destination: "/systemy/tresci-sklepu-pod-google",
+        statusCode: 301,
+      },
+      {
+        source: "/oferta/content-machine/:path*",
+        destination: "/systemy/tresci-sklepu-pod-google",
+        statusCode: 301,
       },
       {
         source: "/oferta/seo-content",
-        destination: "/oferta/content-machine",
-        permanent: true,
+        destination: "/systemy/tresci-sklepu-pod-google",
+        statusCode: 301,
       },
       {
         source: "/oferta/seo-content/:path*",
-        destination: "/oferta/content-machine/:path*",
-        permanent: true,
+        destination: "/systemy/tresci-sklepu-pod-google",
+        statusCode: 301,
+      },
+      { source: "/oferta/pipeline-machine", destination: "/systemy", statusCode: 301 },
+      { source: "/oferta/ai-sdr", destination: "/systemy", statusCode: 301 },
+      // R2-SEO P0-6: zapytania tych starych stron („automatyzacja obsługi klienta”, „generator ofert”) mają odpowiedź we wpisach,
+      // a /systemy takiej treści nie ma.
+      { source: "/oferta/obsluga-klienta", destination: "/blog/automatyzacja-obslugi-klienta-5-procesow", statusCode: 301 },
+      { source: "/oferta/generator-ofert", destination: "/blog/generator-ofert-agencja-marketingowa", statusCode: 301 },
+      { source: "/oferta/indywidualne-wdrozenia", destination: "/", statusCode: 301 },
+      { source: "/oferta/:path*", destination: "/systemy", statusCode: 301 },
+      // Slugi z poprzedniej wersji podstron systemów (wersja 2 tekstów) przeniesione na slugi v3.
+      {
+        source: "/systemy/wyszukiwanie-przetargow",
+        destination: "/systemy/okazje-sprzedazowe-i-przetargi",
+        statusCode: 301,
+      },
+      {
+        source: "/systemy/tresci-sklepu",
+        destination: "/systemy/tresci-sklepu-pod-google",
+        statusCode: 301,
+      },
+      { source: "/systemy/zapytania-ofertowe", destination: "/systemy", statusCode: 301 },
+      { source: "/demo-hero", destination: "/", statusCode: 301 },
+      { source: "/demo-hero-final", destination: "/", statusCode: 301 },
+      { source: "/demo-layouts", destination: "/", statusCode: 301 },
+      // Narzędzia wycofane przed publikacją v3 (audyt zgodności P11): SafeDraft i lead magnet
+      // przetwarzały dane bez opisu w polityce prywatności.
+      // Newsletter z poprzedniej wersji: v3 nie ma tej strony (adresy zapisane wcześniej opisuje § 4.7 polityki).
+      { source: "/newsletter", destination: "/", statusCode: 301 },
+      { source: "/newsletter/:path*", destination: "/", statusCode: 301 },
+      { source: "/safedraft", destination: "/", statusCode: 301 },
+      { source: "/safedraft/:path*", destination: "/", statusCode: 301 },
+      { source: "/ai-growth-opportunity-map", destination: "/", statusCode: 301 },
+      { source: "/ai-growth-opportunity-map/:path*", destination: "/", statusCode: 301 },
+      // Wpis kosztowy bez roku w adresie (decyzja Bartka 13.12, wariant B z materialy/cmo/blog-2026-12/PUBLIKACJA.md):
+      // rok postarza wpis co roku, a 301 przenosi pozycję. Slug w bazie zmienia CTO w godzinie 0 zaraz po wdrożeniu.
+      // Dwie literówki to adresy, które Search Console pokazuje jako 404.
+      { source: "/blog/ile-kosztuje-agent-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
+      { source: "/blog/ile-kosztuje-agenta-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
+      { source: "/blog/ile-kgosztuje-agent-ai-cennik-2026", destination: "/blog/ile-kosztuje-agent-ai", statusCode: 301 },
+      // Literówka z Search Console (404) do wpisu o koszcie wdrożenia; adres i treść wpisu bez zmian (CEO 13.12).
+      {
+        source: "/blog/ile-kosztuje-wdrozenie-ai-v-firmie-cennik-2026",
+        destination: "/blog/ile-kosztuje-wdrozenie-ai-2026",
+        statusCode: 301,
       },
     ];
   },
-  async rewrites() {
-    return [
-      // RFC-mandated paths without file extension -> serve static .json
-      { source: "/.well-known/api-catalog", destination: "/.well-known/api-catalog.json" },
-      { source: "/.well-known/oauth-authorization-server", destination: "/.well-known/oauth-authorization-server.json" },
-      { source: "/.well-known/oauth-protected-resource", destination: "/.well-known/oauth-protected-resource.json" },
-    ];
-  },
+  // Pliki dla agentów AI (api-catalog, openapi, agent-skills, mcp, oauth) opisywały usunięte
+  // /api/generate-email i /api/offers, więc zniknęły razem z nagłówkiem Link. Dla czatbotów zostaje llms.txt.
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: SECURITY_HEADERS,
-      },
-      // Link response headers (RFC 8288) on key pages
-      {
-        source: "/",
-        headers: [{ key: "Link", value: AGENT_LINK_HEADER }],
-      },
-      // Content-Type overrides for well-known (Vercel defaults do not cover linkset/vendored openapi)
-      {
-        source: "/.well-known/api-catalog",
-        headers: [
-          { key: "Content-Type", value: "application/linkset+json; charset=utf-8" },
-          { key: "Cache-Control", value: "public, max-age=3600" },
-        ],
-      },
-      {
-        source: "/.well-known/oauth-authorization-server",
-        headers: [
-          { key: "Content-Type", value: "application/json; charset=utf-8" },
-          { key: "Cache-Control", value: "public, max-age=3600" },
-        ],
-      },
-      {
-        source: "/.well-known/oauth-protected-resource",
-        headers: [
-          { key: "Content-Type", value: "application/json; charset=utf-8" },
-          { key: "Cache-Control", value: "public, max-age=3600" },
-        ],
-      },
-      {
-        source: "/openapi.json",
-        headers: [
-          { key: "Content-Type", value: "application/vnd.oai.openapi+json;version=3.1" },
-          { key: "Cache-Control", value: "public, max-age=3600" },
-        ],
       },
     ];
   },

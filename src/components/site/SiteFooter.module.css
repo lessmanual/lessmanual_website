@@ -1,0 +1,152 @@
+.footer {
+  background: #0A0A0A;
+  color: #D4D4D8;
+  padding-block: 64px 32px;
+}
+
+/* Telefon: marka na całą szerokość, pod nią dwa rzędy po dwie kolumny (Działy | Systemy, Współpraca | Kontakt).
+   Działy i Systemy mają po 5 linków, więc kolumny są podobnej wysokości (przegląd 09.12: jedna lista 10 linków była za wysoka). */
+.grid {
+  display: grid;
+  gap: 32px 20px;
+  /* Kontakt szerszy: adres e-mail ma się zmieścić w jednej linii. */
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  /* Kolumny od góry: długa nazwa systemu zawija się w swojej kolumnie i nie rozciąga sąsiednich wierszy (QA 10.12, N14). */
+  align-items: start;
+}
+
+.pelna {
+  grid-column: 1 / -1;
+}
+
+.list a {
+  overflow-wrap: normal;
+}
+
+/* Adres e-mail nigdy nie łamie się w środku („kontakt@lessmanu / al.ai”, QA 10.12); kolumna Kontakt jest szersza. */
+.list a[href^="mailto:"] {
+  white-space: nowrap;
+}
+
+.brand p {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 34ch;
+}
+
+.heading {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #FAFAFA;
+  margin-bottom: 16px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+/* Cel dotyku min. 44 px (wcześniejsze linki miały 42 px). */
+.list a,
+.prawne a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  /* Zawinięta nazwa systemu nie zlewa się z następną (zrzut 10.12 runda 2): pion 6 px, jednowierszowe zostają 44 px. */
+  padding-block: 6px;
+  color: #D4D4D8;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .list a:hover,
+  .prawne a:hover {
+    color: #FAFAFA;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.linkButton {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #D4D4D8;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .linkButton:hover {
+    color: #FAFAFA;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.prawne {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  flex-basis: 100%;
+}
+
+.dane {
+  margin: 0;
+  flex-basis: 100%;
+}
+
+.bottom {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: #A1A1AA;
+}
+
+/* Linia rozdzielająca jako pierwszy element flexa: .bottom jest kontenerem z poziomym paddingiem, więc border-top
+   biegł szerzej niż treść (przy 1440: linia 80-1360, treść 120-1320). Pseudo-element ma szerokość treści. */
+.bottom::before {
+  content: "";
+  flex-basis: 100%;
+  height: 1px;
+  margin-bottom: 12px;
+  background: #262626;
+}
+
+/* 768: marka nad czterema równymi kolumnami; od 1024 marka stoi obok nich w tym samym rzędzie. */
+@media (min-width: 768px) {
+  .grid {
+    /* Kontakt szerszy, bo adres e-mail ma się zmieścić w jednej linii. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 32px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 40px 32px;
+  }
+
+  .pelna {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,291 @@
+/* Hero v4 (uwaga Bartka 09.12: „strasznie nasrane, za dużo tego”, wzór czystości wisegroup.pl). Hero to tylko nadtytuł, H1,
+   jedno zdanie, przycisk i film; dowód (liczby) i pytanie o czas to osobne sekcje pod spodem. Telefon najpierw (390),
+   od 1024 dwie kolumny: tekst po lewej, film po prawej, tak żeby przycisk był w pierwszym ekranie 1280 × 800.
+   Jeden krój (Inter); jedynym wyjątkiem jest akcent koloru w H1, jak w S4 (uwaga Bartka 01.12). */
+.hero {
+  padding-block: 28px 56px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "tekst"
+    "film";
+  row-gap: 40px;
+}
+
+.tekst {
+  grid-area: tekst;
+  min-width: 0;
+}
+
+.filmObszar {
+  grid-area: film;
+  min-width: 0;
+}
+
+.hero {
+  --hero-nadtytul-wysokosc: 24px;
+}
+
+.nadtytul {
+  font-size: 16px;
+  line-height: var(--hero-nadtytul-wysokosc);
+  font-weight: 600;
+  color: var(--sea);
+  margin-bottom: 12px;
+}
+
+.h1 {
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Akcent H1 z S4: kursywa szeryfowa w ciemnej miedzi. Kontrast #96521D na tle #F4EFE8 to 5,2:1. */
+.akcent {
+  font-family: var(--font-akcent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--copper-em);
+}
+
+.podtytul {
+  margin-top: 20px;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.cta {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.linia {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Film hero ----------
+   Film z lektorem: kadr 16:9, na telefonie do 600 px 9:16 (HeroFilm dobiera plik tym samym progiem). Napisy są wypalone
+   w obrazie. Poniżej 1024 film stoi pod tekstem i jest wyśrodkowany (margin-inline: auto). */
+.film {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 640px;
+}
+
+.ekranFilmu {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a1410;
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    0 22px 40px -28px rgb(70 40 15 / 0.55),
+    0 8px 18px -12px rgb(70 40 15 / 0.3);
+}
+
+/* Zdjęcie zamiast filmu (gdy `FILM_HERO` = null): pionowa ramka ze zdjęciem i podpisem pod nią. */
+.ekran {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, #fbf4ea, #efe2d0 60%, #e6d4bd);
+  box-shadow:
+    inset 0 0 0 1px rgb(138 74 23 / 0.12),
+    0 22px 40px -28px rgb(70 40 15 / 0.55);
+}
+
+.plakat {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.wideo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.podpisFilmu {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* Rząd pod filmem: „Co mówi lektor” po lewej, zachęta ze strzałką po prawej. Po otwarciu transkrypcji albo po starcie
+   filmu zachęta znika, a transkrypcja dostaje całą szerokość. */
+.podFilmem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.podFilmem > details {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.zacheta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 2px 0;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--copper-em);
+  white-space: nowrap;
+  /* Przycisk, nie akapit (N4): zerujemy wygląd domyślny, kursor wskazuje, że to klik. */
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.strzalka {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Telefon: ramka ma 260 px, więc dwa elementy w rzędzie łamały „Co mówi lektor” na dwie linie (zrzut 10.12).
+   Zachęta stoi wtedy na środku tuż pod ramką, a transkrypcja pod nią. */
+@media (max-width: 600px) {
+  .podFilmem {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .zacheta {
+    order: -1;
+    align-self: center;
+    min-height: 44px;
+    margin-top: 4px;
+  }
+}
+
+.podFilmem:has(details[open]) .zacheta,
+.film:has([data-gra="tak"]) .zacheta {
+  display: none;
+}
+
+/* Miedziany przycisk odtwarzania jak w panelu systemu (Karty.module.css). */
+.play {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 35% 28%, #f2b67c, #c47a3a 55%, #9a5520);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 0 6px rgb(255 255 255 / 0.35),
+    0 14px 26px -10px rgb(138 74 23 / 0.7);
+  cursor: pointer;
+}
+
+.play svg {
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .film {
+    max-width: 260px;
+  }
+
+  .ekranFilmu {
+    aspect-ratio: 9 / 16;
+  }
+}
+
+/* Tablet: film na całą szerokość treści, więc jego lewa krawędź leży na osi tekstu (przy 768 wyśrodkowane 640 px zaczynało
+   się 64 px od lewej, a tekst 40 px). Na telefonie pionowy kadr 260 px zostaje wyśrodkowany. */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .film {
+    max-width: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: 40px 72px;
+  }
+
+  .grid {
+    row-gap: 48px;
+  }
+}
+
+/* Od 1024: dwie kolumny, tekst i film wyśrodkowane względem siebie w pionie. Tekst ma ok. 56% szerokości, film 44%, więc
+   przy 1280 × 800 H1 w czterech liniach, jedno zdanie i przycisk mieszczą się w pierwszym ekranie z powietrzem. */
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 32px 64px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: "tekst film";
+    column-gap: 56px;
+    /* Wyrównanie do góry, nie do środka: rozwinięcie „Co mówi lektor” wydłuża kolumnę filmu, a przy `center` przesuwało
+       to całą kolumnę tekstu o ok. 55 px (QA 10.12). Góra ramki filmu stoi na linii góry H1: odstęp = nadtytuł. */
+    align-items: start;
+  }
+
+  .filmObszar {
+    margin-top: calc(var(--hero-nadtytul-wysokosc) + 12px);
+  }
+
+  /* H1 mniejszy niż globalne 60-72 px: w kolumnie ~600 px większy rozbijał się na pięć linii i spychał przycisk poniżej
+     pierwszego ekranu. 64 px przy 1440, 59 px przy 1280. */
+  .h1 {
+    font-size: clamp(44px, 4.6vw, 64px);
+  }
+
+  .film {
+    max-width: none;
+  }
+}

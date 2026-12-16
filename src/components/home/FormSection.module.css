@@ -1,0 +1,129 @@
+.grid {
+  display: grid;
+  gap: 32px;
+}
+
+.copy {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+/* Cel fokusu po przyciskach prowadzących do formularza: fokus dla czytnika ekranu, bez ramki na nagłówku
+   (uwaga Bartka 01.12, gruba czarna ramka). Nagłówek nie jest w kolejności Tab (tabIndex -1). */
+.tytul:focus,
+.tytul:focus-visible {
+  outline: none;
+}
+
+/* Jak pozostałe H2 strony (600): bez tego tytuł formularza był lżejszy niż reszta (audyt 09.12). */
+.tytul {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+  }
+
+  .copy {
+    position: sticky;
+    top: 112px;
+  }
+}
+
+/* Zdjęcie po lewej, imię i rola obok; opis pod spodem na telefonie, obok zdjęcia od 640 px. */
+.osoba {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-areas:
+    "foto imie"
+    "foto rola"
+    "opis opis";
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 2px;
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .osoba {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-areas:
+      "foto imie"
+      "foto rola"
+      "foto opis";
+    align-items: start;
+    column-gap: 20px;
+  }
+}
+
+/* Kadr na twarz z portretu 2:3. */
+.zdjecie {
+  grid-area: foto;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 6%;
+}
+
+@media (min-width: 640px) {
+  .zdjecie {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+.imie {
+  grid-area: imie;
+  align-self: end;
+  margin: 0;
+  font-weight: 600;
+}
+
+.rola {
+  grid-area: rola;
+  align-self: start;
+  margin: 0;
+}
+
+.opis {
+  grid-area: opis;
+  margin: 12px 0 0;
+  max-width: 52ch;
+}
+
+@media (min-width: 640px) {
+  .imie {
+    align-self: start;
+    margin-top: 8px;
+  }
+
+  .opis {
+    margin-top: 8px;
+  }
+}
+
+/* 1024-1279: kolumna tekstu ma ok. 230-400 px, więc opis obok zdjęcia (14 wierszy po ok. 25 znaków, QA 10.12) idzie
+   pod zdjęcie na całą szerokość kolumny, jak na telefonie. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .osoba {
+    grid-template-areas:
+      "foto imie"
+      "foto rola"
+      "opis opis";
+    align-items: center;
+  }
+
+  .imie {
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .opis {
+    margin-top: 12px;
+  }
+}
