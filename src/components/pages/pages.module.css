@@ -445,3 +445,13 @@
   display: inline-flex;
   align-items: center;
 }
+
+/* Wielokropek musi stać na samym tekście: li jest kontenerem flex (wyrównanie wyżej), więc text-overflow na li
+   nie działał i długi tytuł był ucinany w pół słowa („Dokumenty i ma”, przegląd przed startem 16.12). */
+.crumbs [aria-current="page"] {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

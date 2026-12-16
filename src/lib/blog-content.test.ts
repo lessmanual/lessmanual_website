@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { optimizeContentImages, prepareBlogHtml, rewriteCalLinks, wrapTables } from "./blog-content";
+import { keepThousandsTogether, optimizeContentImages, prepareBlogHtml, rewriteCalLinks, wrapTables } from "./blog-content";
 
 describe("rewriteCalLinks", () => {
   it("kieruje każdy link cal.com na formularz, bo CTA bloga to formularz", () => {
@@ -40,5 +40,17 @@ describe("optimizeContentImages", () => {
   it("nie rusza obrazów z innych domen", () => {
     const html = '<img src="https://example.com/a.png">';
     expect(optimizeContentImages(html)).toBe(html);
+  });
+});
+
+describe("keepThousandsTogether", () => {
+  // Na telefonie „3 000 PLN” łamało się na „3 / 000” (przegląd przed startem 16.12): kwota ma zostać w jednej linii.
+  it("wiąże tysiące i miliony twardą spacją w tekście", () => {
+    expect(keepThousandsTogether("<p>od 3 000 do 1 200 000 PLN</p>")).toBe("<p>od 3\u00a0000 do 1\u00a0200\u00a0000 PLN</p>");
+  });
+
+  it("nie rusza atrybutów, lat obok liczb ani liczb bez trzech cyfr po spacji", () => {
+    const html = '<img alt="2 000" src="/a.png"><p>W 2026 roku 12 firm, 5 1234</p>';
+    expect(keepThousandsTogether(html)).toBe(html);
   });
 });

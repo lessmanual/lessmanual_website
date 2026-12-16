@@ -18,7 +18,19 @@ export function wrapTables(html: string): string {
 }
 
 export function prepareBlogHtml(sanitizedHtml: string): string {
-  return optimizeContentImages(wrapTables(rewriteCalLinks(sanitizedHtml)));
+  return optimizeContentImages(wrapTables(rewriteCalLinks(keepThousandsTogether(sanitizedHtml))));
+}
+
+// Kwoty we wpisach z bazy mają zwykłą spację tysięcy („3 000 do 8 000 PLN”), więc na telefonie łamały się
+// w środku liczby („3 / 000”, przegląd przed startem 16.12). Zamieniamy ją na twardą spację tylko w tekście
+// między znacznikami, nigdy w atrybutach. Dwa przebiegi łapią też miliony („1 200 000”).
+const THOUSANDS_GAP = /(\d) (\d{3})(?!\d)/g;
+
+export function keepThousandsTogether(html: string): string {
+  return html.replace(/>([^<]+)</g, (_match, text: string) => {
+    const once = text.replace(THOUSANDS_GAP, "$1\u00a0$2");
+    return `>${once.replace(THOUSANDS_GAP, "$1\u00a0$2")}<`;
+  });
 }
 
 // Obrazy w treści wpisów to PNG z Supabase Storage po ok. 7 MB. Przy renderowaniu kierujemy je

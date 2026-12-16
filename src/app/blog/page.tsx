@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/pages/JsonLd";
 import styles from "@/components/pages/pages.module.css";
 import { BlogCard } from "@/components/sections/blog/BlogCard";
 import { generateBreadcrumbSchema } from "@/lib/schema";
+import { isNoindexBlogSlug } from "@/lib/blog-noindex";
 import { getPublishedPosts } from "@/lib/supabase";
 
 export const revalidate = 60;
@@ -37,7 +38,9 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const posts = await getPublishedPosts();
+  // Wpisy o starych produktach (noindex, lista CMO 11.11) zostają pod swoimi adresami, ale nie stoją na liście:
+  // przeczyły nowej ofercie (przegląd przed startem 16.12).
+  const posts = (await getPublishedPosts()).filter((post) => !isNoindexBlogSlug(post.slug));
 
   return (
     <>
