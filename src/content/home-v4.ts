@@ -144,14 +144,14 @@ const HERO = {
     gwiazdki: "5 na 5 gwiazdek",
     zdjecie: { src: "/images/opinie/marcin-pietrasik.jpg", alt: "Zdjęcie profilu Google: Marcin Pietrasik" },
   },
-  // Zachęta ze strzałką pod filmem hero (uwaga Bartka 10.12). Długość filmu: 39,8 s (ffprobe hero-v2-169.mp4).
+  // Zachęta ze strzałką pod filmem hero (uwaga Bartka 10.12). Długość filmu: 39,8 s (ffprobe hero-v2-1-169.mp4).
   zachetaFilmu: "Obejrzyj film, 40 s",
   // Film hero z lektorem (seria v2, 09.12), do podmiany na nagranie Bartka: ten sam kształt `FilmHero`, inne pliki.
   // Dwa kadry: 16:9 od 601 px, 9:16 na telefonie do 600 px. Napisy są wypalone w obrazie; ścieżka WebVTT jest dla
   // czytników ekranu i wyszukiwarek. Przyrostek `-v2` w nazwie pliku odróżnia serię w pomiarze GA4 (pole `wersja`).
   film: {
-    szeroki: { src: "/wideo/hero/hero-v2-169.mp4", plakat: "/wideo/hero/hero-v2-169-plakat.jpg" },
-    pionowy: { src: "/wideo/hero/hero-v2-916.mp4", plakat: "/wideo/hero/hero-v2-916-plakat.jpg" },
+    szeroki: { src: "/wideo/hero/hero-v2-1-169.mp4", plakat: "/wideo/hero/hero-v2-1-169-plakat.jpg" },
+    pionowy: { src: "/wideo/hero/hero-v2-1-916.mp4", plakat: "/wideo/hero/hero-v2-1-916-plakat.jpg" },
     napisy: "/wideo/hero/hero-v2.vtt",
   },
   plakatFilmu: { src: "/bartek-2026-12.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },

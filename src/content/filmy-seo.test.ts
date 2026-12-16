@@ -49,7 +49,7 @@ describe("filmy do VideoObject", () => {
       expect(s.uploadDate, film.id).toBe(`${DATA_STARTU_STRONY}T09:00:00+01:00`);
       expect(s.inLanguage).toBe("pl");
       expect(s.thumbnailUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-169(-plakat)?\\.jpg$`));
-      expect(s.contentUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-v2-169\\.mp4$`));
+      expect(s.contentUrl, film.id).toMatch(new RegExp(`^${SITE_URL}/wideo/.+-v2(-\\d+)?-169\\.mp4$`));
       expect(s.duration, film.id).toMatch(/^PT(\d+M)?(\d+S)?$/);
       expect(s.transcript.length, film.id).toBeGreaterThan(200);
       expect(s.publisher["@id"]).toBe(`${SITE_URL}/#organization`);

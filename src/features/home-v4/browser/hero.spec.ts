@@ -167,7 +167,7 @@ for (const vp of EKRANY) {
       const sciezka = wideo.locator("track");
       await expect(sciezka).toHaveAttribute("kind", "captions");
       expect(await sciezka.evaluate((el) => el.hasAttribute("default"))).toBe(false);
-      await expect(wideo).toHaveAttribute("src", telefon ? /hero-v2-916\.mp4$/ : /hero-v2-169\.mp4$/);
+      await expect(wideo).toHaveAttribute("src", telefon ? /hero-v2-1-916\.mp4$/ : /hero-v2-1-169\.mp4$/);
       const ekran = await film.locator('[data-qa="hero-film-ekran"]').boundingBox();
       if (!ekran) throw new Error("brak boundingBox");
       if (telefon) expect(ekran.height / ekran.width).toBeGreaterThan(1.6);

@@ -201,8 +201,8 @@ describe("teksty v4 1:1", () => {
   // Pomiar GA4 wysyła nazwę pliku jako `wersja`: przyrostek -v2 odróżnia serię od v1 w raporcie.
   it("pliki filmów mają przyrostek -v2, żeby w GA4 odróżnić serię od v1", () => {
     for (const id of DZIALY) expect(HOME_V4.dzialy.lista[id].karty[0].film?.src, id).toMatch(/-v2-169\.mp4$/);
-    expect(FILM_HERO?.szeroki.src).toMatch(/hero-v2-169\.mp4$/);
-    expect(FILM_HERO?.pionowy.src).toMatch(/hero-v2-916\.mp4$/);
+    expect(FILM_HERO?.szeroki.src).toMatch(/hero-v2-1-169\.mp4$/);
+    expect(FILM_HERO?.pionowy.src).toMatch(/hero-v2-1-916\.mp4$/);
   });
 
   // 01.12: doszły pytania o płatność (z karty kosztów Współpracy) i o modele AI (z akapitu Bezpieczeństwa, pod flagą).
