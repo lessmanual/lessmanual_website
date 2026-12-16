@@ -7,7 +7,11 @@ import { podpisz, type SrodowiskoWdrozenia, type ZdarzenieLeada } from "@/lib/le
 
 export type WynikAgenta = "przyjete" | "duplikat" | "pominiete" | "blad";
 
-const TIMEOUT_MS = 3000;
+// 6 s, nie 3 s: pierwsze wywołanie ingestu po przerwie ładuje biblioteki AWS i trwa 2,5-2,9 s (logi Lambdy 06-16.12),
+// a leady przychodzą rzadko, więc prawie każdy trafia na ten start. Przy 3 s zgłoszenie testowe z 16.12 dostało „blad”
+// mimo przyjęcia przez agenta i strona nie pokazała obietnicy odpowiedzi. Górna granica: przeglądarka czeka 12 s na
+// całość (LIMIT_OCHRONY_MS w src/lib/lead/wysylka.ts), więc CRM, agent i mail muszą się w tym zmieścić.
+const TIMEOUT_MS = 6000;
 const MIN_DLUGOSC_SEKRETU = 32;
 
 function jestObiektem(wartosc: unknown): wartosc is Record<string, unknown> {
