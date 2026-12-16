@@ -8,7 +8,7 @@ export const ADRES_CHRONIONY = "/api/formularz";
 export const ADRES_ZAPASOWY = "/api/formularz/zapasowy";
 
 /**
- * Limit na wyzwanie ochrony razem z odpowiedzią serwera. Serwer zwykle odpowiada w kilka sekund (CRM, mail, agent 3 s,
+ * Limit na wyzwanie ochrony razem z odpowiedzią serwera. Serwer zwykle odpowiada w kilka sekund (CRM, mail, agent do 6 s,
  * BotID 3 s równolegle). Gdy limit minie w trakcie zwykłego żądania, serwer może je dokończyć, a droga zapasowa da drugie
  * zgłoszenie w CRM i drugi mail do Bartka: wolimy duplikat do scalenia niż zgubionego leada. Droga zapasowa nie uruchamia
  * agenta, więc lead nie dostanie drugiej autoodpowiedzi. Druga próba wysłania z tej samej strony po błędzie skryptu
