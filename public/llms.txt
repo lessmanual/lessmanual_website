@@ -22,7 +22,7 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 ## Przykłady systemów, które już pracują
 
-- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow): 215 dokumentów wpisanych od kwietnia do października 2026, każdy bez błędu przetwarzania (zakład recyklingu).
+- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow): 325 dokumentów przyjęcia wpisanych od kwietnia do grudnia 2026 (zakład recyklingu).
 - [System, który codziennie szuka okazji sprzedażowych dla handlowców](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi): w tygodniu od 19 do 26 października handlowcy dostali 62 tematy, w kolejnym ocenili 11 z 13 sygnałów od firm jako trafne (firma recyklingowa).
 - [Panel firmy: system, który pokazuje pracę wszystkich botów](https://www.lessmanual.ai/systemy/panel-firmy): w pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom, a przy 8 trwa już przygotowanie oferty (firma recyklingowa).
 - [System, który pisze poradniki i rankingi produktów sklepu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google): artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (sklep z oświetleniem LED).
