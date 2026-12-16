@@ -1,6 +1,6 @@
 # Polityka cookies serwisu lessmanual.ai
 
-Wersja 1.1 z 12.12.2026. Obowiązuje od 15.12.2026.
+Wersja 1.1 z 12.12.2026. Obowiązuje od 16.12.2026.
 
 Ta polityka wyjaśnia, jakie informacje serwis lessmanual.ai zapisuje w Twoim urządzeniu, po co i jak możesz zmienić swój wybór. Administratorem serwisu jest Bartłomiej Chudzik, LessManual Bartłomiej Chudzik, ul. Długa 33, Cendrowice, 05-530 Góra Kalwaria, NIP 1231589909, kontakt@lessmanual.ai.
 

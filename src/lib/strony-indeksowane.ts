@@ -1,14 +1,14 @@
 import { SYSTEM_PAGES } from "@/content/systemy";
 
 /**
- * Dzień startu nowej strony (wt 15.12.2026). Z tej jednej stałej biorą datę strony publiczne (/, /systemy, podstrony
+ * Dzień startu nowej strony (śr 16.12.2026). Z tej jednej stałej biorą datę strony publiczne (/, /systemy, podstrony
  * systemów, /o-nas, /faq, /kontakt), `uploadDate` i `publication_date` wszystkich filmów (filmy-seo.ts) oraz data
  * obu polityk w mapie witryny. Przy przesunięciu startu zmień tę stałą ORAZ zdania „Obowiązuje od …”
  * w `content/legal/polityka-prywatnosci.md` i `content/legal/polityka-cookies.md` (wersje 1.2 i 1.1 obowiązują od dnia startu; pliki są poza kodem, więc stała
  * ich nie zmieni). Regulamin ma własną, stałą datę (30.11.2026), podobnie blog, bo ich treść
  * nie zależy od startu.
  */
-export const DATA_STARTU_STRONY = "2026-12-15";
+export const DATA_STARTU_STRONY = "2026-12-16";
 
 /**
  * Strony statyczne w mapie witryny. `lastModified` to data ostatniej REALNEJ zmiany treści strony
