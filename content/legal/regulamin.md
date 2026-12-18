@@ -1,6 +1,6 @@
 # Regulamin serwisu lessmanual.ai
 
-Wersja 1.1 z 18.12.2026. Obowiązuje od 18.12.2026.
+Wersja 1.2 z 18.12.2026. Obowiązuje od 18.12.2026.
 
 Regulamin określa zasady korzystania z serwisu lessmanual.ai i z usług, które świadczymy w nim drogą elektroniczną. Wydajemy go na podstawie art. 8 ustawy z 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną.
 
@@ -49,13 +49,13 @@ Regulamin określa zasady korzystania z serwisu lessmanual.ai i z usług, które
 2. Formularz „Umów rozmowę”: umowa zostaje zawarta z chwilą wysłania formularza i wygasa, gdy formularz wyświetli ekran z wynikiem. Dalsze rozmowy prowadzimy już poza tą Usługą.
 3. Wysyłka przykładów: umowa zostaje zawarta, gdy wyślesz adres e-mail na ekranie „Nie teraz”, i wygasa po wysłaniu przykładów.
 4. Umawianie rozmowy: umowa zostaje zawarta, gdy otworzysz kalendarz, i wygasa po rezerwacji terminu albo zamknięciu kalendarza.
-5. Ocena procesu: umowa zostaje zawarta z chwilą wysłania opisu i wygasa, gdy strona wyświetli ocenę. Jeśli pod oceną poprosisz o Wstępną wycenę, umowa w tym zakresie wygasa z chwilą jej wysłania, a jeśli jej nie wyślemy, po upływie 24 godzin od prośby.
+5. Ocena procesu: umowa zostaje zawarta z chwilą wysłania opisu i wygasa, gdy strona wyświetli ocenę. Jeśli pod oceną poprosisz o Wstępną wycenę, umowa w tym zakresie wygasa z chwilą jej wysłania, a jeśli jej nie wyślemy, po upływie 1 dnia roboczego od prośby.
 6. Warunki Oceny procesu:
    1. Ocena procesu i Wstępna wycena są bezpłatne.
    2. Ocena powstaje automatycznie tylko na podstawie Twojego opisu, liczb i nazw programów. Ma charakter orientacyjny i nie zastępuje analizy procesu w firmie.
    3. Ani ocena, ani Wstępna wycena nie są ofertą w rozumieniu art. 66 Kodeksu cywilnego. Są zaproszeniem do rozmów, tak jak treści z § 3 ust. 3. Cenę i zakres ustalamy dopiero w osobnej umowie.
    4. Prośbę o Wstępną wycenę przyjmujemy tylko z firmowego adresu e-mail. Adresu z ogólnodostępnej darmowej skrzynki, na przykład gmail.com, nie przyjmiemy i poprosimy o adres firmowy.
-   5. Zanim odpowiemy, sprawdzamy publiczną stronę firmy z domeny adresu e-mail, żeby ocenić, czy możemy pomóc. Jeśli możemy, w ciągu 24 godzin możemy wysłać Wstępną wycenę na podany adres. W przerwie od 24.12.2026 do 06.01.2027 Wstępna wycena może przyjść później. Nie mamy obowiązku jej wysłać, w szczególności gdy firma prowadzi działalność konkurencyjną wobec naszej albo zakres nie pasuje do naszych usług.
+   5. Zanim odpowiemy, sprawdzamy publiczną stronę firmy z domeny adresu e-mail, żeby ocenić, czy możemy pomóc. Jeśli możemy, w ciągu 1 dnia roboczego możemy wysłać Wstępną wycenę na podany adres. W przerwie od 24.12.2026 do 06.01.2027 Wstępna wycena może przyjść później. Nie mamy obowiązku jej wysłać, w szczególności gdy firma prowadzi działalność konkurencyjną wobec naszej albo zakres nie pasuje do naszych usług.
    6. Liczba ocen jest ograniczona dziennie i z jednego adresu. Formularz ma zabezpieczenia przed automatycznym wypełnianiem. Gdy limit się wyczerpie, z Oceny procesu skorzystasz później.
 7. Możesz w każdej chwili przestać korzystać z każdej Usługi, bez podania przyczyny i bez kosztów. Możemy przerwać świadczenie Usługi osobie, która rażąco narusza § 6.
 
@@ -113,4 +113,4 @@ Zasady przetwarzania danych osobowych opisuje Polityka prywatności dostępna po
 ## § 14. Postanowienia końcowe
 
 1. Regulamin jest dostępny bezpłatnie pod adresem lessmanual.ai/legal/regulamin. Możesz go wydrukować albo zapisać jako plik.
-2. Regulamin w wersji 1.1 wchodzi w życie 18.12.2026 i zastępuje wersję 1.0, obowiązującą od 30.11.2026. Wersja 1.1 dodaje Ocenę procesu na ocena.lessmanual.ai (§ 2, § 3 ust. 1 pkt 5, § 5 ust. 5 i 6).
+2. Regulamin w wersji 1.2 wchodzi w życie 18.12.2026 i zastępuje wersję 1.1, obowiązującą od 18.12.2026, która zastąpiła wersję 1.0 z 30.11.2026. Wersja 1.1 dodała Ocenę procesu na ocena.lessmanual.ai (§ 2, § 3 ust. 1 pkt 5, § 5 ust. 5 i 6). Wersja 1.2 zmienia termin Wstępnej wyceny z 24 godzin na 1 dzień roboczy (§ 5 ust. 5 i 6).

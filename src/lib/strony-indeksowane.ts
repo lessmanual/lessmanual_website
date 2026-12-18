@@ -6,7 +6,7 @@ import { DATA_STRONY_OCENY, SCIEZKA_OCENY_PROCESU } from "@/content/ocena-proces
  * systemów, /o-nas, /faq, /kontakt), `uploadDate` i `publication_date` wszystkich filmów (filmy-seo.ts) oraz data
  * polityki cookies w mapie witryny. Przy przesunięciu startu zmień tę stałą ORAZ zdanie „Obowiązuje od …”
  * w `content/legal/polityka-cookies.md` (wersja 1.1 obowiązuje od dnia startu; plik jest poza kodem, więc stała
- * go nie zmieni). Regulamin i polityka prywatności mają własne daty (wersje 1.1 i 1.3 z 18.12.2026, ocena
+ * go nie zmieni). Regulamin i polityka prywatności mają własne daty (wersje 1.2 i 1.4 z 18.12.2026, ocena
  * jednego procesu na ocena.lessmanual.ai), podobnie blog, bo ich treść nie zależy od startu.
  */
 export const DATA_STARTU_STRONY = "2026-12-16";
