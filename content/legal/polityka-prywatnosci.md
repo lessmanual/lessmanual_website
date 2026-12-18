@@ -1,6 +1,6 @@
 # Polityka prywatności serwisu lessmanual.ai
 
-Wersja 1.2 z 12.12.2026. Obowiązuje od 16.12.2026.
+Wersja 1.3 z 18.12.2026. Obowiązuje od 18.12.2026.
 
 Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po co, jak długo je trzymamy, komu je przekazujemy i jakie masz prawa. Spełnia obowiązek informacyjny z art. 13 i 14 RODO. Piszemy „my”, mając na myśli administratora wskazanego w § 1.
 
@@ -11,6 +11,7 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 - Formularz automatycznie dobiera rodzaj rozmowy na podstawie odpowiedzi. Każde zgłoszenie czyta też człowiek. Szczegóły w § 8.
 - Pierwszą odpowiedź na zgłoszenie przygotowuje nasz agent AI w usłudze Amazon Bedrock w regionach UE, a wysyłamy ją z adresu kontakt@lessmanual.ai. Agent nie decyduje o współpracy (§ 4.12, § 8).
 - Przy przygotowaniu rozmowy zgłoszenie analizują nasze narzędzia AI oparte na modelu Claude firm Anthropic Ireland, Limited i Anthropic PBC (USA) (§ 4.5).
+- Ocenę jednego procesu na ocena.lessmanual.ai pisze model AI firmy Anthropic w USA. Imię i e-mail, jeśli poprosisz o wstępną wycenę, nie trafiają do tego modelu (§ 4.13).
 - Nie sprzedajemy danych. Przekazujemy je tylko dostawcom usług, z których korzystamy (§ 6). Część z nich ma siedzibę w USA (§ 7).
 - Google Analytics włącza się tylko po Twojej zgodzie. Zgodę zmienisz w każdej chwili w ustawieniach cookies.
 - Masz prawo do dostępu do danych, ich poprawienia, usunięcia, sprzeciwu i skargi do Prezesa UODO (§ 9).
@@ -29,7 +30,8 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
    3. umawiają rozmowę przez kalendarz,
    4. piszą do nas e-mail albo rozmawiają z nami w sprawie współpracy,
    5. zapisały się wcześniej na newsletter AI Insider,
-   6. reprezentują naszych klientów albo z nami współpracują.
+   6. reprezentują naszych klientów albo z nami współpracują,
+   7. korzystają z oceny jednego procesu na ocena.lessmanual.ai.
 2. Polityka nie obejmuje danych, które przetwarzamy w imieniu klientów w systemach wdrażanych dla nich. Wtedy działamy jako podmiot przetwarzający i zasady określa osobna umowa powierzenia przetwarzania danych z danym klientem. Polityka nie obejmuje też danych osób, z którymi kontaktujemy się w sprawach B2B na podstawie danych z publicznych źródeł. Zasady opisuje osobny dokument [Informacja dla osób, z którymi kontaktujemy się w sprawach B2B](/informacja-kontakt-b2b).
 
 ## § 3. Skąd mamy Twoje dane
@@ -37,7 +39,7 @@ Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po
 1. Większość danych podajesz sam: w formularzu, w kalendarzu albo w korespondencji.
 2. Część danych możemy uzyskać z innych źródeł (art. 14 RODO):
    1. Twoje imię i nazwisko może podać osoba, która wypełniła formularz i wskazała Cię w odpowiedzi „Polecenie, od kogo”. Wtedy przetwarzamy tylko imię i nazwisko oraz informację, że polecasz nasze usługi.
-   2. Przed rozmową sprawdzamy publiczne informacje o firmie, którą reprezentujesz: stronę internetową firmy, wpis w CEIDG albo KRS i publiczny profil zawodowy (na przykład LinkedIn). Zbieramy z nich dane służbowe: imię i nazwisko, stanowisko, rolę w firmie, dane kontaktowe firmy.
+   2. Przed rozmową sprawdzamy publiczne informacje o firmie, którą reprezentujesz: stronę internetową firmy, wpis w CEIDG albo KRS i publiczny profil zawodowy (na przykład LinkedIn). Zbieramy z nich dane służbowe: imię i nazwisko, stanowisko, rolę w firmie, dane kontaktowe firmy. Gdy prosisz o wstępną wycenę na ocena.lessmanual.ai, stronę główną firmy z domeny Twojego adresu e-mail sprawdzamy automatycznie (§ 4.13 ust. 6).
    3. Twoje dane służbowe może nam przekazać pracodawca albo zleceniodawca, gdy jesteś osobą kontaktową w projekcie.
 3. Osobę wskazaną jako polecającą informujemy o przetwarzaniu przy pierwszym kontakcie z nią. Jeśli się z nią nie kontaktujemy, jej dane usuwamy razem ze zgłoszeniem (§ 11).
 
@@ -124,6 +126,29 @@ Adresy zapisane wcześniej na wstrzymany newsletter AI Insider przechowujemy na 
 5. Odpowiedź wysyłamy z adresu kontakt@lessmanual.ai (Google Workspace). Zostaje w naszej skrzynce jak inna korespondencja (§ 11). Temat i początek wysłanej odpowiedzi zapisujemy też przy Twoim zgłoszeniu w CRM. Na jeden adres e-mail wysyłamy najwyżej jedną taką wiadomość na dobę. Nie wysyłamy jej, gdy ochrona przed botami (pkt 4.1 ust. 3) nie potwierdzi, że formularz wysłał człowiek. Zgłoszenie i tak do nas trafia, a odpowiada na nie człowiek.
 6. Agent nie decyduje o współpracy, cenie ani terminie. Dlaczego nie jest to decyzja z art. 22 RODO, wyjaśniamy w § 8 ust. 6.
 
+### 4.13. Ocena jednego procesu (ocena.lessmanual.ai)
+
+1. Dane: opis jednej czynności w Twojej firmie, liczba osób w firmie, liczba osób, które się nią zajmują, liczba godzin tygodniowo, nazwy programów, wynik oceny i czas wysłania. Jeśli poprosisz o wstępną wycenę i rozmowę, także imię, firmowy adres e-mail, zapis zgody (treść, data, wersja), wynik sprawdzenia strony firmy (ust. 6) i treść wstępnej wyceny, jeśli ją wyślemy. Do ochrony przed botami przetwarzamy też dane z ust. 8.
+2. Cel: przygotowanie oceny, o którą prosisz. Jeśli poprosisz o wstępną wycenę, także sprawdzenie, czy możemy pomóc Twojej firmie (ust. 6), kontakt w sprawie oceny, przesłanie wstępnej wyceny z widełkami i pierwszym krokiem oraz przygotowanie rozmowy. Opisy bez danych kontaktowych przeglądamy też zbiorczo, żeby wiedzieć, jakie sprawy zabierają firmom czas, i wybierać tematy naszych materiałów edukacyjnych. Do tematów zapisujemy tylko krótką notatkę bez nazwy firmy, nazwisk, miejsc i innych szczegółów, po których da się rozpoznać Ciebie albo firmę. Opisów nie cytujemy.
+3. Podstawa:
+   1. przygotowanie oceny: art. 6 ust. 1 lit. b RODO, czyli wykonanie usługi, o którą prosisz (Regulamin, § 3 ust. 1 pkt 5), gdy korzystasz z niej sam, albo art. 6 ust. 1 lit. f RODO, gdy wypełniasz formularz w imieniu firmy (§ 5 pkt 2),
+   2. kontakt, wstępna wycena i przygotowanie rozmowy: jak w pkt 4.2 ust. 3, bo o wstępną wycenę prosisz sam,
+   3. sprawdzenie strony firmy z domeny adresu e-mail: art. 6 ust. 1 lit. f RODO (§ 5 pkt 8),
+   4. ochrona przed botami i nadużyciami: art. 6 ust. 1 lit. f RODO (§ 5 pkt 1),
+   5. przegląd opisów i wybór tematów materiałów: art. 6 ust. 1 lit. f RODO (§ 5 pkt 7).
+4. Zgoda zaznaczana przy prośbie o wstępną wycenę dotyczy kontaktu e-mailowego (art. 398 Prawa komunikacji elektronicznej). Nie jest podstawą przetwarzania danych w rozumieniu RODO. Do nikogo nie wysyłamy automatycznych wiadomości. Szkic wstępnej wyceny przygotowuje nasz system i przesyła go na skrzynkę Bartłomieja Chudzika, a on czyta go i sam wysyła wycenę. Jeśli możemy pomóc, wstępna wycena może przyjść na podany adres w ciągu 24 godzin, a w przerwie od 24.12.2026 do 06.01.2027 później.
+5. Przed wysłaniem do modelu AI automatycznie usuwamy z opisu i z pola z nazwami programów adresy e-mail i numery telefonów. Opis, liczby i nazwy programów przetwarza model Claude w usłudze Anthropic Ireland, Limited i Anthropic PBC (USA). Transfer do USA zabezpieczają standardowe klauzule umowne (decyzja wykonawcza Komisji (UE) 2021/914), jak w § 7. Imienia i adresu e-mail nie wysyłamy do modelu, który pisze ocenę.
+6. Sprawdzenie strony firmy:
+   1. Prośbę o wstępną wycenę przyjmujemy tylko z firmowego adresu e-mail. Adresu z ogólnodostępnej darmowej skrzynki, na przykład gmail.com, formularz nie przyjmie i poprosi o adres firmowy.
+   2. Po wysłaniu prośby nasz system automatycznie pobiera publiczną stronę główną firmy z domeny Twojego adresu e-mail. Model Claude z ust. 5 dostaje domenę, tekst tej strony oraz opis, liczby i nazwy programów z formularza, bez Twojego imienia i adresu e-mail. Wyniku oceny do tego sprawdzenia nie wysyłamy. Na tej podstawie wskazuje, czy firma pasuje do naszych usług, czy prowadzi działalność konkurencyjną wobec naszej, czy nie pasuje, czy trzeba to sprawdzić ręcznie.
+   3. Jeśli firma publikuje na stronie dane służbowe osób, mogą one trafić do tego sprawdzenia (§ 3 ust. 2 pkt 2).
+   4. Cel: ocenić, czy możemy pomóc, dobrać pierwszy krok i chronić się przed nadużyciami, w tym przed zbieraniem naszych wycen przez firmy konkurencyjne.
+7. Imię, adres e-mail, ocenę i wynik sprawdzenia strony zapisujemy w bazie Amazon Web Services w regionie eu-central-1 (Frankfurt, Niemcy) i w naszym CRM, gdzie czytają je nasi agenci AI jak w § 4.5 ust. 4. Powiadomienie o prośbie o wstępną wycenę, z wynikiem sprawdzenia strony i szkicem wstępnej wyceny, wysyłamy na naszą skrzynkę przez usługę Amazon SES w regionie eu-central-1. Wstępną wycenę Bartłomiej Chudzik wysyła ze swojej skrzynki w Google Workspace.
+8. Ochrona przed botami: formularz ma ukryte pole, którego człowiek nie widzi, i sprawdza czas wypełnienia. Liczba ocen jest ograniczona dziennie i z jednego adresu IP. Do tego limitu zapisujemy tylko skrót adresu IP, czyli ciąg znaków obliczony z adresu, z którego bez naszego klucza nie da się odczytać adresu. Samego adresu IP nie zapisujemy. Na ocena.lessmanual.ai nie ma Google Analytics ani innych skryptów śledzących.
+9. Ocenę pisze model AI, a odzyskany czas liczy stały wzór z podanych liczb. Liczba osób w firmie decyduje tylko o tym, czy pod oceną pokażemy zaproszenie do wstępnej wyceny i rozmowy. Wynik sprawdzenia strony z ust. 6 sam o niczym nie rozstrzyga: szkic czyta Bartłomiej Chudzik i to on decyduje, czy i co wyśle. Nie jest to decyzja, o której mówi art. 22 RODO, bo nie wywołuje skutków prawnych ani nie wpływa na Ciebie w podobnie istotny sposób. Masz prawo sprzeciwu (§ 9).
+10. Okres: ocenę bez prośby o wstępną wycenę usuwamy po 180 dniach od wysłania. Ocenę z prośbą o wstępną wycenę, dane kontaktowe i wynik sprawdzenia strony przechowujemy jak zgłoszenie z formularza, czyli 12 miesięcy od ostatniego kontaktu (§ 11). Skrót adresu IP przechowujemy krótko, jak w § 11. Usunięte rekordy zostają jeszcze do 35 dni w kopii zapasowej bazy (przywracanie do punktu w czasie), potem znikają. Dane przekazane do Anthropic: do 30 dni, jak w § 11. Notatki tematów z ust. 2 nie pozwalają rozpoznać Ciebie ani firmy, więc nie są danymi osobowymi i mogą zostać dłużej.
+11. Podanie danych jest dobrowolne. Bez opisu i liczb nie przygotujemy oceny, a bez firmowego adresu e-mail i zgody nie odezwiemy się w sprawie wstępnej wyceny i rozmowy. Zgodę wycofasz w każdej chwili na kontakt@lessmanual.ai.
+
 ## § 5. Nasze prawnie uzasadnione interesy
 
 Tam, gdzie podstawą jest art. 6 ust. 1 lit. f RODO, nasze interesy są następujące:
@@ -134,6 +159,8 @@ Tam, gdzie podstawą jest art. 6 ust. 1 lit. f RODO, nasze interesy są następu
 4. Ochrona przed roszczeniami. Musimy móc pokazać, co ustaliliśmy i na co ktoś się zgodził.
 5. Marketing własnych usług. Wysyłamy informacje o naszych usługach tylko osobom, które zaznaczyły na to osobną zgodę. Możesz wnieść sprzeciw w każdej chwili, a wtedy przestajemy.
 6. Wiedza, skąd przychodzą zgłoszenia. Przy zgłoszeniu zapisujemy nazwę kanału i pierwszą podstronę, którą otworzyłeś. Dzięki temu wiemy, które kanały i treści naszej strony prowadzą do rozmów, i rozwijamy te, które pomagają firmom do nas trafić. To tylko dwie krótkie informacje bez pełnych adresów, przechowywane razem ze zgłoszeniem.
+7. Wiedza, jakie sprawy zabierają firmom czas. Opisy z oceny jednego procesu przeglądamy zbiorczo i wybieramy z nich tematy materiałów edukacyjnych. Zapisujemy tylko notatkę, po której nie da się rozpoznać Ciebie ani firmy, i nie cytujemy opisów. Informujemy o tym pod formularzem, zanim wyślesz opis.
+8. Sprawdzenie, czy możemy pomóc, i ochrona przed nadużyciami. Gdy prosisz o wstępną wycenę, sprawdzamy publiczną stronę firmy z domeny Twojego adresu e-mail. Dzięki temu nie wysyłamy wycen firmom, którym nie pomożemy, ani firmom konkurencyjnym, które chciałyby poznać nasze ceny. Sprawdzamy tylko to, co firma sama publikuje, a o odpowiedzi decyduje człowiek.
 
 Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). Przy marketingu sprzeciw zawsze kończy przetwarzanie w tym celu.
 
@@ -144,15 +171,15 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 | Dostawca | Co robi | Jakie dane |
 |---|---|---|
 | Vercel Inc. (USA) | hosting strony i obsługa formularza, ochrona formularza przed botami (Vercel BotID: sprawdzenie przeglądarki przy wysyłce formularza) | wszystkie dane przesyłane przez stronę, logi serwera |
-| Supabase Pte. Ltd. (Singapur) | baza danych: zgłoszenia i CRM, adresy zapisane wcześniej na newsletter, treści i obrazy bloga | dane z formularza i ekranu „Nie teraz”, adresy z § 4.7; adres IP przy pobieraniu obrazów bloga |
+| Supabase Pte. Ltd. (Singapur) | baza danych: zgłoszenia i CRM, adresy zapisane wcześniej na newsletter, treści i obrazy bloga | dane z formularza i ekranu „Nie teraz”, adresy z § 4.7, imię, e-mail, ocena i wynik sprawdzenia strony firmy przy prośbie o wstępną wycenę (§ 4.13); adres IP przy pobieraniu obrazów bloga |
 | PLUS FIVE FIVE, Inc. (Resend, USA) | wysyłka powiadomienia o zgłoszeniu na naszą skrzynkę | dane z formularza |
-| Google Ireland Limited i Google LLC | poczta kontakt@lessmanual.ai, w tym wysyłka pierwszej odpowiedzi na zgłoszenie (§ 4.12), kalendarz i rozmowy wideo w Google Meet (Google Workspace) | korespondencja, w tym pierwsza odpowiedź, terminy rozmów |
+| Google Ireland Limited i Google LLC | poczta kontakt@lessmanual.ai, w tym wysyłka pierwszej odpowiedzi na zgłoszenie (§ 4.12), wysyłka wstępnych wycen z oceny jednego procesu (§ 4.13), kalendarz i rozmowy wideo w Google Meet (Google Workspace) | korespondencja, w tym pierwsza odpowiedź i wstępna wycena, terminy rozmów |
 | Google Ireland Limited i Google LLC | statystyki odwiedzin (Google Analytics 4), tylko po zgodzie | dane z § 4.9 |
 | Cal.com, Inc. (USA) | kalendarz rezerwacji rozmów | dane z § 4.4 |
 | inFakt spółka z ograniczoną odpowiedzialnością z siedzibą w Krakowie | wystawianie faktur | dane z § 4.10 |
 | osoba prowadząca księgowość, w systemie inFakt | księgowość | dane z § 4.10 |
-| Anthropic Ireland, Limited i Anthropic PBC (USA) | model AI Claude, z którego korzystają nasi agenci przy przygotowaniu rozmowy (§ 4.5) | dane ze zgłoszenia i notatki z CRM |
-| Amazon Web Services | obsługa poczty przychodzącej kontakt@lessmanual.ai i jej archiwum na serwerach w Unii Europejskiej, przygotowanie pierwszej odpowiedzi na zgłoszenie (kolejka, krótki zapis stanu wysyłki i logi w regionie eu-central-1) oraz modele AI w usłudze Amazon Bedrock w regionach UE | korespondencja e-mail; dane z formularza i dane z § 4.12 ust. 1 |
+| Anthropic Ireland, Limited i Anthropic PBC (USA) | model AI Claude, z którego korzystają nasi agenci przy przygotowaniu rozmowy (§ 4.5), także ocena jednego procesu i sprawdzenie strony firmy (§ 4.13) | dane ze zgłoszenia i notatki z CRM; opis, liczby i nazwy programów z § 4.13 ust. 1 oraz domena i tekst strony głównej firmy z § 4.13 ust. 6, bez imienia i adresu e-mail |
+| Amazon Web Services EMEA SARL (Luksemburg) | obsługa poczty przychodzącej kontakt@lessmanual.ai i jej archiwum na serwerach w Unii Europejskiej, przygotowanie pierwszej odpowiedzi na zgłoszenie (kolejka, krótki zapis stanu wysyłki i logi w regionie eu-central-1), modele AI w usłudze Amazon Bedrock w regionach UE, obsługa oceny jednego procesu, zapis ocen i kontaktów w regionie eu-central-1 i wysyłka powiadomienia o prośbie o wstępną wycenę, z wynikiem sprawdzenia strony i szkicem wyceny, na naszą skrzynkę (Amazon SES) | korespondencja e-mail; dane z formularza i dane z § 4.12 ust. 1; dane z § 4.13 ust. 1 i ust. 8 |
 
 2. Cal.com w ramce kalendarza używa też własnych narzędzi statystycznych (Google Analytics Cal.com). W tym zakresie Cal.com działa jako osobny administrator według własnej polityki prywatności (cal.com/privacy). Ramka ładuje się dopiero po Twojej zgodzie (zobacz Politykę cookies).
 3. Jeśli po pierwszej rozmowie uznamy, że projekt najlepiej poprowadzić razem z partnerem wdrożeniowym, przekażemy mu Twoje dane dopiero po uzgodnieniu tego z Tobą.
@@ -172,7 +199,7 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 | PLUS FIVE FIVE, Inc. (Resend) | DPF i standardowe klauzule umowne w umowie powierzenia Resend | DPF: „Active - Re-certification under Review” (sprawdzono na dataprivacyframework.gov 11.11.2026) |
 | Anthropic Ireland, Limited i Anthropic PBC (USA) | standardowe klauzule umowne w umowie powierzenia włączonej do warunków komercyjnych Anthropic (Anthropic nie występuje na liście DPF) | nie występuje na liście aktywnych ani nieaktywnych uczestników DPF (sprawdzono 11.11.2026) |
 | Supabase Pte. Ltd. (Singapur) | standardowe klauzule umowne (Supabase nie występuje na liście DPF) | baza w regionie eu-north-1 (Sztokholm, Szwecja) |
-| Amazon Web Services | przetwarzanie w Unii Europejskiej; dla dostępu spółek grupy z USA: EU-US DPF (Amazon.com, Inc.) | serwery w regionie eu-central-1 (Frankfurt, Niemcy), modele AI w Bedrock w regionach UE |
+| Amazon Web Services EMEA SARL | przetwarzanie w Unii Europejskiej; dla dostępu spółek grupy z USA: EU-US DPF (Amazon.com, Inc.) | serwery w regionie eu-central-1 (Frankfurt, Niemcy), modele AI w Bedrock w regionach UE |
 
 3. Standardowe klauzule umowne to wzór umowy przyjęty przez Komisję Europejską (decyzja wykonawcza (UE) 2021/914). Kopię zabezpieczeń dostaniesz na prośbę wysłaną na kontakt@lessmanual.ai.
 4. Serwer obsługujący formularz działa w regionie Vercel fra1 (Frankfurt, Niemcy).
@@ -190,6 +217,7 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 4. Każde zgłoszenie, także z ekranu „Nie teraz”, trafia do nas i czyta je człowiek. Jeśli uważasz, że formularz źle dobrał rozmowę, napisz na kontakt@lessmanual.ai. Przeczytamy Twoje odpowiedzi i odpowiemy bez udziału reguł formularza.
 5. Masz prawo sprzeciwu wobec tego profilowania (art. 21 RODO).
 6. Pierwszą odpowiedź mailem (§ 4.12) pisze agent AI na podstawie Twoich odpowiedzi i wybranego ekranu. Ta wiadomość powstaje i wychodzi automatycznie, człowiek nie czyta jej przed wysłaniem. Nie jest to jednak decyzja, o której mówi art. 22 RODO. Odpowiedź nie rozstrzyga o współpracy, cenie, terminie ani żadnych Twoich prawach i obowiązkach, więc nie wywołuje wobec Ciebie skutków prawnych ani nie wpływa na Ciebie w podobnie istotny sposób. O tym, czy i na jakich warunkach będziemy współpracować, decyduje człowiek po rozmowie. Jeśli odpowiedź agenta Ci nie pasuje, odpisz na nią albo napisz na kontakt@lessmanual.ai, a odpowie Ci człowiek.
+7. Ocenę jednego procesu i automatyczne sprawdzenie strony firmy przy prośbie o wstępną wycenę opisujemy w § 4.13 ust. 6 i 9.
 
 ## § 9. Twoje prawa
 
@@ -212,6 +240,7 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 2. Bez imienia i nazwiska, nazwy firmy, adresu strony i e-maila nie przyjmiemy zgłoszenia z formularza. Telefon jest opcjonalny.
 3. Bez adresu e-mail nie wyślemy przykładów.
 4. Bez danych do faktury nie zawrzemy i nie rozliczymy umowy. Ich podanie wynika z przepisów podatkowych.
+5. Bez opisu i liczb nie przygotujemy oceny jednego procesu. Bez firmowego adresu e-mail i zgody na kontakt nie odezwiemy się w sprawie wstępnej wyceny i rozmowy.
 
 ## § 11. Jak długo przechowujemy dane
 
@@ -234,6 +263,11 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 | Logi agenta pierwszej odpowiedzi w AWS (identyfikator zgłoszenia, ścieżka, wynik kontroli, czasy; bez danych kontaktowych i treści) | 14 dni |
 | Zapytania i odpowiedzi modelu AI w Amazon Bedrock | nie zapisujemy ich poza wysłanym mailem; według dokumentacji AWS mogą być przechowane przez AWS wyłącznie w celu wykrywania nadużyć, bez przekazania dostawcy modelu |
 | Dane przekazane do Anthropic | do 30 dni od otrzymania lub wygenerowania, z wyjątkami m.in. dla wymogów prawa i egzekwowania zasad korzystania z usługi Anthropic |
+| Ocena jednego procesu bez prośby o wstępną wycenę | 180 dni od wysłania, potem automatyczne usunięcie |
+| Ocena jednego procesu z prośbą o wstępną wycenę, dane kontaktowe i wynik sprawdzenia strony firmy | jak zgłoszenie z formularza: 12 miesięcy od ostatniego kontaktu |
+| Logi techniczne oceny w AWS (czas, identyfikator, wynik; bez treści i adresu IP) | 14 dni |
+| Kopie zapasowe bazy ocen w AWS | usunięte rekordy do 35 dni (przywracanie bazy do punktu w czasie), potem znikają |
+| Skrót adresu IP do limitu ocen (§ 4.13 ust. 8) | do 7 dni (automatyczne wygaszanie, zwykle po 2 godzinach) |
 | Zapis zgód i ich cofnięcia | 3 lata od cofnięcia zgody albo od końca przetwarzania, liczone do końca roku kalendarzowego |
 
 Po upływie okresu usuwamy dane albo nieodwracalnie je anonimizujemy.
