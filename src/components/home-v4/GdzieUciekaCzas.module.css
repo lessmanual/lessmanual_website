@@ -159,3 +159,52 @@
     padding: 12px 8px;
   }
 }
+
+/* Karta oceny jednej pracy pod kaflami (lejek wariant B, 18.12). Telefon: tekst nad przyciskiem, przycisk na całą
+   szerokość. Od 768: tekst po lewej, przycisk po prawej. Tło jaśniejsze od strony, cienka linia, bez cienia kafli,
+   żeby karta nie konkurowała z kaflami działów. */
+.kartaOceny {
+  margin: 32px auto 0;
+  max-width: 880px;
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: #fffdf9;
+  box-shadow: inset 0 0 0 1px #8a4a1f26;
+  text-align: left;
+}
+
+.kartaNaglowek {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.kartaOpis {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.kartaPrzycisk {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .kartaOceny {
+    margin-top: 40px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 24px 28px;
+  }
+
+  .kartaPrzycisk {
+    width: auto;
+  }
+}

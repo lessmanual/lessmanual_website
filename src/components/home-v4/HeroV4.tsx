@@ -77,6 +77,11 @@ export function HeroV4() {
             <a href={LINKS.form} className="lm-btn lm-btn--primary" data-qa="hero-umow">
               {hero.przyciskGlowny}
             </a>
+            {/* Drugie wejście lejka (wariant B, 18.12): link, nie przycisk, żeby rozmowa została główną akcją hero. */}
+            <a href={hero.linkOceny.href} className={`lm-link ${styles.linkOceny}`} data-qa="hero-ocena">
+              {hero.linkOceny.tekst}
+              <span aria-hidden="true">&nbsp;→</span>
+            </a>
             <p className={styles.linia}>{hero.liniaPodPrzyciskiem}</p>
             <p className={styles.linia} data-qa="hero-obietnica">
               {hero.obietnicaEfektu}

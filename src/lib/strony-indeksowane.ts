@@ -6,7 +6,7 @@ import { DATA_STRONY_OCENY, SCIEZKA_OCENY_PROCESU } from "@/content/ocena-proces
  * systemów, /o-nas, /faq, /kontakt), `uploadDate` i `publication_date` wszystkich filmów (filmy-seo.ts) oraz data
  * polityki cookies w mapie witryny. Przy przesunięciu startu zmień tę stałą ORAZ zdanie „Obowiązuje od …”
  * w `content/legal/polityka-cookies.md` (wersja 1.1 obowiązuje od dnia startu; plik jest poza kodem, więc stała
- * go nie zmieni). Regulamin i polityka prywatności mają własne daty (wersje 1.1 i 1.3 z 18.12.2026, ocena
+ * go nie zmieni). Regulamin i polityka prywatności mają własne daty (wersje 1.2 i 1.4 z 18.12.2026, ocena
  * jednego procesu na ocena.lessmanual.ai), podobnie blog, bo ich treść nie zależy od startu.
  */
 export const DATA_STARTU_STRONY = "2026-12-16";
@@ -22,17 +22,18 @@ export const DATA_STARTU_STRONY = "2026-12-16";
 export type StronaIndeksowana = { path: string; lastModified: string | null };
 
 export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
-  { path: "", lastModified: DATA_STARTU_STRONY },
+  // Strona główna i /faq: 18.12 lejek wariant B (link do oceny w hero, karta pod działami, pytanie w FAQ).
+  { path: "", lastModified: "2026-12-18" },
   { path: "/systemy", lastModified: DATA_STARTU_STRONY },
   ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: DATA_STARTU_STRONY })),
   { path: "/o-nas", lastModified: DATA_STARTU_STRONY },
-  { path: "/faq", lastModified: DATA_STARTU_STRONY },
+  { path: "/faq", lastModified: "2026-12-18" },
   { path: "/kontakt", lastModified: DATA_STARTU_STRONY },
   // Strona pod intencję „czy proces nadaje się do AI”, publikowana razem ze startem oceny na ocena.lessmanual.ai.
   { path: SCIEZKA_OCENY_PROCESU, lastModified: DATA_STRONY_OCENY },
   { path: "/blog", lastModified: null },
   { path: "/legal/regulamin", lastModified: "2026-12-18" },
-  // Wersja 1.3 polityki (§ 4.13, ocena jednego procesu) obowiązuje od 18.12.2026.
+  // Wersja 1.4 polityki (§ 4.13, ocena jednego procesu, wycena w 1 dzień roboczy) obowiązuje od 18.12.2026.
   { path: "/legal/polityka-prywatnosci", lastModified: "2026-12-18" },
   { path: "/legal/polityka-cookies", lastModified: DATA_STARTU_STRONY },
 ];

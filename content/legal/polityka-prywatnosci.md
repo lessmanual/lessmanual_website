@@ -1,6 +1,6 @@
 # Polityka prywatności serwisu lessmanual.ai
 
-Wersja 1.3 z 18.12.2026. Obowiązuje od 18.12.2026.
+Wersja 1.4 z 18.12.2026. Obowiązuje od 18.12.2026.
 
 Ten dokument wyjaśnia, jakie dane osobowe zbieramy w serwisie lessmanual.ai, po co, jak długo je trzymamy, komu je przekazujemy i jakie masz prawa. Spełnia obowiązek informacyjny z art. 13 i 14 RODO. Piszemy „my”, mając na myśli administratora wskazanego w § 1.
 
@@ -136,7 +136,7 @@ Adresy zapisane wcześniej na wstrzymany newsletter AI Insider przechowujemy na 
    3. sprawdzenie strony firmy z domeny adresu e-mail: art. 6 ust. 1 lit. f RODO (§ 5 pkt 8),
    4. ochrona przed botami i nadużyciami: art. 6 ust. 1 lit. f RODO (§ 5 pkt 1),
    5. przegląd opisów i wybór tematów materiałów: art. 6 ust. 1 lit. f RODO (§ 5 pkt 7).
-4. Zgoda zaznaczana przy prośbie o wstępną wycenę dotyczy kontaktu e-mailowego (art. 398 Prawa komunikacji elektronicznej). Nie jest podstawą przetwarzania danych w rozumieniu RODO. Do nikogo nie wysyłamy automatycznych wiadomości. Szkic wstępnej wyceny przygotowuje nasz system i przesyła go na skrzynkę Bartłomieja Chudzika, a on czyta go i sam wysyła wycenę. Jeśli możemy pomóc, wstępna wycena może przyjść na podany adres w ciągu 24 godzin, a w przerwie od 24.12.2026 do 06.01.2027 później.
+4. Zgoda zaznaczana przy prośbie o wstępną wycenę dotyczy kontaktu e-mailowego (art. 398 Prawa komunikacji elektronicznej). Nie jest podstawą przetwarzania danych w rozumieniu RODO. Do nikogo nie wysyłamy automatycznych wiadomości. Szkic wstępnej wyceny przygotowuje nasz system i przesyła go na skrzynkę Bartłomieja Chudzika, a on czyta go i sam wysyła wycenę. Jeśli możemy pomóc, wstępna wycena może przyjść na podany adres w ciągu 1 dnia roboczego, a w przerwie od 24.12.2026 do 06.01.2027 później.
 5. Przed wysłaniem do modelu AI automatycznie usuwamy z opisu i z pola z nazwami programów adresy e-mail i numery telefonów. Opis, liczby i nazwy programów przetwarza model Claude w usłudze Anthropic Ireland, Limited i Anthropic PBC (USA). Transfer do USA zabezpieczają standardowe klauzule umowne (decyzja wykonawcza Komisji (UE) 2021/914), jak w § 7. Imienia i adresu e-mail nie wysyłamy do modelu, który pisze ocenę.
 6. Sprawdzenie strony firmy:
    1. Prośbę o wstępną wycenę przyjmujemy tylko z firmowego adresu e-mail. Adresu z ogólnodostępnej darmowej skrzynki, na przykład gmail.com, formularz nie przyjmie i poprosi o adres firmowy.

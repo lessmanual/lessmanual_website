@@ -16,13 +16,16 @@ Jak czytać: „limit” i „długość” to znaki ze spacjami, długość pol
 
 ## 1. Nawigacja
 
-Miejsce: Nagłówek → pozycje menu · limit 12 zn. na pozycję · najdłuższy punkt 10 zn.
+Miejsce: Nagłówek → pozycje menu · limit 15 zn. na pozycję · najdłuższy punkt 14 zn. · 18.12 (lejek wariant B)
 
 - Systemy
 - Współpraca
 - Opinie
 - Pytania
+- Sprawdź proces
 - Blog
+
+Notatka: 18.12 „Sprawdź proces” prowadzi do oceny jednego procesu (`ocena.lessmanual.ai/?z=menu`), decyzja Bartka „wariant B” (plan `materialy/cso/lejek-strona-ocena-2026-12-18/REVIEW.md` w AI-OS).
 
 Miejsce: Nagłówek → przycisk · limit 14 zn. · długość 12 zn.
 
@@ -74,6 +77,12 @@ Miejsce: Hero → linia pod przyciskiem · limit 70 zn. · długość 67 zn.
 
 Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 
+Miejsce: Hero → link do oceny pod przyciskiem głównym, w stylu linku · limit 75 zn. · 18.12 (lejek wariant B)
+
+Albo najpierw sprawdź, czy AI przejmie jedną pracę, bez podawania maila
+
+Notatka: 18.12 drugie wejście dla tych, którzy nie wiedzą, czy AI coś da: ocena jednej pracy na `ocena.lessmanual.ai/?z=strona-hero`, bez opłat. Mapa AI firmy (cała firma, płatna) zostaje osobno we Współpracy i w FAQ; słowo „ocena” nie stoi przy Mapie.
+
 Notatka: CSO pisał „45 minut”, ale po formularzu drogi B i C mają rozmowę 30-minutową (`FORMULARZ.md`, sekcja 2), więc czas rozmowy podajemy dopiero na ekranie wyniku.
 
 Notatka: 09.12 cytat Marcina Pietrasika wypadł z hero (jest w rzędzie Opinii).
@@ -120,6 +129,20 @@ Miejsce: Trzecia sekcja po hero → lead pod H2 (dawne zdanie przejścia) · lim
 Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
 
 Notatka: finalny przegląd CSO 12.11: ból słowami klienta („osobiście pilnuję”) zamiast powtórki „opiekujemy się” z podtytułu.
+
+Miejsce: Trzecia sekcja po hero → karta oceny pod kaflami działów, nagłówek · limit 40 zn. · 18.12 (lejek wariant B)
+
+Masz jedną taką pracę na oku?
+
+Miejsce: Trzecia sekcja po hero → karta oceny, tekst · limit 180 zn. · 18.12
+
+Opisz ją w kilku zdaniach. Od razu zobaczysz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Bez opłat i bez podawania maila.
+
+Miejsce: Trzecia sekcja po hero → karta oceny, przycisk · limit 24 zn. · 18.12
+
+Sprawdź swoją pracę
+
+Notatka: 18.12 karta prowadzi do `ocena.lessmanual.ai/?z=strona-dzialy`: klient właśnie myśli o swojej pracy, więc to miejsce na lżejsze wejście niż rozmowa.
 
 ---
 
@@ -1026,6 +1049,18 @@ Czym jest Mapa AI firmy?
 Miejsce: FAQ → odpowiedź o Mapie AI firmy · limit 300 zn.
 
 To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
+
+Miejsce: FAQ → pytanie o ocenę jednej pracy (link wewnętrzny do `/czy-proces-nadaje-sie-do-ai`, dodane 18.12, lejek wariant B) · limit 70 zn.
+
+Skąd mam wiedzieć, czy moją pracę da się oddać AI?
+
+Miejsce: FAQ → odpowiedź o ocenie jednej pracy · limit 420 zn. (pierwsze zdanie odpowiada wprost, pod GEO)
+
+Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
+
+Miejsce: FAQ → link pod odpowiedzią o ocenie jednej pracy · 18.12
+
+Jak sprawdzić, czy proces nadaje się do AI
 
 Miejsce: FAQ → pytanie o płatność (cel linku z kafli kosztu Współpracy, dodane 01.12) · limit 70 zn.
 

@@ -9,8 +9,9 @@
 import { CENA_PIERWSZEGO_SYSTEMU } from "./home-v4";
 import { SITE_URL } from "./site";
 import { utwardz } from "@/lib/twarde-spacje";
+import { ADRES_OCENY } from "./wejscia-oceny";
 
-export const ADRES_OCENY = "https://ocena.lessmanual.ai";
+export { ADRES_OCENY };
 export const SCIEZKA_OCENY_PROCESU = "/czy-proces-nadaje-sie-do-ai";
 
 /**
@@ -136,7 +137,7 @@ const SUROWE = {
     },
     {
       q: "Czy ocena procesu jest płatna?",
-      a: "Nie. Ocenę dostajesz od razu i bez opłat. Jeśli firma ma co najmniej 10 osób i chcesz wstępną wycenę, zostawiasz mail firmowy, a w ciągu 24 godzin dostajesz widełki i pierwszy krok.",
+      a: "Nie. Ocenę dostajesz od razu i bez opłat. Jeśli firma ma co najmniej 10 osób i chcesz wstępną wycenę, zostawiasz mail firmowy, a w ciągu 1 dnia roboczego dostajesz widełki i pierwszy krok.",
     },
     {
       q: "Co się dzieje z opisem procesu?",

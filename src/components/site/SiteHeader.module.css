@@ -219,6 +219,18 @@
   .mobileGroup {
     display: none;
   }
+
+  /* Od 18.12 menu ma sześć pozycji („Sprawdź proces”, lejek wariant B): przy 1024 dwuwyrazowa pozycja łamała się
+     na dwie linie. Bez łamania, a do 1279 px węższe pola pozycji, żeby całość mieściła się w pigułce. */
+  .navLink {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .navLink {
+    padding: 0 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

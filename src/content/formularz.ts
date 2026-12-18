@@ -6,6 +6,8 @@
 // w CRM (metadata), więc po wdrożeniu nie zmieniamy ich bez migracji danych.
 // Poza R1 i TEKSTY v3 (sekcja 13) zostają tylko komunikaty techniczne (błędy pól, ładowanie).
 
+import { adresOceny } from "./wejscia-oceny";
+
 // Nowa wersja przy zmianie zestawu pytań: w CRM da się odróżnić zgłoszenia z 10, 6 i 7 pytań.
 export const WERSJA_FORMULARZA = "2026-12-08-siedem-pytan";
 /** Wersja progów punktacji zapisywana w CRM; kalibracja po 20 prawdziwych zgłoszeniach (D-2026-11-10-02). */
@@ -337,6 +339,9 @@ export const EKRAN_WCZESNIE = {
     "Mapa AI firmy to plan systemów na kwartał i rok, ułożony w kolejności wdrażania, z efektem i ceną każdego etapu. Cenę Mapy dostajesz na piśmie po rozmowie i odliczamy ją w całości od pierwszego wdrożenia.",
   przyciskMapa: "Umów 30 minut o Mapie",
   przyciskPrzyklady: "Najpierw wyślij mi przykłady",
+  // Lejek wariant B (decyzja Bartka 18.12): kto „się rozgląda”, dostaje wartość bez rozmowy. Bez słowa „ocena” na ekranie
+  // Mapy, a „bez opłat” pokazuje różnicę wobec płatnej Mapy dokładnie tam, gdzie klient porównuje (GHOST 18.12).
+  linkOceny: { tekst: "Albo najpierw sprawdź jedną pracę, bez opłat. Wynik zobaczysz od razu.", href: adresOceny("formularz-wczesnie") },
 } as const;
 
 /**

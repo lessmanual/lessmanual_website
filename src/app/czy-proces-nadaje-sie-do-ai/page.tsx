@@ -10,9 +10,9 @@ import { JsonLd } from "@/components/pages/JsonLd";
 import pages from "@/components/pages/pages.module.css";
 import styles from "@/components/pages/systemy.module.css";
 import naStronie from "./ocena.module.css";
+import { adresOceny } from "@/content/wejscia-oceny";
 import { LINKS, SITE_URL } from "@/content/site";
 import {
-  ADRES_OCENY,
   DATA_STRONY_OCENY,
   OCENA_PROCESU as T,
   SCIEZKA_OCENY_PROCESU,
@@ -61,7 +61,7 @@ export default function OcenaProcesuPage() {
             </ul>
           </div>
           <div className={naStronie.ocenaAkcje}>
-            <a href={ADRES_OCENY} className="lm-btn lm-btn--primary" data-qa="ocena-gora">
+            <a href={adresOceny("geo")} className="lm-btn lm-btn--primary" data-qa="ocena-gora">
               {T.ocenaPrzycisk}
               <ArrowRight className="lm-btn__arrow" />
             </a>
@@ -149,7 +149,7 @@ export default function OcenaProcesuPage() {
               <p>{T.ocenaTekst}</p>
             </div>
             <div className={naStronie.ocenaAkcje}>
-              <a href={ADRES_OCENY} className="lm-btn lm-btn--primary" data-qa="ocena-dol">
+              <a href={adresOceny("geo")} className="lm-btn lm-btn--primary" data-qa="ocena-dol">
                 {T.ocenaPrzycisk}
                 <ArrowRight className="lm-btn__arrow" />
               </a>

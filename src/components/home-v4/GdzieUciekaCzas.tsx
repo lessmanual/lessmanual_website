@@ -60,6 +60,19 @@ export function GdzieUciekaCzas() {
             </button>
           ))}
         </div>
+        {/* Karta drugiego wejścia (lejek wariant B, 18.12): pod kaflami, bo tu klient myśli o swojej pracy. Przycisk
+            obrysowany, nie miedziany: miedź zostaje dla „Umów rozmowę”, jedynej głównej akcji strony. */}
+        <aside className={styles.kartaOceny} aria-labelledby="karta-oceny-title" data-qa="karta-oceny">
+          <div className={styles.kartaTekst}>
+            <h3 id="karta-oceny-title" className={styles.kartaNaglowek}>
+              {przejscie.kartaOceny.naglowek}
+            </h3>
+            <p className={styles.kartaOpis}>{przejscie.kartaOceny.tekst}</p>
+          </div>
+          <a href={przejscie.kartaOceny.href} className={`lm-btn lm-btn--secondary ${styles.kartaPrzycisk}`} data-qa="karta-oceny-przycisk">
+            {przejscie.kartaOceny.przycisk}
+          </a>
+        </aside>
       </div>
     </section>
   );
