@@ -6,6 +6,7 @@ import {
   PERSON_NODE,
   ORGANIZATION_SCHEMA,
   generateAboutPageSchema,
+  generateArticleSchema,
   generateFaqPageSchema,
   generateServiceSchema,
   serializeJsonLd,
@@ -110,5 +111,22 @@ describe("ORGANIZATION_SCHEMA graph", () => {
   it("contains the organization, the founder and the website nodes", () => {
     const types = ORGANIZATION_SCHEMA["@graph"].map((node) => node["@type"]);
     expect(types).toEqual(["ProfessionalService", "Person", "WebSite"]);
+  });
+});
+
+describe("generateArticleSchema", () => {
+  // Poradnik poza blogiem ma wskazywać tę samą osobę i firmę co reszta strony (@id), inaczej AI widzi trzech różnych autorów.
+  it("links the author and publisher to the same nodes as the organization graph", () => {
+    const article = generateArticleSchema({
+      headline: "Tytuł",
+      description: "Opis",
+      url: "https://www.lessmanual.ai/x",
+      datePublished: "2026-12-18",
+      dateModified: "2026-12-18",
+    });
+    expect(article["@type"]).toBe("Article");
+    expect(article.author["@id"]).toBe(PERSON_NODE["@id"]);
+    expect(article.publisher["@id"]).toBe(ORGANIZATION_NODE["@id"]);
+    expect(article.mainEntityOfPage["@id"]).toBe("https://www.lessmanual.ai/x");
   });
 });

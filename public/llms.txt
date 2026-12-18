@@ -44,6 +44,8 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 ## Jak zacząć
 
 - Formularz (7 krótkich pytań; zależnie od odpowiedzi termin rozmowy albo odpowiedź mailem): https://www.lessmanual.ai/#formularz
+- Ocena jednego procesu, bez opłat, wynik od razu (opis jednej pracy i cztery pytania: ile osób, ile godzin tygodniowo, w jakich programach, gdzie musi zostać człowiek; werdykt: AI przejmie, częściowo albo nie warto): https://ocena.lessmanual.ai
+- Jak samemu sprawdzić, czy proces da się oddać AI: https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai
 - Email: kontakt@lessmanual.ai
 - Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
@@ -56,6 +58,7 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 - [Panel firmy](https://www.lessmanual.ai/systemy/panel-firmy)
 - [Treści sklepu pod Google](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
 - [Kim jesteśmy](https://www.lessmanual.ai/o-nas)
+- [Jak sprawdzić, czy proces w firmie da się oddać AI](https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai)
 - [FAQ](https://www.lessmanual.ai/faq)
 - [Blog](https://www.lessmanual.ai/blog)
 - [Kontakt](https://www.lessmanual.ai/kontakt)

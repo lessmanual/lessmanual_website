@@ -1,0 +1,72 @@
+/* Strona „Jak sprawdzić, czy proces da się oddać AI”: tylko układ, kolory i kroje z tokenów globals.css. */
+
+.tekst {
+  max-width: 68ch;
+}
+
+.tekst p {
+  margin: 0 0 16px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.lista {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+  /* globals.css zeruje list-style; bez kropek trzy werdykty wyglądały jak zwykłe akapity (zrzut 18.12). */
+  list-style: disc;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.lista li + li {
+  margin-top: 8px;
+}
+
+.pytania {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .pytania {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.pytania p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.przyklady {
+  display: grid;
+  gap: 20px;
+}
+
+.przykladGlowa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.wyliczenie {
+  margin: 8px 0 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--copper);
+  background: var(--surface);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.ocenaAkcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  margin: 24px 0 16px;
+}
