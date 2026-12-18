@@ -52,10 +52,10 @@ Regulamin określa zasady korzystania z serwisu lessmanual.ai i z usług, które
 5. Ocena procesu: umowa zostaje zawarta z chwilą wysłania opisu i wygasa, gdy strona wyświetli ocenę. Jeśli pod oceną poprosisz o Wstępną wycenę, umowa w tym zakresie wygasa z chwilą jej wysłania, a jeśli jej nie wyślemy, po upływie 24 godzin od prośby.
 6. Warunki Oceny procesu:
    1. Ocena procesu i Wstępna wycena są bezpłatne.
-   2. Ocena powstaje automatycznie tylko na podstawie Twojego opisu i liczb. Ma charakter orientacyjny i nie zastępuje analizy procesu w firmie.
+   2. Ocena powstaje automatycznie tylko na podstawie Twojego opisu, liczb i nazw programów. Ma charakter orientacyjny i nie zastępuje analizy procesu w firmie.
    3. Ani ocena, ani Wstępna wycena nie są ofertą w rozumieniu art. 66 Kodeksu cywilnego. Są zaproszeniem do rozmów, tak jak treści z § 3 ust. 3. Cenę i zakres ustalamy dopiero w osobnej umowie.
    4. Prośbę o Wstępną wycenę przyjmujemy tylko z firmowego adresu e-mail. Adresu z ogólnodostępnej darmowej skrzynki, na przykład gmail.com, nie przyjmiemy i poprosimy o adres firmowy.
-   5. Zanim odpowiemy, sprawdzamy publiczną stronę firmy z domeny adresu e-mail, żeby ocenić, czy możemy pomóc. Jeśli możemy, w ciągu 24 godzin możemy wysłać Wstępną wycenę na podany adres. Nie mamy obowiązku jej wysłać, w szczególności gdy firma prowadzi działalność konkurencyjną wobec naszej albo zakres nie pasuje do naszych usług.
+   5. Zanim odpowiemy, sprawdzamy publiczną stronę firmy z domeny adresu e-mail, żeby ocenić, czy możemy pomóc. Jeśli możemy, w ciągu 24 godzin możemy wysłać Wstępną wycenę na podany adres. W przerwie od 24.12.2026 do 06.01.2027 Wstępna wycena może przyjść później. Nie mamy obowiązku jej wysłać, w szczególności gdy firma prowadzi działalność konkurencyjną wobec naszej albo zakres nie pasuje do naszych usług.
    6. Liczba ocen jest ograniczona dziennie i z jednego adresu. Formularz ma zabezpieczenia przed automatycznym wypełnianiem. Gdy limit się wyczerpie, z Oceny procesu skorzystasz później.
 7. Możesz w każdej chwili przestać korzystać z każdej Usługi, bez podania przyczyny i bez kosztów. Możemy przerwać świadczenie Usługi osobie, która rażąco narusza § 6.
 
