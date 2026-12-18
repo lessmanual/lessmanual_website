@@ -311,6 +311,11 @@ for (const vp of [
       await expect(page.locator(KROK)).toContainText(EKRAN_WCZESNIE.tekst);
       await expect(page.locator(DYMEK)).toContainText(EKRAN_WCZESNIE.podpowiedz);
       await expect(page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskPrzyklady) })).toBeVisible();
+      // Lejek wariant B (18.12): kto „się rozgląda”, ma też wejście do oceny jednej pracy ze znacznikiem miejsca.
+      await expect(page.locator('[data-qa="wczesnie-ocena"]')).toHaveAttribute(
+        "href",
+        "https://ocena.lessmanual.ai/?z=formularz-wczesnie",
+      );
       await page.getByRole("button", { name: new RegExp(EKRAN_WCZESNIE.przyciskMapa) }).click();
       // „Wstecz” z danych wraca do wyboru, nie do ostatniego pytania.
       await krok(page, "kontakt").getByRole("button", { name: /Wstecz/ }).click();

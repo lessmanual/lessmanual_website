@@ -4,6 +4,7 @@
 import { PRZYKLADY, type DzialId, type ZakladkaPrzykladu } from "./home-v4-przyklady";
 import { FLAGI_TRESCI } from "./flagi-tresci";
 import { utwardz } from "@/lib/twarde-spacje";
+import { adresOceny } from "./wejscia-oceny";
 
 export type { DzialId } from "./home-v4-przyklady";
 
@@ -108,6 +109,9 @@ const NAV = {
     { label: "Współpraca", href: "/#wspolpraca" },
     { label: "Opinie", href: "/#opinie" },
     { label: "Pytania", href: "/#pytania" },
+    // Lejek wariant B (decyzja Bartka 18.12): drugie wejście, ocena jednej pracy na subdomenie. Adres pełny, więc
+    // SiteHeaderLinki nie traktuje go jak sekcji strony i nie podświetla.
+    { label: "Sprawdź proces", href: adresOceny("menu") },
     { label: "Blog", href: "/blog" },
   ],
   przycisk: "Umów rozmowę",
@@ -124,6 +128,9 @@ const HERO = {
   klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
   przyciskGlowny: "Umów rozmowę z Bartkiem",
   liniaPodPrzyciskiem: "Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.",
+  // Lejek wariant B (decyzja Bartka 18.12): lżejsze wejście dla tych, którzy nie wiedzą, czy AI coś da. Styl linku,
+  // żeby główny przycisk dalej był jedną akcją hero. Ocena to jedna praca bez opłat; Mapa AI firmy stoi osobno.
+  linkOceny: { tekst: "Albo najpierw sprawdź, czy AI przejmie jedną pracę, bez podawania maila", href: adresOceny("strona-hero") },
   // Plan x10 pkt 6 (Bartek 12.12): obietnica efektu z oferty (context/oferta.md, § 5) stała dotąd tylko przy systemach,
   // a to najmocniejszy argument przed rozmową. Osobna linia, żeby obie myśli dało się przeczytać na telefonie.
   obietnicaEfektu: "Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.",
@@ -172,6 +179,15 @@ export const LICZBY_HERO: readonly LiczbaDowodu[] = HERO.liczby;
 const PRZEJSCIE = {
   zdanie:
     "Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.",
+  // Karta pod kaflami działów (lejek wariant B, 18.12): tu klient właśnie myśli o swojej pracy, więc dostaje wejście
+  // do oceny jednej pracy zamiast od razu rozmowy.
+  kartaOceny: {
+    naglowek: "Masz jedną taką pracę na oku?",
+    tekst:
+      "Opisz ją w kilku zdaniach. Od razu zobaczysz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Bez opłat i bez podawania maila.",
+    przycisk: "Sprawdź swoją pracę",
+    href: adresOceny("strona-dzialy"),
+  },
 } as const;
 
 // Jedna plakietka dla każdego przykładu. Decyzja Bartka 09.12: systemy działają u klientów, a dane w filmach i przykładach
@@ -775,6 +791,14 @@ const FAQ = {
       id: "mapa-ai",
       q: "Czym jest Mapa AI firmy?",
       a: "To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.",
+    },
+    // Lejek wariant B (18.12): pytanie o ocenę jednej pracy zaraz po Mapie, żeby różnica była widoczna obok siebie.
+    // Link wewnętrzny do strony pod GEO (SCIEZKA_OCENY_PROCESU; ocena-procesu.ts importuje ten plik, więc tu literał).
+    {
+      id: "ocena-pracy",
+      q: "Skąd mam wiedzieć, czy moją pracę da się oddać AI?",
+      a: "Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.",
+      link: { tekst: "Jak sprawdzić, czy proces nadaje się do AI", href: "/czy-proces-nadaje-sie-do-ai" },
     },
     // Raty, koszty narzędzi i pilot przeniesione z karty kosztów Współpracy (uwaga Bartka 01.12: karta nieczytelna).
     {

@@ -9,8 +9,9 @@
 import { CENA_PIERWSZEGO_SYSTEMU } from "./home-v4";
 import { SITE_URL } from "./site";
 import { utwardz } from "@/lib/twarde-spacje";
+import { ADRES_OCENY } from "./wejscia-oceny";
 
-export const ADRES_OCENY = "https://ocena.lessmanual.ai";
+export { ADRES_OCENY };
 export const SCIEZKA_OCENY_PROCESU = "/czy-proces-nadaje-sie-do-ai";
 
 /**

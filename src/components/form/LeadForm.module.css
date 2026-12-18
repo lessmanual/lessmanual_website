@@ -374,3 +374,11 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
+
+/* Link do oceny jednej pracy pod przyciskami ekranu „wcześnie” (lejek wariant B, 18.12): lżejszy od obu przycisków,
+   bo główną propozycją tego ekranu zostaje Mapa AI firmy. */
+.linkOceny {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}

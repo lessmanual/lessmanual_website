@@ -22,17 +22,18 @@ export const DATA_STARTU_STRONY = "2026-12-16";
 export type StronaIndeksowana = { path: string; lastModified: string | null };
 
 export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
-  { path: "", lastModified: DATA_STARTU_STRONY },
+  // Strona główna i /faq: 18.12 lejek wariant B (link do oceny w hero, karta pod działami, pytanie w FAQ).
+  { path: "", lastModified: "2026-12-18" },
   { path: "/systemy", lastModified: DATA_STARTU_STRONY },
   ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: DATA_STARTU_STRONY })),
   { path: "/o-nas", lastModified: DATA_STARTU_STRONY },
-  { path: "/faq", lastModified: DATA_STARTU_STRONY },
+  { path: "/faq", lastModified: "2026-12-18" },
   { path: "/kontakt", lastModified: DATA_STARTU_STRONY },
   // Strona pod intencję „czy proces nadaje się do AI”, publikowana razem ze startem oceny na ocena.lessmanual.ai.
   { path: SCIEZKA_OCENY_PROCESU, lastModified: DATA_STRONY_OCENY },
   { path: "/blog", lastModified: null },
   { path: "/legal/regulamin", lastModified: "2026-12-18" },
-  // Wersja 1.3 polityki (§ 4.13, ocena jednego procesu) obowiązuje od 18.12.2026.
+  // Wersja 1.4 polityki (§ 4.13, ocena jednego procesu, wycena w 1 dzień roboczy) obowiązuje od 18.12.2026.
   { path: "/legal/polityka-prywatnosci", lastModified: "2026-12-18" },
   { path: "/legal/polityka-cookies", lastModified: DATA_STARTU_STRONY },
 ];

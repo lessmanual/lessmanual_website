@@ -289,3 +289,13 @@
     max-width: none;
   }
 }
+
+/* Link do oceny jednej pracy pod głównym przyciskiem (lejek wariant B, 18.12). Cel dotyku min. 44 px na telefonie,
+   tekst może się zawinąć (przyciski mają nowrap, link nie). */
+.linkOceny {
+  display: inline-block;
+  padding-block: 10px;
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}

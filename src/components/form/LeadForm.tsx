@@ -979,6 +979,11 @@ export function LeadForm() {
             {EKRAN_WCZESNIE.przyciskPrzyklady}
           </button>
         </div>
+        <p className={styles.linkOceny}>
+          <a href={EKRAN_WCZESNIE.linkOceny.href} className="lm-link" data-qa="wczesnie-ocena">
+            {EKRAN_WCZESNIE.linkOceny.tekst}
+          </a>
+        </p>
       </div>
     );
   }
