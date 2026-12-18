@@ -1,4 +1,5 @@
 import { SYSTEM_PAGES } from "@/content/systemy";
+import { DATA_STRONY_OCENY, SCIEZKA_OCENY_PROCESU } from "@/content/ocena-procesu";
 
 /**
  * Dzień startu nowej strony (śr 16.12.2026). Z tej jednej stałej biorą datę strony publiczne (/, /systemy, podstrony
@@ -27,6 +28,8 @@ export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
   { path: "/o-nas", lastModified: DATA_STARTU_STRONY },
   { path: "/faq", lastModified: DATA_STARTU_STRONY },
   { path: "/kontakt", lastModified: DATA_STARTU_STRONY },
+  // Strona pod intencję „czy proces nadaje się do AI”, publikowana razem ze startem oceny na ocena.lessmanual.ai.
+  { path: SCIEZKA_OCENY_PROCESU, lastModified: DATA_STRONY_OCENY },
   { path: "/blog", lastModified: null },
   { path: "/legal/regulamin", lastModified: "2026-12-18" },
   // Wersja 1.3 polityki (§ 4.13, ocena jednego procesu) obowiązuje od 18.12.2026.

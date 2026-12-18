@@ -828,6 +828,10 @@ const STOPKA = {
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [
     { label: "Mapa AI firmy", href: "/#pytanie-mapa-ai" },
+    // Plan GEO CMO 18.12 (4.4): strona pod intencję „czy proces nadaje się do AI” potrzebuje linku z każdej strony,
+    // a z niej prowadzi przycisk do oceny na ocena.lessmanual.ai. Ścieżka jak SCIEZKA_OCENY_PROCESU (ocena-procesu.ts
+    // importuje ten plik, więc tu literał; zgodność pilnuje ocena-procesu.test.ts).
+    { label: "Czy proces nadaje się do AI", href: "/czy-proces-nadaje-sie-do-ai" },
     // R6 P2 (10.12): /faq i /kontakt dostają link ze stopki, bo żadna strona do nich nie linkowała.
     { label: "Pytania", href: "/faq" },
     { label: "Kim jesteśmy", href: "/o-nas" },

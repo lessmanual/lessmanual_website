@@ -191,6 +191,30 @@ export function generateServiceSchema(service: {
   };
 }
 
+// Poradnik poza blogiem (np. /czy-proces-nadaje-sie-do-ai): ten sam autor i wydawca co wpisy bloga, żeby AI
+// łączyło tekst z firmą i Bartkiem przez @id, a nie przez osobny opis.
+export function generateArticleSchema(page: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: page.headline,
+    description: page.description,
+    url: page.url,
+    inLanguage: "pl-PL",
+    datePublished: page.datePublished,
+    dateModified: page.dateModified,
+    author: { ...PERSON_NODE },
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "LessManual", url: SITE_URL },
+    mainEntityOfPage: { "@type": "WebPage", "@id": page.url },
+  };
+}
+
 export function generateFaqPageSchema(items: ReadonlyArray<{ q: string; a: string }>) {
   return {
     "@context": "https://schema.org",
