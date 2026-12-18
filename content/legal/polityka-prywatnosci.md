@@ -266,7 +266,7 @@ Masz prawo sprzeciwu wobec przetwarzania na tej podstawie (§ 9 ust. 1 pkt 6). P
 | Ocena jednego procesu bez prośby o wstępną wycenę | 180 dni od wysłania, potem automatyczne usunięcie |
 | Ocena jednego procesu z prośbą o wstępną wycenę, dane kontaktowe i wynik sprawdzenia strony firmy | jak zgłoszenie z formularza: 12 miesięcy od ostatniego kontaktu |
 | Logi techniczne oceny w AWS (czas, identyfikator, wynik; bez treści i adresu IP) | 14 dni |
-| Skrót adresu IP do limitu ocen (§ 4.13 ust. 8) | do 2 godzin (automatyczne wygaszanie) |
+| Skrót adresu IP do limitu ocen (§ 4.13 ust. 8) | do 7 dni (automatyczne wygaszanie, zwykle po 2 godzinach) |
 | Zapis zgód i ich cofnięcia | 3 lata od cofnięcia zgody albo od końca przetwarzania, liczone do końca roku kalendarzowego |
 
 Po upływie okresu usuwamy dane albo nieodwracalnie je anonimizujemy.
