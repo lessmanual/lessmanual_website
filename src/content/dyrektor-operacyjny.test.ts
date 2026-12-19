@@ -23,7 +23,7 @@ describe("strona /zarzad z poleceniem dyrektora operacyjnego", () => {
   it("nie ma długich myślników ani reklamy poza linią autora", () => {
     expect(T.polecenie).not.toMatch(/[\u2013\u2014]/);
     expect(T.polecenie).not.toContain("LessManual");
-    expect(T.polecenie.startsWith("Autor: Bartek Chudzik.")).toBe(true);
+    expect(T.polecenie.startsWith("Autor tego polecenia: Bartek Chudzik.")).toBe(true);
   });
 
   it("ma 5 kroków instrukcji i adres zgodny z linkiem w wiadomości", () => {

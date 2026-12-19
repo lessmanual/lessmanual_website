@@ -19,7 +19,7 @@ export function KopiujPolecenie({ tekst, poleId }: { tekst: string; poleId: stri
       const pole = document.getElementById(poleId);
       if (pole instanceof HTMLTextAreaElement) {
         pole.focus();
-        pole.select();
+        pole.setSelectionRange(0, pole.value.length);
       }
       setStan("zaznaczone");
     }
