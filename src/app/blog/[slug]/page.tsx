@@ -16,6 +16,7 @@ import {
 } from "@/lib/schema";
 import { extractFaqSchema } from "@/lib/blog-faq-schema";
 import { normalizePublicProse } from "@/lib/public-prose";
+import { blogSocialImage } from "@/lib/page-metadata";
 import { categoryLabel } from "@/lib/blog-category";
 import { isNoindexBlogSlug } from "@/lib/blog-noindex";
 import { czyWpisKosztowy } from "@/lib/blog-koszty";
@@ -46,6 +47,7 @@ export async function generateMetadata({
   const description = normalizePublicProse(
     post.meta_description_pl || post.description_pl || "",
   );
+  const socialImage = blogSocialImage(post);
 
   return {
     title,
@@ -60,24 +62,13 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.published_at || undefined,
       authors: post.author ? [post.author] : undefined,
-      ...(post.featured_image
-        ? {
-            images: [
-              {
-                url: post.featured_image,
-                width: 1200,
-                height: 630,
-                alt: post.title_pl,
-              },
-            ],
-          }
-        : {}),
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      ...(post.featured_image ? { images: [post.featured_image] } : {}),
+      images: [socialImage.url],
     },
     alternates: {
       canonical: `https://www.lessmanual.ai/blog/${post.slug}`,
@@ -146,7 +137,9 @@ export default async function BlogPostPage({
               ]}
             />
 
-            <header className={styles.articleHead}>
+            <header
+              className={post.featured_image ? styles.articleHead : `${styles.articleHead} ${styles.bezOkladki}`}
+            >
               {post.category && <span className={styles.category}>{categoryLabel(post.category)}</span>}
 
               <h1>{normalizePublicProse(post.title_pl)}</h1>

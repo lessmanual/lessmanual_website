@@ -37,6 +37,18 @@ describe("optimizeContentImages", () => {
     );
   });
 
+  // 21.12: Vercel zwraca 402 dla nowych wariantów /_next/image, więc lekki webp musi iść z pominięciem optymalizacji.
+  it("zostawia lekkie webp pod własnym adresem, z Supabase i z katalogu public", () => {
+    const html =
+      '<img src="https://mpshzmbgsupznnyhpyyl.supabase.co/storage/v1/object/public/blog-images/a.webp" alt="a"><img src="https://mpshzmbgsupznnyhpyyl.supabase.co/storage/v1/object/public/blog-images/b.webp?v=2" alt="b"><img src="/images/blog/01a.webp" alt="c">';
+    expect(optimizeContentImages(html)).toBe(html);
+  });
+
+  it("nie myli rozszerzenia z fragmentem nazwy: PNG z „.webp” w środku idzie przez optymalizację", () => {
+    const html = '<img src="https://mpshzmbgsupznnyhpyyl.supabase.co/storage/v1/object/public/blog-images/a.webp.png">';
+    expect(optimizeContentImages(html)).toContain("/_next/image?url=");
+  });
+
   it("nie rusza obrazów z innych domen", () => {
     const html = '<img src="https://example.com/a.png">';
     expect(optimizeContentImages(html)).toBe(html);

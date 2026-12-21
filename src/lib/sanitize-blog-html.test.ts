@@ -28,6 +28,14 @@ describe("sanitizeBlogHtml", () => {
     expect(result).toContain('href="https://www.lessmanual.ai/oferta"');
   });
 
+  // Bez width i height tekst skacze przy doczytaniu grafiki, a bez ścieżki od korzenia plik z public/ się nie pokaże.
+  it("zachowuje grafikę z podpisem, wymiarami i adresem z katalogu public", () => {
+    const html =
+      '<figure><img src="/images/blog/a.webp" alt="Opis: 690-1 990 zł" width="1200" height="1498" loading="lazy" /><figcaption>Podpis „w cudzysłowie”</figcaption></figure>';
+
+    expect(sanitizeBlogHtml(html)).toBe(html);
+  });
+
   // Audyt CMO 13.12: 23 wpisy mają w treści pełny dokument z <head><title>, 32 mają własny <h1>. Usunięcie samych
   // znaczników zostawiało ich tekst, więc nad pierwszym akapitem stał dwa razy luźny tytuł wpisu. H1 strona bierze
   // z pola tytułu, więc tekst obu znaczników z treści znika w całości.

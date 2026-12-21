@@ -328,6 +328,11 @@
   margin: 0 0 20px;
 }
 
+/* Bez okładki pierwszy akapit przylegał do linii z datą. Ten sam odstęp ma okładka pod sobą. */
+.bezOkladki {
+  margin-bottom: 40px;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;

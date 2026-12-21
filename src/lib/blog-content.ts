@@ -33,13 +33,17 @@ export function keepThousandsTogether(html: string): string {
   });
 }
 
-// Obrazy w treści wpisów to PNG z Supabase Storage po ok. 7 MB. Przy renderowaniu kierujemy je
-// przez optymalizację obrazów Next (WebP, szerokość 828 px, mieści kolumnę 760 px), bez zmian w bazie.
+// Ciężkie PNG w treści starych wpisów (Supabase Storage, po ok. 7 MB) kierujemy przy renderowaniu przez optymalizację
+// obrazów Next (WebP, szerokość 828 px, mieści kolumnę 760 px), bez zmian w bazie. Pliki .webp są już lekkie (do 275 KB,
+// pomiar 21.12.2026) i idą wprost: po wyczerpaniu limitu przeróbek Vercel oddaje 402 dla każdego obrazu spoza pamięci
+// podręcznej, więc nowa grafika przez /_next/image by się nie pokazała.
 const SUPABASE_IMG_SRC =
   /src="(https:\/\/mpshzmbgsupznnyhpyyl\.supabase\.co\/storage\/v1\/object\/public\/[^"]+)"/gi;
+const LEKKI_WEBP = /\.webp(?:[?#]|$)/i;
 
 export function optimizeContentImages(html: string): string {
-  return html.replace(SUPABASE_IMG_SRC, (_match, url: string) => {
+  return html.replace(SUPABASE_IMG_SRC, (match, url: string) => {
+    if (LEKKI_WEBP.test(url)) return match;
     const decoded = url.replace(/&amp;/g, "&");
     return `src="/_next/image?url=${encodeURIComponent(decoded)}&amp;w=828&amp;q=75"`;
   });
