@@ -405,6 +405,7 @@ const FAQ_DAWNE = {
     {
       q: "Ile trwa uruchomienie pierwszego systemu?",
       a: "Szybki pilot trwa dwa tygodnie. Mapę AI firmy oddajemy w ciągu 5 dni roboczych od ostatniej rozmowy. Termin wdrożenia zapisujemy w zakresie, osobno dla tego, co zależy od nas, i tego, co zależy od Ciebie.",
+      link: HOME_V4.wspolpraca.linkJakPracujemy,
     },
     {
       q: "Czy wdrożenie zakłóci bieżącą pracę?",

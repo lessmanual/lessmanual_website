@@ -601,6 +601,9 @@ const WSPOLPRACA = {
   kroki: KROKI_WSPOLPRACY,
   // Jedyny link z zaznaczoną odpowiedzią „Nie wiem, od czego zacząć” po usunięciu kafli wejść (01.12).
   mapaLink: "Nie wiesz, od czego zacząć? Zacznij od Mapy AI",
+  // Pod trzema krokami (21.12): kto czyta o współpracy, pyta o czas, dane i programy. Tekst to H1 strony /jak-pracujemy
+  // (jak-pracujemy.ts zależy od tego pliku, więc tu literał; zgodność pilnuje jak-pracujemy.test.ts).
+  linkJakPracujemy: { tekst: "Jak pracujemy: czas wdrożenia, model AI, dane i programy", href: "/jak-pracujemy" },
   // Liczby z dawnego akapitu dowodu (bez „stan na”, uwaga Bartka 01.12).
   dowod: [
     { liczba: "9", podpis: "systemów uruchomiliśmy u jednego klienta od grudnia 2025" },
@@ -851,6 +854,7 @@ const STOPKA = {
   wszystkieSystemy: { label: "Wszystkie systemy", href: "/systemy" },
   // Etykieta i cel w jednym obiekcie, żeby liczba linków nie rozjechała się z liczbą etykiet.
   wspolpraca: [
+    { label: "Jak pracujemy", href: "/jak-pracujemy" },
     { label: "Mapa AI firmy", href: "/#pytanie-mapa-ai" },
     // Plan GEO CMO 18.12 (4.4): strona pod intencję „czy proces nadaje się do AI” potrzebuje linku z każdej strony,
     // a z niej prowadzi przycisk do oceny na ocena.lessmanual.ai. Ścieżka jak SCIEZKA_OCENY_PROCESU (ocena-procesu.ts

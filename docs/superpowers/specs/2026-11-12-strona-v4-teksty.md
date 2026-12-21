@@ -743,6 +743,10 @@ Miejsce: Współpraca → link pod krokami (formularz z zaznaczoną odpowiedzią
 
 Nie wiesz, od czego zacząć? Zacznij od Mapy AI
 
+Miejsce: Współpraca → link pod trzema krokami do `/jak-pracujemy` (tekst = H1 tej strony) · długość 56 zn.
+
+Jak pracujemy: czas wdrożenia, model AI, dane i programy
+
 ### Dwie liczby
 
 Miejsce: Współpraca → liczby dowodu
@@ -1126,6 +1130,7 @@ Miejsce: Stopka → kolumna Systemy (linki do paneli systemów, `/#system-<id>`,
 
 Miejsce: Stopka → kolumna Współpraca · limit 24 zn. · najdłuższy punkt 13 zn.
 
+- Jak pracujemy
 - Mapa AI firmy
 - Pytania
 - Kim jesteśmy

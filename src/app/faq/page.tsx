@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -44,7 +45,17 @@ export default function FaqPage() {
                   <span>{item.q}</span>
                   <Plus className={styles.faqIcon} />
                 </summary>
-                <p className={styles.faqAnswer}>{item.a}</p>
+                <p className={styles.faqAnswer}>
+                  {item.a}
+                  {"link" in item ? (
+                    <>
+                      {" "}
+                      <Link href={item.link.href} className="lm-link">
+                        {item.link.tekst}
+                      </Link>
+                    </>
+                  ) : null}
+                </p>
               </details>
             ))}
           </div>

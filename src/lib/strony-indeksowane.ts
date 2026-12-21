@@ -1,4 +1,5 @@
 import { SYSTEM_PAGES } from "@/content/systemy";
+import { DATA_JAK_PRACUJEMY, SCIEZKA_JAK_PRACUJEMY } from "@/content/jak-pracujemy";
 import { DATA_STRONY_OCENY, SCIEZKA_OCENY_PROCESU } from "@/content/ocena-procesu";
 
 /**
@@ -22,12 +23,13 @@ export const DATA_STARTU_STRONY = "2026-12-16";
 export type StronaIndeksowana = { path: string; lastModified: string | null };
 
 export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
-  // Strona główna i /faq: 18.12 lejek wariant B (link do oceny w hero, karta pod działami, pytanie w FAQ).
-  { path: "", lastModified: "2026-12-18" },
+  // Strona główna i /faq: 21.12 link do /jak-pracujemy (Google liczy zmianę linków jako zmianę strony).
+  { path: "", lastModified: DATA_JAK_PRACUJEMY },
   { path: "/systemy", lastModified: DATA_STARTU_STRONY },
   ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: DATA_STARTU_STRONY })),
   { path: "/o-nas", lastModified: DATA_STARTU_STRONY },
-  { path: "/faq", lastModified: "2026-12-18" },
+  { path: "/faq", lastModified: DATA_JAK_PRACUJEMY },
+  { path: SCIEZKA_JAK_PRACUJEMY, lastModified: DATA_JAK_PRACUJEMY },
   { path: "/kontakt", lastModified: DATA_STARTU_STRONY },
   // Strona pod intencję „czy proces nadaje się do AI”, publikowana razem ze startem oceny na ocena.lessmanual.ai.
   { path: SCIEZKA_OCENY_PROCESU, lastModified: DATA_STRONY_OCENY },

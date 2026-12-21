@@ -1,0 +1,34 @@
+/* Strona „Jak pracujemy”: tylko układ tekstu, kolory i kroje z tokenów globals.css. */
+
+/* Nagłówek po lewej, tekst po prawej; na telefonie tekst pod nagłówkiem (odstęp daje margines .h2). */
+.uklad {
+  display: grid;
+}
+
+@media (min-width: 900px) {
+  .uklad {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 72px;
+  }
+}
+
+.tekst {
+  max-width: 62ch;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.tekst > * + * {
+  margin-top: 16px;
+}
+
+/* globals.css zeruje list-style, więc kropki trzeba przywrócić. */
+.lista {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.lista li + li {
+  margin-top: 8px;
+}
