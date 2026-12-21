@@ -61,7 +61,7 @@ const SUROWE = {
       akapity: ["System łączymy z programami, na których już pracujesz. Polskie programy z naszych realizacji:"],
       lista: [
         "Trans.eu, giełda transportowa: system wystawia ładunki firmy spedycyjnej.",
-        "Medfile, program dla gabinetów i poradni: agent głosowy umawia wizyty w kalendarzu.",
+        "Medfile, program dla gabinetów i poradni: agent głosowy umawia wizyty w kalendarzu. Jest zbudowany i czeka na start u klienta.",
         "e-Zamówienia, platforma zamówień publicznych: system czyta ogłoszenia i dokumenty przetargów.",
       ],
       poLiscie:
