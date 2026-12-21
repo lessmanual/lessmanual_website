@@ -11,6 +11,9 @@ const PROSE_CLASSES = [
   "prose-strong:text-ink prose-li:text-ink-2",
   "prose-blockquote:border-copper prose-blockquote:text-ink-2",
   "prose-th:text-ink prose-td:text-ink-2 prose-img:rounded-xl",
+  // Grafika z podpisem: szerokość do kolumny, wysokość z proporcji width/height, więc tekst nie skacze przy doczytaniu.
+  "prose-img:h-auto prose-img:max-w-full prose-figure:mx-0",
+  "prose-figcaption:mt-3 prose-figcaption:text-[15px] prose-figcaption:leading-normal prose-figcaption:text-ink-2",
 ].join(" ");
 
 export function BlogContent({ html }: { html: string }) {

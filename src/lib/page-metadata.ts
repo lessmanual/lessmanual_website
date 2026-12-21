@@ -11,7 +11,19 @@ type PageMetadataInput = {
   noindex?: boolean;
 };
 
-const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630 } as const;
+/** Grafika marki 1200x630 z src/app/opengraph-image.tsx: domyślny podgląd linku, gdy strona albo wpis nie ma własnej. */
+export const OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "LessManual.ai: systemy AI, które ograniczają ręczną pracę w firmie",
+} as const;
+
+export function blogSocialImage(post: { featured_image: string | null; title_pl: string }) {
+  return post.featured_image
+    ? { url: post.featured_image, width: 1200, height: 630, alt: post.title_pl }
+    : OG_IMAGE;
+}
 
 /**
  * Jedno miejsce na canonical, Open Graph i Twitter dla podstron. Powód: Next podmienia
