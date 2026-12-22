@@ -43,6 +43,7 @@ describe("redirects from the retired offer pages", () => {
     ["/systemy/wyszukiwanie-przetargow", "/systemy/okazje-sprzedazowe-i-przetargi"],
     ["/systemy/tresci-sklepu", "/systemy/tresci-sklepu-pod-google"],
     ["/systemy/zapytania-ofertowe", "/systemy"],
+    ["/ocena", "https://ocena.lessmanual.ai/?z=rolka"],
     ["/demo-hero", "/"],
     ["/demo-hero-final", "/"],
     ["/demo-layouts", "/"],
