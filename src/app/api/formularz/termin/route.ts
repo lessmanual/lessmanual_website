@@ -1,12 +1,13 @@
 // POST /api/formularz/termin: dopisuje datę rozmowy z kalendarza Cal.com do szansy w CRM
-// (`next_step`, `next_step_due`). Wywołuje ją przeglądarka po zdarzeniu rezerwacji z ramki.
+// (`next_step`, `next_step_due`), a u klienta z otwartą sprawą do jego zgłoszenia (`follow_up_*`).
+// Wywołuje ją przeglądarka po zdarzeniu rezerwacji z ramki.
 // Autoryzacja: token rezerwacji z /api/formularz (AES-256-GCM, sekret FORMULARZ_TOKEN_SECRET), bez jawnych ID z CRM.
 // Kontrakt: { rezerwacja: string, termin: string (ISO ze strefą) } -> { ok: true } albo { ok: false }.
 
 import { LIMIT_ZGLOSZEN, wyczyscWygasle, zajmijMiejsce, type StanLimitu } from "@/lib/lead/limit";
-import { opisTerminu, parsujTermin } from "@/lib/lead/termin";
+import { dzienTerminu, opisTerminu, parsujTermin } from "@/lib/lead/termin";
 import { czytajSekretTokenu, sprawdzToken } from "@/lib/lead/token";
-import { BladCrm, czytajKonfiguracjeCrm, zapiszTerminSzansy } from "../crm-klient";
+import { BladCrm, czytajKonfiguracjeCrm, zapiszTerminSzansy, zapiszTerminZgloszenia } from "../crm-klient";
 import { czyZadanieZWlasnejStrony, kluczKlienta } from "../zadanie";
 
 export const runtime = "nodejs";
@@ -66,8 +67,8 @@ export async function POST(zadanie: Request): Promise<Response> {
     return blad(503);
   }
   // Token przed parsowaniem daty: bez ważnego tokenu nic więcej nie jest sprawdzane.
-  const dealId = sprawdzToken(surowe.rezerwacja, teraz, sekretTokenu);
-  if (dealId === null) {
+  const cel = sprawdzToken(surowe.rezerwacja, teraz, sekretTokenu);
+  if (cel === null) {
     console.info("[formularz/termin] Odrzucone: nieprawidłowy token rezerwacji");
     return blad(403);
   }
@@ -77,14 +78,13 @@ export async function POST(zadanie: Request): Promise<Response> {
   }
 
   try {
-    const zapisano = await zapiszTerminSzansy(
-      konfiguracja,
-      dealId,
-      opisTerminu(termin.wartosc),
-      termin.wartosc.toISOString(),
-    );
+    const opis = opisTerminu(termin.wartosc);
+    const zapisano =
+      cel.rodzaj === "szansa"
+        ? await zapiszTerminSzansy(konfiguracja, cel.id, opis, termin.wartosc.toISOString())
+        : await zapiszTerminZgloszenia(konfiguracja, cel.id, dzienTerminu(termin.wartosc), opis);
     if (!zapisano) {
-      console.error("[formularz/termin] Szansa z tokenu nie istnieje w CRM");
+      console.error("[formularz/termin] Rekord z tokenu nie istnieje w CRM");
       return blad(404);
     }
   } catch (przyczyna) {

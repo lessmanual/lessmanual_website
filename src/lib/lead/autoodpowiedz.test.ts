@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KALENDARZ_BAZA, PYTANIA, WERSJA_FORMULARZA, zdecyduj, type Decyzja } from "@/content/formularz";
-import { podpisz, wstrzymanieAutoodpowiedzi, zbudujZdarzenie, MAKS_ROZMIAR_CIALA_B, type ZdarzenieLeada } from "./autoodpowiedz";
+import { NIEZNANY_KONTAKT, podpisz, wstrzymanieAutoodpowiedzi, zbudujZdarzenie, MAKS_ROZMIAR_CIALA_B, type ZdarzenieLeada } from "./autoodpowiedz";
 import { KONTAKT_PRZYKLADOWY, odpowiedz, odpowiedziPodstawowe } from "./przyklady";
 import { LIMITY, parsujZgloszenie } from "./parsuj";
 import type { IdentyfikatoryCrm } from "./podsumowanie";
@@ -32,7 +32,7 @@ function zdarzenie(
   decyzja: Decyzja = zdecyduj(zgloszenie.odpowiedzi),
   crm: IdentyfikatoryCrm | null = CRM,
 ): ZdarzenieLeada {
-  return zbudujZdarzenie(zgloszenie, decyzja, crm, false, "d1", TERAZ, "preview");
+  return zbudujZdarzenie(zgloszenie, decyzja, crm, NIEZNANY_KONTAKT, "d1", TERAZ, "preview");
 }
 
 describe("podpis HMAC", () => {
@@ -62,7 +62,7 @@ describe("zdarzenie lead-responder/1", () => {
     });
     expect(zd.decyzja).toEqual({ trasa: "A", znaczniki: ["priorytet"], decydent: true, poziom: "zdecydowany", punkty: 100, reguly: [] });
     expect(zd.kalendarz).toEqual({ url: `${KALENDARZ_BAZA}/45min-priorytet`, opis: "Rozmowa z Bartkiem, 45 minut" });
-    expect(zd.crm).toEqual({ company_id: "f1", contact_id: "k1", deal_id: "d1", interaction_id: "i1", kontakt_juz_w_crm: false });
+    expect(zd.crm).toEqual({ company_id: "f1", contact_id: "k1", deal_id: "d1", interaction_id: "i1", kontakt_juz_w_crm: false, otwarta_sprawa: false, telefon_w_crm: false });
     expect(zd.kanal).toBe("linkedin");
     expect(zd.zgoda_marketing).toBe(true);
     const bol = zd.odpowiedzi.find((p) => p.pytanie_id === "bol");

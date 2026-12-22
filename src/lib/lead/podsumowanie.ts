@@ -162,7 +162,34 @@ export function jestAdresemWDomenieFirmy(email: string): boolean {
   return domena.length > 0 && !DOMENY_PRYWATNE.has(domena);
 }
 
-function wniosek(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
+/** Otwarta szansa klienta, który wypełnił formularz. */
+export type OtwartaSprawa = {
+  tytul: string;
+  telefonZCrm: string | null;
+};
+
+/** Ostatnie 9 cyfr: „+48 600 700 800” i „600-700-800” to ten sam numer. */
+function cyfryNumeru(telefon: string): string {
+  return telefon.replace(/\D/g, "").slice(-9);
+}
+
+/**
+ * Adres e-mail w formularzu nie jest potwierdzony, więc obcy może wpisać adres klienta i własny numer, żeby Bartek
+ * zadzwonił do niego i opowiedział o wycenie (QA 22.12). Dlatego karta wskazuje numer z CRM.
+ */
+function telefonKlienta(zgloszenie: Zgloszenie, telefonZCrm: string | null): string {
+  const podany = zgloszenie.rodzaj === "zgloszenie" ? zgloszenie.kontakt.telefon : null;
+  const zCrm = telefonZCrm === null ? "Numeru nie ma w CRM." : `Dzwoń na numer z CRM: ${telefonZCrm}.`;
+  if (podany === null || (telefonZCrm !== null && cyfryNumeru(podany) === cyfryNumeru(telefonZCrm))) {
+    return zCrm;
+  }
+  return `${zCrm} UWAGA: numer z formularza (${podany}) jest niepotwierdzony, nie omawiaj pod nim wyceny bez sprawdzenia.`;
+}
+
+function wniosek(zgloszenie: Zgloszenie, decyzja: Decyzja, sprawa: OtwartaSprawa | null): string {
+  if (sprawa !== null) {
+    return `KLIENT Z OTWARTĄ SPRAWĄ („${sprawa.tytul}”): odezwij się osobiście najpóźniej następnego dnia roboczego. ${telefonKlienta(zgloszenie, sprawa.telefonZCrm)}`;
+  }
   const { poziom } = decyzja.ocena;
   if (poziom === "szum") {
     return "SZUM: ekran „Na razie przykłady zamiast rozmowy”, prośba o przykłady systemów.";
@@ -180,7 +207,12 @@ function wniosek(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
   return `rozmowa ${czas}, ${etykietaTrasy(decyzja.trasa)}${priorytet}.`;
 }
 
-function temat(zgloszenie: Zgloszenie, decyzja: Decyzja): string {
+function temat(zgloszenie: Zgloszenie, decyzja: Decyzja, sprawa: OtwartaSprawa | null): string {
+  if (sprawa !== null) {
+    // Format czyta też paczka CSO (AI-OS, scripts/cso_paczka/klasyfikacja.py): firma do pierwszego przecinka.
+    const poczatek = zgloszenie.rodzaj === "odsiew" ? "Formularz www: " : `${zgloszenie.kontakt.firma}, otwarta sprawa: `;
+    return `[PILNE, KLIENT] ${poczatek}${sprawa.tytul}`.replace(/[\r\n]+/g, " ");
+  }
   const { punkty, poziom } = decyzja.ocena;
   const znacznik = punkty === null ? NAZWY_POZIOMOW[poziom] : `${punkty} ${NAZWY_POZIOMOW[poziom]}`;
   if (zgloszenie.rodzaj === "odsiew") {
@@ -221,6 +253,8 @@ const LINIE_AUTOODPOWIEDZI: Readonly<Record<StanAutoodpowiedzi, string>> = {
 export type KontekstMaila = {
   /** Czy kontakt o tym adresie już był w CRM (sygnał z R1: „w CRM”). */
   kontaktJuzWCrm: boolean;
+  /** null = zwykłe zgłoszenie. */
+  otwartaSprawa: OtwartaSprawa | null;
   /** Stan autoodpowiedzi agenta; brak = linia w mailu pominięta. */
   autoodpowiedz?: StanAutoodpowiedzi;
 };
@@ -238,7 +272,7 @@ export function zbudujMail(
 ): TrescMaila {
   const opis = opisKlienta(zgloszenie.odpowiedzi);
   const email = zgloszenie.rodzaj === "odsiew" ? zgloszenie.email : zgloszenie.kontakt.email;
-  const wiersze: string[] = [`Wniosek: ${wniosek(zgloszenie, decyzja)}`];
+  const wiersze: string[] = [`Wniosek: ${wniosek(zgloszenie, decyzja, kontekst.otwartaSprawa)}`];
   if (kontekst.autoodpowiedz !== undefined) {
     wiersze.push(LINIE_AUTOODPOWIEDZI[kontekst.autoodpowiedz]);
   }
@@ -304,6 +338,6 @@ export function zbudujMail(
     );
   }
   wiersze.push("", `Wersja formularza: ${zgloszenie.wersja}, wersja progów: ${decyzja.ocena.wersjaProgow}`);
-  const tematMaila = temat(zgloszenie, decyzja);
+  const tematMaila = temat(zgloszenie, decyzja, kontekst.otwartaSprawa);
   return { temat: identyfikatory === null ? `[BRAK ZAPISU W CRM] ${tematMaila}` : tematMaila, tekst: wiersze.join("\n") };
 }

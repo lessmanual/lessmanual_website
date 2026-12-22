@@ -14,6 +14,34 @@ import type { OdpowiedziZgloszenia, Zgloszenie, ZgloszeniePelne } from "./typy";
 export const TENANT_ID = "lessmanual";
 export const NASTEPNY_KROK = "Rozmowa z kalendarza Cal.com (termin wybiera klient)";
 
+/**
+ * Etapy szans, przy których naprawdę rozmawiamy z klientem albo dla niego pracujemy (odczyt `crm_deals.stage` 22.12.2026).
+ * Lista dozwolonych, nie wykluczonych: nieznany etap daje zwykłą ścieżkę formularza. Celowo bez `lead` (firma z naszej
+ * listy, z którą nikt jeszcze nie rozmawiał) i bez `formularz*` (samo wcześniejsze zgłoszenie), bo mail do klienta mówi
+ * „jesteśmy już w kontakcie”.
+ */
+export const ETAPY_OTWARTEJ_SPRAWY = [
+  "interested",
+  "qualification",
+  "proposal",
+  "negotiation",
+  "trial",
+  "in_progress",
+  "won_active",
+  "delivered-pending-feedback",
+] as const;
+
+export type SzansaWCrm = {
+  id: string;
+  contactId: string | null;
+  tytul: string;
+};
+
+/** Szansa tej samej osoby ma pierwszeństwo przed szansą kogoś innego z jej firmy; dalej decyduje kolejność wejściowa (najnowsza). */
+export function wybierzOtwartaSprawe(szanse: readonly SzansaWCrm[], contactId: string): SzansaWCrm | null {
+  return szanse.find((szansa) => szansa.contactId === contactId) ?? szanse[0] ?? null;
+}
+
 export type MetadataZgloszenia = {
   wersja_formularza: string;
   rodzaj: Zgloszenie["rodzaj"];

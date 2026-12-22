@@ -63,10 +63,23 @@ export type ZdarzenieLeada = {
     deal_id: string;
     interaction_id: string;
     kontakt_juz_w_crm: boolean;
+    /** Klient ma u nas otwartą sprawę: agent wysyła stały mail „jesteśmy już w kontakcie” i pilny alert, bez odmowy. */
+    otwarta_sprawa: boolean;
+    /** Numer jest w CRM (sam numer nie wychodzi): agent wie, czy może obiecać telefon. */
+    telefon_w_crm: boolean;
   } | null;
   kanal: string | null;
   zgoda_marketing: boolean;
 };
+
+/** Co CRM wiedział o tej osobie przed zgłoszeniem. */
+export type KontaktWCrm = {
+  juzWCrm: boolean;
+  otwartaSprawa: boolean;
+  maTelefon: boolean;
+};
+
+export const NIEZNANY_KONTAKT: KontaktWCrm = { juzWCrm: false, otwartaSprawa: false, maTelefon: false };
 
 function odpowiedziZEtykietami(odpowiedzi: OdpowiedziZgloszenia): readonly PytanieWZdarzeniu[] {
   return PYTANIA.flatMap((pytanie) => {
@@ -101,7 +114,7 @@ export function zbudujZdarzenie(
   zgloszenie: Zgloszenie,
   decyzja: Decyzja,
   crm: IdentyfikatoryCrm | null,
-  kontaktJuzWCrm: boolean,
+  kontaktWCrm: KontaktWCrm,
   idZdarzenia: string,
   terazIso: string,
   srodowisko: SrodowiskoWdrozenia,
@@ -141,7 +154,9 @@ export function zbudujZdarzenie(
             contact_id: crm.contactId,
             deal_id: crm.dealId,
             interaction_id: crm.interactionId,
-            kontakt_juz_w_crm: kontaktJuzWCrm,
+            kontakt_juz_w_crm: kontaktWCrm.juzWCrm,
+            otwarta_sprawa: kontaktWCrm.otwartaSprawa,
+            telefon_w_crm: kontaktWCrm.maTelefon,
           },
     kanal: zgloszenie.kanal,
     zgoda_marketing: zgloszenie.zgodaMarketing,

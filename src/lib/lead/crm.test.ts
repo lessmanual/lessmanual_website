@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { WERSJA_FORMULARZA, WERSJA_PROGOW, WERSJA_ZGOD, slugKalendarza, zdecyduj } from "@/content/formularz";
 import {
   tytulSzansy,
+  wybierzOtwartaSprawe,
   zbudujFirme,
   zbudujMetadata,
   zbudujInterakcje,
@@ -18,7 +19,7 @@ import { zbudujMail, zbudujPodsumowanie } from "./podsumowanie";
 import type { Zgloszenie, ZgloszeniePelne } from "./typy";
 
 const TERAZ = "2026-11-11T10:15:00.000Z";
-const BEZ_CRM = { kontaktJuzWCrm: false } as const;
+const BEZ_CRM = { kontaktJuzWCrm: false, otwartaSprawa: null } as const;
 const IDENTYFIKATORY = { companyId: "f1", contactId: "k1", dealId: "d1", interactionId: "i1" } as const;
 
 function zgloszenie(
@@ -261,7 +262,7 @@ describe("karta leada w mailu do Bartka (R1)", () => {
 
   it("sygnały: domena firmy, obecność w CRM i kanał wejścia", () => {
     const z = zgloszenie({}, { referrer: "https://www.perplexity.ai/" });
-    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, { kontaktJuzWCrm: true });
+    const mail = zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, { kontaktJuzWCrm: true, otwartaSprawa: null });
     expect(mail.tekst).toContain("Sygnały: e-mail w domenie firmy: tak · w CRM: tak · polecenie: brak danych · kanał: perplexity.ai");
   });
 
@@ -428,10 +429,21 @@ describe("linia o autoodpowiedzi w mailu do Bartka", () => {
     ["wstrzymana_blad_ochrony", "Autoodpowiedź: WSTRZYMANA, ochrona przed botami nie odpowiedziała (błąd albo limit czasu); odpisz ręcznie, a jeśli to się powtarza, ochrona nie działa"],
     ["wstrzymana_bez_ochrony", "Autoodpowiedź: WSTRZYMANA, przeglądarka nie przeszła ochrony przed botami (adblock, błąd skryptu albo bot); jeśli to człowiek, odpisz ręcznie, a przy serii takich zgłoszeń ochrona nie działa"],
   ] as const)("stan %s", (autoodpowiedz, linia) => {
-    expect(zbudujMail(z, d, "s", IDENTYFIKATORY, { kontaktJuzWCrm: false, autoodpowiedz }).tekst).toContain(linia);
+    expect(zbudujMail(z, d, "s", IDENTYFIKATORY, { ...BEZ_CRM, autoodpowiedz }).tekst).toContain(linia);
   });
 
   it("bez stanu nie dopisuje żadnej linii", () => {
     expect(zbudujMail(z, d, "s", IDENTYFIKATORY, BEZ_CRM).tekst).not.toContain("Autoodpowiedź");
+  });
+});
+
+describe("otwarta sprawa klienta", () => {
+  const JEGO = { id: "s1", contactId: "k1", tytul: "Chatbot" };
+  const KOLEGI = { id: "s2", contactId: "k2", tytul: "Automatyzacja faktur" };
+
+  it("szansa tej samej osoby wygrywa z nowszą szansą kolegi z firmy, a bez własnej liczy się szansa firmy", () => {
+    expect(wybierzOtwartaSprawe([KOLEGI, JEGO], "k1")).toBe(JEGO);
+    expect(wybierzOtwartaSprawe([KOLEGI], "k1")).toBe(KOLEGI);
+    expect(wybierzOtwartaSprawe([], "k1")).toBeNull();
   });
 });

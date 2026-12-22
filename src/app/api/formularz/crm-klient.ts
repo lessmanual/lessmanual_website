@@ -2,7 +2,7 @@ import "server-only";
 // Adapter PostgREST do tabel crm_*. Klucz service role istnieje wyłącznie po stronie serwera
 // (zmienne środowiskowe bez prefiksu NEXT_PUBLIC). Bez zależności npm: zwykły fetch.
 
-import { TENANT_ID } from "@/lib/lead/crm";
+import { ETAPY_OTWARTEJ_SPRAWY, TENANT_ID, type SzansaWCrm } from "@/lib/lead/crm";
 
 export type KonfiguracjaCrm = {
   url: string;
@@ -74,6 +74,7 @@ export async function wstaw(konfiguracja: KonfiguracjaCrm, tabela: string, wiers
 export type IstniejacyKontakt = {
   contactId: string;
   companyId: string | null;
+  telefon: string | null;
 };
 
 /**
@@ -85,7 +86,7 @@ export async function znajdzKontakt(
   email: string,
 ): Promise<IstniejacyKontakt | null> {
   const zapytanie =
-    `tenant_id=eq.${TENANT_ID}&email=ilike.${encodeURIComponent(email)}` + "&select=id,company_id,email&limit=5";
+    `tenant_id=eq.${TENANT_ID}&email=ilike.${encodeURIComponent(email)}` + "&select=id,company_id,email,phone&limit=5";
   const odpowiedz = await fetch(`${konfiguracja.url}/rest/v1/crm_contacts?${zapytanie}`, {
     headers: naglowki(konfiguracja, false),
     signal: AbortSignal.timeout(LIMIT_CZASU_MS),
@@ -104,10 +105,74 @@ export async function znajdzKontakt(
       typeof wiersz.email === "string" &&
       wiersz.email.toLowerCase() === email
     ) {
-      return { contactId: wiersz.id, companyId: typeof wiersz.company_id === "string" ? wiersz.company_id : null };
+      return {
+        contactId: wiersz.id,
+        companyId: typeof wiersz.company_id === "string" ? wiersz.company_id : null,
+        telefon: typeof wiersz.phone === "string" && wiersz.phone.trim().length > 0 ? wiersz.phone.trim() : null,
+      };
     }
   }
   return null;
+}
+
+/** Otwarte sprawy tej osoby albo jej firmy, od ostatnio zmienionej. */
+export async function znajdzOtwarteSprawy(
+  konfiguracja: KonfiguracjaCrm,
+  contactId: string,
+  companyId: string | null,
+): Promise<readonly SzansaWCrm[]> {
+  const kto =
+    companyId === null ? `contact_id.eq.${contactId}` : `contact_id.eq.${contactId},company_id.eq.${companyId}`;
+  const parametry = new URLSearchParams({
+    tenant_id: `eq.${TENANT_ID}`,
+    stage: `in.(${ETAPY_OTWARTEJ_SPRAWY.join(",")})`,
+    or: `(${kto})`,
+    select: "id,contact_id,title",
+    order: "updated_at.desc",
+    limit: "20",
+  });
+  const odpowiedz = await fetch(`${konfiguracja.url}/rest/v1/crm_deals?${parametry}`, {
+    headers: naglowki(konfiguracja, false),
+    signal: AbortSignal.timeout(LIMIT_CZASU_MS),
+  });
+  if (!odpowiedz.ok) {
+    throw new BladCrm("crm_deals", odpowiedz.status);
+  }
+  const wiersze: unknown = await odpowiedz.json();
+  if (!Array.isArray(wiersze)) {
+    return [];
+  }
+  return wiersze.flatMap((wiersz: unknown) =>
+    jestObiektem(wiersz) && typeof wiersz.id === "string"
+      ? [
+          {
+            id: wiersz.id,
+            contactId: typeof wiersz.contact_id === "string" ? wiersz.contact_id : null,
+            tytul: typeof wiersz.title === "string" ? wiersz.title : "",
+          },
+        ]
+      : [],
+  );
+}
+
+async function zmienJedenWiersz(
+  konfiguracja: KonfiguracjaCrm,
+  tabela: string,
+  id: string,
+  zmiany: object,
+): Promise<boolean> {
+  const zapytanie = `id=eq.${encodeURIComponent(id)}&tenant_id=eq.${TENANT_ID}`;
+  const odpowiedz = await fetch(`${konfiguracja.url}/rest/v1/${tabela}?${zapytanie}`, {
+    method: "PATCH",
+    headers: naglowki(konfiguracja, true),
+    body: JSON.stringify(zmiany),
+    signal: AbortSignal.timeout(LIMIT_CZASU_MS),
+  });
+  if (!odpowiedz.ok) {
+    throw new BladCrm(tabela, odpowiedz.status);
+  }
+  const wiersze: unknown = await odpowiedz.json();
+  return Array.isArray(wiersze) && wiersze.length === 1;
 }
 
 /**
@@ -120,18 +185,17 @@ export async function zapiszTerminSzansy(
   nextStep: string,
   nextStepDue: string,
 ): Promise<boolean> {
-  const zapytanie = `id=eq.${encodeURIComponent(dealId)}&tenant_id=eq.${TENANT_ID}`;
-  const odpowiedz = await fetch(`${konfiguracja.url}/rest/v1/crm_deals?${zapytanie}`, {
-    method: "PATCH",
-    headers: naglowki(konfiguracja, true),
-    body: JSON.stringify({ next_step: nextStep, next_step_due: nextStepDue }),
-    signal: AbortSignal.timeout(LIMIT_CZASU_MS),
-  });
-  if (!odpowiedz.ok) {
-    throw new BladCrm("crm_deals", odpowiedz.status);
-  }
-  const wiersze: unknown = await odpowiedz.json();
-  return Array.isArray(wiersze) && wiersze.length === 1;
+  return zmienJedenWiersz(konfiguracja, "crm_deals", dealId, { next_step: nextStep, next_step_due: nextStepDue });
+}
+
+/** Termin klienta z otwartą sprawą: przy jego zgłoszeniu, żeby publiczny formularz nie nadpisywał prowadzonej szansy. */
+export async function zapiszTerminZgloszenia(
+  konfiguracja: KonfiguracjaCrm,
+  interactionId: string,
+  dzien: string,
+  opis: string,
+): Promise<boolean> {
+  return zmienJedenWiersz(konfiguracja, "crm_interactions", interactionId, { follow_up_date: dzien, follow_up_note: opis });
 }
 
 /** Dopisuje `resend_id` do metadata interakcji (PATCH po `id=eq.<uuid>`, całe metadata, bo kolumna to jsonb). */

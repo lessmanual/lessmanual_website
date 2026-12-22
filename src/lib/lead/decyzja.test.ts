@@ -240,11 +240,12 @@ describe("reguły twarde i sufit", () => {
     expect(decyzja.ocena.poziom).toBe("zdecydowany");
   });
 
-  it("rola „Zbieram oferty” i „Porównuję kilka ofert” to SZUM", () => {
+  // Decyzja Bartka 22.12.2026: tak wypełniła formularz przychodnia, której dzień wcześniej wysłaliśmy wycenę.
+  it("rola „Zbieram oferty” i „Porównuję kilka ofert” idzie do Bartka, nie do odmowy", () => {
     const decyzja = zdecyduj(
       odpowiedziPodstawowe({ rola: odpowiedz("zbieram_oferty"), etap: odpowiedz("porownuje_oferty") }),
     );
-    expect(decyzja.trasa).toBe("odsiew");
+    expect(decyzja.trasa).toBe("duza_firma");
   });
 
   it.each([
