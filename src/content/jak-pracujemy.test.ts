@@ -5,7 +5,13 @@ import { FAQ } from "./site";
 
 describe("strona /jak-pracujemy", () => {
   it("odpowiada w kolejności zapowiedzianej w H1: czas, model AI, dane, programy", () => {
-    expect(JAK_PRACUJEMY.sekcje.map((s) => s.id)).toEqual(["czas", "model-ai", "dane", "programy"]);
+    expect(JAK_PRACUJEMY.skrot.punkty.map((p) => p.id)).toEqual(["czas", "model-ai", "dane", "programy"]);
+  });
+
+  // Sprawdzone 22.12: na produkcji działa SharePoint, Outlooka nie ma u żadnego klienta.
+  it("nie obiecuje Outlooka i mówi wprost, co dopiero czeka na start", () => {
+    expect(JSON.stringify(JAK_PRACUJEMY)).not.toMatch(/outlook/i);
+    expect(JAK_PRACUJEMY.programy.karty.filter((k) => !k.dziala).map((k) => k.nazwa)).toEqual(["Medfile"]);
   });
 
   // Google ucina dłuższe wpisy, a twarda spacja w wynikach nic nie daje.

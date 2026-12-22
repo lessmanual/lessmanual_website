@@ -1,5 +1,5 @@
 // Strona /jak-pracujemy: odpowiedzi na cztery pytania sprzed rozmowy (czas, model AI, dane, programy).
-// Tekst 1:1 od CMO z 21.12.2026: `materialy/cmo/redai-2026-12/JAK-PRACUJEMY.md` w AI-OS. Zmiana tekstu: najpierw
+// Tekst 1:1 od CMO z 22.12.2026: `materialy/cmo/redai-2026-12/JAK-PRACUJEMY.md` w AI-OS. Zmiana tekstu: najpierw
 // tamten plik, potem kod. Adres i tekst linku ze strony głównej stoją w home-v4.ts (ten plik zależy od site.ts,
 // a site.ts od home-v4.ts), zgodność pilnuje jak-pracujemy.test.ts.
 
@@ -12,15 +12,7 @@ export const SCIEZKA_JAK_PRACUJEMY = "/jak-pracujemy";
  * Data publikacji (Article.datePublished i mapa witryny, także dla / i /faq, które dostały link do tej strony).
  * Jeśli merge wypadnie innego dnia, zmień tę datę na dzień publikacji.
  */
-export const DATA_JAK_PRACUJEMY = "2026-12-21";
-
-type Sekcja = {
-  id: "czas" | "model-ai" | "dane" | "programy";
-  h2: string;
-  akapity: readonly string[];
-  lista?: readonly string[];
-  poLiscie?: string;
-};
+export const DATA_JAK_PRACUJEMY = "2026-12-23";
 
 const SUROWE = {
   // Tytuł i opis w Google bez twardych spacji (zostają zwykłym tekstem w wynikach).
@@ -29,46 +21,78 @@ const SUROWE = {
     "Po jakim czasie system AI pracuje w firmie, czy można zmienić model, gdzie są dane i z jakimi polskimi programami łączymy system.",
   okruszek: "Jak pracujemy",
   h1: "Jak pracujemy: czas wdrożenia, model AI, dane i programy",
-  lead: "LessManual buduje systemy AI dla firm od 10 do 100 osób i opiekuje się nimi po wdrożeniu. Tu sprawdzisz, po jakim czasie system zaczyna pracować, jaki ma model AI, gdzie są Twoje dane i z jakimi programami się łączy.",
-  sekcje: [
-    {
-      id: "czas",
-      h2: "Po jakim czasie system pracuje",
-      akapity: [
-        "U klienta z branży recyklingu pierwszy etap systemu uruchomiliśmy 20 dni po podpisaniu zamówienia, w listopadzie 2026. Dwa dni później dostęp mieli pracownicy firmy. To jeden przypadek. Twój termin zależy od zakresu.",
-        "Zapisujemy go przed startem, osobno dla tego, co zależy od nas, i tego, co zależy od Ciebie. Do odbioru dotychczasowy sposób pracy działa dalej. Jeśli wolisz najpierw zobaczyć wynik, zacznij od szybkiego pilota: jeden proces na próbce Twoich danych, dwa tygodnie.",
-      ],
-    },
-    {
-      id: "model-ai",
-      h2: "Jaki model AI wybieramy i czy można go zmienić",
-      akapity: [
-        "Model AI dobieramy do zadania i sprawdzamy na Twoich nowych sprawach, zanim odbierzesz system. Później da się go zmienić. Robimy to w ramach opieki: najpierw test jakości, potem zmiana w działającym systemie.",
-        "Aktualizację modelu obejmuje każdy pakiet opieki oprócz podstawowego. Koszt modelu pokrywasz osobno, a jego poziom znasz z oferty.",
-      ],
-    },
-    {
-      id: "dane",
-      h2: "Gdzie są Twoje dane",
-      akapity: [
-        "Standardowo system działa na naszej infrastrukturze w Unii Europejskiej, zwykle we Frankfurcie, w chmurze AWS albo Microsoft Azure. Na życzenie wdrażamy go w chmurze Twojej firmy. Ustalamy to przed startem, bo zmienia zakres i cenę.",
-        "Gdy system przetwarza dane osobowe, najpierw podpisujemy umowę powierzenia. Jeśli korzysta z usługi spoza Unii, na przykład modelu AI albo telefonii, wskazujemy ją w umowie. Po zakończeniu opieki przekazujemy Ci kod, dane, dostępy i dokumentację techniczną.",
-      ],
-    },
-    {
-      id: "programy",
-      h2: "Z jakimi programami się łączymy",
-      akapity: ["System łączymy z programami, na których już pracujesz. Polskie programy z naszych realizacji:"],
-      lista: [
-        "Trans.eu, giełda transportowa: system wystawia ładunki firmy spedycyjnej.",
-        "Medfile, program dla gabinetów i poradni: agent głosowy umawia wizyty w kalendarzu. Jest zbudowany i czeka na start u klienta.",
-        "e-Zamówienia, platforma zamówień publicznych: system czyta ogłoszenia i dokumenty przetargów.",
-      ],
-      poLiscie:
-        "Łączymy się też z Microsoft 365, przez Outlooka i SharePointa. Twój program sprawdzamy na pierwszej rozmowie. Gdy nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
-    },
-  ] as readonly Sekcja[],
-};
+  lead: "LessManual buduje systemy AI dla firm od 10 do 100 osób i opiekuje się nimi po wdrożeniu. Tu są odpowiedzi na cztery pytania, które warto zadać przed rozmową.",
+  // Karta obok nagłówka: odpowiedź w jednym zdaniu i skok do sekcji. Klucz `id` równy kluczowi sekcji niżej.
+  skrot: {
+    naglowek: "W skrócie",
+    punkty: [
+      { id: "czas", haslo: "Czas", tekst: "U klienta z branży recyklingu pierwszy etap ruszył po 20 dniach, a po 22 mieli dostęp pracownicy." },
+      { id: "model-ai", haslo: "Model AI", tekst: "Dobieramy go do zadania, a później można go zmienić." },
+      { id: "dane", haslo: "Dane", tekst: "System działa w Unii Europejskiej, a na życzenie w chmurze Twojej firmy." },
+      { id: "programy", haslo: "Programy", tekst: "Trans.eu, e-Zamówienia, Medfile i Microsoft 365." },
+    ],
+  },
+  czas: {
+    h2: "Po jakim czasie system pracuje",
+    wstep: "Klient z branży recyklingu, pierwszy etap systemu, listopad 2026:",
+    os: [
+      { dzien: "Dzień 0", tekst: "Podpisane zamówienie" },
+      { dzien: "Dzień 20", tekst: "Pierwszy etap uruchomiony" },
+      { dzien: "Dzień 22", tekst: "Pracownicy mają dostęp" },
+    ],
+    akapity: [
+      "To jeden przypadek, a Twój termin zależy od zakresu. Zapisujemy go przed startem, osobno dla tego, co zależy od nas, i tego, co zależy od Ciebie. Do odbioru dotychczasowy sposób pracy działa dalej.",
+      "Jeśli wolisz najpierw zobaczyć wynik, zacznij od szybkiego pilota: jeden proces na próbce Twoich danych, dwa tygodnie.",
+    ],
+  },
+  modelAi: {
+    h2: "Jaki model AI wybieramy i czy można go zmienić",
+    kroki: [
+      { tytul: "Dobór", tekst: "Wybieramy model do zadania, które ma wykonywać system." },
+      { tytul: "Test", tekst: "Sprawdzamy go na Twoich nowych sprawach, zanim odbierzesz system." },
+      { tytul: "Zmiana", tekst: "W ramach opieki najpierw testujemy jakość nowego modelu, a potem zmieniamy go w działającym systemie." },
+    ],
+    akapit:
+      "Aktualizację modelu obejmuje każdy pakiet opieki oprócz podstawowego. Koszt modelu pokrywasz osobno, a jego poziom znasz z oferty.",
+  },
+  dane: {
+    h2: "Gdzie są Twoje dane",
+    miejsca: [
+      {
+        etykieta: "Standardowo",
+        tytul: "Nasza infrastruktura w Unii Europejskiej",
+        tekst: "Zwykle we Frankfurcie, w chmurze AWS albo Microsoft Azure.",
+      },
+      {
+        etykieta: "Na życzenie",
+        tytul: "Chmura Twojej firmy",
+        tekst: "Ustalamy to przed startem, bo zmienia zakres i cenę.",
+      },
+    ],
+    zasadyNaglowek: "W obu wariantach",
+    zasady: [
+      { tytul: "Dane osobowe", tekst: "Zanim system zacznie je przetwarzać, podpisujemy umowę powierzenia." },
+      {
+        tytul: "Usługi spoza Unii",
+        tekst: "Jeśli system korzysta na przykład z modelu AI albo telefonii spoza Unii, wskazujemy to w umowie.",
+      },
+      { tytul: "Koniec opieki", tekst: "Przekazujemy Ci kod, dane, dostępy i dokumentację techniczną." },
+    ],
+  },
+  programy: {
+    h2: "Z jakimi programami się łączymy",
+    wstep: "System łączymy z programami, na których już pracujesz. Przykłady z naszych realizacji:",
+    // `dziala` steruje kolorem kropki, stan stoi też słowami.
+    karty: [
+      { nazwa: "Trans.eu", rodzaj: "Giełda transportowa", tekst: "System wystawia ładunki firmy spedycyjnej.", stan: "Uruchomione u klienta", dziala: true },
+      { nazwa: "e-Zamówienia", rodzaj: "Platforma zamówień publicznych", tekst: "System czyta ogłoszenia i dokumenty przetargów.", stan: "Uruchomione u klienta", dziala: true },
+      { nazwa: "Medfile", rodzaj: "Program dla gabinetów i poradni", tekst: "Agent głosowy umawia wizyty w kalendarzu.", stan: "Zbudowane, czeka na start", dziala: false },
+      { nazwa: "Microsoft 365", rodzaj: "Dokumenty w SharePoincie", tekst: "System zapisuje pisma w bibliotece firmy.", stan: "Uruchomione u klienta", dziala: true },
+    ],
+    akapit:
+      "Twój program sprawdzamy na pierwszej rozmowie. Gdy nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
+  },
+} as const;
 
 // Twarde spacje po jednoliterowych słowach jak na reszcie strony; tytuł i opis meta zostają zwykłym tekstem.
 export const JAK_PRACUJEMY = {
