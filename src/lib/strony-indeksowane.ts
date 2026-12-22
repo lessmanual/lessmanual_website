@@ -34,6 +34,6 @@ export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
   { path: "/blog", lastModified: null },
   { path: "/legal/regulamin", lastModified: "2026-12-18" },
   // Wersja 1.4 polityki (§ 4.13, ocena jednego procesu, wycena w 1 dzień roboczy) obowiązuje od 18.12.2026.
-  { path: "/legal/polityka-prywatnosci", lastModified: "2026-12-18" },
+  { path: "/legal/polityka-prywatnosci", lastModified: "2026-12-22" },
   { path: "/legal/polityka-cookies", lastModified: DATA_STARTU_STRONY },
 ];
