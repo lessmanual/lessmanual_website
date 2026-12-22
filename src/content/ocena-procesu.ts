@@ -33,9 +33,9 @@ const SUROWE = {
   lead: "O tym, czy proces da się oddać AI, decydują cztery pytania. Ile osób się nim zajmuje? Ile godzin tygodniowo to trwa? W jakich programach to się dzieje? Gdzie musi zostać człowiek, który sprawdza albo zatwierdza wynik? Te same pytania zadaje ocena jednego procesu LessManual i od razu daje werdykt.",
   werdyktyWstep: "Werdykt jest jeden z trzech:",
   werdykty: [
-    "AI przejmie tę pracę: większość kroków robi system, a człowiek sprawdza i zatwierdza wynik.",
-    "AI przejmie część tej pracy: część kroków przejmie system, reszta zostaje u ludzi, bo wymaga ich decyzji.",
-    "Tego nie warto oddawać AI: zysk byłby mały albo ryzyko za duże.",
+    "AI przejmie tę pracę: system robi ją od początku do końca, a człowiek sprawdza i zatwierdza wynik.",
+    "AI przejmie część tej pracy: część kroków robi system, a resztę człowiek nadal robi sam.",
+    "Tego nie warto oddawać AI: praca zdarza się rzadko, jest głównie fizyczna albo liczy się w niej relacja lub osobista decyzja.",
   ],
   pytaniaH2: "Cztery pytania, które decydują",
   pytania: [
@@ -84,8 +84,8 @@ const SUROWE = {
   nieWartoH2: "Kiedy odpowiedź brzmi „nie warto”",
   nieWarto: [
     "Praca zdarza się rzadko, więc zysk z systemu byłby mały.",
-    "Każdy przypadek wymaga ludzkiego osądu, a nie powtarzalnych kroków.",
-    "Dane, na których opiera się praca, są tylko w głowach ludzi.",
+    "Liczy się w niej relacja albo Twoja osobista decyzja.",
+    "Praca jest głównie fizyczna, a dokumentów jest przy niej mało.",
   ],
   nieWartoPo: "Taką odpowiedź dajemy wprost. Lepiej wiedzieć to przed budową niż po niej.",
   przykladyH2: "Przykłady: trzy systemy, które już pracują",
