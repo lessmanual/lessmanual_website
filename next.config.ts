@@ -78,6 +78,9 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       { source: "/systemy/zapytania-ofertowe", destination: "/systemy", statusCode: 301 },
+      // Krótki adres do przepisania ręcznie ze slajdu na TikToku (Bartek 22.12). `http://ocena...` nie odpowiada, a ta domena sama
+      // przechodzi na https. Znacznik `rolka` liczy wejścia z karuzel i rolek w raporcie oceny.
+      { source: "/ocena", destination: "https://ocena.lessmanual.ai/?z=rolka", statusCode: 301 },
       { source: "/demo-hero", destination: "/", statusCode: 301 },
       { source: "/demo-hero-final", destination: "/", statusCode: 301 },
       { source: "/demo-layouts", destination: "/", statusCode: 301 },
