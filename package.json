@@ -9,6 +9,7 @@
     "start": "next start",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "test:mapa": "node scripts/test-mapa-build.mjs",
     "lint": "eslint",
     "md:gen": "node scripts/generate-md-variants.mjs"
   },
