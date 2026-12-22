@@ -3,19 +3,28 @@
 // Logika decyzji i budowa rekordów są w czystym rdzeniu (src/lib/lead, src/content/formularz.ts).
 
 import { zdecyduj, type Decyzja } from "@/content/formularz";
-import { wstrzymanieAutoodpowiedzi, zbudujZdarzenie, type WynikBotId, type ZdarzenieLeada } from "@/lib/lead/autoodpowiedz";
 import {
+  NIEZNANY_KONTAKT,
+  wstrzymanieAutoodpowiedzi,
+  zbudujZdarzenie,
+  type KontaktWCrm,
+  type WynikBotId,
+  type ZdarzenieLeada,
+} from "@/lib/lead/autoodpowiedz";
+import {
+  wybierzOtwartaSprawe,
   zbudujFirme,
   zbudujInterakcje,
   zbudujKontakt,
   zbudujSzanse,
   type InterakcjaDoZapisu,
+  type SzansaWCrm,
 } from "@/lib/lead/crm";
 import { LIMIT_ZGLOSZEN, wyczyscWygasle, zajmijMiejsce, type StanLimitu } from "@/lib/lead/limit";
 import { odczytajZnacznikiBota, parsujZgloszenie } from "@/lib/lead/parsuj";
 import { stanDlaKlienta } from "@/lib/lead/odpowiedz-api";
-import { zbudujMail, zbudujPodsumowanie, type IdentyfikatoryCrm, type StanAutoodpowiedzi } from "@/lib/lead/podsumowanie";
-import { czytajSekretTokenu, wystawToken } from "@/lib/lead/token";
+import { zbudujMail, zbudujPodsumowanie, type IdentyfikatoryCrm, type OtwartaSprawa, type StanAutoodpowiedzi } from "@/lib/lead/podsumowanie";
+import { czytajSekretTokenu, wystawToken, type CelRezerwacji } from "@/lib/lead/token";
 import type { Zgloszenie } from "@/lib/lead/typy";
 import { czyDrogaZapasowa } from "@/lib/lead/wysylka";
 import {
@@ -24,6 +33,8 @@ import {
   wstaw,
   zaktualizujMetadata,
   znajdzKontakt,
+  znajdzOtwarteSprawy,
+  type IstniejacyKontakt,
   type KonfiguracjaCrm,
 } from "./crm-klient";
 import { powiadomAgenta, srodowiskoWdrozenia } from "./agent";
@@ -54,13 +65,39 @@ function blad(status: number, komunikat: string, zMailto = false): Response {
 type ZapisCrm = {
   identyfikatory: IdentyfikatoryCrm;
   interakcja: InterakcjaDoZapisu;
-  /** Kontakt o tym adresie już był w CRM (sygnał do karty leada). */
-  kontaktJuzWCrm: boolean;
+  /** Co CRM wiedział o tym adresie przed zgłoszeniem (sygnał do karty leada i dla agenta). */
+  kontakt: KontaktWCrm;
+  /** Otwarta szansa, przy której zapisaliśmy zgłoszenie; null = powstała nowa szansa. */
+  otwartaSprawa: OtwartaSprawa | null;
 };
 
+/** Błąd odczytu nie gubi zgłoszenia: idzie wtedy zwykłą ścieżką, z nową szansą. */
+async function otwartaSprawaKontaktu(
+  konfiguracja: KonfiguracjaCrm,
+  kontakt: IstniejacyKontakt | null,
+): Promise<SzansaWCrm | null> {
+  if (kontakt === null) {
+    return null;
+  }
+  try {
+    return wybierzOtwartaSprawe(await znajdzOtwarteSprawy(konfiguracja, kontakt.contactId, kontakt.companyId), kontakt.contactId);
+  } catch (przyczyna) {
+    const kod = przyczyna instanceof BladCrm ? `HTTP ${przyczyna.status}` : "błąd sieci";
+    console.error(`[formularz] Odczyt otwartych spraw nie powiódł się: ${kod}`);
+    return null;
+  }
+}
+
+/** Publiczny formularz nie dostaje prawa do zmiany prowadzonej szansy: termin klienta trafia do samego zgłoszenia. */
+function celRezerwacji(zapis: ZapisCrm): CelRezerwacji {
+  return zapis.kontakt.otwartaSprawa
+    ? { rodzaj: "zgloszenie", id: zapis.identyfikatory.interactionId }
+    : { rodzaj: "szansa", id: zapis.identyfikatory.dealId };
+}
+
 /**
- * Kontakt już w CRM: używamy jego `id` i `company_id` (bez nowej firmy i kontaktu), a szansa
- * i interakcja zawsze są nowe. Przy awarii w środku zostają osierocone rekordy; to lepsze niż
+ * Kontakt już w CRM: używamy jego `id` i `company_id` (bez nowej firmy i kontaktu). Klient z otwartą sprawą
+ * dostaje wpis przy niej, bez drugiej szansy; każdy inny dostaje nową szansę. Przy awarii w środku zostają osierocone rekordy; to lepsze niż
  * utrata zgłoszenia, a mail z identyfikatorami pozwala je odnaleźć.
  */
 async function zapiszWCrm(
@@ -81,11 +118,14 @@ async function zapiszWCrm(
     }
     contactId = await wstaw(konfiguracja, "crm_contacts", zbudujKontakt(zgloszenie, decyzja, companyId));
   }
-  const dealId = await wstaw(
-    konfiguracja,
-    "crm_deals",
-    zbudujSzanse(zgloszenie, decyzja, companyId, contactId, userAgent, terazIso),
-  );
+  const sprawa = await otwartaSprawaKontaktu(konfiguracja, istniejacy);
+  const dealId =
+    sprawa?.id ??
+    (await wstaw(
+      konfiguracja,
+      "crm_deals",
+      zbudujSzanse(zgloszenie, decyzja, companyId, contactId, userAgent, terazIso),
+    ));
   const interakcja = zbudujInterakcje(
     zgloszenie,
     decyzja,
@@ -95,7 +135,12 @@ async function zapiszWCrm(
     userAgent,
   );
   const interactionId = await wstaw(konfiguracja, "crm_interactions", interakcja);
-  return { identyfikatory: { companyId, contactId, dealId, interactionId }, interakcja, kontaktJuzWCrm: istniejacy !== null };
+  return {
+    identyfikatory: { companyId, contactId, dealId, interactionId },
+    interakcja,
+    kontakt: { juzWCrm: istniejacy !== null, otwartaSprawa: sprawa !== null, maTelefon: (istniejacy?.telefon ?? null) !== null },
+    otwartaSprawa: sprawa === null ? null : { tytul: sprawa.tytul, telefonZCrm: istniejacy?.telefon ?? null },
+  };
 }
 
 /** Agent dostaje zgłoszenie tylko po potwierdzeniu człowieka; inaczej Bartek widzi w mailu, że autoodpowiedź wstrzymano. */
@@ -185,10 +230,10 @@ export async function POST(zadanie: Request): Promise<Response> {
     console.error(`[formularz] Zapis do CRM nie powiódł się: ${kod}`);
     // Zgłoszenie nie może zginąć: lead dostaje autoodpowiedź (id = losowy uuid), a mail z odpowiedziami idzie mimo braku zapisu.
     const autoodpowiedz = await autoodpowiedzPoWeryfikacji(botId, () =>
-      zbudujZdarzenie(zgloszenie, decyzja, null, false, crypto.randomUUID(), new Date().toISOString(), srodowiskoWdrozenia()),
+      zbudujZdarzenie(zgloszenie, decyzja, null, NIEZNANY_KONTAKT, crypto.randomUUID(), new Date().toISOString(), srodowiskoWdrozenia()),
     );
     const mailAwaryjny = await wyslijMail(
-      zbudujMail(zgloszenie, decyzja, podsumowanie, null, { kontaktJuzWCrm: false, autoodpowiedz }),
+      zbudujMail(zgloszenie, decyzja, podsumowanie, null, { kontaktJuzWCrm: false, otwartaSprawa: null, autoodpowiedz }),
       email,
     );
     console.info(`[formularz] Mail awaryjny bez zapisu w CRM: ${mailAwaryjny === null ? "nie" : "tak"}`);
@@ -201,14 +246,19 @@ export async function POST(zadanie: Request): Promise<Response> {
       zgloszenie,
       decyzja,
       zapis.identyfikatory,
-      zapis.kontaktJuzWCrm,
-      zapis.identyfikatory.dealId,
+      zapis.kontakt,
+      // Przy otwartej sprawie `dealId` się powtarza, a agent odrzuca powtórzone id jako duplikat.
+      zapis.kontakt.otwartaSprawa ? zapis.identyfikatory.interactionId : zapis.identyfikatory.dealId,
       new Date().toISOString(),
       srodowiskoWdrozenia(),
     ),
   );
   const mailId = await wyslijMail(
-    zbudujMail(zgloszenie, decyzja, podsumowanie, zapis.identyfikatory, { kontaktJuzWCrm: zapis.kontaktJuzWCrm, autoodpowiedz }),
+    zbudujMail(zgloszenie, decyzja, podsumowanie, zapis.identyfikatory, {
+      kontaktJuzWCrm: zapis.kontakt.juzWCrm,
+      otwartaSprawa: zapis.otwartaSprawa,
+      autoodpowiedz,
+    }),
     email,
   );
   if (mailId !== null) {
@@ -224,7 +274,7 @@ export async function POST(zadanie: Request): Promise<Response> {
   console.info(`[formularz] Zapisano zgłoszenie: droga ${decyzja.trasa}, mail ${mailId === null ? "nie" : "tak"}, autoodpowiedź ${autoodpowiedz}`);
   // Identyfikatory CRM idą tylko w mailu do Bartka. Odpowiedź zawiera co najwyżej token rezerwacji
   // (zaszyfrowany AES-GCM osobnym sekretem, ważny 24 h) do dopisania terminu w /api/formularz/termin. Token
-  // dotyczy zawsze świeżo utworzonej szansy, więc nie pozwala sprawdzić, czy adres był już w CRM.
+  // dotyczy zawsze świeżo utworzonego rekordu (szansy albo zgłoszenia), więc nie pozwala sprawdzić, czy adres był już w CRM.
   const sekretTokenu = czytajSekretTokenu();
   if (sekretTokenu === null && zgloszenie.rodzaj === "zgloszenie") {
     // Bez sekretu zgłoszenie jest zapisane, ale termin z kalendarza nie trafi do CRM: to błąd konfiguracji.
@@ -235,7 +285,7 @@ export async function POST(zadanie: Request): Promise<Response> {
       ok: true,
       route: decyzja.trasa,
       autoodpowiedz: stanDlaKlienta(autoodpowiedz),
-      rezerwacja: sekretTokenu === null ? null : wystawToken(zapis.identyfikatory.dealId, teraz, sekretTokenu),
+      rezerwacja: sekretTokenu === null ? null : wystawToken(celRezerwacji(zapis), teraz, sekretTokenu),
     });
   }
   return Response.json({ ok: true, route: decyzja.trasa, autoodpowiedz: stanDlaKlienta(autoodpowiedz) });

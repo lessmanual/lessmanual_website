@@ -1,5 +1,5 @@
 // Token rezerwacji: dowód, że wywołujący `/api/formularz/termin` dostał go od `/api/formularz`
-// po zapisie konkretnej szansy. Delta QA 11.11: token nie może nieść ID szansy jawnym tekstem i nie
+// po zapisie konkretnej szansy albo zgłoszenia klienta z otwartą sprawą. Delta QA 11.11: token nie może nieść ID szansy jawnym tekstem i nie
 // może opierać się na kluczu service role. Dlatego treść (ID szansy + termin ważności) jest
 // szyfrowana AES-256-GCM (szyfrowanie z uwierzytelnieniem: podmiana dowolnego bajtu = odrzucenie),
 // kluczem z osobnego sekretu `FORMULARZ_TOKEN_SECRET`, który istnieje tylko na serwerze.
@@ -23,16 +23,23 @@ function klucz(sekret: string): Buffer {
   return createHash("sha256").update(sekret).digest();
 }
 
-/** Token: base64url(iv | szyfrogram `dealId.wygasaMs` | tag GCM). */
-export function wystawToken(dealId: string, terazMs: number, sekret: string): string {
+/** Rekord, do którego wolno dopisać termin. */
+export type CelRezerwacji = { rodzaj: "szansa" | "zgloszenie"; id: string };
+
+// Oznaczenia tej samej długości: długość tokenu nie zdradza, czy wpisany adres jest naszym klientem.
+const OZNACZENIA: Readonly<Record<CelRezerwacji["rodzaj"], string>> = { szansa: "s", zgloszenie: "z" };
+
+/** Token: base64url(iv | szyfrogram `oznaczenie.id.wygasaMs` | tag GCM). */
+export function wystawToken(cel: CelRezerwacji, terazMs: number, sekret: string): string {
   const iv = randomBytes(DLUGOSC_IV);
   const szyfr = createCipheriv("aes-256-gcm", klucz(sekret), iv);
-  const tresc = Buffer.concat([szyfr.update(`${dealId}.${terazMs + WAZNOSC_TOKENU_MS}`, "utf8"), szyfr.final()]);
+  const jawny = `${OZNACZENIA[cel.rodzaj]}.${cel.id}.${terazMs + WAZNOSC_TOKENU_MS}`;
+  const tresc = Buffer.concat([szyfr.update(jawny, "utf8"), szyfr.final()]);
   return Buffer.concat([iv, tresc, szyfr.getAuthTag()]).toString("base64url");
 }
 
-/** Zwraca `dealId` przy poprawnym, niewygasłym tokenie od tego serwera, inaczej null. */
-export function sprawdzToken(token: unknown, terazMs: number, sekret: string): string | null {
+/** Zwraca cel przy poprawnym, niewygasłym tokenie od tego serwera, inaczej null. */
+export function sprawdzToken(token: unknown, terazMs: number, sekret: string): CelRezerwacji | null {
   if (typeof token !== "string" || token.length === 0 || token.length > 200 || !/^[A-Za-z0-9_-]+$/.test(token)) {
     return null;
   }
@@ -52,12 +59,13 @@ export function sprawdzToken(token: unknown, terazMs: number, sekret: string): s
     // Zły klucz albo zmieniony bajt: GCM odrzuca uwierzytelnienie.
     return null;
   }
-  const [dealId, wygasa, nadmiar] = jawny.split(".");
-  if (nadmiar !== undefined || dealId === undefined || wygasa === undefined) {
+  const [oznaczenie, id, wygasa, nadmiar] = jawny.split(".");
+  if (nadmiar !== undefined || id === undefined || wygasa === undefined) {
     return null;
   }
-  if (!WZORZEC_UUID.test(dealId) || !/^\d{1,15}$/.test(wygasa)) {
+  const rodzaj = oznaczenie === OZNACZENIA.szansa ? "szansa" : oznaczenie === OZNACZENIA.zgloszenie ? "zgloszenie" : null;
+  if (rodzaj === null || !WZORZEC_UUID.test(id) || !/^\d{1,15}$/.test(wygasa)) {
     return null;
   }
-  return Number(wygasa) > terazMs ? dealId : null;
+  return Number(wygasa) > terazMs ? { rodzaj, id } : null;
 }

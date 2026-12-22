@@ -26,6 +26,11 @@ export function parsujTermin(surowa: unknown, teraz: Date): Wynik<Date> {
   return { ok: true, wartosc: data };
 }
 
+/** Dzień rozmowy w Warszawie (RRRR-MM-DD) do kolumny typu `date`. */
+export function dzienTerminu(data: Date): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: STREFA, year: "numeric", month: "2-digit", day: "2-digit" }).format(data);
+}
+
 /** Tekst do `crm_deals.next_step`: czas ścienny w Warszawie, bo Bartek czyta go w kalendarzu. */
 export function opisTerminu(data: Date): string {
   const formatter = new Intl.DateTimeFormat("sv-SE", {

@@ -11,7 +11,8 @@ import { adresOceny } from "./wejscia-oceny";
 // Nowa wersja przy zmianie zestawu pytań: w CRM da się odróżnić zgłoszenia z 10, 6 i 7 pytań.
 export const WERSJA_FORMULARZA = "2026-12-08-siedem-pytan";
 /** Wersja progów punktacji zapisywana w CRM; kalibracja po 20 prawdziwych zgłoszeniach (D-2026-11-10-02). */
-export const WERSJA_PROGOW = "2026-12-08-r1";
+// r2 (22.12.2026, decyzja Bartka): „Zbieram oferty” z „Porównuję kilka ofert” idzie do Bartka zamiast do odmowy.
+export const WERSJA_PROGOW = "2026-12-22-r2";
 
 export type TrasaZKalendarzem = "A" | "B" | "C" | "wczesnie";
 /** `wczesnie`: Mapa AI firmy 30 min (kalendarz jak droga B) albo przykłady mailem; `duza_firma`: bez kalendarza. */
@@ -481,13 +482,6 @@ export const REGULY_ODSIEWU: readonly Regula[] = [
     warunki: [
       { pytanie: "budzet", odpowiedzi: ["do_7k"] },
       { pytanie: "rola", odpowiedzi: ["zbieram_oferty", "inna"] },
-    ],
-  },
-  {
-    nazwa: "odsiew:zbieram_oferty_i_porownuje_oferty",
-    warunki: [
-      { pytanie: "rola", odpowiedzi: ["zbieram_oferty"] },
-      { pytanie: "etap", odpowiedzi: ["porownuje_oferty"] },
     ],
   },
 ];
