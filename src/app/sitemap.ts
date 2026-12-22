@@ -5,10 +5,10 @@ import { STRONY_INDEKSOWANE } from "@/lib/strony-indeksowane";
 import { filmyNaStronie, wideoDoSitemapy } from "@/content/filmy-seo";
 import { isNoindexBlogSlug } from "@/lib/blog-noindex";
 
-// Bez tego Next buduje sitemapę raz przy deployu (Route Handler jest cache'owany
-// domyślnie), więc post opublikowany z bazy nie trafiał do sitemap.xml aż do
-// następnego wdrożenia strony. 60 s jak na /blog i /blog/[slug] (24.09.2026).
-export const revalidate = 60;
+// Mapa liczy się przy każdym zapytaniu. `revalidate = 60` (24.09.2026) tu nie wystarcza: Next 16.2 oddaje Vercelowi
+// taką mapę jako plik statyczny z builda, więc wpisy z bazy czekały na następne wdrożenie (22.12.2026,
+// github.com/vercel/next.js/pull/99056). Test na buildzie: `npm run test:mapa`.
+export const dynamic = "force-dynamic";
 
 // Bez changeFrequency i priority: Google ich nie używa, a stare wartości („weekly”, „daily”)
 // przy stałej dacie mówiły nieprawdę. Zostają adres i data realnej zmiany.
@@ -23,19 +23,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  let blogPages: MetadataRoute.Sitemap = [];
-  try {
-    const posts = await getPublishedPosts();
-    blogPages = posts
-      .filter((post) => !isNoindexBlogSlug(post.slug))
-      .map((post) => ({
-        url: `${SITE_URL}/blog/${post.slug}`,
-        // Data zmiany treści wpisu (to samo pole trafia do dateModified w danych strukturalnych).
-        lastModified: post.updated_at || post.published_at || undefined,
-      }));
-  } catch {
-    // Supabase unavailable at build time — skip blog posts
-  }
+  const posts = await getPublishedPosts();
+  // Przy błędzie bazy getPublishedPosts zwraca []. Wtedy lepszy jest błąd 500 (Google spróbuje ponownie)
+  // niż poprawna mapa bez bloga.
+  if (posts.length === 0) throw new Error("sitemap.xml: baza nie zwróciła żadnego wpisu bloga");
+
+  const blogPages: MetadataRoute.Sitemap = posts
+    .filter((post) => !isNoindexBlogSlug(post.slug))
+    .map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      // Data zmiany treści wpisu (to samo pole trafia do dateModified w danych strukturalnych).
+      lastModified: post.updated_at || post.published_at || undefined,
+    }));
 
   return [...staticPages, ...blogPages];
 }
