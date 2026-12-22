@@ -929,7 +929,7 @@ System działa na naszej infrastrukturze i to my się nim opiekujemy. Jeśli zak
     Hasła trzymamy w sejfie, a bazy danych mają kopie zapasowe.
 
 
-Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
+Z Microsoft 365 system łączy się przez SharePointa i widzi tylko to, czego potrzebuje.
 
 ## Co mówią firmy, dla których budujemy systemy
 

@@ -10,7 +10,7 @@ describe("strona /jak-pracujemy", () => {
 
   // Sprawdzone 22.12: na produkcji działa SharePoint, Outlooka nie ma u żadnego klienta.
   it("nie obiecuje Outlooka i mówi wprost, co dopiero czeka na start", () => {
-    expect(JSON.stringify(JAK_PRACUJEMY)).not.toMatch(/outlook/i);
+    expect(JSON.stringify([JAK_PRACUJEMY, HOME_V4])).not.toMatch(/outlook/i);
     expect(JAK_PRACUJEMY.programy.karty.filter((k) => !k.dziala).map((k) => k.nazwa)).toEqual(["Medfile"]);
   });
 

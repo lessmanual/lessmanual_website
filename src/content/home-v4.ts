@@ -641,7 +641,7 @@ const BEZPIECZENSTWO = {
     ...(FLAGI_TRESCI.POKAZ_ZDANIE_O_ALARMACH ? [KAFEL_ALARMY] : []),
   ],
   chmura:
-    "Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.",
+    "Z Microsoft 365 system łączy się przez SharePointa i widzi tylko to, czego potrzebuje.",
 } as const;
 
 // Kolejność kart w rzędzie z tekstów: opinia Marcina pierwsza (decyzja Bartka 08.12, zmiana z 30.11 gdzie pierwszy był Arek),
