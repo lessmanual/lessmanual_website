@@ -89,3 +89,26 @@
     grid-template-rows: subgrid;
   }
 }
+
+/* Link do /jak-pracujemy pod krokami: wygląd i cel dotyku jak link Mapy AI na dole sekcji. */
+.wiecej {
+  margin-top: 24px;
+  text-align: center;
+  font-size: var(--fs-body);
+}
+
+.wiecejLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .wiecejLink:hover {
+    color: var(--sea-hover);
+  }
+}

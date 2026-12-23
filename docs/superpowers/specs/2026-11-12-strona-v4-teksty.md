@@ -743,6 +743,10 @@ Miejsce: Współpraca → link pod krokami (formularz z zaznaczoną odpowiedzią
 
 Nie wiesz, od czego zacząć? Zacznij od Mapy AI
 
+Miejsce: Współpraca → link pod trzema krokami do `/jak-pracujemy` (tekst = H1 tej strony) · długość 56 zn.
+
+Jak pracujemy: czas wdrożenia, model AI, dane i programy
+
 ### Dwie liczby
 
 Miejsce: Współpraca → liczby dowodu
@@ -807,7 +811,7 @@ Miejsce: Bezpieczeństwo → zdanie w kafli · limit 120 zn. na zdanie
 
 Miejsce: Bezpieczeństwo → linijka pod kaflami · limit 170 zn. · długość 152 zn.
 
-Z Microsoft 365 system łączy się przez Outlooka i SharePointa i widzi tylko to, czego potrzebuje.
+Z Microsoft 365 system łączy się przez SharePointa i widzi tylko to, czego potrzebuje.
 
 Notatka: CTO dał „w centrach danych we Frankfurcie”; dopisałem „w Unii Europejskiej, zwykle”, bo jeden system stoi w Warszawie, a 6 na infrastrukturze klientów. Microsoft Azure jako hosting ma dziś 0 systemów w produkcji i 2 w budowie z odbiorem 18.12 (decyzja 4 dopuszcza to brzmienie). Zdanie CTO o umowie powierzenia zawęziłem do systemów z danymi osobowymi, bo umowy są podpisane u trzech takich klientów. Kafel o alarmach (czwarty) dopiero po podpięciu odbiorcy do trzech alarmów z karty K4 CTO. Bez logo dostawców, bez nazw modeli. Bartek 12.11: nowe systemy z danymi klientów używają tylko modeli AI w strefie danych UE; trzy obecne systemy z modelami spoza UE CTO przełącza w osobnym zadaniu, a ten warunek wchodzi do listy kontrolnej startu każdego nowego systemu.
 
@@ -1126,6 +1130,7 @@ Miejsce: Stopka → kolumna Systemy (linki do paneli systemów, `/#system-<id>`,
 
 Miejsce: Stopka → kolumna Współpraca · limit 24 zn. · najdłuższy punkt 13 zn.
 
+- Jak pracujemy
 - Mapa AI firmy
 - Pytania
 - Kim jesteśmy

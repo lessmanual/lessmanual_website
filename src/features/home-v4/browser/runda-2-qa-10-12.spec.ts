@@ -110,7 +110,7 @@ test.describe("hero: zachęta „Obejrzyj film” to przycisk (N4)", () => {
 });
 
 test.describe("strony statyczne: H1 600 i odstęp listy na 404 (wada 17, N9)", () => {
-  for (const adres of ["/o-nas", "/faq", "/legal/polityka-prywatnosci", "/legal/polityka-cookies", "/legal/regulamin", "/nie-ma-takiej-strony"]) {
+  for (const adres of ["/o-nas", "/jak-pracujemy", "/faq", "/legal/polityka-prywatnosci", "/legal/polityka-cookies", "/legal/regulamin", "/nie-ma-takiej-strony"]) {
     test(`${adres}: H1 ma grubość 600`, async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto(adres);
@@ -140,7 +140,7 @@ test.describe("strony statyczne: H1 600 i odstęp listy na 404 (wada 17, N9)", (
 });
 
 test.describe("twarde spacje w politykach i na /o-nas (wada 14, N13)", () => {
-  for (const adres of ["/o-nas", "/legal/polityka-prywatnosci", "/legal/regulamin", "/legal/polityka-cookies"]) {
+  for (const adres of ["/o-nas", "/jak-pracujemy", "/legal/polityka-prywatnosci", "/legal/regulamin", "/legal/polityka-cookies"]) {
     test(`${adres}: brak jednoliterowego słowa przed zwykłą spacją`, async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto(adres);
@@ -154,6 +154,7 @@ test.describe("twarde spacje w politykach i na /o-nas (wada 14, N13)", () => {
 test.describe("wada 20 i N17: link do bieżącej strony i wejście na polityki", () => {
   for (const [adres, href] of [
     ["/o-nas", "/o-nas"],
+    ["/jak-pracujemy", "/jak-pracujemy"],
     ["/faq", "/faq"],
     ["/kontakt", "/kontakt"],
   ] as const) {

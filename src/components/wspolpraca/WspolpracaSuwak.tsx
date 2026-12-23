@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HOME_V4 } from "@/content/home-v4";
 import { ETAPY_WSPOLPRACY, ETYKIETA_MY } from "@/content/wspolpraca-etapy";
 import { DolSekcji, FilmWspolpracy, NaglowekSekcji } from "./Czesci";
@@ -37,6 +38,11 @@ export function WspolpracaSuwak() {
             </li>
           ))}
         </ol>
+        <p className={styles.wiecej}>
+          <Link href={w.linkJakPracujemy.href} className={styles.wiecejLink} data-qa="link-jak-pracujemy">
+            {w.linkJakPracujemy.tekst}
+          </Link>
+        </p>
 
         <div className={styles.dowod}>
           <DowodLiczniki />
