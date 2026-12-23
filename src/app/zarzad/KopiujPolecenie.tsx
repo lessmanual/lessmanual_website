@@ -8,7 +8,15 @@ type Stan = "gotowe" | "skopiowane" | "zaznaczone";
 
 // Kopiuje całe polecenie do schowka. Gdy przeglądarka odmówi (stary Safari, webview Instagrama bez zgody na schowek),
 // zaznacza tekst w polu, żeby wystarczyło „Kopiuj” z menu systemu.
-export function KopiujPolecenie({ tekst, poleId }: { tekst: string; poleId: string }) {
+export function KopiujPolecenie({
+  tekst,
+  poleId,
+  etykieta = "Kopiuj polecenie",
+}: {
+  tekst: string;
+  poleId: string;
+  etykieta?: string;
+}) {
   const [stan, setStan] = useState<Stan>("gotowe");
 
   async function kopiuj() {
@@ -30,7 +38,7 @@ export function KopiujPolecenie({ tekst, poleId }: { tekst: string; poleId: stri
       ? "Skopiowane"
       : stan === "zaznaczone"
         ? "Zaznaczone, wybierz Kopiuj"
-        : "Kopiuj polecenie";
+        : etykieta;
 
   return (
     <button type="button" className="lm-btn lm-btn--primary" onClick={kopiuj} data-qa="kopiuj-polecenie">
