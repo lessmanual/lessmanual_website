@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
+import { PRZEKIEROWANE_BLOG_SLUGS, WPIS_O_AGENCIE } from "./blog-przekierowane";
 
 // Mapa 301 ze starej oferty na nowe systemy (11.11.2026): ruch z Google na /oferta/* nie ma trafić w 404.
 async function redirectMap() {
@@ -58,11 +59,27 @@ describe("redirects from the retired offer pages", () => {
     ["/blog/ile-kgosztuje-agent-ai-cennik-2026", "/blog/ile-kosztuje-agent-ai"],
     // Literówka z Search Console (404) do wpisu o koszcie wdrożenia; treść wpisu bez zmian (CEO 13.12).
     ["/blog/ile-kosztuje-wdrozenie-ai-v-firmie-cennik-2026", "/blog/ile-kosztuje-wdrozenie-ai-2026"],
+    // Cztery wpisy, których temat przejął „Co to jest agent AI?” (CMO, zgoda Bartka 28.12).
+    ["/blog/agent-ai-vs-chatbot-vs-rpa-co-wybrac", "/blog/co-to-jest-agent-ai"],
+    ["/blog/agent-ai-vs-automatyzacja-kiedy-firma-potrzebuje-agenta", "/blog/co-to-jest-agent-ai"],
+    ["/blog/agentic-workflows-czym-sa-jak-wdrozyc", "/blog/co-to-jest-agent-ai"],
+    ["/blog/jak-zbudowac-agenta-ai-bez-dzialu-it", "/blog/co-to-jest-agent-ai"],
   ])("sends %s to %s", async (from, to) => {
     expect(resolve(await redirectMap(), from)).toBe(to);
   });
 
   it("nie przekierowuje nowego adresu wpisu kosztowego, bo powstałaby pętla", async () => {
     expect(resolve(await redirectMap(), "/blog/ile-kosztuje-agent-ai")).toBeUndefined();
+  });
+
+  it("nie przekierowuje wpisu „Co to jest agent AI?”, bo powstałaby pętla", async () => {
+    expect(resolve(await redirectMap(), `/blog/${WPIS_O_AGENCIE}`)).toBeUndefined();
+  });
+
+  it("lista ukrytych wpisów i przekierowania do wpisu o agencie to te same adresy", async () => {
+    const zrodla = (await redirectMap())
+      .filter((rule) => rule.destination === `/blog/${WPIS_O_AGENCIE}`)
+      .map((rule) => rule.source.replace("/blog/", ""));
+    expect([...zrodla].sort()).toEqual([...PRZEKIEROWANE_BLOG_SLUGS].sort());
   });
 });

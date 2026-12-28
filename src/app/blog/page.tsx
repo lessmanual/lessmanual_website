@@ -8,6 +8,7 @@ import styles from "@/components/pages/pages.module.css";
 import { BlogCard } from "@/components/sections/blog/BlogCard";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import { isNoindexBlogSlug } from "@/lib/blog-noindex";
+import { czyPrzekierowanyWpis } from "@/lib/blog-przekierowane";
 import { getPublishedPosts } from "@/lib/supabase";
 
 export const revalidate = 60;
@@ -39,8 +40,10 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   // Wpisy o starych produktach (noindex, lista CMO 11.11) zostają pod swoimi adresami, ale nie stoją na liście:
-  // przeczyły nowej ofercie (przegląd przed startem 16.12).
-  const posts = (await getPublishedPosts()).filter((post) => !isNoindexBlogSlug(post.slug));
+  // przeczyły nowej ofercie (przegląd przed startem 16.12). Wpisy z 301 też nie, bo karta prowadziłaby do innego wpisu.
+  const posts = (await getPublishedPosts()).filter(
+    (post) => !isNoindexBlogSlug(post.slug) && !czyPrzekierowanyWpis(post.slug),
+  );
 
   return (
     <>

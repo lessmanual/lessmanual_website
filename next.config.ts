@@ -105,6 +105,16 @@ const nextConfig: NextConfig = {
         destination: "/blog/ile-kosztuje-wdrozenie-ai-2026",
         statusCode: 301,
       },
+      // Cztery starsze wpisy o tym samym temacie prowadzą do „Co to jest agent AI?” (CMO, zgoda Bartka 28.12.2026).
+      // Wdrażać dopiero, gdy /blog/co-to-jest-agent-ai odpowiada 200. Ta sama lista: src/lib/blog-przekierowane.ts.
+      { source: "/blog/agent-ai-vs-chatbot-vs-rpa-co-wybrac", destination: "/blog/co-to-jest-agent-ai", statusCode: 301 },
+      {
+        source: "/blog/agent-ai-vs-automatyzacja-kiedy-firma-potrzebuje-agenta",
+        destination: "/blog/co-to-jest-agent-ai",
+        statusCode: 301,
+      },
+      { source: "/blog/agentic-workflows-czym-sa-jak-wdrozyc", destination: "/blog/co-to-jest-agent-ai", statusCode: 301 },
+      { source: "/blog/jak-zbudowac-agenta-ai-bez-dzialu-it", destination: "/blog/co-to-jest-agent-ai", statusCode: 301 },
     ];
   },
   // Pliki dla agentów AI (api-catalog, openapi, agent-skills, mcp, oauth) opisywały usunięte
