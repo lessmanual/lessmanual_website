@@ -3,13 +3,13 @@
 > Partner technologiczny dla firm prowadzonych przez właściciela. Firmę prowadzi Bartłomiej Chudzik. Budujemy systemy AI i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/o-nas
-> Generated: 2026-12-12T14:16:03.028Z
+> Generated: 2026-12-28T15:57:00.637Z
 
 ---
 
 # Kim jesteśmy
 
-LessManual to partner technologiczny dla firm prowadzonych przez właściciela. Budujemy systemy AI, które ograniczają ręczną pracę, i opiekujemy się nimi po wdrożeniu.
+LessManual to partner technologiczny dla firm prowadzonych przez właściciela, od 10 do 100 osób. Budujemy systemy AI, które ograniczają ręczną pracę, i opiekujemy się nimi po wdrożeniu. Mamy za sobą 31 wdrożeń w ponad 20 firmach.
 
 Firmę prowadzi Bartłomiej Chudzik. Od 2017 do 2025 roku pracował w transporcie i logistyce: zaczynał jako dyspozytor, potem był specjalistą do spraw transportu w dużych firmach produkcyjnych. Dlatego zaczynamy od procesu i liczb, a technologię dobieramy do nich.
 
@@ -35,7 +35,7 @@ Formularz zajmuje około 2 minut.
 
     > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”. Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
 
--   Arek Skuza · CEO and boards advisor on AI Powered Growth
+-   ![Zdjęcie: Arek Skuza](https://www.lessmanual.ai/images/opinie/arek-skuza.jpg)Arek Skuza · CEO and boards advisor on AI Powered Growth
 
     Rekomendacja na LinkedIn
 

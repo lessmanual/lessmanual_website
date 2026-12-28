@@ -18,7 +18,7 @@ describe("zdarzenie mostu z bloga", () => {
 describe("treść mostu z bloga", () => {
   it("bierze opis systemu ze strony systemu, a nie z kopii", () => {
     expect(BLOG_MOST.akapity[0]).toBe(getSystemPage("odczyt-dokumentow")?.lead);
-    expect(bezTwardychSpacji(BLOG_MOST.akapity[0])).toContain("325 dokumentów przyjęcia od kwietnia do grudnia 2026");
+    expect(bezTwardychSpacji(BLOG_MOST.akapity[0])).toContain("od kwietnia do grudnia 2026 system wpisał 325 dokumentów przyjęcia");
   });
 
   it("zdanie o cenie jest to samo co w FAQ strony głównej", () => {

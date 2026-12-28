@@ -115,13 +115,23 @@ for (const vp of [
     });
 
     // Decyzja Bartka 09.12 21:49: agent głosowy nie działa jeszcze na produkcji, więc Recepcja nie mówi „Działa u klientów”.
-    // Po starcie produkcji u klienta plakietka wraca do wspólnej (home-v4.ts, PLAKIETKA_POKAZU_RECEPCJA).
+    // Po starcie produkcji u klienta plakietka wraca do wspólnej (home-v4.ts, PLAKIETKA_POKAZU_PRZED_STARTEM).
     test("Recepcja ma plakietki „Dane przykładowe” i „Zbudowany dla poradni medycznej, oddany 21.09.2026”, bez „Działa u klientów”", async ({ page }) => {
       await doDzialow(page);
       await kliknijPokoj(page, "telefony");
       const panel = page.locator(PANEL);
       await expect(panel).toContainText("Zbudowany dla poradni medycznej, oddany 21.09.2026");
       await expect(panel).not.toContainText("Pilot dla poradni");
+      await expect(panel.locator('[data-qa="plakietka-pokazu"]')).toHaveText("Dane przykładowe");
+      await expect(panel).not.toContainText(dzialy.plakietkaPokazu);
+    });
+
+    // Zgoda Bartka 28.12: system zamówień jest oddany, ale klient jeszcze na nim nie pracuje, więc zasada jak w Recepcji.
+    test("Operacje mają plakietki „Dane przykładowe” i „Zbudowany dla dystrybutora napojów, oddany 04.11.2026”, bez „Działa u klientów”", async ({ page }) => {
+      await doDzialow(page);
+      await kliknijPokoj(page, "zamowienia");
+      const panel = page.locator(PANEL);
+      await expect(panel).toContainText("Zbudowany dla dystrybutora napojów, oddany 04.11.2026");
       await expect(panel.locator('[data-qa="plakietka-pokazu"]')).toHaveText("Dane przykładowe");
       await expect(panel).not.toContainText(dzialy.plakietkaPokazu);
     });

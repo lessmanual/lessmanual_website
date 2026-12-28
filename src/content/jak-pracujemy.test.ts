@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { HOME_V4 } from "./home-v4";
 import { JAK_PRACUJEMY, SCIEZKA_JAK_PRACUJEMY } from "./jak-pracujemy";
 import { FAQ } from "./site";
+import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 
 describe("strona /jak-pracujemy", () => {
   it("odpowiada w kolejności zapowiedzianej w H1: czas, model AI, dane, programy", () => {
@@ -11,7 +12,19 @@ describe("strona /jak-pracujemy", () => {
   // Sprawdzone 22.12: na produkcji działa SharePoint, Outlooka nie ma u żadnego klienta.
   it("nie obiecuje Outlooka i mówi wprost, co dopiero czeka na start", () => {
     expect(JSON.stringify([JAK_PRACUJEMY, HOME_V4])).not.toMatch(/outlook/i);
-    expect(JAK_PRACUJEMY.programy.karty.filter((k) => !k.dziala).map((k) => k.nazwa)).toEqual(["Medfile"]);
+    expect(JAK_PRACUJEMY.programy.karty.filter((k) => !k.dziala).map((k) => k.nazwa)).toEqual([
+      "Medfile",
+      "Subiekt GT",
+      "Comarch ERP Optima",
+    ]);
+  });
+
+  // Paczka CMO 28.12: Subiekt i Optima są sprawdzone tylko na wersji testowej, a inFakt działa u nas, nie u klienta.
+  it("przy trzech polskich programach mówi, gdzie połączenie naprawdę działa", () => {
+    const stany = Object.fromEntries(JAK_PRACUJEMY.programy.karty.map((k) => [k.nazwa, bezTwardychSpacji(k.stan)]));
+    expect(stany.inFakt).toBe("Działa w naszej firmie");
+    expect(stany["Subiekt GT"]).toBe("Sprawdzone na wersji testowej");
+    expect(stany["Comarch ERP Optima"]).toBe("Sprawdzone na wersji testowej");
   });
 
   // Google ucina dłuższe wpisy, a twarda spacja w wynikach nic nie daje.

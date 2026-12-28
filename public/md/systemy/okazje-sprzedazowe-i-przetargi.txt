@@ -3,7 +3,7 @@
 > Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.
 
 > Source: https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi
-> Generated: 2026-12-12T14:16:02.717Z
+> Generated: 2026-12-28T15:56:59.793Z
 
 ---
 
@@ -11,7 +11,7 @@ Działa codziennie od 12.10.2026
 
 # Klienci z powodem do rozmowy
 
-System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 160 sygnałów od firm w osiem tygodni.
+System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. LessManual zbudował go dla zakładu recyklingu: w osiem tygodni handlowcy dostali 160 sygnałów od firm.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
