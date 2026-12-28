@@ -21,7 +21,7 @@ Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 
 Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fhero%2Fhero-v2-1-169-plakat.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/wideo/hero/hero-v2-1-169-plakat.webp)
 
 Co mówi lektor
 
@@ -73,7 +73,7 @@ Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Frecepcja%2Frecepcja-v2-169.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/wideo/systemy/recepcja/recepcja-v2-169.webp)
 
 Co mówi lektor
 
@@ -227,7 +227,7 @@ Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Fmarketing%2Fmarketing-v2-169.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/wideo/systemy/marketing/marketing-v2-169.webp)
 
 Co mówi lektor
 
@@ -376,7 +376,7 @@ Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Fsprzedaz%2Fsprzedaz-v2-169.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/wideo/systemy/sprzedaz/sprzedaz-v2-169.webp)
 
 Co mówi lektor
 
@@ -686,7 +686,7 @@ Inny system
 
 Film i cztery obrazki pokazują system. Niżej klikaj zakładki przykładu i pomysły.
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Flogistyka%2Flogistyka-v2-169.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/wideo/systemy/logistyka/logistyka-v2-169.webp)
 
 Co mówi lektor
 
@@ -862,7 +862,7 @@ Na start wybierasz jeden proces, a my budujemy system i po odbiorze pilnujemy, �
 
 Wzory dokumentów, dane przykładowe
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fwspolpraca%2Fwspolpraca-v2-169-plakat.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/wideo/wspolpraca/wspolpraca-v2-169-plakat.webp)
 
 Co mówi lektor
 

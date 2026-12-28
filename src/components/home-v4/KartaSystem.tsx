@@ -4,6 +4,7 @@ import { Ban, CircleAlert, FileText, Phone, PenLine, Play, Search, ShoppingCart,
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { HOME_V4, type DzialId, type Film, type IkonaWyroznienia, type KartaFilm } from "@/content/home-v4";
+import { czyLekkiWebp } from "@/lib/lekki-webp";
 import { nazwaPliku, useWideoPomiar } from "@/lib/use-wideo-pomiar";
 import { IkonaSystemu } from "./ikony-systemow";
 import { Transkrypcja } from "./Transkrypcja";
@@ -50,7 +51,7 @@ function Wideo({ film, tytul, pomiar, naGorze = false }: { film: Film; tytul: st
         <>
           {/* Plakat jako obraz Next, a nie atrybut `poster`: `poster` pobierałby surowy JPG 1920x1080 (ok. 160 kB), a tu
               dostajemy AVIF/WebP w rozmiarze ramki, leniwie. Znika po starcie filmu, żeby nie zasłaniał odtwarzacza. */}
-          <Image src={film.poster} alt="" fill unoptimized={film.poster.endsWith(".webp")} sizes={SIZES_PLAKATU} loading={naGorze ? "eager" : "lazy"} fetchPriority={naGorze ? "high" : "auto"} className={styles.plakat} />
+          <Image src={film.poster} alt="" fill unoptimized={czyLekkiWebp(film.poster)} sizes={SIZES_PLAKATU} loading={naGorze ? "eager" : "lazy"} fetchPriority={naGorze ? "high" : "auto"} className={styles.plakat} />
           <button
             type="button"
             className={styles.play}

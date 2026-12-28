@@ -15,7 +15,7 @@ System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
-![](https://www.lessmanual.ai/_next/image?url=%2Fwideo%2Fsystemy%2Flogistyka%2Flogistyka-v2-169.jpg&w=2048&q=75)
+![](https://www.lessmanual.ai/wideo/systemy/logistyka/logistyka-v2-169.webp)
 
 Co mówi lektor
 

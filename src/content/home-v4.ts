@@ -18,10 +18,9 @@ export type Film = { src: string; poster: string; napisy: string | null };
 // ścieżka WebVTT jest dla czytników ekranu i wyszukiwarek.
 function filmSystemu(folder: "recepcja" | "marketing" | "sprzedaz" | "operacje" | "logistyka"): Film {
   const baza = `/wideo/systemy/${folder}/${folder}-v2`;
-  // Plakat Operacji zmienił się 28.12, a Vercel po limicie oddaje 402 dla obrazów spoza pamięci podręcznej.
-  // Lekki webp idzie wprost, z pominięciem /_next/image (KartaSystem.tsx).
-  const rozszerzenie = folder === "operacje" ? "webp" : "jpg";
-  return { src: `${baza}-169.mp4`, poster: `${baza}-169.${rozszerzenie}`, napisy: `${baza}.vtt` };
+  // Plakaty to lekkie webp 1280 px: Vercel po limicie oddaje 402 dla obrazów spoza pamięci podręcznej (28.12).
+  // Idą wprost, z pominięciem /_next/image (KartaSystem.tsx, HeroFilm.tsx). JPG 1920 px zostają jako źródła.
+  return { src: `${baza}-169.mp4`, poster: `${baza}-169.webp`, napisy: `${baza}.vtt` };
 }
 
 // Wiersz z ikoną zamiast liczby: systemy, których film mówi o tym, co sprawdzają i czego nie robią, a nie o liczbie
@@ -160,8 +159,8 @@ const HERO = {
   // Dwa kadry: 16:9 od 601 px, 9:16 na telefonie do 600 px. Napisy są wypalone w obrazie; ścieżka WebVTT jest dla
   // czytników ekranu i wyszukiwarek. Przyrostek `-v2` w nazwie pliku odróżnia serię w pomiarze GA4 (pole `wersja`).
   film: {
-    szeroki: { src: "/wideo/hero/hero-v2-1-169.mp4", plakat: "/wideo/hero/hero-v2-1-169-plakat.jpg" },
-    pionowy: { src: "/wideo/hero/hero-v2-1-916.mp4", plakat: "/wideo/hero/hero-v2-1-916-plakat.jpg" },
+    szeroki: { src: "/wideo/hero/hero-v2-1-169.mp4", plakat: "/wideo/hero/hero-v2-1-169-plakat.webp" },
+    pionowy: { src: "/wideo/hero/hero-v2-1-916.mp4", plakat: "/wideo/hero/hero-v2-1-916-plakat.webp" },
     napisy: "/wideo/hero/hero-v2.vtt",
   },
   plakatFilmu: { src: "/bartek-2026-12.jpg", alt: "Bartłomiej Chudzik, założyciel LessManual" },
@@ -586,7 +585,7 @@ const KROKI_WSPOLPRACY = [
 // Przyrostek `-v2` jak przy reszcie serii (pole `wersja` w pomiarze GA4).
 const FILM_WSPOLPRACY: Film | null = {
   src: "/wideo/wspolpraca/wspolpraca-v2-169.mp4",
-  poster: "/wideo/wspolpraca/wspolpraca-v2-169-plakat.jpg",
+  poster: "/wideo/wspolpraca/wspolpraca-v2-169-plakat.webp",
   napisy: "/wideo/wspolpraca/wspolpraca-v2.vtt",
 };
 
