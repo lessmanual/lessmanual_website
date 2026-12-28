@@ -61,8 +61,8 @@ describe("filmy do VideoObject", () => {
       expect(film.opis, film.id).not.toMatch(/\d\s?(zł|PLN|EUR|€)/);
       expect(film.opis.split(/(?<=[.!?])\s/).length, film.id).toBeLessThanOrEqual(3);
       expect(film.opis.endsWith(zdanieOKlientach(film.id)), film.id).toBe(true);
-      // Recepcja nie działa jeszcze u klientów: jej opis nie może tego twierdzić, pozostałe mają.
-      expect(film.opis.includes("działa u klientów"), film.id).toBe(film.id !== "telefony" && film.id !== "wspolpraca");
+      // Recepcja i zamówienia są zbudowane, ale nie twierdzimy, że działają u klientów; pozostałe opisy to mówią.
+      expect(film.opis.includes("działa u klientów"), film.id).toBe(!["telefony", "zamowienia", "wspolpraca"].includes(film.id));
     }
   });
 
