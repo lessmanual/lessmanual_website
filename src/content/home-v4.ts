@@ -199,7 +199,7 @@ const PLAKIETKA_POKAZU = "Działa u klientów, dane przykładowe";
 const PLAKIETKA_POKAZU_PRZED_STARTEM = "Dane przykładowe";
 
 const DZIALY_WSPOLNE = {
-  h2: "Systemy, które już pracują u naszych klientów",
+  h2: "Systemy, które zbudowaliśmy dla klientów",
   // Widoczne pod nagłówkiem sekcji (decyzja Bartka 09.12), żeby filmy i przykłady nie wyglądały na demo.
   potwierdzenie:
     "Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne.",

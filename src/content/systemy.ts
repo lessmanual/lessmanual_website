@@ -289,7 +289,7 @@ export const PANEL_FIRMY = (() => {
 })();
 
 export const SYSTEMS_INDEX = {
-  h1: "Systemy AI dla firm, które już pracują u klientów",
+  h1: "Systemy AI, które zbudowaliśmy dla firm",
   metaTitle: "Wdrożenie AI w firmie: przykłady systemów | LessManual",
   metaDescription:
     "Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.",

@@ -152,7 +152,7 @@ Notatka: 18.12 karta prowadzi do `ocena.lessmanual.ai/?z=strona-dzialy`: klient 
 
 Miejsce: Systemy → H2 · limit 50 zn. · długość 45 zn. · 08.12 (wcześniej „…dział po dziale”)
 
-Systemy, które już pracują u naszych klientów
+Systemy, które zbudowaliśmy dla klientów
 
 Miejsce: Systemy → zdanie pod leadem: systemy działają u klientów, dane zmienione · 09.12 (decyzja Bartka)
 

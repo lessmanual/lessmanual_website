@@ -7,7 +7,7 @@
 
 ---
 
-# Systemy AI dla firm, które już pracują u klientów
+# Systemy AI, które zbudowaliśmy dla firm
 
 Każda firma pracuje na innych programach, więc każdy system budujemy pod konkretną firmę. Poniżej przykłady z naszych wdrożeń.
 
