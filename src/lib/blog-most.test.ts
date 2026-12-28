@@ -32,7 +32,7 @@ describe("treść mostu z bloga", () => {
   it("używa filmu Logistyki 16:9 z napisami i plakietki ze strony", () => {
     expect(BLOG_MOST.film).toEqual({
       src: "/wideo/systemy/logistyka/logistyka-v2-169.mp4",
-      poster: "/wideo/systemy/logistyka/logistyka-v2-169.jpg",
+      poster: "/wideo/systemy/logistyka/logistyka-v2-169.webp",
       napisy: "/wideo/systemy/logistyka/logistyka-v2.vtt",
     });
     expect(bezTwardychSpacji(BLOG_MOST.plakietka)).toBe("Działa u klientów, dane przykładowe");

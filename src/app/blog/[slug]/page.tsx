@@ -18,6 +18,7 @@ import { extractFaqSchema } from "@/lib/blog-faq-schema";
 import { normalizePublicProse } from "@/lib/public-prose";
 import { blogSocialImage } from "@/lib/page-metadata";
 import { categoryLabel } from "@/lib/blog-category";
+import { czyLekkiWebp } from "@/lib/lekki-webp";
 import { isNoindexBlogSlug } from "@/lib/blog-noindex";
 import { czyWpisKosztowy } from "@/lib/blog-koszty";
 
@@ -171,10 +172,11 @@ export default async function BlogPostPage({
 
             {post.featured_image && (
               <div className={styles.cover}>
-                {/* Okładki w Supabase mają ok. 7 MB (PNG); next/image zmniejsza je do WebP pod szerokość
+                {/* Lekka okładka webp idzie wprost (lekki-webp.ts); ciężki PNG next/image zmniejsza pod szerokość
                     ekranu, a wymiary 16:9 rezerwują miejsce (bez skoku treści). Lighthouse 11.11: LCP 60 s. */}
                 <Image
                   src={post.featured_image}
+                  unoptimized={czyLekkiWebp(post.featured_image)}
                   alt={normalizePublicProse(post.title_pl)}
                   width={1600}
                   height={900}

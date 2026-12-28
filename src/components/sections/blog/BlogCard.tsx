@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { BlogPost } from "@/lib/supabase";
 import { normalizePublicProse } from "@/lib/public-prose";
 import { categoryLabel } from "@/lib/blog-category";
+import { czyLekkiWebp } from "@/lib/lekki-webp";
 
 function formatDate(dateString: string | null): string {
   if (!dateString) return "";
@@ -19,10 +20,11 @@ export function BlogCard({ post }: { post: BlogPost }) {
       <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface shadow-[var(--shadow-card)] transition-shadow duration-150 group-hover:shadow-[0_0_0_1px_var(--ink)]">
         {post.featured_image && (
           <div className="relative aspect-[16/9] overflow-hidden bg-sunken">
-            {/* Okładki w Supabase mają ok. 7 MB (PNG), a lista ma 60+ wpisów: next/image podaje
+            {/* Lekka okładka webp idzie wprost (lekki-webp.ts), a ciężki PNG przez next/image, które podaje
                 miniaturę WebP pod szerokość karty i ładuje ją leniwie. */}
             <Image
               src={post.featured_image}
+              unoptimized={czyLekkiWebp(post.featured_image)}
               alt={normalizePublicProse(post.title_pl)}
               fill
               sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"

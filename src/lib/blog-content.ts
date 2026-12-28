@@ -1,3 +1,5 @@
+import { czyLekkiWebp } from "@/lib/lekki-webp";
+
 // Przepisywanie treści wpisów po sanityzacji. Czyste funkcje, bez zapisu do bazy.
 
 const FORM_HREF = "/#formularz";
@@ -39,11 +41,10 @@ export function keepThousandsTogether(html: string): string {
 // podręcznej, więc nowa grafika przez /_next/image by się nie pokazała.
 const SUPABASE_IMG_SRC =
   /src="(https:\/\/mpshzmbgsupznnyhpyyl\.supabase\.co\/storage\/v1\/object\/public\/[^"]+)"/gi;
-const LEKKI_WEBP = /\.webp(?:[?#]|$)/i;
 
 export function optimizeContentImages(html: string): string {
   return html.replace(SUPABASE_IMG_SRC, (match, url: string) => {
-    if (LEKKI_WEBP.test(url)) return match;
+    if (czyLekkiWebp(url)) return match;
     const decoded = url.replace(/&amp;/g, "&");
     return `src="/_next/image?url=${encodeURIComponent(decoded)}&amp;w=828&amp;q=75"`;
   });

@@ -100,7 +100,7 @@ describe("film o współpracy", () => {
     expect(s.description).not.toMatch(/działa u klientów/);
     expect(s.transcript).toMatch(/^Oddajesz komuś proces w firmie/);
     expect(s.duration).toBe("PT57S");
-    expect(s.thumbnailUrl).toBe(`${SITE_URL}/wideo/wspolpraca/wspolpraca-v2-169-plakat.jpg`);
+    expect(s.thumbnailUrl).toBe(`${SITE_URL}/wideo/wspolpraca/wspolpraca-v2-169-plakat.webp`);
     expect(HOME_V4.wspolpraca.film.podpis).toContain("57 s");
   });
 });

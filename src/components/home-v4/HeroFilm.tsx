@@ -1,7 +1,6 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { FilmHero } from "@/content/home-v4";
@@ -11,9 +10,6 @@ import styles from "./HeroV4.module.css";
 // Telefon dostaje kadr 9:16, reszta 16:9. Ten sam próg jest w HeroV4.module.css (ramka zmienia proporcje).
 const TELEFON = "(max-width: 600px)";
 
-// `sizes` plakatów muszą odpowiadać ramce w HeroV4.module.css, bo od nich zależy, który plik z /_next/image wybierze przeglądarka.
-const SIZES_TELEFON = "260px";
-const SIZES_SZEROKI = "(min-width: 1366px) 572px, (min-width: 1024px) 45vw, 640px";
 const MEDIA_SZEROKI = "(min-width: 601px)";
 
 function subskrybuj(wywolaj: () => void): () => void {
@@ -47,19 +43,13 @@ export function HeroFilm({ film, tytul, etykietaPrzycisku }: Props) {
   // Plakat to element LCP, więc potrzebuje wysokiego priorytetu, a przeglądarka ma pobrać tylko ten z <picture>, który pasuje do
   // ekranu. `preload` i `loading="eager"` z next/image wrzuciłyby oba pliki (i link bez `media` wskazywałby plakat poziomy
   // na telefonie), dlatego preload robimy sami, z `media`, i tylko dla pasującego kadru.
-  const pionowyPlakat = getImageProps({ src: film.pionowy.plakat, alt: "", fill: true, sizes: SIZES_TELEFON });
-  const szerokiPlakat = getImageProps({ src: film.szeroki.plakat, alt: "", fill: true, sizes: SIZES_SZEROKI });
   preload(film.pionowy.plakat, {
     as: "image",
-    imageSrcSet: pionowyPlakat.props.srcSet,
-    imageSizes: SIZES_TELEFON,
     fetchPriority: "high",
     media: `(max-width: 600px)`,
   });
   preload(film.szeroki.plakat, {
     as: "image",
-    imageSrcSet: szerokiPlakat.props.srcSet,
-    imageSizes: SIZES_SZEROKI,
     fetchPriority: "high",
     media: MEDIA_SZEROKI,
   });
@@ -83,10 +73,10 @@ export function HeroFilm({ film, tytul, etykietaPrzycisku }: Props) {
       {gra ? null : (
         <>
           <picture>
-            <source media={MEDIA_SZEROKI} srcSet={szerokiPlakat.props.srcSet} sizes={SIZES_SZEROKI} />
-            <source media="(max-width: 600px)" srcSet={pionowyPlakat.props.srcSet} sizes={SIZES_TELEFON} />
+            <source media={MEDIA_SZEROKI} srcSet={film.szeroki.plakat} />
+            <source media="(max-width: 600px)" srcSet={film.pionowy.plakat} />
             {/* Domyślny <img> to kadr poziomy; telefon bierze pionowy ze <source>, bez pobierania drugiego pliku. */}
-            <img {...szerokiPlakat.props} fetchPriority="high" loading="eager" className={styles.plakat} alt="" />
+            <img src={film.szeroki.plakat} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} decoding="async" fetchPriority="high" loading="eager" className={styles.plakat} alt="" />
           </picture>
           <button
             type="button"
