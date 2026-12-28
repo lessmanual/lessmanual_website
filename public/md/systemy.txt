@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-12T14:16:02.366Z
+> Generated: 2026-12-28T15:56:58.733Z
 
 ---
 
@@ -61,26 +61,6 @@ Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do os
 
 [Obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
 
-## Operacje
-
-### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
-
-Uruchomiony 15.10.2026
-
-Przed
-
-Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.
-
-System
-
-System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
-
-Efekt
-
-Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
-
-Obejrzyj film
-
 ## Logistyka
 
 ### Dokumenty i maile bez przepisywania
@@ -122,6 +102,28 @@ Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożen
 Efekt
 
 Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
+
+Obejrzyj film
+
+## Operacje
+
+Dane przykładowe
+
+### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
+
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+
+Przed
+
+Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.
+
+System
+
+System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
+
+Efekt
+
+Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.
 
 Obejrzyj film
 

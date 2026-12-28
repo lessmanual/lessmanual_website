@@ -13,6 +13,12 @@ import { DATA_STRONY_OCENY, SCIEZKA_OCENY_PROCESU } from "@/content/ocena-proces
 export const DATA_STARTU_STRONY = "2026-12-16";
 
 /**
+ * Zmiana tekstów z paczki CMO 28.12.2026: strona główna, /systemy, podstrony systemów, /o-nas i /jak-pracujemy
+ * (mapa witryny i Article.dateModified). Jeśli wdrożenie wypadnie innego dnia, zmień tę datę na dzień publikacji.
+ */
+export const DATA_ZMIANY_TEKSTOW = "2026-12-28";
+
+/**
  * Strony statyczne w mapie witryny. `lastModified` to data ostatniej REALNEJ zmiany treści strony
  * (commit z treścią, nie z samą techniką): wytyczne Google traktują datę zmienioną bez zmiany
  * treści jako sygnał ostrzegawczy (kanon SEO/GEO 12.2026, sekcja 3.6). Przed 08.12.2026 wszystkie
@@ -23,13 +29,13 @@ export const DATA_STARTU_STRONY = "2026-12-16";
 export type StronaIndeksowana = { path: string; lastModified: string | null };
 
 export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
-  // Strona główna i /faq: 21.12 link do /jak-pracujemy (Google liczy zmianę linków jako zmianę strony).
-  { path: "", lastModified: DATA_JAK_PRACUJEMY },
-  { path: "/systemy", lastModified: DATA_STARTU_STRONY },
-  ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: DATA_STARTU_STRONY })),
-  { path: "/o-nas", lastModified: DATA_STARTU_STRONY },
+  { path: "", lastModified: DATA_ZMIANY_TEKSTOW },
+  { path: "/systemy", lastModified: DATA_ZMIANY_TEKSTOW },
+  ...SYSTEM_PAGES.map((page) => ({ path: page.path, lastModified: DATA_ZMIANY_TEKSTOW })),
+  { path: "/o-nas", lastModified: DATA_ZMIANY_TEKSTOW },
+  // /faq: 21.12 link do /jak-pracujemy (Google liczy zmianę linków jako zmianę strony).
   { path: "/faq", lastModified: DATA_JAK_PRACUJEMY },
-  { path: SCIEZKA_JAK_PRACUJEMY, lastModified: DATA_JAK_PRACUJEMY },
+  { path: SCIEZKA_JAK_PRACUJEMY, lastModified: DATA_ZMIANY_TEKSTOW },
   { path: "/kontakt", lastModified: DATA_STARTU_STRONY },
   // Strona pod intencję „czy proces nadaje się do AI”, publikowana razem ze startem oceny na ocena.lessmanual.ai.
   { path: SCIEZKA_OCENY_PROCESU, lastModified: DATA_STRONY_OCENY },

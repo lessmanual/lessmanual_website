@@ -81,13 +81,16 @@ const SUROWE = {
   },
   programy: {
     h2: "Z jakimi programami się łączymy",
-    wstep: "System łączymy z programami, na których już pracujesz. Przykłady z naszych realizacji:",
-    // `dziala` steruje kolorem kropki, stan stoi też słowami.
+    wstep: "System łączymy z programami, na których już pracujesz. Przykłady z naszych realizacji i testów:",
+    // `dziala` steruje kolorem kropki, stan stoi też słowami. `rodzaj: null`: tekst CMO z 28.12 nie podaje rodzaju programu.
     karty: [
       { nazwa: "Trans.eu", rodzaj: "Giełda transportowa", tekst: "System wystawia ładunki firmy spedycyjnej.", stan: "Uruchomione u klienta", dziala: true },
       { nazwa: "e-Zamówienia", rodzaj: "Platforma zamówień publicznych", tekst: "System czyta ogłoszenia i dokumenty przetargów.", stan: "Uruchomione u klienta", dziala: true },
       { nazwa: "Medfile", rodzaj: "Program dla gabinetów i poradni", tekst: "Agent głosowy umawia wizyty w kalendarzu.", stan: "Zbudowane, czeka na start", dziala: false },
       { nazwa: "Microsoft 365", rodzaj: "Dokumenty w SharePoincie", tekst: "System zapisuje pisma w bibliotece firmy.", stan: "Uruchomione u klienta", dziala: true },
+      { nazwa: "inFakt", rodzaj: "Faktury i księgowość", tekst: "System codziennie porównuje faktury z panelem firmy.", stan: "Działa w naszej firmie", dziala: true },
+      { nazwa: "Subiekt GT", rodzaj: "Sprzedaż i magazyn", tekst: "Zamówienie z maila albo PDF wchodzi do programu przez plik importu jako zamówienie od klienta.", stan: "Sprawdzone na wersji testowej", dziala: false },
+      { nazwa: "Comarch ERP Optima", rodzaj: null, tekst: "To samo zamówienie wchodzi przez plik importu jako rezerwacja odbiorcy.", stan: "Sprawdzone na wersji testowej", dziala: false },
     ],
     akapit:
       "Twój program sprawdzamy na pierwszej rozmowie. Gdy nie ma połączenia, dane trafiają do pliku importu albo arkusza.",

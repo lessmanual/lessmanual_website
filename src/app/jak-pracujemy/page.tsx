@@ -11,6 +11,7 @@ import styles from "@/components/pages/systemy.module.css";
 import naStronie from "./jak-pracujemy.module.css";
 import { SITE_URL } from "@/content/site";
 import { DATA_JAK_PRACUJEMY, JAK_PRACUJEMY as T, SCIEZKA_JAK_PRACUJEMY } from "@/content/jak-pracujemy";
+import { DATA_ZMIANY_TEKSTOW } from "@/lib/strony-indeksowane";
 import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/schema";
 
@@ -26,7 +27,7 @@ export default function JakPracujemyPage() {
     description: T.metaDescription,
     url: T.url,
     datePublished: DATA_JAK_PRACUJEMY,
-    dateModified: DATA_JAK_PRACUJEMY,
+    dateModified: DATA_ZMIANY_TEKSTOW,
   });
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Strona główna", url: SITE_URL },
@@ -149,7 +150,7 @@ export default function JakPracujemyPage() {
               {T.programy.karty.map((karta) => (
                 <li key={karta.nazwa} className={naStronie.karta}>
                   <h3 className={styles.h3}>{karta.nazwa}</h3>
-                  <p className={naStronie.rodzaj}>{karta.rodzaj}</p>
+                  {karta.rodzaj ? <p className={naStronie.rodzaj}>{karta.rodzaj}</p> : null}
                   <p>{karta.tekst}</p>
                   <p className={karta.dziala ? naStronie.stan : `${naStronie.stan} ${naStronie.stanCzeka}`}>{karta.stan}</p>
                 </li>

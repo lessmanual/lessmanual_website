@@ -40,7 +40,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     metaDescription:
       "Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
     h1: "System, który przepisuje dokumenty z maila do arkusza",
-    lead: "System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. U jednego z klientów wpisał 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
+    lead: "System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. LessManual zbudował go dla zakładu recyklingu: od kwietnia do grudnia 2026 system wpisał 325 dokumentów przyjęcia.",
     problem:
       "W wielu firmach ktoś codziennie przepisuje te same pola z zamówień, faktur albo dokumentów przyjęcia. To praca, która nie wymaga decyzji, a zajmuje czas i daje literówki. Gdy ta osoba jest na urlopie, dokumenty czekają.",
     howItWorks: [
@@ -76,7 +76,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     metaDescription:
       "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.",
     h1: "System, który codziennie szuka okazji sprzedażowych dla handlowców",
-    lead: "System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. U jednego z klientów handlowcy dostali 160 sygnałów od firm w osiem tygodni.",
+    lead: "System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. LessManual zbudował go dla zakładu recyklingu: w osiem tygodni handlowcy dostali 160 sygnałów od firm.",
     problem:
       "Informacja o zakupie, przetargu albo zmianie w firmie klienta jest publiczna, ale rozproszona po wielu stronach. Handlowcy nie mają czasu ich codziennie przeglądać, więc o okazji dowiadują się za późno albo wcale.",
     howItWorks: [
@@ -112,7 +112,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     metaDescription:
       "Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 283 sprawy, 147 doszło do rozmowy albo oferty.",
     h1: "Panel firmy: jedno miejsce z wynikami wszystkich systemów",
-    lead: "Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. U jednego z klientów zebrał 283 sprawy, a 147 z nich doszło do rozmowy albo oferty.",
+    lead: "Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. LessManual zbudował go dla zakładu recyklingu: od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy, a 147 z nich doszło do rozmowy albo oferty.",
     problem:
       "Gdy w firmie pracuje kilka systemów, każdy wysyła wyniki w inne miejsce. Właściciel nie wie, co faktycznie działa, ile spraw trafiło do handlowców i co się z nimi stało.",
     howItWorks: [
@@ -142,7 +142,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     metaDescription:
       "Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 2 906 kliknięć z Google z artykułów z 2026.",
     h1: "System, który pisze poradniki i rankingi produktów sklepu",
-    lead: "System przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. W sklepie z oświetleniem LED artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google.",
+    lead: "System przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. LessManual prowadzi go dla sklepu z oświetleniem LED: artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (raport z 21.09.2026).",
     problem:
       "Poradniki i rankingi produktów przyciągają klientów z Google, ale ich pisanie i aktualizacja zajmują dużo czasu. Stare wpisy tracą ruch, bo Google coraz częściej sam odpowiada na pytania.",
     howItWorks: [
@@ -243,7 +243,7 @@ export type SystemDzialu = {
   tytul: string;
   /** Stan systemu z nagłówka panelu, np. „Działa w zakładzie recyklingu od kwietnia 2026”. */
   stan: string;
-  /** Plakietka przykładów: „Dane przykładowe” dla Recepcji, „Działa u klientów, dane przykładowe” dla reszty. */
+  /** Plakietka przykładów: „Dane przykładowe” dla Recepcji i Operacji, „Działa u klientów, dane przykładowe” dla reszty. */
   plakietka: string;
   problem: string;
   rozwiazanie: string;

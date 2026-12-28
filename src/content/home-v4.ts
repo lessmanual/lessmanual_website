@@ -122,7 +122,7 @@ const HERO = {
   h1: "Mniej ręcznej pracy, więcej kontroli nad firmą.",
   // Fragment H1 w kolorze miedzi, jak w szkicu S4. Musi być podciągiem `h1` (pilnuje home-v4.test.ts).
   h1Akcent: "więcej kontroli",
-  podtytul: "Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy.",
+  podtytul: "LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.",
   // Nagłówek trzeciej sekcji po hero: kafle działów odpowiadają na to pytanie (Bzyk i dymek zniknęły 09.12, hero miało „za dużo tego”).
   pytanie: "Gdzie u Ciebie ucieka najwięcej czasu?",
   klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
@@ -193,9 +193,10 @@ const PRZEJSCIE = {
 // Jedna plakietka dla każdego przykładu. Decyzja Bartka 09.12: systemy działają u klientów, a dane w filmach i przykładach
 // są zmienione, bo dane klientów są poufne; nikt nie ma pomyśleć, że to demo albo coś, czego nie robiliśmy.
 const PLAKIETKA_POKAZU = "Działa u klientów, dane przykładowe";
-// Recepcja (decyzja Bartka 09.12 21:49): agent głosowy nie działa jeszcze na produkcji u klienta, więc „Działa u klientów”
-// byłoby nieprawdą. Do startu produkcji stoi tu samo „Dane przykładowe”; po starcie wraca PLAKIETKA_POKAZU.
-const PLAKIETKA_POKAZU_RECEPCJA = "Dane przykładowe";
+// Recepcja (decyzja Bartka 09.12 21:49) i Zamówienia (zgoda Bartka 28.12): system jest zbudowany i oddany, ale klient
+// jeszcze nie pracuje na nim na co dzień, więc „Działa u klientów” byłoby nieprawdą. Do startu stoi tu samo
+// „Dane przykładowe”; po starcie wraca PLAKIETKA_POKAZU.
+const PLAKIETKA_POKAZU_PRZED_STARTEM = "Dane przykładowe";
 
 const DZIALY_WSPOLNE = {
   h2: "Systemy, które już pracują u naszych klientów",
@@ -288,7 +289,7 @@ const TELEFONY_KARTY_PELNE = [
       tytul: "Rozmowa zamienia się w zgłoszenie",
       opis: "Wybierz rozmowę i zobacz, co agent zapisał dla zespołu.",
       zakladki: PRZYKLADY.telefony,
-      plakietkaWspolna: PLAKIETKA_POKAZU_RECEPCJA,
+      plakietkaWspolna: PLAKIETKA_POKAZU_PRZED_STARTEM,
       drugiDowod: null,
     },
     {
@@ -438,12 +439,12 @@ const ZAMOWIENIA_PELNE = {
     {
       rodzaj: "film",
       tytul: "Zamówienia z SMS-a i maila, odpowiedzi dla klientów",
-      plakietka: "Uruchomiony 15.10.2026",
+      plakietka: "Zbudowany dla dystrybutora napojów, oddany 04.11.2026",
       problem:
         "Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.",
       rozwiazanie:
         "System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.",
-      efekt: "Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.",
+      efekt: "Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.",
       czegoNieZrobi: [
         "Nie da rabatu i nie potwierdzi terminu, którego nie ustaliłeś.",
         "Nie podmieni produktu bez pytania. Reklamację przekaże człowiekowi.",
@@ -457,7 +458,7 @@ const ZAMOWIENIA_PELNE = {
       tytul: "Wiadomość klienta staje się zamówieniem",
       opis: "Wybierz wiadomość i zobacz zamówienie, które system z niej złożył.",
       zakladki: PRZYKLADY.zamowienia,
-      plakietkaWspolna: PLAKIETKA_POKAZU,
+      plakietkaWspolna: PLAKIETKA_POKAZU_PRZED_STARTEM,
       drugiDowod: null,
     },
     {

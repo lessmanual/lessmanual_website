@@ -49,7 +49,7 @@ Notatka: 01.12 „więcej kontroli” w kolorze miedzi i kursywą szeryfową, ja
 
 Miejsce: Hero → podtytuł · jedno zdanie · limit 150 zn. · długość 98 zn. · 09.12
 
-Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy.
+LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.
 
 Notatka: 09.12 hero ma jedno zdanie (uwaga Bartka: „za dużo tego”). Zdanie „Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.” wypadło z hero; zostaje we Współpracy i w pytaniach.
 
@@ -508,9 +508,9 @@ Miejsce: Zamówienia → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V
 
 Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
-Miejsce: Zamówienia → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Zamówienia → karta 1 → plakietka · 28.12 (paczka CMO)
 
-Uruchomiony 15.10.2026
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
 
 Miejsce: Zamówienia → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
@@ -520,9 +520,9 @@ Miejsce: Zamówienia → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
 System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
 
-Miejsce: Zamówienia → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Zamówienia → karta 1 → Efekt · 28.12 (paczka CMO)
 
-Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
+Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.
 
 Notatka: przegląd faktów 12.11: to były nasze testy (11 SMS-ów z symulatora), a nie testy odbioru, więc dopisek z decyzji 11 zmieniony; źródło `clients/active/lukasz-sitko-drinks2cash/02-meetings/2026-10-27-spotkanie-PRZYGOTOWANIE.md`. Liczbę zamówień z codziennej pracy dokładamy po pierwszych tygodniach (od 13 do 27.10 nie było prawdziwego zamówienia).
 
@@ -553,17 +553,17 @@ Miejsce: Zamówienia → karta 2 → zakładki przykładu · limit 10 zn. · naj
 - Mail
 - PDF
 
-Miejsce: Zamówienia → karta 2 → plakietka przy SMS i mailu · limit 60 zn. · długość 45 zn.
+Miejsce: Zamówienia → karta 2 → plakietka przy SMS i mailu · limit 60 zn. · długość 53 zn. · 28.12 (paczka CMO)
 
-Uruchomiony u dystrybutora napojów 15.10.2026
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
 
 Miejsce: Zamówienia → karta 2 → plakietka przy PDF · limit 60 zn. · długość 51 zn.
 
 Zbudowany dla hurtowni blach, przekazany 04.09.2026
 
-Miejsce: Zamówienia → karta 2 → plakietka wspólna · limit 60 zn. · długość 45 zn.
+Miejsce: Zamówienia → karta 2 → plakietka wspólna · limit 60 zn. · długość 16 zn. · 28.12 (paczka CMO)
 
-Działa u klientów, dane przykładowe
+Dane przykładowe
 
 Miejsce: Zamówienia → karta 3 → fragment opinii w wyglądzie Google · 1:1, jedno zdanie · długość 114 zn.
 

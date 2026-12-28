@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-12T14:16:02.212Z
+> Generated: 2026-12-28T15:56:57.564Z
 
 ---
 
@@ -11,9 +11,11 @@ Dla właścicieli firm, którzy wszystkiego pilnują sami
 
 # Mniej ręcznej pracy, _więcej kontroli_ nad firmą.
 
-Budujemy systemy AI pod programy i sposób pracy Twojej firmy, a po wdrożeniu sami ich pilnujemy.
+LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.
 
 [Umów rozmowę z Bartkiem](https://www.lessmanual.ai/#formularz)
+
+[Albo najpierw sprawdź, czy AI przejmie jedną pracę, bez podawania maila](https://ocena.lessmanual.ai/?z=strona-hero)
 
 Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 
@@ -496,7 +498,7 @@ Działa codziennie u klienta pod NDA od 12.10.2026
 
 Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.
 
-Arek Skuza · CEO and boards advisor on AI Powered Growth
+![Zdjęcie: Arek Skuza](https://www.lessmanual.ai/images/opinie/arek-skuza.jpg)Arek Skuza · CEO and boards advisor on AI Powered Growth
 
 Rekomendacja na LinkedIn
 
@@ -526,7 +528,7 @@ Chcę taki system[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-
 
 Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
-Uruchomiony 15.10.2026
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
 
 Inny system
 
@@ -550,7 +552,7 @@ Efekt
 
 Zamówienie dopiero po „tak” klienta
 
-Zamówienie jest w programie bez przepisywania, a Ty widzisz każdą rozmowę z klientem.
+Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.
 
 Czego nie zrobi
 
@@ -562,7 +564,7 @@ Czego nie zrobi
 - Przykład
 - Pomysły
 
-Działa u klientów, dane przykładowe
+Dane przykładowe
 
 ### Wiadomość klienta staje się zamówieniem
 
@@ -594,7 +596,7 @@ Dostawa
 
 czwartek
 
-Uruchomiony u dystrybutora napojów 15.10.2026
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
 
 Od: Delikatesy na Osiedlu
 
@@ -624,7 +626,7 @@ Faktura
 
 dane z kartoteki klienta
 
-Uruchomiony u dystrybutora napojów 15.10.2026
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
 
 Zamówienie od klienta (PDF)
 
@@ -899,6 +901,8 @@ Oddajesz komuś proces w firmie i chcesz wiedzieć, kto za co odpowiada? U nas m
     Jedna opłata za opiekę, do trzech systemów
 
 
+[Jak pracujemy: czas wdrożenia, model AI, dane i programy](https://www.lessmanual.ai/jak-pracujemy)
+
 -   9 systemów uruchomiliśmy u jednego klienta od grudnia 2025
 -   8 firm, dla których zbudowaliśmy co najmniej dwa systemy
 
@@ -941,7 +945,7 @@ Z Microsoft 365 system łączy się przez SharePointa i widzi tylko to, czego po
 
     > Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”. Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
 
--   Arek Skuza · CEO and boards advisor on AI Powered Growth
+-   ![Zdjęcie: Arek Skuza](https://www.lessmanual.ai/images/opinie/arek-skuza.jpg)Arek Skuza · CEO and boards advisor on AI Powered Growth
 
     Rekomendacja na LinkedIn
 
@@ -1012,6 +1016,10 @@ Czym jest Mapa AI firmy?
 
 To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
 
+Skąd mam wiedzieć, czy moją pracę da się oddać AI?
+
+Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę. [Jak sprawdzić, czy proces nadaje się do AI](https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai)
+
 Jak wygląda płatność?
 
 Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze. Opieka to stała kwota miesięczna z oferty. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty. Koszt szybkiego pilota podajemy na rozmowie i odliczamy go od wdrożenia.
@@ -1034,7 +1042,7 @@ Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapis
 
 Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
-![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek-2026-12.jpg&w=2048&q=75)
+![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/_next/image?url=%2Fbartek-awatar-2026-12.jpg&w=2048&q=75)
 
 Bartłomiej Chudzik
 

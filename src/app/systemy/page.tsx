@@ -83,8 +83,8 @@ function znajdzPanel(): KartaIndeksu {
 }
 const PANEL = znajdzPanel();
 const DZIALY_INDEKSU = KARTY.filter((karta) => karta.klucz !== PANEL_KLUCZ);
-// Jedna plakietka „Działa u klientów, dane przykładowe” nad działami, które tak działają; Recepcja (agent głosowy
-// nie jest na produkcji) i inne wyjątki mają własną plakietkę przy swoim wierszu (QA 10.12 runda 2, N8).
+// Jedna plakietka „Działa u klientów, dane przykładowe” nad działami, które tak działają; Recepcja i Operacje (oddane,
+// ale klient jeszcze na nich nie pracuje) i inne wyjątki mają własną plakietkę przy swoim wierszu (QA 10.12 runda 2, N8).
 const DZIALAJACE = DZIALY_INDEKSU.filter((karta) => karta.plakietka === HOME_V4.dzialy.plakietkaPokazu);
 const PRZYKLADY = DZIALY_INDEKSU.filter((karta) => karta.plakietka !== HOME_V4.dzialy.plakietkaPokazu);
 
