@@ -22,7 +22,7 @@ export function DowodLiczby() {
             <p>„{opinia.tekst}”</p>
           </blockquote>
           <figcaption className={styles.autor}>
-            <Image src={opinia.zdjecie.src} alt={opinia.zdjecie.alt} width={32} height={32} className={styles.zdjecie} />
+            <Image src={opinia.zdjecie.src} alt={opinia.zdjecie.alt} width={32} height={32} unoptimized className={styles.zdjecie} />
             <span>
               <span className={styles.gwiazdki} role="img" aria-label={opinia.gwiazdki}>
                 ★★★★★

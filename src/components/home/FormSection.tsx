@@ -20,7 +20,8 @@ export function FormSection() {
           <div className={styles.osoba} data-qa="formularz-osoba">
             <Image
               className={styles.zdjecie}
-              src="/bartek-awatar-2026-12.jpg"
+              src="/bartek-awatar-2026-12.webp"
+              unoptimized
               alt="Bartłomiej Chudzik, założyciel LessManual"
               width={112}
               height={112}
