@@ -18,7 +18,10 @@ export type Film = { src: string; poster: string; napisy: string | null };
 // ścieżka WebVTT jest dla czytników ekranu i wyszukiwarek.
 function filmSystemu(folder: "recepcja" | "marketing" | "sprzedaz" | "operacje" | "logistyka"): Film {
   const baza = `/wideo/systemy/${folder}/${folder}-v2`;
-  return { src: `${baza}-169.mp4`, poster: `${baza}-169.jpg`, napisy: `${baza}.vtt` };
+  // Plakat Operacji zmienił się 28.12, a Vercel po limicie oddaje 402 dla obrazów spoza pamięci podręcznej.
+  // Lekki webp idzie wprost, z pominięciem /_next/image (KartaSystem.tsx).
+  const rozszerzenie = folder === "operacje" ? "webp" : "jpg";
+  return { src: `${baza}-169.mp4`, poster: `${baza}-169.${rozszerzenie}`, napisy: `${baza}.vtt` };
 }
 
 // Wiersz z ikoną zamiast liczby: systemy, których film mówi o tym, co sprawdzają i czego nie robią, a nie o liczbie

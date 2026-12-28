@@ -50,7 +50,7 @@ function Wideo({ film, tytul, pomiar, naGorze = false }: { film: Film; tytul: st
         <>
           {/* Plakat jako obraz Next, a nie atrybut `poster`: `poster` pobierałby surowy JPG 1920x1080 (ok. 160 kB), a tu
               dostajemy AVIF/WebP w rozmiarze ramki, leniwie. Znika po starcie filmu, żeby nie zasłaniał odtwarzacza. */}
-          <Image src={film.poster} alt="" fill sizes={SIZES_PLAKATU} loading={naGorze ? "eager" : "lazy"} fetchPriority={naGorze ? "high" : "auto"} className={styles.plakat} />
+          <Image src={film.poster} alt="" fill unoptimized={film.poster.endsWith(".webp")} sizes={SIZES_PLAKATU} loading={naGorze ? "eager" : "lazy"} fetchPriority={naGorze ? "high" : "auto"} className={styles.plakat} />
           <button
             type="button"
             className={styles.play}

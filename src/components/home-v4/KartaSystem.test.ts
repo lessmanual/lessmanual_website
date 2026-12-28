@@ -54,6 +54,11 @@ describe("film systemu z plikiem", () => {
     expect(kontener.querySelector("img")).toBeNull();
   });
 
+  it("lekki plakat webp idzie wprost, bez /_next/image (402 po limicie Vercela)", () => {
+    const z: KartaFilm = { ...karta, film: { src: "/film.mp4", poster: "/poster.webp", napisy: "/napisy.vtt" } };
+    expect(film(z).querySelector("img")?.getAttribute("src")).toBe("/poster.webp");
+  });
+
   it("napisy z pola film trafiają do odtwarzacza", () => {
     const z: KartaFilm = { ...karta, film: { src: "/film.mp4", poster: "/poster.jpg", napisy: "/napisy.vtt" } };
     expect(film(z).querySelector("video track")?.getAttribute("src")).toBe("/napisy.vtt");
