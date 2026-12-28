@@ -1,0 +1,96 @@
+/* Strona /narzedzia/prompty: 8 promptów PRO z jednym przyciskiem Kopiuj przy każdym. Tylko tokeny z globals.css. */
+
+.spis {
+  margin: 24px 0 32px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spisLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .spisLink:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+.lista {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.karta {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 88px;
+}
+
+@media (min-width: 768px) {
+  .karta {
+    padding: 28px;
+  }
+}
+
+.naglowekKarty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.tytulKarty {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.numer {
+  color: var(--copper-strong);
+  margin-right: 8px;
+}
+
+.pole {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 16px; /* 16 px: iOS nie przybliża ekranu przy zaznaczeniu pola */
+  line-height: 1.55;
+  white-space: pre-wrap;
+  resize: vertical;
+}
+
+@media (min-width: 768px) {
+  .pole {
+    min-height: 260px;
+  }
+}

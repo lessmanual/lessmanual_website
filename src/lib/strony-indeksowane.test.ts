@@ -7,13 +7,14 @@ import { STRONY_INDEKSOWANE } from "./strony-indeksowane";
 const APP_DIR = path.join(process.cwd(), "src/app");
 // Trasy z page.tsx, których nie ma w mapie: 404 i adresy dynamiczne (blog i systemy dodaje sitemap osobno).
 // Plus strony z noindex: informacja art. 14 RODO dla adresatów maili B2B (decyzja Bartka 08.12) i darmowe narzędzia
-// /zarzad oraz /narzedzia/blender dla osób z komentarza pod karuzelą (link idzie w wiadomości, nie z wyszukiwarki).
+// /zarzad, /narzedzia/blender oraz /narzedzia/prompty dla osób z komentarza pod karuzelą (link idzie w wiadomości, nie z wyszukiwarki).
 const POZA_MAPA = new Set([
   "/blog/[slug]",
   "/systemy/[slug]",
   "/informacja-kontakt-b2b",
   "/zarzad",
   "/narzedzia/blender",
+  "/narzedzia/prompty",
 ]);
 
 function trasyZPlikow(dir: string, prefix = ""): string[] {
