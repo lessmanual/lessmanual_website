@@ -68,5 +68,20 @@ describe("strony narzędzi bez szkieletu", () => {
     it(`${nazwa} ma treść z STRONA.md, nie znacznik szkieletu`, () => {
       expect(JSON.stringify(tresc)).not.toContain(ZNACZNIK_SZKIELETU);
     });
+
+    // QA 29.12: „[przycisk: Kopiuj]” z STRONA.md (wskazówka dla CTO) trafił na stronę jako akapit. Poza blokami żaden
+    // element nie może być samym znacznikiem w nawiasach ani wskazówką o przycisku. Wzmianka w zdaniu („Każde
+    // [UZUPEŁNIJ] zmień…” na rolkach) jest treścią i zostaje.
+    it(`${nazwa} nie pokazuje znaczników redakcyjnych [ ... ] poza blokami`, () => {
+      const elementy = [...tresc.wstep, ...tresc.sekcje.flatMap((s) => s.elementy)];
+      const teksty = [
+        tresc.h1,
+        tresc.lead,
+        tresc.podpis,
+        ...tresc.sekcje.map((s) => s.tytul),
+        ...elementy.flatMap((e) => (e.typ === "akapit" ? [e.tekst] : e.typ === "blok" ? [] : e.punkty)),
+      ];
+      expect(teksty.filter((t) => /^\[[^\]]*\]$/.test(t.trim()) || /\[przycisk/i.test(t))).toEqual([]);
+    });
   }
 });
