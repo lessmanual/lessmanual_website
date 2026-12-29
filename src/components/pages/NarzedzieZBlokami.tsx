@@ -1,53 +1,98 @@
+import { Fragment, type ReactNode } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import pages from "@/components/pages/pages.module.css";
 import styles from "@/components/pages/systemy.module.css";
 import naStronieZarzad from "@/app/zarzad/zarzad.module.css";
-import naStronie from "@/app/narzedzia/prompty/prompty.module.css";
-import sekcje from "@/app/narzedzia/narzedzia.module.css";
+import naStronie from "@/app/narzedzia/narzedzia.module.css";
 import { KopiujPolecenie } from "@/app/zarzad/KopiujPolecenie";
-import type { NarzedzieZBlokami as Tresc, SekcjaTekstu } from "@/content/narzedzie-z-blokami";
+import type { ElementTresci, NarzedzieZBlokami as Tresc } from "@/content/narzedzie-z-blokami";
 
-function wierszePola(tresc: string, maks: number, znakowWLinii: number): number {
-  const linie = tresc
-    .split("\n")
-    .reduce((suma, linia) => suma + Math.max(1, Math.ceil(linia.length / znakowWLinii)), 0);
-  return Math.max(11, Math.min(maks, linie + 1));
+// `nazwa pliku` z STRONA.md jako kod, adres https:// jako link (bez kropki albo przecinka z końca zdania).
+const WSTAWKA = /(`[^`]+`|https:\/\/[^\s)]+[^\s).,])/g;
+
+function TekstZWstawkami({ tekst }: { tekst: string }): ReactNode {
+  return tekst.split(WSTAWKA).map((kawalek, i) => {
+    if (kawalek.startsWith("`") && kawalek.endsWith("`") && kawalek.length > 2) {
+      return <code key={i} className={naStronie.kod}>{kawalek.slice(1, -1)}</code>;
+    }
+    if (kawalek.startsWith("https://")) {
+      return (
+        <a key={i} href={kawalek} rel="noopener noreferrer" target="_blank" className={naStronie.link}>
+          {kawalek}
+        </a>
+      );
+    }
+    return <Fragment key={i}>{kawalek}</Fragment>;
+  });
 }
 
-function Sekcja({ sekcja }: { sekcja: SekcjaTekstu }) {
-  return (
-    <section className={`${naStronieZarzad.tekst} ${sekcje.sekcja}`}>
-      <h2 className={sekcje.naglowekSekcji}>{sekcja.tytul}</h2>
-      {sekcja.numerowana && (
+// Zapas dla przeglądarek bez `field-sizing: content` (pole rośnie z treścią, patrz .pole w narzedzia.module.css).
+function wierszePola(tresc: string): number {
+  const linie = tresc.split("\n").reduce((suma, linia) => suma + Math.max(1, Math.ceil(linia.length / 60)), 0);
+  return Math.max(2, Math.min(24, linie));
+}
+
+function Element({ element, etykieta }: { element: ElementTresci; etykieta: string }) {
+  switch (element.typ) {
+    case "akapit":
+      return (
+        <p>
+          <TekstZWstawkami tekst={element.tekst} />
+        </p>
+      );
+    case "numerowana":
+      return (
         <ol className={naStronieZarzad.kroki}>
-          {sekcja.numerowana.map((punkt) => (
-            <li key={punkt}>{punkt}</li>
+          {element.punkty.map((punkt) => (
+            <li key={punkt}>
+              <TekstZWstawkami tekst={punkt} />
+            </li>
           ))}
         </ol>
-      )}
-      {sekcja.punkty && (
-        <ul className={sekcje.punkty}>
-          {sekcja.punkty.map((punkt) => (
-            <li key={punkt}>{punkt}</li>
+      );
+    case "punkty":
+      return (
+        <ul className={naStronie.punkty}>
+          {element.punkty.map((punkt) => (
+            <li key={punkt}>
+              <TekstZWstawkami tekst={punkt} />
+            </li>
           ))}
         </ul>
-      )}
-      {sekcja.akapity?.map((akapit) => (
-        <p key={akapit}>{akapit}</p>
-      ))}
-    </section>
-  );
+      );
+    case "blok":
+      return (
+        <div className={naStronie.blok}>
+          <div className={naStronie.akcjaBloku}>
+            <KopiujPolecenie tekst={element.tresc} poleId={element.id} etykieta="Kopiuj" />
+          </div>
+          <label htmlFor={element.id} className="lm-sr">
+            {etykieta}
+          </label>
+          <textarea
+            id={element.id}
+            className={naStronie.pole}
+            readOnly
+            rows={wierszePola(element.tresc)}
+            value={element.tresc}
+            data-qa={element.id}
+          />
+        </div>
+      );
+  }
 }
 
-/** Układ strony narzędzia z blokami i przyciskiem Kopiuj przy każdym (ten sam co /narzedzia/prompty). */
+function Elementy({ elementy, tytul }: { elementy: readonly ElementTresci[]; tytul: string }) {
+  const bloki = elementy.filter((e) => e.typ === "blok");
+  return elementy.map((element, i) => {
+    const numer = element.typ === "blok" && bloki.length > 1 ? `, blok ${bloki.indexOf(element) + 1}` : "";
+    return <Element key={i} element={element} etykieta={`${tytul}${numer}: tekst do skopiowania`} />;
+  });
+}
+
+/** Układ strony narzędzia: sekcje z tekstem i blokami z przyciskiem Kopiuj, jak /narzedzia/prompty. */
 export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
-  const zSpisem = T.lista.length > 1;
-  // Jeden blok może być dłuższy, bo nie ma obok innych: pole rośnie do 36 wierszy zamiast 20. Wiersze liczymy
-  // dla pełnej szerokości pola na komputerze (ok. 120 znaków), bo przy 76 znakach zostawało tam puste miejsce
-  // (zrzut 29.12); na telefonie długi blok i tak przewija się w polu, jak na /narzedzia/prompty.
-  const maksWierszy = zSpisem ? 20 : 36;
-  const znakowWLinii = zSpisem ? 76 : 120;
   return (
     <>
       <SiteHeader />
@@ -57,55 +102,18 @@ export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
           <div className={naStronieZarzad.tekst}>
             <p className={styles.lead}>{T.lead}</p>
           </div>
-
-          {T.przed.map((sekcja) => (
-            <Sekcja key={sekcja.tytul} sekcja={sekcja} />
-          ))}
-
-          {zSpisem && (
-            <nav aria-label="Spis treści">
-              <ul className={naStronie.spis}>
-                {T.lista.map((blok) => (
-                  <li key={blok.id}>
-                    <a href={`#sekcja-${blok.id}`} className={naStronie.spisLink}>
-                      {blok.numer}. {blok.tytul.split(" (")[0]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-
-          <div className={naStronie.lista}>
-            {T.lista.map((blok) => (
-              <article key={blok.id} id={`sekcja-${blok.id}`} className={naStronie.karta}>
-                <div className={naStronie.naglowekKarty}>
-                  <h2 className={naStronie.tytulKarty}>
-                    {zSpisem && <span className={naStronie.numer}>{blok.numer}.</span>}
-                    {blok.tytul}
-                  </h2>
-                  <KopiujPolecenie tekst={blok.tresc} poleId={blok.id} etykieta="Kopiuj" />
-                </div>
-                <label htmlFor={blok.id} className="lm-sr">
-                  {blok.tytul}
-                </label>
-                <textarea
-                  id={blok.id}
-                  className={naStronie.pole}
-                  readOnly
-                  rows={wierszePola(blok.tresc, maksWierszy, znakowWLinii)}
-                  value={blok.tresc}
-                  data-qa={blok.id}
-                />
-              </article>
-            ))}
+          <div className={`${naStronieZarzad.tekst} ${naStronie.tresc}`}>
+            <Elementy elementy={T.wstep} tytul={T.h1} />
           </div>
 
-          {T.po.map((sekcja) => (
-            <Sekcja key={sekcja.tytul} sekcja={sekcja} />
+          {T.sekcje.map((sekcja) => (
+            <section key={sekcja.tytul} className={`${naStronie.tresc} ${naStronie.sekcja}`}>
+              <h2 className={naStronie.naglowekSekcji}>{sekcja.tytul}</h2>
+              <Elementy elementy={sekcja.elementy} tytul={sekcja.tytul} />
+            </section>
           ))}
 
-          <p className={sekcje.podpis}>{T.podpis}</p>
+          <p className={naStronie.podpis}>{T.podpis}</p>
         </section>
       </main>
       <SiteFooter />

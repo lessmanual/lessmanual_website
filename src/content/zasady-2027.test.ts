@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { blokiStrony } from "./narzedzie-z-blokami";
 import { SCIEZKA_ZASADY_2027, ZASADY_2027 as T } from "./zasady-2027";
 
 const sha256 = (tekst: string) => createHash("sha256").update(tekst, "utf8").digest("hex");
@@ -8,12 +9,11 @@ const sha256 = (tekst: string) => createHash("sha256").update(tekst, "utf8").dig
 const SHA_POLECENIA = "62b05667e7bc1dbdae7b568c2b38e7e657d097590843f4099b2569d370975973";
 // Cała treść strony wygenerowana z STRONA.md (sha256 STRONA.md w nagłówku zasady-2027.ts). Ręczna zmiana jednego słowa
 // zmienia tę sumę: wtedy popraw STRONA.md i wygeneruj plik ponownie, zamiast przepisywać sumę.
-const SHA_TRESCI = "1b638ee1c7c841f1ece135a8fcd33d7bbafb1a55d6c6dcfc03ff44050373c449";
+const SHA_TRESCI = "b75310fb07f84df4cd595d18ae5f3c61a10ffb4b808e118d7ee676b27a829343";
 
 describe("strona /narzedzia/zasady-2027 z treścią 1:1 z STRONA.md", () => {
   it("ma jeden blok do kopiowania zgodny co do bajta z POLECENIE.md", () => {
-    expect(T.lista).toHaveLength(1);
-    expect(sha256(T.lista[0].tresc)).toBe(SHA_POLECENIA);
+    expect(blokiStrony(T).map(sha256)).toEqual([SHA_POLECENIA]);
   });
 
   it("ma całą treść strony bez ręcznych zmian względem wygenerowanej z STRONA.md", () => {
@@ -23,8 +23,14 @@ describe("strona /narzedzia/zasady-2027 z treścią 1:1 z STRONA.md", () => {
   it("ma meta z STRONA.md, 7 zasad w skrócie i podpis autora", () => {
     expect(SCIEZKA_ZASADY_2027).toBe("/narzedzia/zasady-2027");
     expect(T.metaTitle).toBe("7 zasad na 2027 do instrukcji asystenta AI | LessManual");
-    expect(T.przed[0].numerowana).toHaveLength(7);
-    expect(T.po.map((s) => s.tytul)).toEqual(["Gdzie wkleić", "Jak to wypadło w mojej próbie"]);
+    expect(T.sekcje.map((s) => s.tytul)).toEqual([
+      "7 zasad w skrócie",
+      "Wklej to do instrukcji asystenta",
+      "Gdzie wkleić",
+      "Jak to wypadło w mojej próbie",
+    ]);
+    const skrot = T.sekcje[0].elementy[0];
+    expect(skrot.typ === "numerowana" ? skrot.punkty : []).toHaveLength(7);
     expect(T.podpis).toBe("Bartek Chudzik, LessManual");
   });
 

@@ -50,10 +50,11 @@ describe("nowe strony narzędzi poza wyszukiwarką", () => {
     expect(SCIEZKI_W_MAPIE).not.toContain(SCIEZKA_ZASADY_2027);
   });
 
-  it("/narzedzia/rolki-bez-kamery ma noindex + nofollow i nie stoi w mapie", async () => {
+  // STRONA.md rolek zamawia `noindex, follow`, STRONA.md zasad 2027 `noindex, nofollow`.
+  it("/narzedzia/rolki-bez-kamery ma noindex + follow i nie stoi w mapie", async () => {
     const { metadata } = await import("@/app/narzedzia/rolki-bez-kamery/page");
     expect(SCIEZKA_ROLKI_BEZ_KAMERY).toBe("/narzedzia/rolki-bez-kamery");
-    expect(metadata.robots).toEqual({ index: false, follow: false });
+    expect(metadata.robots).toEqual({ index: false, follow: true });
     expect(SCIEZKI_W_MAPIE).not.toContain(SCIEZKA_ROLKI_BEZ_KAMERY);
   });
 });
