@@ -1,5 +1,5 @@
 // Treść strony /narzedzia/rolki-bez-kamery. Wygenerowane 1:1 z materialy/cmo/marka/system-v5/magnesy/rolki-bez-kamery/STRONA.md
-// w AI-OS (sha256 STRONA.md: f01acc95539228760b009470e6d028f62efd40cbc240633d358d243dc502ead3). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
+// w AI-OS (sha256 STRONA.md: dbe6d2a0b08cf265d0ccf7d6ce2ff5fb800a7807cde60afebe9e5216d2918674). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
 // i zaktualizuj sumy SHA-256 w rolki-bez-kamery.test.ts.
 
 import type { NarzedzieZBlokami } from "./narzedzie-z-blokami";
@@ -112,7 +112,7 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
             "AI robi rzeczy do poprawki. W mojej rolce za pierwszym razem ucięło kartę z tekstem, dlatego oglądam każdą klatkę przed publikacją.",
             "AI dopisuje od siebie. W próbie dodało na ekran napisy spoza scenariusza, więc sprawdzasz, czy w filmie nie ma nic zmyślonego.",
             "AI nie słyszy filmu. Dźwięk i wymowę trudnych słów sprawdzasz sam, na telefonie.",
-            "Film z samego polecenia wygląda prościej niż moje rolki: płaskie plansze z listami i napisami. Moja rolka z 30.12 ma do tego moją postać i efekty dźwiękowe, dopracowane osobno.",
+            "Film z samego polecenia wygląda prościej niż moje rolki: płaskie plansze z listami i napisami. Moje rolki mają do tego moją postać i efekty dźwiękowe, dopracowane osobno.",
             "Bez wtyczki wychodzi szablon. Mój pierwszy taki film, zrobiony bez niej, wyglądał jak tani AI slop.",
             "Gotowy głos z biblioteki robi długie przerwy między krótkimi zdaniami. Dlatego krok 4 każe je najpierw skrócić."
           ]
@@ -138,7 +138,7 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
         },
         {
           "typ": "akapit",
-          "tekst": "Wynik zasięgu mojej pierwszej takiej rolki (30.12.2026) dopiszę tutaj, gdy będą liczby."
+          "tekst": "Wynik zasięgu mojej pierwszej takiej rolki dopiszę tutaj, gdy będą liczby."
         }
       ]
     }
