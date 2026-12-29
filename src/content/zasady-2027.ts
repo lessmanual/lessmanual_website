@@ -1,5 +1,5 @@
 // Treść strony /narzedzia/zasady-2027. Wygenerowane 1:1 z materialy/cmo/marka/system-v5/magnesy/zasady-2027/STRONA.md
-// w AI-OS (sha256 STRONA.md: 595b809b8b374ee26a7217bdcdc74e85a62db4b529f72ca479978dba0816b15c). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
+// w AI-OS (sha256 STRONA.md: 049b43e57e7f06f685cba1945be99158b3296d04f1255d2a2b66674e86581878). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
 // i zaktualizuj sumy SHA-256 w zasady-2027.test.ts.
 
 import type { NarzedzieZBlokami } from "./narzedzie-z-blokami";
@@ -22,7 +22,7 @@ export const ZASADY_2027: NarzedzieZBlokami = {
             "Test tygodnia. Czynność, którą przez 7 dni przyjmujesz bez poprawek, oddajesz AI. Wysyłki dalej czekają na Twoje „tak”.",
             "Zasady są Twoje, nie modelu. Trzymasz je w swoich instrukcjach i plikach, a model możesz zmienić.",
             "Plan przed pracą. Zanim AI ruszy, ustalacie plan i warunek odbioru.",
-            "Cały biznes, nie drobiazgi. AI robi z Tobą oferty, umowy i obsługę klienta, nie tylko pojedyncze zdania.",
+            "Maile i życzenia to dopiero początek. AI robi z Tobą też oferty, umowy i obsługę klienta.",
             "Pamięć w pliku, nie w czacie. Stan pracy zapisujesz, zamiast liczyć, że czat go zapamięta.",
             "Bezpieczniki i drugi recenzent. Kto zrobił, ten nie odbiera. Nic nie wychodzi na zewnątrz bez Twojego „tak”.",
             "Najpierw na sobie, potem na klientach. Nowy sposób pracy sprawdzasz na swojej sprawie."

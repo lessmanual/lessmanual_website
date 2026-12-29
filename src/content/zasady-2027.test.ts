@@ -9,7 +9,7 @@ const sha256 = (tekst: string) => createHash("sha256").update(tekst, "utf8").dig
 const SHA_POLECENIA = "62b05667e7bc1dbdae7b568c2b38e7e657d097590843f4099b2569d370975973";
 // Cała treść strony wygenerowana z STRONA.md (sha256 STRONA.md w nagłówku zasady-2027.ts). Ręczna zmiana jednego słowa
 // zmienia tę sumę: wtedy popraw STRONA.md i wygeneruj plik ponownie, zamiast przepisywać sumę.
-const SHA_TRESCI = "2454208d62a1a4594e3fbf7b4fadc0181f8c217399a8a1582368e0336eda928d";
+const SHA_TRESCI = "0be39777a8e3b6c1c7d7bc89a162823f619c58697c81e2ecb53aa3fcae87754c";
 
 describe("strona /narzedzia/zasady-2027 z treścią 1:1 z STRONA.md", () => {
   it("ma jeden blok do kopiowania zgodny co do bajta z POLECENIE.md", () => {
