@@ -1,5 +1,5 @@
 // Treść strony /narzedzia/rolki-bez-kamery. Wygenerowane 1:1 z materialy/cmo/marka/system-v5/magnesy/rolki-bez-kamery/STRONA.md
-// w AI-OS (sha256 STRONA.md: 2ea43fc79b86dfc2501678305f0be9a5633f91f30999333288729ee8fd3c7e21). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
+// w AI-OS (sha256 STRONA.md: f01acc95539228760b009470e6d028f62efd40cbc240633d358d243dc502ead3). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
 // i zaktualizuj sumy SHA-256 w rolki-bez-kamery.test.ts.
 
 import type { NarzedzieZBlokami } from "./narzedzie-z-blokami";
@@ -23,7 +23,7 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
       "elementy": [
         {
           "typ": "akapit",
-          "tekst": "Wklejasz w zwykły czat Claude. Uzupełniasz tylko nawiasy. Sprawdzałem to polecenie na Claude, na innych czatach nie robiłem próby."
+          "tekst": "Wklejasz w zwykły czat Claude. Uzupełniasz tylko nawiasy. Sprawdzałem to polecenie na modelach Claude w świeżej sesji bez moich ustawień, na innych czatach nie robiłem próby."
         },
         {
           "typ": "blok",
@@ -32,7 +32,7 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
         },
         {
           "typ": "akapit",
-          "tekst": "Całą odpowiedź zapisz w pliku `scenariusz.md` w nowym folderze. Sam tekst idzie do kroku 2. Każde [UZUPEŁNIJ] zmień na prawdziwą informację albo wytnij, zanim wkleisz tekst do głosu."
+          "tekst": "Całą odpowiedź zapisz w pliku `scenariusz.md` w nowym folderze. Sam tekst idzie do kroku 2. Każde [UZUPEŁNIJ], w tekście i w tabeli scen, zmień na prawdziwą informację albo wytnij, zanim wkleisz tekst do głosu, bo inaczej pojawi się na ekranie filmu."
         }
       ]
     },
