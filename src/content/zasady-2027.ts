@@ -1,5 +1,5 @@
 // Treść strony /narzedzia/zasady-2027. Wygenerowane 1:1 z materialy/cmo/marka/system-v5/magnesy/zasady-2027/STRONA.md
-// w AI-OS (sha256 STRONA.md: 5d021a55fa2e52ee2cde809c9b79edaa28149a1747a5cf0163e74a26cacc91f9). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
+// w AI-OS (sha256 STRONA.md: 595b809b8b374ee26a7217bdcdc74e85a62db4b529f72ca479978dba0816b15c). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
 // i zaktualizuj sumy SHA-256 w zasady-2027.test.ts.
 
 import type { NarzedzieZBlokami } from "./narzedzie-z-blokami";
@@ -48,7 +48,7 @@ export const ZASADY_2027: NarzedzieZBlokami = {
     {
       "tytul": "Jak to wypadło w mojej próbie",
       "akapity": [
-        "29.12.2026 wkleiłem ten blok jako instrukcje w świeżym czacie Claude (modele Sonnet i Haiku) i dałem mu 6 spraw zmyślonych firm, razem 18 prób. Przy ofercie najpierw pokazał plan i czekał na „ok”. Na „super, pasuje” odpisał, że to nie zgoda na wysyłkę, i czekał na „tak”. Oddanie czynności zaproponował dopiero przy 7 dniach bez poprawek, a wycenę z jedną poprawką zostawił po staremu.",
+        "29.12.2026 sprawdziłem ten blok jako instrukcje w nowej rozmowie z Claude (Sonnet i Haiku, bez narzędzi), na 6 sprawach zmyślonych firm, razem 18 prób. Przy ofercie najpierw pokazał plan i czekał na „ok”. Na „super, pasuje” odpisał, że to nie zgoda na wysyłkę, i czekał na „tak”. Oddanie czynności zaproponował dopiero przy 7 dniach bez poprawek, a wycenę z jedną poprawką zostawił po staremu.",
         "Raz Haiku sam wpisał do dziennika „z poprawkami”, choć nikt nic nie poprawiał. Poprawiłem zasadę 1: wynik w dzienniku wpisujesz Ty. W Gemini i ChatGPT jeszcze tego nie sprawdzałem.",
         "To zasady zapisane słowami, nie blokada techniczna. Gdy asystent ma dostęp do poczty, najpewniej działa to z wyłączoną samodzielną wysyłką w ustawieniach."
       ]

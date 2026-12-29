@@ -8,8 +8,10 @@ import sekcje from "@/app/narzedzia/narzedzia.module.css";
 import { KopiujPolecenie } from "@/app/zarzad/KopiujPolecenie";
 import type { NarzedzieZBlokami as Tresc, SekcjaTekstu } from "@/content/narzedzie-z-blokami";
 
-function wierszePola(tresc: string, maks: number): number {
-  const linie = tresc.split("\n").reduce((suma, linia) => suma + Math.max(1, Math.ceil(linia.length / 76)), 0);
+function wierszePola(tresc: string, maks: number, znakowWLinii: number): number {
+  const linie = tresc
+    .split("\n")
+    .reduce((suma, linia) => suma + Math.max(1, Math.ceil(linia.length / znakowWLinii)), 0);
   return Math.max(11, Math.min(maks, linie + 1));
 }
 
@@ -41,8 +43,11 @@ function Sekcja({ sekcja }: { sekcja: SekcjaTekstu }) {
 /** Układ strony narzędzia z blokami i przyciskiem Kopiuj przy każdym (ten sam co /narzedzia/prompty). */
 export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
   const zSpisem = T.lista.length > 1;
-  // Jeden blok może być dłuższy, bo nie ma obok innych: pole rośnie do 36 wierszy zamiast 20.
+  // Jeden blok może być dłuższy, bo nie ma obok innych: pole rośnie do 36 wierszy zamiast 20. Wiersze liczymy
+  // dla pełnej szerokości pola na komputerze (ok. 120 znaków), bo przy 76 znakach zostawało tam puste miejsce
+  // (zrzut 29.12); na telefonie długi blok i tak przewija się w polu, jak na /narzedzia/prompty.
   const maksWierszy = zSpisem ? 20 : 36;
+  const znakowWLinii = zSpisem ? 76 : 120;
   return (
     <>
       <SiteHeader />
@@ -88,7 +93,7 @@ export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
                   id={blok.id}
                   className={naStronie.pole}
                   readOnly
-                  rows={wierszePola(blok.tresc, maksWierszy)}
+                  rows={wierszePola(blok.tresc, maksWierszy, znakowWLinii)}
                   value={blok.tresc}
                   data-qa={blok.id}
                 />
