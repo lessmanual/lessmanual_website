@@ -1,5 +1,5 @@
 // Treść strony /narzedzia/rolki-bez-kamery. Źródło 1:1: materialy/cmo/marka/system-v5/magnesy/rolki-bez-kamery/STRONA.md w AI-OS.
-// Nie edytuj treści ręcznie: zmień STRONA.md i zaktualizuj test SHA-256 w rolki-bez-kamery.test.ts.
+// SZKIELET: treść czeka na STRONA.md od CMO. Bezpiecznik w narzedzia.test.ts jest czerwony, dopóki stoi tu znacznik.
 
 import { ZNACZNIK_SZKIELETU as S, type NarzedzieZBlokami } from "./narzedzie-z-blokami";
 
@@ -10,7 +10,8 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
   metaDescription: S,
   h1: S,
   lead: S,
-  kroki: [],
+  przed: [],
   lista: [{ numer: 1, id: "blok-1", tytul: S, tresc: S }],
-  dopisek: S,
+  po: [],
+  podpis: S,
 };

@@ -4,17 +4,45 @@ import pages from "@/components/pages/pages.module.css";
 import styles from "@/components/pages/systemy.module.css";
 import naStronieZarzad from "@/app/zarzad/zarzad.module.css";
 import naStronie from "@/app/narzedzia/prompty/prompty.module.css";
+import sekcje from "@/app/narzedzia/narzedzia.module.css";
 import { KopiujPolecenie } from "@/app/zarzad/KopiujPolecenie";
-import type { NarzedzieZBlokami as Tresc } from "@/content/narzedzie-z-blokami";
+import type { NarzedzieZBlokami as Tresc, SekcjaTekstu } from "@/content/narzedzie-z-blokami";
 
-function wierszePola(tresc: string): number {
+function wierszePola(tresc: string, maks: number): number {
   const linie = tresc.split("\n").reduce((suma, linia) => suma + Math.max(1, Math.ceil(linia.length / 76)), 0);
-  return Math.max(11, Math.min(20, linie + 1));
+  return Math.max(11, Math.min(maks, linie + 1));
 }
 
-/** Układ strony narzędzia z kilkoma blokami i przyciskiem Kopiuj przy każdym (ten sam co /narzedzia/prompty). */
+function Sekcja({ sekcja }: { sekcja: SekcjaTekstu }) {
+  return (
+    <section className={`${naStronieZarzad.tekst} ${sekcje.sekcja}`}>
+      <h2 className={sekcje.naglowekSekcji}>{sekcja.tytul}</h2>
+      {sekcja.numerowana && (
+        <ol className={naStronieZarzad.kroki}>
+          {sekcja.numerowana.map((punkt) => (
+            <li key={punkt}>{punkt}</li>
+          ))}
+        </ol>
+      )}
+      {sekcja.punkty && (
+        <ul className={sekcje.punkty}>
+          {sekcja.punkty.map((punkt) => (
+            <li key={punkt}>{punkt}</li>
+          ))}
+        </ul>
+      )}
+      {sekcja.akapity?.map((akapit) => (
+        <p key={akapit}>{akapit}</p>
+      ))}
+    </section>
+  );
+}
+
+/** Układ strony narzędzia z blokami i przyciskiem Kopiuj przy każdym (ten sam co /narzedzia/prompty). */
 export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
   const zSpisem = T.lista.length > 1;
+  // Jeden blok może być dłuższy, bo nie ma obok innych: pole rośnie do 36 wierszy zamiast 20.
+  const maksWierszy = zSpisem ? 20 : 36;
   return (
     <>
       <SiteHeader />
@@ -25,15 +53,9 @@ export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
             <p className={styles.lead}>{T.lead}</p>
           </div>
 
-          {T.kroki.length > 0 && (
-            <div className={naStronieZarzad.tekst}>
-              <ol className={naStronieZarzad.kroki}>
-                {T.kroki.map((krok) => (
-                  <li key={krok}>{krok}</li>
-                ))}
-              </ol>
-            </div>
-          )}
+          {T.przed.map((sekcja) => (
+            <Sekcja key={sekcja.tytul} sekcja={sekcja} />
+          ))}
 
           {zSpisem && (
             <nav aria-label="Spis treści">
@@ -66,7 +88,7 @@ export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
                   id={blok.id}
                   className={naStronie.pole}
                   readOnly
-                  rows={wierszePola(blok.tresc)}
+                  rows={wierszePola(blok.tresc, maksWierszy)}
                   value={blok.tresc}
                   data-qa={blok.id}
                 />
@@ -74,7 +96,11 @@ export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
             ))}
           </div>
 
-          <p className={naStronieZarzad.dopisek}>{T.dopisek}</p>
+          {T.po.map((sekcja) => (
+            <Sekcja key={sekcja.tytul} sekcja={sekcja} />
+          ))}
+
+          <p className={sekcje.podpis}>{T.podpis}</p>
         </section>
       </main>
       <SiteFooter />

@@ -68,3 +68,36 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* ---------- Sekcje tekstu na stronach narzędzi (NarzedzieZBlokami): przed i po blokach do skopiowania ---------- */
+
+.sekcja {
+  margin-top: 40px;
+}
+
+.naglowekSekcji {
+  margin: 0 0 16px;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.punkty {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+  /* globals.css zeruje list-style; bez kropek punkty wyglądały jak zwykłe akapity. */
+  list-style: disc;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.punkty li + li {
+  margin-top: 8px;
+}
+
+.podpis {
+  margin: 40px 0 0;
+  font-weight: 600;
+  color: var(--ink);
+}
