@@ -1,5 +1,5 @@
 // Treść strony /narzedzia/rolki-bez-kamery. Wygenerowane 1:1 z materialy/cmo/marka/system-v5/magnesy/rolki-bez-kamery/STRONA.md
-// w AI-OS (sha256 STRONA.md: cd54b624bf75cd86c2609f8a48e289b88199af675c728811d53c83306171f7f3). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
+// w AI-OS (sha256 STRONA.md: 2ea43fc79b86dfc2501678305f0be9a5633f91f30999333288729ee8fd3c7e21). Nie edytuj ręcznie: zmień STRONA.md, wygeneruj ponownie
 // i zaktualizuj sumy SHA-256 w rolki-bez-kamery.test.ts.
 
 import type { NarzedzieZBlokami } from "./narzedzie-z-blokami";
@@ -14,7 +14,7 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
   "wstep": [
     {
       "typ": "akapit",
-      "tekst": "Potrzebujesz: Claude albo ChatGPT, konto ElevenLabs i Claude Code (instalacja: https://code.claude.com/docs/en/overview). Wtyczka do filmu jest darmowa."
+      "tekst": "Potrzebujesz: konto Claude, konto ElevenLabs i Claude Code (instalacja: https://code.claude.com/docs/en/overview). Wtyczka do filmu jest darmowa."
     }
   ],
   "sekcje": [
@@ -23,7 +23,7 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
       "elementy": [
         {
           "typ": "akapit",
-          "tekst": "Wklejasz w zwykły czat Claude albo ChatGPT. Uzupełniasz tylko nawiasy."
+          "tekst": "Wklejasz w zwykły czat Claude. Uzupełniasz tylko nawiasy. Sprawdzałem to polecenie na Claude, na innych czatach nie robiłem próby."
         },
         {
           "typ": "blok",
@@ -112,6 +112,7 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
             "AI robi rzeczy do poprawki. W mojej rolce za pierwszym razem ucięło kartę z tekstem, dlatego oglądam każdą klatkę przed publikacją.",
             "AI dopisuje od siebie. W próbie dodało na ekran napisy spoza scenariusza, więc sprawdzasz, czy w filmie nie ma nic zmyślonego.",
             "AI nie słyszy filmu. Dźwięk i wymowę trudnych słów sprawdzasz sam, na telefonie.",
+            "Film z samego polecenia wygląda prościej niż moje rolki: płaskie plansze z listami i napisami. Moja rolka z 30.12 ma do tego moją postać i efekty dźwiękowe, dopracowane osobno.",
             "Bez wtyczki wychodzi szablon. Mój pierwszy taki film, zrobiony bez niej, wyglądał jak tani AI slop.",
             "Gotowy głos z biblioteki robi długie przerwy między krótkimi zdaniami. Dlatego krok 4 każe je najpierw skrócić."
           ]
@@ -123,15 +124,16 @@ export const ROLKI_BEZ_KAMERY: NarzedzieZBlokami = {
       "elementy": [
         {
           "typ": "akapit",
-          "tekst": "Te polecenia przeszły próbę 29.12.2026 na świeżych czatach, bez mojej pomocy w trakcie."
+          "tekst": "29.12.2026 sprawdziłem kroki 1 i 4 na świeżych czatach, bez pomocy w trakcie. Oba przeszły."
         },
         {
           "typ": "punkty",
           "punkty": [
-            "Krok 1 na dwóch tematach (gabinet fizjoterapii i biuro rachunkowe) dał teksty po 110-117 słów, z pierwszym zdaniem na 5-6 słów i bez pytania na końcu.",
-            "Gotowy polski głos z ElevenLabs przeczytał tekst na 128 słów w 66,7 s, z czego 19 s to przerwy. Po skróceniu przerw zostało 56,8 s.",
-            "Claude Code z wtyczką zrobił z tego rolkę 1080x1920 w około 12 minut: żywe listy, kalendarz, liczby i napisy pod słowa.",
-            "Pierwsza wersja była za cicha. Dlatego krok 4 ma teraz zdanie o głośności, a po nim film przeszedł moją kontrolę jakości."
+            "Krok 1, na Claude, na dwóch tematach (gabinet fizjoterapii i biuro rachunkowe): teksty po 110-117 słów, z pierwszym zdaniem na 5-6 słów i bez pytania na końcu.",
+            "Głos: pierwsza wersja polecenia prosiła o 120-140 słów. Gotowy polski głos z ElevenLabs przeczytał taki tekst (128 słów) w 66,7 s, z czego 19 s to przerwy. Po skróceniu przerw zostało 56,8 s, nadal za długo, dlatego krok 1 prosi teraz o 110-120 słów.",
+            "Krok 4: Claude Code z wtyczką zrobił z tych 128 słów rolkę 1080x1920 w około 12 minut: żywe listy, kalendarz, liczby i napisy pod słowa.",
+            "Głośność: film z próby był za cichy. Zdanie o głośności sprawdziłem osobno, jako drugie polecenie po filmie, i po nim film przeszedł moją kontrolę jakości. Potem dopisałem je do kroku 4. W jednym przebiegu z resztą polecenia jeszcze go nie puszczałem.",
+            "Niesprawdzone: instalacja wtyczki na czystym komputerze (u mnie już była, komendy są z jej instrukcji), klon głosu w tej próbie, krok 5 i odsłuch filmu."
           ]
         },
         {

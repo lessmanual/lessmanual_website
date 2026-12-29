@@ -16,7 +16,7 @@ const SHA_BLOKOW = [
 ];
 // Cała treść strony wygenerowana z STRONA.md (sha256 STRONA.md w nagłówku rolki-bez-kamery.ts). Ręczna zmiana
 // zmienia tę sumę: wtedy popraw STRONA.md i wygeneruj plik ponownie, zamiast przepisywać sumę.
-const SHA_TRESCI = "564ca26a83e56ae43e187030e60402bdc60e9b670f7d56c118fc523bbc18221c";
+const SHA_TRESCI = "6f5e87364d1efddad68e05a0c838bdbef29767ab0da83f4c6a367114cc73808d";
 
 describe("strona /narzedzia/rolki-bez-kamery z treścią 1:1 z STRONA.md", () => {
   it("ma 5 bloków do kopiowania zgodnych co do bajta z POLECENIE.md", () => {
