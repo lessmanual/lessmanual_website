@@ -1,0 +1,70 @@
+/* Strona zbiorcza /narzedzia: siatka kart z linkiem do każdego narzędzia. Tylko tokeny z globals.css. */
+
+.lista {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.karta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .karta {
+    padding: 28px;
+  }
+}
+
+.tytul {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.opis {
+  margin: 0;
+  flex: 1;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.otworz {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+@media (hover: hover) {
+  .karta:hover .tytul {
+    color: var(--sea);
+  }
+}
+
+.karta:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
