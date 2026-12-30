@@ -3,7 +3,7 @@
 > Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
 
 > Source: https://www.lessmanual.ai/systemy/odczyt-dokumentow
-> Generated: 2026-12-30T08:24:05.237Z
+> Generated: 2026-12-30T13:42:04.744Z
 
 ---
 

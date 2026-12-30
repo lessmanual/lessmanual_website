@@ -310,7 +310,7 @@ article > div.obok {
 }
 
 .filmy button > span {
-  padding-right: 16px;
+  padding: 8px 16px 8px 0;
   font-size: 18px;
   line-height: 1.25;
 }
@@ -431,6 +431,24 @@ article > div.obok {
 /* Zmiana napisu na przycisku nie przesuwa linków obok. */
 .dalej button:first-child {
   min-width: 158px;
+}
+
+/* Co system dał u klienta: liczba z wdrożenia albo zmiana w pracy zespołu. */
+.efekt {
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.efekt b {
+  color: var(--lampa);
+}
+
+.efekt a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
 }
 
 .noc :focus-visible {

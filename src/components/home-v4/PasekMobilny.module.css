@@ -48,8 +48,10 @@
     outline-offset: 3px;
   }
 
+  /* Kolor stopki: jasny pasek pod ciemną stopką wyglądał jak urwana strona. */
   .miejsce {
     display: block;
+    background: var(--noc);
     height: calc(73px + env(safe-area-inset-bottom, 0px));
   }
 }

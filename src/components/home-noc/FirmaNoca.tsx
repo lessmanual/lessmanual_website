@@ -6,8 +6,8 @@ import { Transkrypcja } from "@/components/home-v4/Transkrypcja";
 import { useDzial } from "@/components/home-v4/DzialProvider";
 import { przejdzDoFormularza } from "@/components/home-v4/przejdzDoFormularza";
 import { filmSeo } from "@/content/filmy-seo";
-import { DZIALY, HOME_V4, type DzialId } from "@/content/home-v4";
-import { bezLamania, NAPISY_NOC, POKOJE } from "@/content/strona-noc";
+import { DZIALY, HOME_V4, PODSTRONA_SYSTEMU, type DzialId } from "@/content/home-v4";
+import { bezLamania, efektPokoju, NAPISY_NOC, POKOJE } from "@/content/strona-noc";
 import { prefillDlaDzialu, zglosPrefill } from "@/lib/home/prefill";
 import { FilmPokoju } from "./FilmPokoju";
 import styles from "./FirmaNoca.module.css";
@@ -184,6 +184,7 @@ export function FirmaNoca() {
             {DZIALY.map((id, i) => {
               const karta = dzialy.lista[id].karty[0];
               const nastepny = DZIALY[i + 1];
+              const opisSystemu = PODSTRONA_SYSTEMU[id];
               return (
                 <article
                   key={id}
@@ -231,6 +232,14 @@ export function FirmaNoca() {
                       {nastepny ? `${NAPISY_NOC.nastepnyPokoj} ${dzialy.lista[nastepny].nazwa}` : NAPISY_NOC.calaFirma}
                     </button>
                   </FilmPokoju>
+                  <p className={styles.efekt} data-qa="efekt-systemu">
+                    <b>{dzialy.etykiety[2]}:</b> {bezLamania(efektPokoju(id))}{" "}
+                    {opisSystemu ? (
+                      <Link href={opisSystemu} data-qa="opis-systemu">
+                        {dzialy.panel.opisSystemu}
+                      </Link>
+                    ) : null}
+                  </p>
                   </div>
                   <div className={styles.podPlanem}>
                   <div className={styles.opis}>

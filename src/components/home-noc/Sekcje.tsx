@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LinkOpinii } from "@/components/home-v4/KartaOpinia";
+import { Gwiazdki, LinkOpinii } from "@/components/home-v4/KartaOpinia";
 import { LinkMapyAI } from "@/components/home-v4/LinkMapyAI";
 import { LeadFormLazy } from "@/components/home/LeadFormLazy";
 import { OpenDetailsOnHash } from "@/components/home/OpenDetailsOnHash";
@@ -22,7 +22,12 @@ export function Glos() {
           <blockquote>{opinia.tekst}</blockquote>
           <figcaption>
             <img src={opinia.zdjecie.src} alt="" width={52} height={52} loading="lazy" />
-            {opinia.autor}, {opinia.zrodlo}
+            <span className={styles.podpis}>
+              <span>
+                {opinia.autor}, {opinia.zrodlo}
+              </span>
+              <Gwiazdki />
+            </span>
           </figcaption>
         </figure>
         <dl className={styles.liczby} data-qa="hero-liczby">
@@ -168,7 +173,7 @@ export function Serwery() {
   );
 }
 
-// Gwiazdki z podpisu zastępują słowa „opinia w Google”; liczba opinii autora nic nie mówi o firmie, więc wypada.
+// „★★★★★” z podpisu rysują żółte ikony (decyzja 30.11: jak w Google); liczba opinii autora nic nie mówi o firmie, więc wypada.
 function podpisOpinii(opinia: Opinia): string {
   if (opinia.zrodlo !== "google") return opinia.podpis;
   return `${(opinia.podpis.split("·")[0] ?? "").trim()}, opinia w\u00a0Google`;
@@ -181,7 +186,10 @@ function Cytat({ opinia, duza = false }: { opinia: Opinia; duza?: boolean }) {
       <blockquote>{opinia.zrodlo === "linkedin" ? opinia.tlumaczenie : opinia.tekst}</blockquote>
       <figcaption>
         {opinia.zdjecie ? <img src={opinia.zdjecie.src} alt="" width={44} height={44} loading="lazy" /> : null}
-        <span>{podpisOpinii(opinia)}</span>
+        <span className={styles.podpis}>
+          <span>{podpisOpinii(opinia)}</span>
+          {opinia.zrodlo === "google" ? <Gwiazdki /> : null}
+        </span>
       </figcaption>
       {opinia.zrodlo === "linkedin" ? (
         <details className={styles.oryginal}>
@@ -207,7 +215,8 @@ export function Opinie() {
       <div className={styles.ramka}>
         <h2 id="opinie-title">{opinie.h2}</h2>
         <p className={styles.tabliczka} data-qa="opinie-tabliczka">
-          {opinie.tabliczka}.{" "}
+          <Gwiazdki rozmiar={22} />
+          <span>{opinie.tabliczka}</span>{" "}
           <LinkOpinii href={LINKS.googleProfile} tekst={opinie.linkGoogle} dzial="opinie" qa="opinie-wizytowka" className={styles.linkJasny} />
         </p>
         <div className={styles.kolumny}>

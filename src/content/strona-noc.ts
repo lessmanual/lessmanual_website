@@ -1,6 +1,6 @@
 // Napisy interfejsu nowej strony głównej (D + A, wybór Bartka 30.12.2026) i położenie pokoi na obrazie firmy nocą.
 // Treść o firmie, systemach i współpracy zostaje w home-v4.ts; tu są tylko podpisy przycisków i wzór dokumentu.
-import type { DzialId } from "./home-v4";
+import { HOME_V4, type DzialId } from "./home-v4";
 import { utwardz } from "@/lib/twarde-spacje";
 
 export const NAPISY_NOC = utwardz({
@@ -46,6 +46,15 @@ export const POKOJE: Readonly<Record<DzialId, Pokoj>> = {
   zamowienia: { podloga: "0.424,0.6392 0.6126,0.4797 0.7516,0.6246 0.563,0.7842", etykieta: [60, 68.5] },
   logistyka: { podloga: "0.4428,0.3025 0.62,0.1527 0.9288,0.4748 0.7516,0.6246", etykieta: [74, 43] },
 };
+
+/** Efekt systemu w pokoju: zdanie z liczbą z wdrożenia, a gdy dział jej nie ma, efekt z karty filmu. */
+export function efektPokoju(id: DzialId): string {
+  const { karty } = HOME_V4.dzialy.lista[id];
+  const { efekt } = karty[0];
+  const przyklad = karty.find((k) => k.rodzaj === "przyklad");
+  const dowod = przyklad?.rodzaj === "przyklad" ? przyklad.drugiDowod : null;
+  return dowod && /\d/.test(dowod) && !/\d/.test(efekt) ? dowod : efekt;
+}
 
 /** „SMS-a” i liczba z jednostką nie łamią się między wierszami. */
 export function bezLamania(tekst: string): string {

@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-30T08:24:04.871Z
+> Generated: 2026-12-30T13:42:03.544Z
 
 ---
 
@@ -36,6 +36,8 @@ Recepcja
 
 ### Agent głosowy w recepcji
 
+**Efekt:** Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
+
 Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
 
 Zbudowany dla poradni medycznej, oddany 21.09.2026
@@ -56,6 +58,8 @@ Marketing
 
 ### Treści z pytań Twoich klientów
 
+**Efekt:** Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026). [Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+
 System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
 
 Działa w sklepie z oświetleniem LED od grudnia 2025
@@ -74,6 +78,8 @@ Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa
 Sprzedaż
 
 ### Klienci z powodem do rozmowy
+
+**Efekt:** Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
 
 System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
 
@@ -95,6 +101,8 @@ Operacje
 
 ### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
+**Efekt:** Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.
+
 System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
 
 Zbudowany dla dystrybutora napojów, oddany 04.11.2026
@@ -113,6 +121,8 @@ Klient pisze wieczorem, że potrzebuje towaru na jutro. U Ciebie odpisze ktoś r
 Logistyka
 
 ### Dokumenty i maile bez przepisywania
+
+**Efekt:** Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
 
 System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
@@ -335,7 +345,7 @@ Z Microsoft 365 system łączy się przez SharePointa i widzi tylko to, czego po
 
 ## Co mówią firmy, dla których budujemy systemy
 
-5,0 w Google · 4 opinie. [Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
+5,0 w Google · 4 opinie [Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
 
 > W Eighteen Studio zleciliśmy LessManual budowę asystentki głosowej dla poradni Pain Clinic. Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. Bartek koordynował całość, od konfiguracji po poprawki po testach poradni. Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.
 
@@ -367,12 +377,13 @@ Maciej Osiecki, opinia w Google
 
 Polecenia, prompty i instrukcje, które obiecałem pod rolkami i karuzelami. Każde otwierasz, kopiujesz jednym przyciskiem i wklejasz do swojego czatu.
 
+[Zobacz wszystkie narzędzia](https://www.lessmanual.ai/narzedzia)
+
 -   [7 zasad na 2027 dla Twojego asystenta AI](https://www.lessmanual.ai/narzedzia/zasady-2027)
 -   [Rolki bez kamery i bez awatara](https://www.lessmanual.ai/narzedzia/rolki-bez-kamery)
 -   [Ujęcie 3D w darmowym Blenderze z Claude Code](https://www.lessmanual.ai/narzedzia/blender)
 -   [8 rozbudowanych promptów PRO do ChatGPT i Claude](https://www.lessmanual.ai/narzedzia/prompty)
 -   [Poranny dyrektor operacyjny](https://www.lessmanual.ai/zarzad)
--   [Zobacz wszystkie narzędzia](https://www.lessmanual.ai/narzedzia)
 
 ## Pytania, które słyszymy przed pierwszą rozmową
 
@@ -433,6 +444,8 @@ Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapis
 7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
 Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+
+![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/strona/bartek-640.webp)
 
 Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
 

@@ -363,6 +363,17 @@
   color: var(--ink-2);
 }
 
+/* Na telefonie dane łamią się na kilka wierszy, a kropka zostawała sama na końcu wiersza. */
+@media (max-width: 760px) {
+  .meta {
+    column-gap: 18px;
+  }
+
+  .meta > span[aria-hidden] {
+    display: none;
+  }
+}
+
 .category {
   display: inline-block;
   margin-bottom: 16px;

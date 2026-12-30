@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DZIALY, HOME_V4, type DzialId } from "../../../content/home-v4";
+import { DZIALY, HOME_V4, PODSTRONA_SYSTEMU, type DzialId } from "../../../content/home-v4";
 import { NARZEDZIA } from "../../../content/narzedzia";
-import { bezLamania, NAPISY_NOC } from "../../../content/strona-noc";
+import { bezLamania, efektPokoju, NAPISY_NOC } from "../../../content/strona-noc";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 import { twardeSpacje } from "../../../lib/twarde-spacje";
 import { kliknijPokoj } from "./pokoj-klik";
@@ -212,7 +212,14 @@ test.describe("film w oknie", () => {
       await expect(opis.locator('[data-qa="warunki-systemu"] li')).toHaveText([...karta.warunki]);
       for (const zakaz of karta.czegoNieZrobi) await expect(opis).toContainText(zakaz);
       await expect(opis).toContainText(karta.plakietka);
+      await expect(opis.locator('[data-qa="efekt-systemu"]')).toContainText(bezLamania(efektPokoju(id)));
+      const link = opis.locator('[data-qa="opis-systemu"]');
+      const adres = PODSTRONA_SYSTEMU[id];
+      if (adres) await expect(link).toHaveAttribute("href", adres);
+      else await expect(link).toHaveCount(0);
     }
+    // Liczby z wdrożeń, które zniknęły razem ze starymi kartami.
+    for (const liczba of ["2 906", "967", "325"]) await expect(page.locator("#systemy")).toContainText(liczba);
   });
 });
 
@@ -384,6 +391,17 @@ test.describe("opinie", () => {
     await page.locator('[data-qa="opinia-oryginal-przelacznik"]').click();
     await expect(page.locator('[data-qa="opinia-oryginal"]')).toBeVisible();
     await expect(page.locator('#opinie [data-qa="link-opinii"]')).toBeVisible();
+  });
+
+  // Decyzja 30.11: opinie Google z żółtymi gwiazdkami; nowa strona 30.12 je zgubiła. Referencja i LinkedIn gwiazdek nie mają.
+  test("gwiazdki stoją przy każdej opinii Google i tylko przy nich", async ({ page }) => {
+    await otworz(page);
+    const gwiazdki = `[role="img"][aria-label="${HOME_V4.opinie.etykietaOceny}"]`;
+    await expect(page.locator(`[data-qa="dowod-liczby"] ${gwiazdki}`)).toBeVisible();
+    for (const opinia of await page.locator('#opinie [data-qa="opinia"]').all()) {
+      const google = (await opinia.getAttribute("data-zrodlo")) === "google";
+      await expect(opinia.locator(gwiazdki)).toHaveCount(google ? 1 : 0);
+    }
   });
 });
 
