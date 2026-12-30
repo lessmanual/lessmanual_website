@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { FirmaNoca } from "@/components/home-noc/FirmaNoca";
-import { PrzykladZamowienia } from "@/components/home-noc/PrzykladZamowienia";
+import { Efekty } from "@/components/home-noc/Efekty";
 import { Formularz, Glos, Narzedzia, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
 import styles from "@/components/home-noc/strona.module.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -67,7 +67,7 @@ export default function Home() {
           <main>
             <Wejscie />
             <FirmaNoca />
-            <PrzykladZamowienia />
+            <Efekty />
             <Glos />
             <Ocena />
             <Wspolpraca />

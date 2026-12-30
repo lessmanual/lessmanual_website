@@ -20,6 +20,7 @@ export function Wejscie() {
       {/* eslint-disable-next-line @next/next/no-img-element -- lekki webp z własnym srcset, bez /_next/image (limit Vercela) */}
       <img {...PORTRET} className={styles.portret} alt={hero.plakatFilmu.alt} width={1280} height={1600} fetchPriority="high" />
       <div className={styles.stopien}>
+        <p className={styles.nadtytul}>{hero.nadtytul}</p>
         <h1 id="hero-title">{hero.h1}</h1>
         <p className={styles.lead}>{hero.podtytul}</p>
         <div className={styles.akcje}>
@@ -41,6 +42,11 @@ export function Wejscie() {
             </FilmWOknie>
           ) : null}
         </div>
+        {/* Przegląd CSO 30.12: darmowa rozmowa i obietnica efektu wracają na pierwszy ekran (były tylko w treści, bez widoku). */}
+        <ul className={styles.obietnice} data-qa="hero-obietnice">
+          <li>{hero.liniaPodPrzyciskiem}</li>
+          <li>{hero.obietnicaEfektu}</li>
+        </ul>
       </div>
     </section>
   );

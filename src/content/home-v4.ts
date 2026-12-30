@@ -113,7 +113,8 @@ const NAV = {
     { label: "Pytania", href: "/#pytania" },
     // Lejek wariant B (decyzja Bartka 18.12): drugie wejście, ocena jednej pracy na subdomenie. Adres pełny, więc
     // SiteHeaderLinki nie traktuje go jak sekcji strony i nie podświetla.
-    { label: "Sprawdź proces", href: adresOceny("menu") },
+    // Przegląd CSO 30.12: ta sama nazwa oceny w menu i na przycisku sekcji, bo „proces” i „praca” to dla klienta dwie rzeczy.
+    { label: "Sprawdź swoją pracę", href: adresOceny("menu") },
     { label: "Blog", href: "/blog" },
     // Bartek 30.12: polecenia i prompty obiecane pod rolkami muszą być do znalezienia ze strony.
     { label: "Narzędzia", href: "/narzedzia" },
@@ -195,6 +196,48 @@ const PRZEJSCIE = {
     href: adresOceny("strona-dzialy"),
   },
 } as const;
+
+// Trzecia sekcja (przegląd CSO 30.12, wybór Bartka „1”): zamiast przykładu zamówień liczby z działających wdrożeń.
+// Przykład SMS, Mail, PDF dublował film Operacji, a system zamówień nie pracuje jeszcze u klienta na co dzień.
+// Każda liczba stoi już na stronie i ma źródło: 325 (Logistyka, efekt), 967 (Sprzedaż, drugi dowód), 2 906 (Marketing,
+// drugi dowód, raport 21.09.2026), 9 i 8 (Współpraca, dowód). Kafel z działem otwiera jego pokój.
+const EFEKTY = {
+  h2: "Co nasze systemy zrobiły u klientów",
+  opis: "Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.",
+  // Dopisek kafla z działem, po nazwie działu: „Logistyka: obejrzyj film”.
+  dalej: "obejrzyj film",
+  kafle: [
+    {
+      liczba: "325",
+      tekst: "dokumentów przyjęcia wpisanych bez przepisywania",
+      zrodlo: "Zakład recyklingu, od kwietnia do grudnia 2026",
+      dzial: "logistyka",
+    },
+    {
+      liczba: "967",
+      tekst: "firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu",
+      zrodlo: "Od 12 października do 11 grudnia 2026",
+      dzial: "sprzedaz",
+    },
+    {
+      liczba: "2 906",
+      tekst: "kliknięć z Google z artykułów opublikowanych w sklepie w 2026 roku",
+      zrodlo: "Sklep internetowy, raport z 21.09.2026",
+      dzial: "marketing",
+    },
+    {
+      liczba: "9",
+      tekst: "systemów uruchomiliśmy u jednego klienta od grudnia 2025",
+      zrodlo: "8 firm ma od nas co najmniej dwa systemy",
+      dzial: null,
+    },
+  ],
+} as const satisfies {
+  h2: string;
+  opis: string;
+  dalej: string;
+  kafle: readonly { liczba: string; tekst: string; zrodlo: string; dzial: DzialId | null }[];
+};
 
 // Jedna plakietka dla każdego przykładu. Decyzja Bartka 09.12: systemy działają u klientów, a dane w filmach i przykładach
 // są zmienione, bo dane klientów są poufne; nikt nie ma pomyśleć, że to demo albo coś, czego nie robiliśmy.
@@ -807,7 +850,7 @@ const FAQ = {
     {
       id: "ocena-pracy",
       q: "Skąd mam wiedzieć, czy moją pracę da się oddać AI?",
-      a: "Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.",
+      a: "Sprawdź ją w ocenie jednej pracy, przyciskiem „Sprawdź swoją pracę”: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.",
       link: { tekst: "Jak sprawdzić, czy proces nadaje się do AI", href: "/czy-proces-nadaje-sie-do-ai" },
     },
     // Raty, koszty narzędzi i pilot przeniesione z karty kosztów Współpracy (uwaga Bartka 01.12: karta nieczytelna).
@@ -891,6 +934,7 @@ export const HOME_V4 = utwardz({
   nav: NAV,
   hero: HERO,
   przejscie: PRZEJSCIE,
+  efekty: EFEKTY,
   dzialy: DZIALY_SEKCJA,
   wspolpraca: WSPOLPRACA,
   bezpieczenstwo: BEZPIECZENSTWO,

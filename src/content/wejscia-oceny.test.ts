@@ -30,7 +30,7 @@ describe("wejścia do oceny ze strony", () => {
     const etykiety = HOME_V4.nav.pozycje.map((p) => p.label);
     const doOceny = HOME_V4.nav.pozycje.filter((p) => p.href.startsWith(ADRES_OCENY));
     expect(doOceny).toHaveLength(1);
-    expect(etykiety.indexOf("Sprawdź proces")).toBe(etykiety.indexOf("Blog") - 1);
+    expect(etykiety.indexOf("Sprawdź swoją pracę")).toBe(etykiety.indexOf("Blog") - 1);
   });
 
   it("pytanie FAQ o ocenę linkuje stronę pod GEO, a odpowiedź odróżnia ocenę od płatnej Mapy", () => {

@@ -29,8 +29,8 @@ test.describe("pasek 390", () => {
     await page.goto("/");
     const pasek = page.locator(PASEK);
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
-    // Przykład zamówienia: hero jest już całkiem poza ekranem.
-    await przewinDo(page, '[data-qa="przyklad"]');
+    // Liczby z wdrożeń: hero jest już całkiem poza ekranem.
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
     await expect(pasek.locator("button").first()).toHaveText(HOME_V4.cta.pasek);
     const przycisk = await pasek.locator("button").first().boundingBox();
@@ -69,7 +69,7 @@ test.describe("pasek 390", () => {
   test("odstęp przewijania znika po przejściu przez 1024 px i wraca po powrocie", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
-    await przewinDo(page, '[data-qa="przyklad"]');
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");
     const odstep = () => page.evaluate(() => document.documentElement.style.scrollPaddingBottom);
     await expect.poll(odstep).toContain("73px");
@@ -77,14 +77,14 @@ test.describe("pasek 390", () => {
     await expect.poll(odstep).toBe("");
     await page.setViewportSize({ width: 390, height: 844 });
     // Zmiana szerokości przesuwa układ: wracamy do wezwania, żeby formularz nie wszedł do ekranu i nie schował paska.
-    await przewinDo(page, '[data-qa="przyklad"]');
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect.poll(odstep).toContain("73px");
   });
 
   test("ponownie otwarty baner zgody chowa pasek, po zamknięciu pasek wraca", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
-    await przewinDo(page, '[data-qa="przyklad"]');
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");
     await page.evaluate(() => window.dispatchEvent(new Event("open-cookie-settings")));
     await expect(page.locator('[role="region"].lm-cookie-banner')).toBeVisible();
@@ -104,8 +104,8 @@ test.describe("pasek 390", () => {
 
   test("po decyzji w banerze pasek się pojawia, a pod stopką jest miejsce na pasek", async ({ page }) => {
     await page.goto("/");
-    // Przykład zamówienia: hero jest już całkiem poza ekranem.
-    await przewinDo(page, '[data-qa="przyklad"]');
+    // Liczby z wdrożeń: hero jest już całkiem poza ekranem.
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "false");
     await page.getByRole("button", { name: /akceptuj/i }).first().click();
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");

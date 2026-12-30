@@ -458,7 +458,7 @@ export const FINAL_CTA = {
 export const ABOUT = {
   title: "Kim jesteśmy",
   paragraphs: [
-    "LessManual to partner technologiczny dla firm prowadzonych przez właściciela, od 10 do 100 osób. Budujemy systemy AI, które ograniczają ręczną pracę, i opiekujemy się nimi po wdrożeniu. Mamy za sobą 31 wdrożeń w ponad 20 firmach.",
+    "LessManual to partner technologiczny dla firm prowadzonych przez właściciela, od 10 do 100 osób. Budujemy systemy AI, które ograniczają ręczną pracę, i opiekujemy się nimi po wdrożeniu. Mamy za sobą 31 wdrożeń w co najmniej 24 firmach.",
     "Firmę prowadzi Bartłomiej Chudzik. Od 2017 do 2025 roku pracował w transporcie i logistyce: zaczynał jako dyspozytor, potem był specjalistą do spraw transportu w dużych firmach produkcyjnych. Dlatego zaczynamy od procesu i liczb, a technologię dobieramy do nich.",
     "Część systemów budujemy dla dużych firm razem z partnerem wdrożeniowym. Nazw tych firm nie podajemy, bo obowiązuje nas poufność.",
   ],

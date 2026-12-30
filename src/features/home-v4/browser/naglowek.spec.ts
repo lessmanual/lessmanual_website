@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 // uwaga Bartka 08.12: Systemy zamiast Działów.
-const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Sprawdź proces", "Blog", "Narzędzia"];
+const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Sprawdź swoją pracę", "Blog", "Narzędzia"];
 
 for (const vp of [
   { width: 390, height: 844 },

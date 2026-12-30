@@ -25,6 +25,11 @@ type SystemPageCopy = {
   afterList?: string;
   effect: string;
   faq: readonly FaqItem[];
+  /**
+   * Plakietka nad H1, gdy podstrona opisuje inne wdrożenie niż panel działu. Bez niej plakietka idzie z panelu
+   * (przegląd CSO 30.12: przetargi pokazywały datę startu systemu klienta pod NDA nad treścią o zakładzie recyklingu).
+   */
+  plakietka?: string;
 };
 
 const PRICE_FAQ: FaqItem = {
@@ -72,6 +77,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
   {
     slug: "okazje-sprzedazowe-i-przetargi",
     nazwaKrotka: "Klienci z powodem do rozmowy",
+    plakietka: "Działa w zakładzie recyklingu od 19.10.2026",
     metaTitle: "Wyszukiwanie przetargów z AI dla handlowców | LessManual",
     metaDescription:
       "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.",
@@ -221,7 +227,7 @@ function pageForCard(card: SystemCard): SystemPage | null {
     url: `${SITE_URL}${card.pageHref}`,
     dzial,
     karta,
-    plakietka: karta ? karta.plakietka : HOME_V4.dzialy.plakietkaPokazu,
+    plakietka: copy.plakietka ?? (karta ? karta.plakietka : HOME_V4.dzialy.plakietkaPokazu),
   };
 }
 

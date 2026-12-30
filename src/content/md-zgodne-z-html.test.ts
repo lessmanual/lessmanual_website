@@ -16,6 +16,14 @@ describe("public/md/index.txt jest zgodne z tym, co widzi człowiek", () => {
     expect(MD_STRONY_GLOWNEJ).not.toContain("Te systemy już pracują w firmach naszych klientów");
   });
 
+  // Przegląd CSO 30.12: sekcja zamówień zniknęła ze strony, a md dla botów dalej ją miał, bo nikt nie odświeżył plików.
+  it("ma liczby z wdrożeń zamiast przykładu zamówień i pierwszy ekran z darmową rozmową", () => {
+    expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(HOME_V4.efekty.h2));
+    for (const kafel of HOME_V4.efekty.kafle) expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(kafel.tekst));
+    expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(HOME_V4.hero.liniaPodPrzyciskiem));
+    expect(MD_STRONY_GLOWNEJ).not.toContain("Wiadomość klienta staje się zamówieniem");
+  });
+
   it("ma opis każdego systemu ze strony, bez napisów przycisków", () => {
     for (const id of DZIALY) expect(MD_STRONY_GLOWNEJ).toContain(bezTwardychSpacji(HOME_V4.dzialy.lista[id].karty[0].rozwiazanie));
     for (const przycisk of ["Zamknij film", "Następny pokój", "Kliknij pokój"]) expect(MD_STRONY_GLOWNEJ).not.toContain(przycisk);

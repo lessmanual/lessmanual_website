@@ -22,7 +22,7 @@ Miejsce: Nagłówek → pozycje menu · limit 15 zn. na pozycję · najdłuższy
 - Współpraca
 - Opinie
 - Pytania
-- Sprawdź proces
+- Sprawdź swoją pracę
 - Blog
 
 Notatka: 18.12 „Sprawdź proces” prowadzi do oceny jednego procesu (`ocena.lessmanual.ai/?z=menu`), decyzja Bartka „wariant B” (plan `materialy/cso/lejek-strona-ocena-2026-12-18/REVIEW.md` w AI-OS).
@@ -143,6 +143,34 @@ Miejsce: Trzecia sekcja po hero → karta oceny, przycisk · limit 24 zn. · 18.
 Sprawdź swoją pracę
 
 Notatka: 18.12 karta prowadzi do `ocena.lessmanual.ai/?z=strona-dzialy`: klient właśnie myśli o swojej pracy, więc to miejsce na lżejsze wejście niż rozmowa.
+
+Notatka: 30.12 (przegląd CSO, wybór Bartka „1”): sekcja „Wiadomość klienta staje się zamówieniem” zniknęła ze strony głównej. Zamiast niej, pod systemami, stoją liczby z wdrożeń. Każda liczba stała już na stronie z tym samym źródłem (Logistyka, Sprzedaż, Marketing, Współpraca). Karta 2 Zamówień zostaje w danych działu.
+
+Miejsce: Sekcja pod systemami → liczby z wdrożeń, H2 · 30.12
+
+Co nasze systemy zrobiły u klientów
+
+Miejsce: Sekcja pod systemami → liczby z wdrożeń, opis · 30.12
+
+Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.
+
+Miejsce: Sekcja pod systemami → kafle, opis pod liczbą (325, 967, 2 906, 9) · 30.12
+
+- dokumentów przyjęcia wpisanych bez przepisywania
+- firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu
+- kliknięć z Google z artykułów opublikowanych w sklepie w 2026 roku
+- systemów uruchomiliśmy u jednego klienta od grudnia 2025
+
+Miejsce: Sekcja pod systemami → kafle, źródło · 30.12
+
+- Zakład recyklingu, od kwietnia do grudnia 2026
+- Od 12 października do 11 grudnia 2026
+- Sklep internetowy, raport z 21.09.2026
+- 8 firm ma od nas co najmniej dwa systemy
+
+Miejsce: Sekcja pod systemami → kafel z działem, dopisek po nazwie działu · 30.12
+
+obejrzyj film
 
 ---
 
@@ -1060,7 +1088,7 @@ Skąd mam wiedzieć, czy moją pracę da się oddać AI?
 
 Miejsce: FAQ → odpowiedź o ocenie jednej pracy · limit 420 zn. (pierwsze zdanie odpowiada wprost, pod GEO)
 
-Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
+Sprawdź ją w ocenie jednej pracy, przyciskiem „Sprawdź swoją pracę”: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
 
 Miejsce: FAQ → link pod odpowiedzią o ocenie jednej pracy · 18.12
 

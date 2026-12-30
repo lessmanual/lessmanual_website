@@ -360,22 +360,18 @@ test.describe("narzędzia", () => {
   });
 });
 
-test.describe("przykład zamówienia", () => {
-  test("zakładki SMS, Mail i PDF przełączają się myszą i strzałkami", async ({ page }) => {
+test.describe("liczby z wdrożeń", () => {
+  test("cztery kafle z liczbami, a kafel z działem otwiera jego pokój z filmem", async ({ page }) => {
     await otworz(page);
-    const zakladki = page.locator('[data-qa="zakladka-przykladu"]');
-    const [, przyklad] = HOME_V4.dzialy.lista.zamowienia.karty;
-    await expect(zakladki).toHaveText(przyklad.zakladki.map((z) => z.etykieta));
-    await zakladki.nth(1).click();
-    await expect(page.locator("#przyklad-1-panel")).toBeVisible();
-    await expect(page.locator("#przyklad-0-panel")).toBeHidden();
-    await page.keyboard.press("ArrowRight");
-    await expect(zakladki.nth(2)).toBeFocused();
-    await expect(page.locator("#przyklad-2-panel")).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await expect(zakladki.nth(0)).toBeFocused();
-    await expect(zakladki.nth(0)).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#przyklad-0-panel")).toContainText(przyklad.zakladki[0].plakietka);
+    const sekcja = page.locator('[data-qa="efekty"]');
+    for (const kafel of HOME_V4.efekty.kafle) await expect(sekcja).toContainText(kafel.liczba);
+    // Przykład zamówień zniknął ze strony głównej (przegląd CSO 30.12): nie może wrócić przez stary komponent.
+    await expect(page.locator('[data-qa="zakladka-przykladu"]')).toHaveCount(0);
+    const kafle = page.locator('[data-qa="kafel-efektu"]');
+    await expect(kafle).toHaveCount(HOME_V4.efekty.kafle.filter((k) => k.dzial !== null).length);
+    await kafle.first().click();
+    await expect(page).toHaveURL(/#system-logistyka$/);
+    await expect(page.locator("#panel-dzialu-logistyka")).toBeVisible();
   });
 });
 

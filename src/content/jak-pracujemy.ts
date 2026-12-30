@@ -29,7 +29,7 @@ const SUROWE = {
       { id: "czas", haslo: "Czas", tekst: "U klienta z branży recyklingu pierwszy etap ruszył po 20 dniach, a po 22 mieli dostęp pracownicy." },
       { id: "model-ai", haslo: "Model AI", tekst: "Dobieramy go do zadania, a później można go zmienić." },
       { id: "dane", haslo: "Dane", tekst: "System działa w Unii Europejskiej, a na życzenie w chmurze Twojej firmy." },
-      { id: "programy", haslo: "Programy", tekst: "Trans.eu, e-Zamówienia, Medfile i Microsoft 365." },
+      { id: "programy", haslo: "Programy", tekst: "Trans.eu, e-Zamówienia i Microsoft 365 działają u klientów. Połączenie z Medfile jest zbudowane i czeka na start." },
     ],
   },
   czas: {
