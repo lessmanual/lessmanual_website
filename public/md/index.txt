@@ -372,7 +372,7 @@ Polecenia, prompty i instrukcje, które obiecałem pod rolkami i karuzelami. Ka�
 -   [Ujęcie 3D w darmowym Blenderze z Claude Code](https://www.lessmanual.ai/narzedzia/blender)
 -   [8 rozbudowanych promptów PRO do ChatGPT i Claude](https://www.lessmanual.ai/narzedzia/prompty)
 -   [Poranny dyrektor operacyjny](https://www.lessmanual.ai/zarzad)
--   [Zobacz, co jest w każdym z nich](https://www.lessmanual.ai/narzedzia)
+-   [Zobacz wszystkie narzędzia](https://www.lessmanual.ai/narzedzia)
 
 ## Pytania, które słyszymy przed pierwszą rozmową
 
