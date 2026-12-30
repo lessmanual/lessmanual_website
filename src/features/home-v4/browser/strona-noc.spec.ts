@@ -106,7 +106,8 @@ test.describe("proporcje pierwszego ekranu", () => {
       );
       if (!ekran || !zdjecie || !tytul) throw new Error("brak pierwszego ekranu");
       expect(ekran.width / ekran.height).toBeCloseTo(1.6, 1);
-      expect(zdjecie.height / ekran.height).toBeCloseTo(1.15, 1);
+      // Zdjęcie jest na drugim planie (Bartek 30.12): do 3/4 wysokości ekranu, a tytuł jest od niego szerszy.
+      expect(zdjecie.height / ekran.height).toBeLessThanOrEqual(0.75);
       // Twarz zaczyna się w około 30% szerokości zdjęcia.
       expect(tytul.x + (await page.locator("h1").evaluate((el) => {
         const zakres = document.createRange();
@@ -212,18 +213,20 @@ test.describe("film w oknie", () => {
   });
 });
 
-test("na niskim laptopie zdjęcie sięga pod jasny stopień, bez czarnego pasa", async ({ page }) => {
+test("na telefonie zdjęcie zajmuje najwyżej jedną trzecią ekranu, a tytuł jest większy od niego", async ({ page }) => {
   for (const vp of [
-    { width: 1280, height: 600 },
-    { width: 1366, height: 650 },
-    { width: 1920, height: 800 },
+    { width: 360, height: 740 },
+    { width: 390, height: 844 },
+    { width: 430, height: 932 },
   ]) {
     await page.setViewportSize(vp);
     await otworz(page);
-    const zdjecie = await page.locator('[data-qa="hero"] > img').boundingBox();
     const stopien = await page.locator("h1").locator("xpath=..").boundingBox();
-    if (!zdjecie || !stopien) throw new Error("brak pierwszego ekranu");
-    expect(zdjecie.x).toBeLessThan(stopien.x + stopien.width);
+    const tytul = await page.locator("h1").boundingBox();
+    if (!stopien || !tytul) throw new Error("brak pierwszego ekranu");
+    expect(stopien.y).toBeLessThanOrEqual(vp.height / 3);
+    expect(tytul.height).toBeGreaterThan(130);
+    await expect(page.locator('[data-qa="hero-umow"]')).toBeInViewport({ ratio: 1 });
   }
 });
 

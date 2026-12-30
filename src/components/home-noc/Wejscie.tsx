@@ -7,12 +7,11 @@ import styles from "./strona.module.css";
 
 const PORTRET = {
   src: "/strona/bartek-1280.webp",
-  srcSet: "/bartek-2026-12.webp 960w, /strona/bartek-1280.webp 1280w",
-  // 80vw, choć zdjęcie ma ok. 104vw: telefon 3x dostaje plik 960 px (dwa razy lżejszy), a różnicy nie widać.
-  sizes: "(max-width: 760px) 80vw, 95vh",
+  srcSet: "/strona/bartek-640.webp 640w, /bartek-2026-12.webp 960w, /strona/bartek-1280.webp 1280w",
+  sizes: "(max-width: 760px) 212px, 37vw",
 };
 
-// Pierwszy ekran: zdjęcie Bartka na całą wysokość i jasny stopień z tytułem. Zdjęcie jest elementem LCP.
+// Pierwszy ekran: jasny stopień z tytułem na pierwszym planie, zdjęcie Bartka mniejsze i przyciemnione za nim.
 export function Wejscie() {
   const { hero } = HOME_V4;
   preload(PORTRET.src, { as: "image", fetchPriority: "high", imageSrcSet: PORTRET.srcSet, imageSizes: PORTRET.sizes });

@@ -112,7 +112,8 @@
   }
 }
 
-/* Pierwszy ekran: zdjęcie na całą wysokość, tytuł w jasnym stopniu. Proporcje są zamknięte na zatwierdzonym kadrze
+/* Pierwszy ekran: tytuł w jasnym stopniu jest najważniejszy, a zdjęcie stoi za nim: mniejsze, ciemniejsze i z miękkim
+   brzegiem (Bartek 30.12). Proporcje są zamknięte na zatwierdzonym kadrze
    16:10 (Bartek 30.12): w wyższym oknie ekran nie rośnie, bo zdjęcie skalowało się z wysokością i twarz zajmowała pół
    strony. Pod spodem widać wtedy początek sekcji z systemami. */
 .wejscie {
@@ -127,19 +128,23 @@
 
 .portret {
   position: absolute;
-  right: 0;
-  top: 0;
-  /* Drugi próg pilnuje niskiego okna: zdjęcie zawsze sięga pod jasny stopień, bez czarnego pasa między nimi. */
-  height: max(118%, 68vw);
+  right: 1.5vw;
+  bottom: 0;
+  height: 72%;
   width: auto;
   max-width: none;
+  filter: brightness(0.72) saturate(0.78);
+  mask-image:
+    linear-gradient(transparent, #000 12%),
+    linear-gradient(90deg, transparent, #000 24%, #000 86%, transparent);
+  mask-composite: intersect;
 }
 
 .stopien {
   position: relative;
   display: grid;
   gap: 20px;
-  width: min(800px, 58vw);
+  width: 62vw;
   padding: clamp(28px, 3.4vw, 56px) clamp(28px, 4vw, 64px) clamp(28px, 3.4vw, 52px) var(--bok);
   background: var(--jasny);
   color: var(--noc);
@@ -148,7 +153,7 @@
 .stopien h1 {
   font-family: var(--duzy);
   font-weight: 700;
-  font-size: clamp(52px, min(7.1vw, 12.6svh), 112px);
+  font-size: clamp(52px, min(9vw, calc(21svh - 60px)), 144px);
   line-height: 0.93;
   letter-spacing: -0.008em;
 }
@@ -912,22 +917,11 @@
   outline-color: #fff;
 }
 
-@media (min-width: 761px) and (max-width: 1400px) {
-  .stopien {
-    width: 49vw;
-  }
-}
-
 /* Tablet: ten sam kadr w mniejszej skali. */
 @media (min-width: 761px) and (max-width: 1080px) {
   .wejscie {
     min-height: max(min(100svh, 62.5vw), 470px);
     padding-top: 68px;
-  }
-
-  .portret {
-    top: 44px;
-    height: max(112%, 68vw);
   }
 
   .stopien {
@@ -937,7 +931,7 @@
   }
 
   .stopien h1 {
-    font-size: 6.7vw;
+    font-size: clamp(52px, min(8.2vw, calc(21svh - 60px)), 88px);
   }
 
   .lead {
@@ -954,7 +948,6 @@
 @media (min-width: 761px) and (max-width: 900px) {
   .stopien {
     gap: 10px;
-    width: 56vw;
     padding-block: 20px 16px;
     padding-right: 14px;
   }
@@ -984,7 +977,7 @@
 @media (min-width: 1440px) {
   .stopien {
     --lewy: calc((100vw - 1296px) / 2);
-    width: calc(728px + var(--lewy));
+    width: calc(816px + var(--lewy));
     padding-left: var(--lewy);
   }
 }
@@ -1009,23 +1002,21 @@
     display: block;
     min-height: 0;
     /* Zdjęcie oddaje miejsce tytułowi, żeby „Umów rozmowę” było widać także na niskim telefonie i nad banerem zgody. */
-    --zdjecie: clamp(190px, calc(100svh - var(--tekst, 440px) - var(--baner, 0px)), 104vw);
+    --zdjecie: clamp(150px, calc(100svh - var(--tekst, 480px) - var(--baner, 0px)), min(54vw, 300px));
     padding-top: var(--zdjecie);
   }
 
   .portret {
     top: 52px;
-    right: auto;
-    left: 50%;
+    right: 0;
+    bottom: auto;
     width: calc(var(--zdjecie) * 1.04);
-    translate: -50% 0;
     height: auto;
-    /* Boki miękną tylko wtedy, gdy zdjęcie jest węższe niż ekran. */
-    --bok-zdjecia: clamp(0px, calc(100vw - var(--zdjecie) * 1.04), 44px);
-    mask-image:
-      linear-gradient(transparent, #000 14%),
-      linear-gradient(90deg, transparent, #000 var(--bok-zdjecia), #000 calc(100% - var(--bok-zdjecia)), transparent);
-    mask-composite: intersect;
+    filter: brightness(0.8) saturate(0.82);
+  }
+
+  .stopien h1 {
+    font-size: clamp(50px, 15.8vw, 84px);
   }
 
   .stopien {
