@@ -901,6 +901,10 @@
   color: var(--cichy);
 }
 
+.ktoPisze .przerwa {
+  font-weight: 700;
+}
+
 .odemnie {
   display: grid;
   grid-template-columns: clamp(170px, 15vw, 216px) minmax(0, 1fr);

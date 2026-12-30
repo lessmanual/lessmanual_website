@@ -1060,7 +1060,7 @@ Skąd mam wiedzieć, czy moją pracę da się oddać AI?
 
 Miejsce: FAQ → odpowiedź o ocenie jednej pracy · limit 420 zn. (pierwsze zdanie odpowiada wprost, pod GEO)
 
-Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
+Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
 
 Miejsce: FAQ → link pod odpowiedzią o ocenie jednej pracy · 18.12
 

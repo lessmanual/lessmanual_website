@@ -3,7 +3,7 @@
 > Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.
 
 > Source: https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi
-> Generated: 2026-12-30T13:42:07.167Z
+> Generated: 2026-12-30T13:56:30.247Z
 
 ---
 

@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-30T13:42:03.544Z
+> Generated: 2026-12-30T13:56:28.675Z
 
 ---
 
@@ -238,7 +238,7 @@ Dane przykładowe. Zbudowany dla hurtowni blach, przekazany 04.09.2026.
 
 > To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
 
-Marcin Pietrasik, opinia w Google
+Marcin Pietrasik, opinia w Google o automatyzacji mediów społecznościowych
 
 firm
 
@@ -421,7 +421,7 @@ To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, 
 
 Skąd mam wiedzieć, czy moją pracę da się oddać AI?
 
-Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę. [Jak sprawdzić, czy proces nadaje się do AI](https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai)
+Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę. [Jak sprawdzić, czy proces nadaje się do AI](https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai)
 
 Jak wygląda płatność?
 
@@ -444,6 +444,8 @@ Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapis
 7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
 Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+
+Od 24 grudnia do 6 stycznia Bartek ma przerwę. Zgłoszenia z tego czasu czyta od 7 stycznia i odpisuje w ciągu 1 dnia roboczego.
 
 ![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/strona/bartek-640.webp)
 

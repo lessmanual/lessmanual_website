@@ -144,6 +144,31 @@
   padding-block: 22px;
 }
 
+/* Przewijanie w górę przywraca pasek z menu (NaglowekWraca.tsx). Poniżej 1024 px przycisk rozmowy ma dolny pasek. */
+@media (min-width: 1024px) {
+  .naglowek.naZdjeciu[data-wrocil="tak"] {
+    position: fixed;
+    z-index: 40;
+    background: var(--noc);
+  }
+
+  .naZdjeciu[data-wrocil="tak"] .gora {
+    padding-block: 12px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .naglowek.naZdjeciu[data-wrocil="tak"] {
+      animation: wraca 0.22s ease-out;
+    }
+  }
+}
+
+@keyframes wraca {
+  from {
+    translate: 0 -100%;
+  }
+}
+
 @media (min-width: 1440px) {
   .gora {
     padding-inline: calc((100vw - 1296px) / 2);

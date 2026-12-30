@@ -3,7 +3,7 @@
 > Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 283 sprawy, 147 doszło do rozmowy albo oferty.
 
 > Source: https://www.lessmanual.ai/systemy/panel-firmy
-> Generated: 2026-12-30T13:42:07.386Z
+> Generated: 2026-12-30T13:56:30.381Z
 
 ---
 

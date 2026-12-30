@@ -3,7 +3,7 @@
 > Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 2 906 kliknięć z Google z artykułów z 2026.
 
 > Source: https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google
-> Generated: 2026-12-30T13:42:07.607Z
+> Generated: 2026-12-30T13:56:30.518Z
 
 ---
 
@@ -51,7 +51,7 @@ Poradniki i rankingi produktów przyciągają klientów z Google, ale ich pisani
 3.  Poradniki i rankingi publikujemy według harmonogramu, pod dotychczasowymi adresami, jeśli wpis już istnieje.
 4.  Co miesiąc pokazujemy, co weszło na stronę.
 
-W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów (raport z 21.09.2026).
+W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów.
 
 ## Pytania o ten system
 

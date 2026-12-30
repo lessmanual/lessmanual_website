@@ -152,6 +152,8 @@ const HERO = {
     tekst: "To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.",
     autor: "Marcin Pietrasik",
     zrodlo: "opinia w Google",
+    // Cytat stoi pod przykładem zamówień, a opinia dotyczy mediów społecznościowych, więc podpis mówi to wprost (30.12).
+    oCzym: "o automatyzacji mediów społecznościowych",
     gwiazdki: "5 na 5 gwiazdek",
     zdjecie: { src: "/images/opinie/marcin-pietrasik.jpg", alt: "Zdjęcie profilu Google: Marcin Pietrasik" },
   },
@@ -805,7 +807,7 @@ const FAQ = {
     {
       id: "ocena-pracy",
       q: "Skąd mam wiedzieć, czy moją pracę da się oddać AI?",
-      a: "Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.",
+      a: "Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.",
       link: { tekst: "Jak sprawdzić, czy proces nadaje się do AI", href: "/czy-proces-nadaje-sie-do-ai" },
     },
     // Raty, koszty narzędzi i pilot przeniesione z karty kosztów Współpracy (uwaga Bartka 01.12: karta nieczytelna).

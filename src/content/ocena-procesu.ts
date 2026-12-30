@@ -30,7 +30,7 @@ const SUROWE = {
   metaDescription:
     "Cztery pytania decydują, czy AI przejmie proces w firmie: ile osób, ile godzin, w jakich programach i gdzie musi zostać człowiek. Ocena bez opłat.",
   h1: "Jak sprawdzić, czy proces w firmie da się oddać AI",
-  lead: "O tym, czy proces da się oddać AI, decydują cztery pytania. Ile osób się nim zajmuje? Ile godzin tygodniowo to trwa? W jakich programach to się dzieje? Gdzie musi zostać człowiek, który sprawdza albo zatwierdza wynik? Te same pytania zadaje ocena jednego procesu LessManual i od razu daje werdykt.",
+  lead: "O tym, czy proces da się oddać AI, decydują cztery pytania. Ile osób się nim zajmuje? Ile godzin tygodniowo to trwa? W jakich programach to się dzieje? Gdzie musi zostać człowiek, który sprawdza albo zatwierdza wynik? W ocenie LessManual odpowiadasz na trzy pierwsze, a werdykt od razu wskazuje miejsce człowieka.",
   werdyktyWstep: "Werdykt jest jeden z trzech:",
   werdykty: [
     "AI przejmie tę pracę: system robi ją od początku do końca, a człowiek sprawdza i zatwierdza wynik.",

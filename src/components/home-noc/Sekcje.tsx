@@ -5,6 +5,7 @@ import { LeadFormLazy } from "@/components/home/LeadFormLazy";
 import { OpenDetailsOnHash } from "@/components/home/OpenDetailsOnHash";
 import { HOME_V4, LICZBY_HERO, type Opinia } from "@/content/home-v4";
 import { NARZEDZIA, SCIEZKA_NARZEDZIA } from "@/content/narzedzia";
+import { PRZERWA, trwaPrzerwa } from "@/content/przerwa";
 import { LINKS } from "@/content/site";
 import { bezLamania, NAPISY_NOC } from "@/content/strona-noc";
 import { twardeSpacje } from "@/lib/twarde-spacje";
@@ -24,7 +25,7 @@ export function Glos() {
             <img src={opinia.zdjecie.src} alt="" width={52} height={52} loading="lazy" />
             <span className={styles.podpis}>
               <span>
-                {opinia.autor}, {opinia.zrodlo}
+                {opinia.autor}, {opinia.zrodlo} {opinia.oCzym}
               </span>
               <Gwiazdki />
             </span>
@@ -301,6 +302,11 @@ export function Formularz() {
           </h2>
           <p>{linia}</p>
           <p className={styles.stan}>{odpowiedz}</p>
+          {trwaPrzerwa() ? (
+            <p className={styles.przerwa} data-qa="przerwa">
+              {twardeSpacje(PRZERWA.zdanie)}
+            </p>
+          ) : null}
           {/* Zdjęcie przy słowach Bartka (Bartek 30.12): małe, bo duże jest na pierwszym ekranie. Ten sam plik co tam na telefonie. */}
           <div className={styles.odemnie} data-qa="formularz-osoba">
             <img src="/strona/bartek-640.webp" alt={HOME_V4.hero.plakatFilmu.alt} width={640} height={800} loading="lazy" />

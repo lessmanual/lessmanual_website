@@ -43,6 +43,9 @@ const serviceSchema = generateServiceSchema({
   url: SITE_URL,
 });
 
+// Zdanie o przerwie przy formularzu zależy od daty (przerwa.ts), więc strona odświeża się co godzinę.
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <>

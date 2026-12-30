@@ -219,7 +219,11 @@ test.describe("przycisk nagłówka a pasek mobilny 390", () => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
     await przewinDo(page, "opinie");
-    expect(await page.locator(DO_GORY).evaluate((el) => getComputedStyle(el).display)).toBe("none");
+    await expect(page.locator(DO_GORY)).toHaveCSS("display", "none");
+    // Pasek z menu wraca dopiero od 1024 px, więc na tablecie nie ma dwóch „Umów rozmowę” naraz.
+    await page.evaluate(() => window.scrollBy({ top: -300, behavior: "instant" }));
+    await expect(page.locator('[data-qa="pasek-mobilny"]')).toHaveAttribute("data-widoczny", "true");
+    await expect(page.locator('[data-qa="naglowek-umow"]')).not.toBeInViewport();
   });
 });
 

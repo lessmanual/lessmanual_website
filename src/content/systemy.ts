@@ -152,7 +152,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "co miesiąc pokazujemy, co weszło na stronę.",
     ],
     afterList:
-      "W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów (raport z 21.09.2026).",
+      "W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów.",
     effect:
       "Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (raport z 21.09.2026). W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów.",
     faq: [

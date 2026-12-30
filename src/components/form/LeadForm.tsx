@@ -28,6 +28,7 @@ import {
   type Trasa,
   type TrasaZKalendarzem,
 } from "@/content/formularz";
+import { PRZERWA, trwaPrzerwa } from "@/content/przerwa";
 import { LINKS } from "@/content/site";
 import { trackEvent, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
 import { twardeSpacje } from "@/lib/twarde-spacje";
@@ -237,7 +238,16 @@ export function LeadForm() {
     if (poprzedni === null || poprzedni === kluczEkranu) {
       return;
     }
-    naglowekRef.current?.focus();
+    // Sam fokus przewijał tylko do nagłówka pytania, więc na telefonie „Pytanie 5 z 7” i podpowiedź z ceną zostawały nad
+    // ekranem (przegląd 30.12). Pokazujemy kartę od góry, gdy jej początek jest nad ekranem albo pytanie pod nim.
+    const naglowek = naglowekRef.current;
+    naglowek?.focus({ preventScroll: true });
+    const karta = document.getElementById("formularz-karta");
+    if (!naglowek || !karta) return;
+    const pasek = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (karta.getBoundingClientRect().top < pasek || naglowek.getBoundingClientRect().bottom > window.innerHeight) {
+      karta.scrollIntoView({ block: "start" });
+    }
   }, [kluczEkranu]);
 
   // Wstępne zaznaczenie pytania o decyzję z `?droga=A|B|C`, raz po zamontowaniu (bez useSearchParams, żeby
@@ -1055,6 +1065,7 @@ export function LeadForm() {
               {EKRAN_DUZA_FIRMA.naglowek}
             </h2>
             <p className={styles.tekst}>{EKRAN_DUZA_FIRMA.tekst[autoodpowiedz]}</p>
+            {trwaPrzerwa() ? <p className={styles.tekst}>{PRZERWA.zdanie}</p> : null}
           </div>
         );
       case "droga":

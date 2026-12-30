@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
     // Stara oferta (/oferta/*) zastąpiona stroną systemów (11.11.2026). Kolejność ma znaczenie:
     // konkretne adresy przed catch-allem /oferta/:path*.
     return [
+      // Przyciski w 18 starych wpisach bloga prowadziły do stron, których nie ma (przegląd 30.12).
+      { source: "/chatbot-ai", destination: "/kontakt", statusCode: 301 },
+      { source: "/offer-generator", destination: "/kontakt", statusCode: 301 },
+      { source: "/seo-content", destination: "/kontakt", statusCode: 301 },
+      { source: "/ai-sdr", destination: "/kontakt", statusCode: 301 },
+      { source: "/voice-agent", destination: "/kontakt", statusCode: 301 },
       { source: "/oferta", destination: "/systemy", statusCode: 301 },
       {
         source: "/oferta/hot-lead-catcher",
