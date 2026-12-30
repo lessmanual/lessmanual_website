@@ -8,10 +8,10 @@ import styles from "./strona.module.css";
 const PORTRET = {
   src: "/strona/bartek-1280.webp",
   srcSet: "/strona/bartek-640.webp 640w, /bartek-2026-12.webp 960w, /strona/bartek-1280.webp 1280w",
-  sizes: "(max-width: 760px) 212px, 37vw",
+  sizes: "(max-width: 760px) 212px, 54vw",
 };
 
-// Pierwszy ekran: jasny stopień z tytułem na pierwszym planie, zdjęcie Bartka mniejsze i przyciemnione za nim.
+// Pierwszy ekran: jasny stopień z tytułem na pierwszym planie, zdjęcie Bartka za nim, do krawędzi ekranu.
 export function Wejscie() {
   const { hero } = HOME_V4;
   preload(PORTRET.src, { as: "image", fetchPriority: "high", imageSrcSet: PORTRET.srcSet, imageSizes: PORTRET.sizes });

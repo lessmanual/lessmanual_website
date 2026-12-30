@@ -112,8 +112,8 @@
   }
 }
 
-/* Pierwszy ekran: tytuł w jasnym stopniu jest najważniejszy, a zdjęcie stoi za nim: mniejsze, ciemniejsze i z miękkim
-   brzegiem (Bartek 30.12). Proporcje są zamknięte na zatwierdzonym kadrze
+/* Pierwszy ekran: tytuł w jasnym stopniu jest najważniejszy, a zdjęcie stoi za nim. Zdjęcie ma pełny kontrast i
+   dochodzi do krawędzi ekranu, bo przyciemnione i odsunięte traciło charakter (Bartek 30.12). Proporcje są zamknięte na zatwierdzonym kadrze
    16:10 (Bartek 30.12): w wyższym oknie ekran nie rośnie, bo zdjęcie skalowało się z wysokością i twarz zajmowała pół
    strony. Pod spodem widać wtedy początek sekcji z systemami. */
 .wejscie {
@@ -128,23 +128,21 @@
 
 .portret {
   position: absolute;
-  right: 1.5vw;
-  bottom: 0;
-  height: 72%;
+  right: 0;
+  top: 0;
+  /* Drugi próg: w niskim oknie zdjęcie trzyma skalę i ucina się od dołu. */
+  height: max(104%, 62vw);
   width: auto;
   max-width: none;
-  filter: brightness(0.72) saturate(0.78);
-  mask-image:
-    linear-gradient(transparent, #000 12%),
-    linear-gradient(90deg, transparent, #000 24%, #000 86%, transparent);
-  mask-composite: intersect;
+  filter: contrast(1.04);
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
 }
 
 .stopien {
   position: relative;
   display: grid;
   gap: 20px;
-  width: 62vw;
+  width: 60vw;
   padding: clamp(28px, 3.4vw, 56px) clamp(28px, 4vw, 64px) clamp(28px, 3.4vw, 52px) var(--bok);
   background: var(--jasny);
   color: var(--noc);
@@ -924,6 +922,13 @@
     padding-top: 68px;
   }
 
+  /* Niżej niż na laptopie, żeby „Umów rozmowę” w nagłówku nie wchodziło na głowę. */
+  .portret {
+    top: 46px;
+    mask-image: linear-gradient(transparent, #000 9%), linear-gradient(90deg, transparent, #000 22%);
+    mask-composite: intersect;
+  }
+
   .stopien {
     gap: 14px;
     padding-block: 26px 24px;
@@ -977,7 +982,7 @@
 @media (min-width: 1440px) {
   .stopien {
     --lewy: calc((100vw - 1296px) / 2);
-    width: calc(816px + var(--lewy));
+    width: calc(800px + var(--lewy));
     padding-left: var(--lewy);
   }
 }
@@ -1002,7 +1007,7 @@
     display: block;
     min-height: 0;
     /* Zdjęcie oddaje miejsce tytułowi, żeby „Umów rozmowę” było widać także na niskim telefonie i nad banerem zgody. */
-    --zdjecie: clamp(150px, calc(100svh - var(--tekst, 480px) - var(--baner, 0px)), min(54vw, 300px));
+    --zdjecie: clamp(150px, calc(100svh - var(--tekst, 480px) - var(--baner, 0px)), min(68vw, 300px));
     padding-top: var(--zdjecie);
   }
 
@@ -1010,9 +1015,10 @@
     top: 52px;
     right: 0;
     bottom: auto;
-    width: calc(var(--zdjecie) * 1.04);
+    width: calc(var(--zdjecie) * 1.08);
     height: auto;
-    filter: brightness(0.8) saturate(0.82);
+    mask-image: linear-gradient(transparent, #000 12%), linear-gradient(90deg, transparent, #000 22%);
+    mask-composite: intersect;
   }
 
   .stopien h1 {

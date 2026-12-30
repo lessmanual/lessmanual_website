@@ -106,8 +106,11 @@ test.describe("proporcje pierwszego ekranu", () => {
       );
       if (!ekran || !zdjecie || !tytul) throw new Error("brak pierwszego ekranu");
       expect(ekran.width / ekran.height).toBeCloseTo(1.6, 1);
-      // Zdjęcie jest na drugim planie (Bartek 30.12): do 3/4 wysokości ekranu, a tytuł jest od niego szerszy.
-      expect(zdjecie.height / ekran.height).toBeLessThanOrEqual(0.75);
+      // Bartek 30.12: twarz nie jest najważniejsza, ale zdjęcie ma charakter. Skala do 105% ekranu (było 118%), do prawej
+      // krawędzi, a tytuł zajmuje więcej niż jedną trzecią wysokości.
+      expect(zdjecie.height / ekran.height).toBeLessThanOrEqual(1.05);
+      expect(Math.round(zdjecie.x + zdjecie.width)).toBe(vp.width);
+      expect(tytul.height / ekran.height).toBeGreaterThan(0.34);
       // Twarz zaczyna się w około 30% szerokości zdjęcia.
       expect(tytul.x + (await page.locator("h1").evaluate((el) => {
         const zakres = document.createRange();
