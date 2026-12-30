@@ -325,7 +325,14 @@ test.describe("narzędzia", () => {
     const linki = page.locator('[data-qa="narzedzia"] [data-qa="narzedzie"]');
     await expect(linki).toHaveText(NARZEDZIA.lista.map((n) => twardeSpacje(n.tytul)));
     for (const n of NARZEDZIA.lista) expect((await page.request.get(n.href)).ok()).toBe(true);
-    await expect(page.locator('[data-qa="narzedzia-wszystkie"]')).toHaveAttribute("href", "/narzedzia");
+    const przycisk = page.locator('[data-qa="narzedzia-wszystkie"]');
+    await expect(przycisk).toHaveAttribute("href", "/narzedzia");
+    // Bartek 30.12: przycisk, nie zwykły link. Stoi przed listą, więc na telefonie widać go od razu pod opisem.
+    expect((await przycisk.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect((await przycisk.boundingBox())!.y).toBeLessThan((await linki.last().boundingBox())!.y);
+    await przycisk.click();
+    await expect(page).toHaveURL(/\/narzedzia$/, { timeout: 20_000 });
+    await page.goBack();
     await expect(page.locator('nav[aria-label="Główna nawigacja"] a[href="/narzedzia"]')).toHaveCount(1);
     await expect(page.locator('footer a[href="/narzedzia"]')).toHaveCount(1);
   });

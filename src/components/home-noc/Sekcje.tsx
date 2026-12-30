@@ -223,7 +223,7 @@ export function Opinie() {
   );
 }
 
-// Polecenia i prompty obiecane pod rolkami i karuzelami (Bartek 30.12: link do nich musi być na stronie).
+// Polecenia i prompty obiecane pod rolkami i karuzelami (Bartek 30.12: na stronie głównej ma być do nich przycisk).
 export function Narzedzia() {
   return (
     <section className={`${styles.sekcja} ${styles.narzedzia}`} aria-labelledby="narzedzia-title" data-qa="narzedzia">
@@ -231,6 +231,9 @@ export function Narzedzia() {
         <div className={styles.glowka}>
           <h2 id="narzedzia-title">{NARZEDZIA.h1}</h2>
           <p>{twardeSpacje(NARZEDZIA.lead)}</p>
+          <Link href={SCIEZKA_NARZEDZIA} className={styles.btn} data-qa="narzedzia-wszystkie">
+            {NAPISY_NOC.wszystkieNarzedzia}
+          </Link>
         </div>
         <ul>
           {NARZEDZIA.lista.map((n) => (
@@ -240,11 +243,6 @@ export function Narzedzia() {
               </Link>
             </li>
           ))}
-          <li>
-            <Link href={SCIEZKA_NARZEDZIA} data-qa="narzedzia-wszystkie">
-              {NAPISY_NOC.wszystkieNarzedzia}
-            </Link>
-          </li>
         </ul>
       </div>
     </section>

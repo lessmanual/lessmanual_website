@@ -12,7 +12,7 @@ export const NAPISY_NOC = utwardz({
   wlaczDzwiek: "Włącz dźwięk",
   wycisz: "Wycisz",
   zamknijFilm: "Zamknij film",
-  wszystkieNarzedzia: "Zobacz, co jest w każdym z nich",
+  wszystkieNarzedzia: "Zobacz wszystkie narzędzia",
   tytulFilmuHero: "Kim jesteśmy i jak zaczynamy",
   altFirmy: "Firma widziana z góry po zmroku: recepcja, marketing, sprzedaż, operacje i logistyka",
   altSortowni: "Sortownia: koperty, telefony, dokumenty i paczki rozjeżdżają się na pięć torów",

@@ -798,12 +798,9 @@
   color: var(--copper-strong);
 }
 
-.narzedzia li:last-child a {
-  background: none;
-  font-size: 19px;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
+.narzedzia .btn {
+  justify-self: start;
+  margin-top: 10px;
 }
 
 /* Pytania */
