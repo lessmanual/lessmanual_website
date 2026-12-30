@@ -3,7 +3,7 @@
 > Ile kosztuje system AI, co jeśli nie zadziała, co z danymi i RODO oraz ile zajmie uruchomienie. Odpowiedzi na pytania, które słyszymy od właścicieli firm.
 
 > Source: https://www.lessmanual.ai/faq
-> Generated: 2026-12-12T14:16:03.148Z
+> Generated: 2026-12-30T01:11:05.134Z
 
 ---
 
@@ -41,6 +41,10 @@ Czym jest Mapa AI firmy?
 
 To pełny obraz Twojej firmy i plan systemów na kwartał i rok, gdy nie wiesz, od którego procesu zacząć. Cenę podajemy na piśmie po rozmowie i w całości odliczamy ją od pierwszego wdrożenia. Żeby zacząć, zaznacz w formularzu „Nie wiem, od czego zacząć”.
 
+Skąd mam wiedzieć, czy moją pracę da się oddać AI?
+
+Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
+
 Jak wygląda płatność?
 
 Za wdrożenie płacisz 35% przy zamówieniu, 35% po działającej demonstracji i 30% po odbiorze. Opieka to stała kwota miesięczna z oferty. Koszty narzędzi i modeli AI pokrywasz osobno, a ich poziom znasz z oferty. Koszt szybkiego pilota podajemy na rozmowie i odliczamy go od wdrożenia.
@@ -59,7 +63,7 @@ Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapis
 
 Ile trwa uruchomienie pierwszego systemu?
 
-Szybki pilot trwa dwa tygodnie. Mapę AI firmy oddajemy w ciągu 5 dni roboczych od ostatniej rozmowy. Termin wdrożenia zapisujemy w zakresie, osobno dla tego, co zależy od nas, i tego, co zależy od Ciebie.
+Szybki pilot trwa dwa tygodnie. Mapę AI firmy oddajemy w ciągu 5 dni roboczych od ostatniej rozmowy. Termin wdrożenia zapisujemy w zakresie, osobno dla tego, co zależy od nas, i tego, co zależy od Ciebie. [Jak pracujemy: czas wdrożenia, model AI, dane i programy](https://www.lessmanual.ai/jak-pracujemy)
 
 Co z moimi danymi i RODO?
 

@@ -7,11 +7,12 @@ import styles from "./LeadFormLazy.module.css";
 // Formularz (z biblioteką Motion) ładujemy osobnym kawałkiem JS po hydratacji strony,
 // żeby nie konkurował z pierwszym ekranem o pasmo i procesor (budżet LCP mobile 2,5 s).
 // Formularz jest na końcu strony i nie niesie treści dla Google, więc SSR nie jest potrzebny.
-// Zastępczy ekran startowy ma ten sam wygląd co pierwszy ekran formularza (bez skoku układu).
+// Zastępczy ekran startowy ma ten sam wygląd co pierwszy ekran formularza (bez skoku układu) i to samo id, żeby
+// „Zacznij od Mapy AI” kliknięte przed doczytaniem formularza też przewijało do karty (przejdzDoFormularza).
 const LeadForm = dynamic(() => import("@/components/form/LeadForm").then((m) => m.LeadForm), {
   ssr: false,
   loading: () => (
-    <section className={styles.placeholder} aria-label="Formularz kwalifikujący" aria-busy="true">
+    <section id="formularz-karta" className={styles.placeholder} aria-label="Formularz kwalifikujący" aria-busy="true">
       <p className={styles.podpowiedz}>{START.podpowiedz}</p>
     </section>
   ),

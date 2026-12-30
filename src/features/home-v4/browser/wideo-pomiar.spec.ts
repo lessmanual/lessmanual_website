@@ -48,7 +48,7 @@ async function zdarzeniaWideo(page: Page): Promise<ZdarzenieWideo[]> {
 // Klik przed hydratacją przepada, a hook pomiaru podpina się razem z nią; `data-gotowe` pojawia się po hydratacji.
 async function poHydratacji(page: Page): Promise<void> {
   await page.goto("/");
-  await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+  await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
 }
 
 // Chromium z Playwrighta nie ma kodeka H.264, więc nie odtworzy plików mp4 strony. Pomiar reaguje na zdarzenia elementu
@@ -114,10 +114,8 @@ test.describe("pomiar wideo w GA4", () => {
   test("film współpracy po zgodzie daje wideo_start z film=wspolpraca", async ({ page }) => {
     await przygotuj(page, true);
     await poHydratacji(page);
-    const ramka = page.locator('#wspolpraca [data-qa="film-ramka"]');
-    await ramka.scrollIntoViewIfNeeded();
-    await ramka.locator('[data-qa="odtworz"]').click();
-    await ramka.locator("video").evaluate((wideo) => {
+    await page.locator('[data-qa="film-wspolpracy"]').click();
+    await page.locator('[data-qa="kino"]:visible video').evaluate((wideo) => {
       Object.defineProperty(wideo, "duration", { configurable: true, value: 57 });
       let czas = 0;
       Object.defineProperty(wideo, "currentTime", { configurable: true, get: () => czas, set: (v: number) => (czas = v) });
@@ -133,23 +131,23 @@ test.describe("pomiar wideo w GA4", () => {
     expect(start?.params).toMatchObject({ film: "wspolpraca", wersja: "wspolpraca-v2-169.mp4" });
   });
 
-  test("zmiana systemu (zamknięcie panelu) pauzuje jego film",async ({ page }) => {
+  test("zamknięcie okna pauzuje film systemu", async ({ page }) => {
     await przygotuj(page, true);
     await poHydratacji(page);
-    await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
     await kliknijPokoj(page, "telefony");
-    const wideoTelefonow = page.locator('[data-qa="panel-dzialu"][data-dzial="telefony"] video');
-    await expect(wideoTelefonow).toBeVisible();
-    await wideoTelefonow.evaluate((wideo) => {
-      if (!(wideo instanceof HTMLVideoElement)) throw new Error("to nie jest video");
+    await page.locator('[data-qa="panel-dzialu"]:visible [data-qa="film-systemu"]').click();
+    const wideo = page.locator('[data-qa="kino"]:visible video');
+    await expect(wideo).toHaveAttribute("src", /recepcja-v2-169\.mp4$/);
+    await wideo.evaluate((el) => {
+      if (!(el instanceof HTMLVideoElement)) throw new Error("to nie jest video");
       Reflect.set(window, "__pauzy", 0);
-      wideo.pause = () => {
+      el.pause = () => {
         Reflect.set(window, "__pauzy", Number(Reflect.get(window, "__pauzy")) + 1);
       };
     });
-    // „Inny system” zamyka panel (na telefonie jedyna droga do zmiany systemu); klik w inny pokój na desktopie ma ten sam skutek.
-    await page.locator('[data-qa="panel-dzialu"]:visible [data-qa="inny-dzial"]').click();
-    await expect(page.locator('[data-qa="panel-dzialu"]:visible')).toHaveCount(0);
-    expect(await page.evaluate(() => Reflect.get(window, "__pauzy"))).toBeGreaterThanOrEqual(1);
+    await page.locator('[data-qa="zamknij-film"]:visible').click();
+    await expect(page.locator('[data-qa="kino"]:visible')).toHaveCount(0);
+    // Zdarzenie „close” okna przychodzi chwilę po jego zamknięciu.
+    await expect.poll(() => page.evaluate(() => Number(Reflect.get(window, "__pauzy")))).toBeGreaterThanOrEqual(1);
   });
 });

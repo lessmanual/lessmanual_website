@@ -3,7 +3,7 @@
 > Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
 
 > Source: https://www.lessmanual.ai/systemy/odczyt-dokumentow
-> Generated: 2026-12-28T15:56:59.633Z
+> Generated: 2026-12-30T01:11:00.741Z
 
 ---
 
@@ -14,8 +14,6 @@ Działa w zakładzie recyklingu od kwietnia 2026
 System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. LessManual zbudował go dla zakładu recyklingu: od kwietnia do grudnia 2026 system wpisał 325 dokumentów przyjęcia.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
-
-![](https://www.lessmanual.ai/wideo/systemy/logistyka/logistyka-v2-169.webp)
 
 Co mówi lektor
 

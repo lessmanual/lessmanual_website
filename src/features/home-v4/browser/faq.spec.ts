@@ -20,7 +20,7 @@ for (const vp of [
   test.describe(`faq ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: vp.width === 390 });
 
-    test("jest dokładnie jeden JSON-LD FAQPage z 7 pytaniami v4", async ({ page }) => {
+    test("jest dokładnie jeden JSON-LD FAQPage z pytaniami z tekstów", async ({ page }) => {
       await page.goto("/");
       const faq = await page.locator('script[type="application/ld+json"]').evaluateAll((els) =>
         els.map((el) => JSON.parse(el.textContent ?? "null")).filter((j) => j?.["@type"] === "FAQPage"),
@@ -38,9 +38,9 @@ for (const vp of [
       await expect(page.locator(`${SEKCJA} a[href="#formularz"]`)).toHaveCount(0);
     });
 
-    test("link Gwarancji z Współpracy otwiera pytanie o obietnicę", async ({ page }) => {
+    test("link z sekcji „Efekt zapisany przed startem” otwiera pytanie o obietnicę", async ({ page }) => {
       await page.goto("/");
-      const link = page.locator(`#wspolpraca a[href="#pytanie-obietnica"]`);
+      const link = page.locator(`[data-qa="umowa"] a[href="#pytanie-obietnica"]`);
       await link.scrollIntoViewIfNeeded();
       await link.click();
       await expect(page.locator("details#pytanie-obietnica")).toHaveAttribute("open", "");

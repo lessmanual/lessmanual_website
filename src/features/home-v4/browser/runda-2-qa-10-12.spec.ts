@@ -92,22 +92,6 @@ test.describe("/kontakt (N3)", () => {
   });
 });
 
-test.describe("hero: zachęta „Obejrzyj film” to przycisk (N4)", () => {
-  test("klik w zachętę startuje film, a czytnik ekranu ma jeden przycisk", async ({ page }) => {
-    await zDecyzjaOCookies(page);
-    await page.goto("/");
-    const zacheta = page.locator('[data-qa="hero-zacheta"]');
-    await expect(zacheta).toBeVisible();
-    expect(await zacheta.evaluate((el) => el.tagName)).toBe("BUTTON");
-    expect(await zacheta.evaluate((el) => getComputedStyle(el).cursor)).toBe("pointer");
-    await expect(zacheta).toHaveAttribute("aria-hidden", "true");
-    await expect(zacheta).toHaveAttribute("tabindex", "-1");
-    await zacheta.click();
-    await expect(page.locator('[data-qa="hero-film-ekran"]')).toHaveAttribute("data-gra", "tak");
-    await expect(page.locator('[data-qa="hero-odtworz"]')).toHaveCount(0);
-    await expect(zacheta).toBeHidden();
-  });
-});
 
 test.describe("strony statyczne: H1 600 i odstęp listy na 404 (wada 17, N9)", () => {
   for (const adres of ["/o-nas", "/jak-pracujemy", "/faq", "/legal/polityka-prywatnosci", "/legal/polityka-cookies", "/legal/regulamin", "/nie-ma-takiej-strony"]) {

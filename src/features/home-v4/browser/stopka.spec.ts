@@ -36,7 +36,7 @@ for (const vp of [
         zaladowania += 1;
       });
       await page.goto("/");
-      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
       expect(logistyka).toBeDefined();
       const link = page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" });
       await expect(link).toHaveAttribute("href", "/#system-logistyka");
@@ -48,7 +48,7 @@ for (const vp of [
     test("ten sam link działu działa drugi raz po zmianie działu w rzucie", async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto("/");
-      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
       const link = page.locator(STOPKA).getByRole("link", { name: logistyka?.label ?? "brak" });
       await link.click();
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
@@ -77,7 +77,7 @@ for (const vp of [
       await expect(page.locator(PANEL)).toHaveAttribute("data-dzial", "logistyka");
       await page.goto("/o-nas");
       await page.goto("/#dzialy");
-      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
       await expect(page).toHaveURL(/\/#systemy$/);
       await expect
         .poll(() => page.locator("#systemy").evaluate((el) => Math.round(el.getBoundingClientRect().top)), { timeout: 6000 })

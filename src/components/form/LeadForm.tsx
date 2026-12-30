@@ -246,7 +246,8 @@ export function LeadForm() {
   // przeładowują stronę, więc nowy parametr i tak trafia tutaj przy montowaniu.
   useEffect(() => {
     const droga = new URLSearchParams(window.location.search).get("droga");
-    setZMapa(droga === "B");
+    // Tylko włącza: klik w link sprzed zamontowania formularza (kolejka prefill) też mógł już pokazać zdanie o Mapie.
+    if (droga === "B") setZMapa(true);
     const idOdpowiedzi = odpowiedzDlaDrogi(droga);
     if (idOdpowiedzi === null) {
       return;

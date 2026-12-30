@@ -80,9 +80,8 @@ test.describe("cele dotyku 44 px na telefonie", () => {
     expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 
-  test("zachęta do filmu w hero", async ({ page }) => {
+  test("„Obejrzyj film” na pierwszym ekranie", async ({ page }) => {
     await page.goto("/");
-    const zacheta = page.locator('[class*="zacheta"]').first();
-    expect((await zacheta.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    expect((await page.locator('[data-qa="hero-odtworz"]').boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 });
