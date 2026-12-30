@@ -145,11 +145,15 @@ for (const vp of [
       await expect(przycisk).toBeHidden();
       await przewinDo(page, "opinie");
       if (telefon) {
-        // Audyt 09.12: poniżej 1024 px przycisk nie istnieje (zasłaniał treść nad paskiem mobilnym), a pasek
-        // „Umów rozmowę” zostaje jedyną stałą akcją na dole ekranu.
-        await expect(przycisk).toBeHidden();
+        // Bartek 30.12: na telefonie też ma być powrót na górę. Stoi w pasku obok „Umów rozmowę”, a okrągły przycisk
+        // znika, bo nad paskiem zasłaniał treść (audyt 09.12).
         await expect(page.locator('[data-qa="pasek-mobilny"]')).toHaveAttribute("data-widoczny", "true");
-        expect(await przycisk.evaluate((el) => getComputedStyle(el).display)).toBe("none");
+        await expect(przycisk).toBeHidden();
+        const wPasku = page.locator('[data-qa="pasek-do-gory"]');
+        await expect(wPasku).toBeInViewport({ ratio: 1 });
+        expect((await wPasku.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+        await wPasku.click();
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
         return;
       }
       await expect(przycisk).toBeVisible();
@@ -163,9 +167,19 @@ for (const vp of [
       await expect(przycisk).toBeHidden();
     });
 
+    test("przycisk do góry działa też na podstronie", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await zDecyzjaOCookies(page);
+      await page.goto("/narzedzia/prompty");
+      const przycisk = page.locator(DO_GORY);
+      await expect(przycisk).toBeHidden();
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await expect(przycisk).toBeInViewport({ ratio: 1 });
+      await przycisk.click();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    });
+
     test("przycisk do góry nie zasłania banera cookies", async ({ page }) => {
-      // Na telefonie przycisku nie ma (poniżej 1024 px), więc nie ma czego zasłaniać.
-      test.skip(telefon, "przycisk do góry istnieje od 1024 px");
       await page.goto("/");
       const baner = page.locator('[role="region"].lm-cookie-banner');
       await expect(baner).toBeVisible();

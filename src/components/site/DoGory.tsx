@@ -3,9 +3,11 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import styles from "./DoGory.module.css";
+import { wrocNaPoczatek } from "./przewinNaGore";
 
 // Przycisk „do góry” (uwaga Bartka 30.11). Pojawia się po przewinięciu 1,5 wysokości ekranu, w prawym dolnym rogu.
-// Nie zasłania paska mobilnego ani banera cookies: gdy któryś jest na dole ekranu, przycisk staje nad nim.
+// Nie zasłania banera cookies: staje nad nim. Gdy na dole jest pasek mobilny strony głównej, strzałka jest w pasku,
+// a ten przycisk znika (CSS).
 // Na telefonie chowa się też, gdy w widoku jest formularz (QA 08.12): w prawym dolnym rogu zasłaniał prawy brzeg
 // odpowiedzi. Wybrałem schowanie, nie przesunięcie, bo w formularzu przycisk nie jest potrzebny, a każde przesunięcie
 // nadal leżałoby na polach odpowiedzi.
@@ -69,14 +71,6 @@ export function DoGory() {
     };
   }, []);
 
-  const doGory = () => {
-    const bezRuchu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: bezRuchu ? "instant" : "smooth" });
-    // Fokus wraca na początek strony (logo w nagłówku), bo przycisk zaraz się schowa.
-    const logo = document.querySelector("header a");
-    if (logo instanceof HTMLElement) logo.focus({ preventScroll: true });
-  };
-
   // matchMedia przy renderze: komponent jest kliencki, ale SSR go renderuje; widoczny=false na serwerze, więc bez rozjazdu.
   const pokaz = widoczny && !(wFormularzu && window.matchMedia(TELEFON).matches);
 
@@ -89,7 +83,7 @@ export function DoGory() {
       aria-label="Przewiń do góry strony"
       inert={!pokaz}
       style={przeszkoda > 0 ? { bottom: `${przeszkoda + ODSTEP_NAD_PRZESZKODA}px` } : undefined}
-      onClick={doGory}
+      onClick={wrocNaPoczatek}
     >
       <ArrowUp size={22} aria-hidden="true" />
     </button>

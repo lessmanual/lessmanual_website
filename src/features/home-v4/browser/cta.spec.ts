@@ -32,8 +32,8 @@ test.describe("pasek 390", () => {
     // Przykład zamówienia: hero jest już całkiem poza ekranem.
     await przewinDo(page, '[data-qa="przyklad"]');
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
-    await expect(pasek.locator("button")).toHaveText(HOME_V4.cta.pasek);
-    const przycisk = await pasek.locator("button").boundingBox();
+    await expect(pasek.locator("button").first()).toHaveText(HOME_V4.cta.pasek);
+    const przycisk = await pasek.locator("button").first().boundingBox();
     expect(przycisk?.height ?? 0).toBeGreaterThanOrEqual(44);
     await przewinDo(page, "#formularz");
     await expect(pasek).toHaveAttribute("data-widoczny", "false");

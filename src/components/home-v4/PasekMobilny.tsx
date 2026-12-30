@@ -1,6 +1,8 @@
 "use client";
 
+import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { wrocNaPoczatek } from "@/components/site/przewinNaGore";
 import { HOME_V4 } from "@/content/home-v4";
 import { czytajZapisZgodyCookies, ZDARZENIE_ZGODY_COOKIES } from "@/lib/consent";
 import { przejdzDoFormularza } from "./przejdzDoFormularza";
@@ -89,6 +91,16 @@ export function PasekMobilny() {
       >
         <button type="button" className={`lm-btn lm-btn--primary ${styles.przycisk}`} onClick={() => przejdzDoFormularza()}>
           {HOME_V4.cta.pasek}
+        </button>
+        {/* Powrót na górę w pasku, a nie nad nim, żeby nie zasłaniał treści (Bartek 30.12). */}
+        <button
+          type="button"
+          className={styles.doGory}
+          data-qa="pasek-do-gory"
+          aria-label="Przewiń do góry strony"
+          onClick={wrocNaPoczatek}
+        >
+          <ArrowUp size={22} aria-hidden="true" />
         </button>
       </div>
       {/* Miejsce pod stopką równe wysokości paska, żeby pasek nie zasłaniał ostatnich linii strony. */}
