@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-30T01:10:57.265Z
+> Generated: 2026-12-30T08:24:04.871Z
 
 ---
 
@@ -38,6 +38,8 @@ Recepcja
 
 Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
 
+Zbudowany dla poradni medycznej, oddany 21.09.2026
+
 #### Czego nie zrobi
 
 -   Nie udziela porad i nie daje rabatów.
@@ -50,13 +52,13 @@ Co mówi lektor
 
 Dzwoni klient, a wszyscy są zajęci. Po czwartym sygnale dzwoni już gdzie indziej. Dzień dobry, tu asystentka AI. W czym mogę pomóc? Chciałam przełożyć wizytę z czwartku. W piątek mam wolne o 10:30 albo o 14:00. Która godzina Pani pasuje? 10:30. Przełożone na piątek, 10:30. Agent umawia i przekłada wizyty w Twoim kalendarzu. Na pytania o usługi odpowiada z wiedzy Twojej firmy. Od razu mówi, że jest asystentem AI. Nie udziela porad i nie obiecuje rabatów. Sprawę spoza swojej listy przekazuje zespołowi, już opisaną. Odbiera w godzinach, które ustalisz, także wieczorem. A rano masz listę rozmów i spraw do załatwienia. Zacznij od listy spraw, które dziś załatwiacie przez telefon.
 
-Zbudowany dla poradni medycznej, oddany 21.09.2026
-
 Marketing
 
 ### Treści z pytań Twoich klientów
 
 System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
+
+Działa w sklepie z oświetleniem LED od grudnia 2025
 
 #### Czego nie zrobi
 
@@ -69,13 +71,13 @@ Co mówi lektor
 
 Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa? System zbiera pytania z maili od Twoich klientów i to, co ludzie wpisują w Google. Z nich powstają wpisy na bloga i posty z grafiką. Do tego scenariusze filmów do nagrania albo od razu gotowe krótkie filmy. Pisze na Twoich produktach i cenach, z przykładami z firmy. Nie wymyśla liczb ani opinii. I nic nie wychodzi bez Twojej akceptacji. Raz w tygodniu zatwierdzasz plan, a co miesiąc widzisz w raporcie, które treści przyniosły ruch. Napisz w formularzu pytanie, które klienci zadają Ci najczęściej.
 
-Działa w sklepie z oświetleniem LED od grudnia 2025
-
 Sprzedaż
 
 ### Klienci z powodem do rozmowy
 
 System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
+
+Działa codziennie od 12.10.2026
 
 #### Czego nie zrobi
 
@@ -89,13 +91,13 @@ Co mówi lektor
 
 Twoi handlowcy dzwonią do firm z listy z internetu? Na ślepo i często za późno. Najpierw opisujemy z Tobą profil Twojego klienta i to, gdzie go szukać. Codziennie system przegląda rejestry, przetargi, ogłoszenia o pracę, media społecznościowe i strony firm, także konkurencji. Szuka sygnałów, że firma może teraz kupić. Twój zespół sprzedaży ma w panelu powód kontaktu i ściągawkę przed rozmową. Do tego kontakt do osoby, która decyduje, i to, co rejestry mówią o finansach firmy. Firma bez sygnału nie trafia na listę. Przy każdym sygnale jest źródło i data, więc zespół wie, skąd go mamy. Opisz nam swojego najlepszego klienta, a system codziennie poszuka podobnych.
 
-Działa codziennie od 12.10.2026
-
 Operacje
 
 ### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
 System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
+
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
 
 #### Czego nie zrobi
 
@@ -108,13 +110,13 @@ Co mówi lektor
 
 Klient pisze wieczorem, że potrzebuje towaru na jutro. U Ciebie odpisze ktoś rano. Jeśli pamięta. System czyta SMS-a albo maila i składa zamówienie z produktów z Twojej kartoteki. Czegoś brakuje? Dopytuje klienta. Zamówienie powstaje dopiero, gdy klient je potwierdzi, i trafia do Twojego programu. Pytania o ceny i dostępność też bierze na siebie. Ma twarde zasady. Nie da rabatu i nie obieca terminu. Produktu też nie podmieni bez pytania. Reklamację albo nietypową prośbę od razu przekazuje człowiekowi, z całą rozmową. Widzisz każde zamówienie i każdą rozmowę. Nikt niczego nie przepisuje. Daj znać, jaką drogą dziś przychodzą do Ciebie zamówienia.
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
-
 Logistyka
 
 ### Dokumenty i maile bez przepisywania
 
 System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
+
+Działa w zakładzie recyklingu od kwietnia 2026
 
 #### Czego nie zrobi
 
@@ -127,8 +129,6 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 Co mówi lektor
 
 Ktoś u Ciebie codziennie przepisuje dokumenty z maili i odpisuje na te same pytania? System czyta dokument z maila, na przykład fakturę albo zlecenie, i wpisuje dane do Twojego programu. Gdy czegoś brakuje, prosi nadawcę o uzupełnienie. Na typowe pytania klientów przygotowuje odpowiedź z Twoich danych. Papierowe pismo ze skanera też przeczyta, a potem odłoży z opisem do właściwego folderu. Nie zgaduje. Nieczytelne pole zostawia człowiekowi do sprawdzenia. A maile o pieniądzach i reklamacjach czekają na Twoje kliknięcie. Ty widzisz na jednym ekranie, co już jest w programie, a co czeka na odpowiedź. Wypisz w formularzu dokumenty, które ktoś u Ciebie przepisuje ręcznie.
-
-Działa w zakładzie recyklingu od kwietnia 2026
 
 ## Wiadomość klienta staje się zamówieniem
 
@@ -362,6 +362,17 @@ CreativeDanceRumia, opinia w Google
 > Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!
 
 Maciej Osiecki, opinia w Google
+
+## Narzędzia
+
+Polecenia, prompty i instrukcje, które obiecałem pod rolkami i karuzelami. Każde otwierasz, kopiujesz jednym przyciskiem i wklejasz do swojego czatu.
+
+-   [7 zasad na 2027 dla Twojego asystenta AI](https://www.lessmanual.ai/narzedzia/zasady-2027)
+-   [Rolki bez kamery i bez awatara](https://www.lessmanual.ai/narzedzia/rolki-bez-kamery)
+-   [Ujęcie 3D w darmowym Blenderze z Claude Code](https://www.lessmanual.ai/narzedzia/blender)
+-   [8 rozbudowanych promptów PRO do ChatGPT i Claude](https://www.lessmanual.ai/narzedzia/prompty)
+-   [Poranny dyrektor operacyjny](https://www.lessmanual.ai/zarzad)
+-   [Zobacz, co jest w każdym z nich](https://www.lessmanual.ai/narzedzia)
 
 ## Pytania, które słyszymy przed pierwszą rozmową
 

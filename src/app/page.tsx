@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { FirmaNoca } from "@/components/home-noc/FirmaNoca";
 import { PrzykladZamowienia } from "@/components/home-noc/PrzykladZamowienia";
-import { Formularz, Glos, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
+import { Formularz, Glos, Narzedzia, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
 import styles from "@/components/home-noc/strona.module.css";
-import { Naglowek, Wejscie } from "@/components/home-noc/Wejscie";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { Wejscie } from "@/components/home-noc/Wejscie";
 import { DzialProvider } from "@/components/home-v4/DzialProvider";
 import { PasekMobilny } from "@/components/home-v4/PasekMobilny";
 import { JsonLd } from "@/components/pages/JsonLd";
@@ -58,7 +59,7 @@ export default function Home() {
         <JsonLd key={film.id} data={videoObjectSchema(film)} />
       ))}
       <div className={styles.strona}>
-        <Naglowek />
+        <SiteHeader naZdjeciu />
         <DzialProvider>
           <main>
             <Wejscie />
@@ -70,6 +71,7 @@ export default function Home() {
             <Umowa />
             <Serwery />
             <Opinie />
+            <Narzedzia />
             <Pytania />
             {/* Formularz stoi na końcu, pod pytaniami: kto doczytał, nie przewija w górę. */}
             <Formularz />

@@ -167,11 +167,13 @@ export default function SystemyPage() {
       <JsonLd data={itemList} />
       <SiteHeader />
       <main className={pages.main}>
-        <div className={`lm-container ${styles.glowaSrodek}`}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Systemy" }]} />
-          <h1 className={styles.h1}>{SYSTEMS_INDEX.h1}</h1>
-          <p className={styles.lead}>{SYSTEMS_INDEX.intro}</p>
-          <p className={styles.potwierdzenie}>{HOME_V4.dzialy.potwierdzenie}</p>
+        <div className={pages.glowa}>
+          <div className={`lm-container ${styles.glowaSrodek}`}>
+            <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Systemy" }]} />
+            <h1 className={styles.h1}>{SYSTEMS_INDEX.h1}</h1>
+            <p className={styles.lead}>{SYSTEMS_INDEX.intro}</p>
+            <p className={styles.potwierdzenie}>{HOME_V4.dzialy.potwierdzenie}</p>
+          </div>
         </div>
 
         <section className={styles.sekcja} aria-labelledby="lista-systemow">

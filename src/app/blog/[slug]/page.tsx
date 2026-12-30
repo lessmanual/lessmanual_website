@@ -128,8 +128,9 @@ export default async function BlogPostPage({
       )}
       <SiteHeader />
       <main className={styles.main}>
-        <article className={`lm-container ${styles.head}`}>
-          <div className={styles.narrow}>
+        <article>
+        <div className={styles.glowa}>
+          <div className={`lm-container ${styles.glowaRamka}`}>
             <Breadcrumbs
               items={[
                 { label: "Strona główna", href: "/" },
@@ -169,7 +170,10 @@ export default async function BlogPostPage({
                 )}
               </div>
             </header>
-
+          </div>
+        </div>
+        <div className={`lm-container ${styles.tresc}`}>
+          <div className={styles.narrow}>
             {post.featured_image && (
               <div className={styles.cover}>
                 {/* Lekka okładka webp idzie wprost (lekki-webp.ts); ciężki PNG next/image zmniejsza pod szerokość
@@ -201,6 +205,7 @@ export default async function BlogPostPage({
               <FormCta />
             </aside>
           </div>
+        </div>
         </article>
       </main>
       <SiteFooter />

@@ -60,10 +60,8 @@
 
 .naglowek {
   margin: 0 0 16px;
-  font-size: 24px;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: clamp(30px, 2.8vw, 38px);
+  line-height: 1.02;
   color: var(--ink);
 }
 
@@ -150,7 +148,7 @@
   transform: scale(0.99);
 }
 
-/* Zaznaczenie w kolorze akcentu (turkus jak oczy Bzyka); tło to ten sam turkus rozjaśniony, bez nowego koloru. */
+/* Zaznaczenie w kolorze akcentu; tło to ten sam kolor rozjaśniony. */
 .opcja:has(input:checked) {
   box-shadow: inset 0 0 0 2px var(--sea);
   background: color-mix(in srgb, var(--sea) 10%, var(--surface));

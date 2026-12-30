@@ -647,13 +647,13 @@ export function LeadForm() {
   const kwestia = kwestiaEkranu();
   const jestBlad = bladPytania !== null || bladSerwera !== null;
 
-  const przejscie = reduce
-    ? { initial: false as const, animate: { opacity: 1 }, transition: { duration: 0 } }
-    : {
-        initial: { opacity: 0, x: 14 },
-        animate: { opacity: 1, x: 0 },
-        transition: { duration: 0.22, ease: [0.2, 0, 0, 1] as const },
-      };
+  // Serwer nie zna ustawienia „ogranicz ruch”, więc stan początkowy jest zawsze ten sam (inaczej hydratacja zostawiała
+  // pierwszy krok przesunięty o 14 px). Przy ograniczonym ruchu krok pojawia się od razu.
+  const przejscie = {
+    initial: { opacity: 0, x: 14 },
+    animate: { opacity: 1, x: 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.22, ease: [0.2, 0, 0, 1] as const },
+  };
 
   const przyciskWstecz = (
     <button type="button" className={`lm-btn lm-btn--secondary ${styles.wstecz}`} onClick={wstecz}>

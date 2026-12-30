@@ -5,11 +5,14 @@ import { utwardz } from "@/lib/twarde-spacje";
 
 export const NAPISY_NOC = utwardz({
   kliknijPokoj: "Kliknij pokój",
-  kliknijPokojDalej: "i zobacz, co robi w nim system",
+  kliknijPokojDalej: "i obejrzyj system na filmie",
   nastepnyPokoj: "Następny pokój:",
   calaFirma: "Wróć do całej firmy",
-  obejrzyjFilm: "Obejrzyj film",
+  listaFilmow: "Filmy systemów",
+  wlaczDzwiek: "Włącz dźwięk",
+  wycisz: "Wycisz",
   zamknijFilm: "Zamknij film",
+  wszystkieNarzedzia: "Zobacz, co jest w każdym z nich",
   tytulFilmuHero: "Kim jesteśmy i jak zaczynamy",
   altFirmy: "Firma widziana z góry po zmroku: recepcja, marketing, sprzedaż, operacje i logistyka",
   altSortowni: "Sortownia: koperty, telefony, dokumenty i paczki rozjeżdżają się na pięć torów",

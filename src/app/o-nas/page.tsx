@@ -40,39 +40,41 @@ export default function ONasPage() {
       <JsonLd data={breadcrumb} />
       <SiteHeader />
       <main className={styles.main}>
-        <div className={`lm-container ${styles.head}`}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: ABOUT.title }]} />
-          <h1 className={styles.title}>{ABOUT.title}</h1>
-          <div className={styles.about}>
-            <div className={styles.aboutText}>
-              {ABOUT.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="lm-lead">
-                  {twardeSpacje(paragraph)}
+        <div className={styles.glowa}>
+          <div className={`lm-container ${styles.head}`}>
+            <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: ABOUT.title }]} />
+            <h1 className={styles.title}>{ABOUT.title}</h1>
+            <div className={styles.about}>
+              <div className={styles.aboutText}>
+                {ABOUT.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="lm-lead">
+                    {twardeSpacje(paragraph)}
+                  </p>
+                ))}
+                <p>
+                  <a
+                    href={LINKS.linkedinBartek}
+                    className={`lm-link ${naStronie.linkDotyk}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Bartłomiej Chudzik na LinkedIn
+                  </a>
                 </p>
-              ))}
-              <p>
-                <a
-                  href={LINKS.linkedinBartek}
-                  className={`lm-link ${naStronie.linkDotyk}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Bartłomiej Chudzik na LinkedIn
-                </a>
-              </p>
-              <FormCta />
+                <FormCta />
+              </div>
+              <figure className={`${styles.photo} ${naStronie.zdjeciePierwsze}`}>
+                <Image
+                  src="/bartek-2026-12.webp"
+                  unoptimized
+                  alt="Bartłomiej Chudzik, założyciel LessManual"
+                  width={640}
+                  height={800}
+                  sizes="(min-width: 900px) 320px, 100vw"
+                  priority
+                />
+              </figure>
             </div>
-            <figure className={`${styles.photo} ${naStronie.zdjeciePierwsze}`}>
-              <Image
-                src="/bartek-2026-12.webp"
-                unoptimized
-                alt="Bartłomiej Chudzik, założyciel LessManual"
-                width={640}
-                height={800}
-                sizes="(min-width: 900px) 320px, 100vw"
-                priority
-              />
-            </figure>
           </div>
         </div>
         <DowodONas />

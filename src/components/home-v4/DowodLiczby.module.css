@@ -1,8 +1,7 @@
 /* Pas z trzema liczbami: drugi ekran strony, niski (ok. 160-220 px), wyśrodkowany, z cienką linią u góry i u dołu
    zamiast pudełka. Na 390 trzy kolumny z liczbą nad etykietą, bez łamania etykiet na trzy linie. */
 .pas {
-  border-block: 1px solid rgb(138 74 23 / 0.16);
-  background: rgb(255 253 248 / 0.55);
+  border-bottom: 1px solid var(--linia);
 }
 
 .liczby {
@@ -12,22 +11,21 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  text-align: center;
+  text-align: left;
 }
 
 .liczba {
   display: grid;
   gap: 6px;
-  justify-items: center;
   align-content: start;
 }
 
 .wartosc {
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--copper-em);
+  font-size: clamp(48px, 6.6vw, 96px);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--ink);
+  font-family: var(--duzy);
 }
 
 .podpis {
@@ -86,11 +84,6 @@
   .liczby {
     padding-block: 48px 0;
     gap: 24px;
-    max-width: 880px;
-  }
-
-  .wartosc {
-    font-size: 48px;
   }
 
   .podpis {

@@ -84,6 +84,15 @@ for (const vp of [
         .toBeLessThan(200);
     });
 
+    test("fokus klawiatury jest widoczny także na podstronie", async ({ page }) => {
+      await zDecyzjaOCookies(page);
+      await page.goto("/o-nas");
+      const link = page.locator(STOPKA).getByRole("link", { name: "Regulamin" });
+      await page.keyboard.press("Tab");
+      await link.focus();
+      expect(await link.evaluate((el) => getComputedStyle(el).outlineColor)).toBe("rgb(255, 255, 255)");
+    });
+
     test("kolumny, teksty 1:1, hrefy i zewnętrzne linki z noopener", async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto("/");
@@ -96,7 +105,7 @@ for (const vp of [
       for (const d of s.dzialy) {
         await expect(stopka.getByRole("link", { name: d.label })).toHaveAttribute("href", `/#system-${d.dzial}`);
       }
-      const wsp = ["/jak-pracujemy", "/#pytanie-mapa-ai", "/czy-proces-nadaje-sie-do-ai", "/faq", "/o-nas", "/blog", "/kontakt"];
+      const wsp = ["/jak-pracujemy", "/#pytanie-mapa-ai", "/czy-proces-nadaje-sie-do-ai", "/faq", "/o-nas", "/blog", "/narzedzia", "/kontakt"];
       for (const [i, href] of wsp.entries()) {
         await expect(stopka.getByRole("link", { name: s.wspolpraca[i].label, exact: true })).toHaveAttribute("href", href);
       }

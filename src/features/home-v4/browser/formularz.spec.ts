@@ -522,3 +522,16 @@ test.describe("formularz z klawiatury 1440", () => {
     await expect(page.locator(KROK)).toContainText(DROGI.A.tekst);
   });
 });
+
+// Przegląd 30.12: przy „ogranicz ruch” pierwszy krok na /kontakt zostawał przesunięty o 14 px (inny stan na serwerze i w przeglądarce).
+test("przy ograniczonym ruchu pierwszy krok na /kontakt stoi na swoim miejscu", async ({ page }) => {
+  const bledy: string[] = [];
+  page.on("console", (wpis) => {
+    if (wpis.type() === "error") bledy.push(wpis.text());
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/kontakt");
+  const krok = page.locator("#formularz form, main form").first().locator("xpath=..");
+  await expect.poll(() => krok.evaluate((el) => `${getComputedStyle(el).transform} ${getComputedStyle(el).opacity}`)).toBe("none 1");
+  expect(bledy.filter((b) => /hydrat/i.test(b))).toEqual([]);
+});

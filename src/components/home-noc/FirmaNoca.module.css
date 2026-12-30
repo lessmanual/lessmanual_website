@@ -43,9 +43,11 @@
 
 .tor {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-  gap: clamp(24px, 3vw, 52px);
-  align-items: center;
+  --kolumny: minmax(0, 1fr) minmax(0, 1.16fr);
+  --odstep: clamp(24px, 2.8vw, 48px);
+  grid-template-columns: var(--kolumny);
+  column-gap: var(--odstep);
+  align-items: start;
 }
 
 /* Zgaszona firma i pięć warstw po jednym zapalonym pokoju, sumowane przez przeglądarkę. */
@@ -53,7 +55,8 @@
   position: relative;
   isolation: isolate;
   aspect-ratio: 1800 / 1180;
-  margin: -1.5% 0 -1% -6%;
+  grid-area: 1 / 1;
+  margin: 0 -2% 0 -8%;
 }
 
 .plan img {
@@ -192,20 +195,49 @@
   }
 }
 
-/* Opisy leżą w jednej komórce, więc zmiana pokoju nie przesuwa strony. */
+/* Opisy leżą w jednej komórce nad planem, więc zmiana pokoju nie przesuwa strony. Film stoi obok budynku, a słowa pod
+   budynkiem: `::before` zajmuje miejsce planu, a kliknięcia przechodzą przez pusty opis do pokoi. */
 .panel {
+  grid-area: 1 / 1 / 2 / 3;
   display: grid;
-  padding-top: 14px;
+  pointer-events: none;
 }
 
 .panel article {
   grid-area: 1 / 1;
   display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 13px;
+  grid-template: auto 1fr / var(--kolumny);
+  gap: 14px var(--odstep);
   visibility: hidden;
   opacity: 0;
+}
+
+.panel article::before {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: start;
+  width: 110%;
+  aspect-ratio: 1800 / 1180;
+}
+
+.obok {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
+}
+
+.podPlanem {
+  grid-area: 2 / 1;
+  align-self: start;
+}
+
+.panel article[data-pokaz="tak"] :is(.obok, .podPlanem) {
+  pointer-events: auto;
+}
+
+.podPlanem,
+article > div.obok {
+  display: grid;
+  gap: 14px;
 }
 
 .panel article[data-pokaz="tak"] {
@@ -214,16 +246,96 @@
   transition: opacity 0.35s;
 }
 
-.panel article > p {
-  line-height: 1.42;
-}
-
 .panel .start p {
   font-family: var(--duzy);
-  font-size: clamp(36px, 3.3vw, 54px);
+  font-size: clamp(32px, 2.7vw, 44px);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.04;
   text-wrap: balance;
+}
+
+/* Pięć filmów obok budynku, zanim ktoś kliknie pokój. */
+.filmy {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.filmy button {
+  display: grid;
+  grid-template-columns: clamp(118px, 13.5vw, 196px) 1fr;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #1d1e24;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.filmy img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Znak odtwarzania na miniaturze. */
+.filmy button {
+  position: relative;
+}
+
+.filmy button::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(118px, 13.5vw, 196px) / 2);
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cta);
+  translate: -50% -50%;
+}
+
+.filmy button::after {
+  content: "";
+  position: absolute;
+  left: calc(clamp(118px, 13.5vw, 196px) / 2 + 2px);
+  top: 50%;
+  border-block: 8px solid transparent;
+  border-left: 13px solid var(--on-cta);
+  translate: -50% -50%;
+}
+
+.filmy button > span {
+  padding-right: 16px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.filmy b {
+  color: var(--lampa);
+}
+
+.filmy i {
+  margin-left: 10px;
+  color: var(--noc-cichy);
+  font-size: 16px;
+  font-style: normal;
+}
+
+.filmy b ~ span {
+  display: block;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .filmy button:hover {
+    background: #2b2c34;
+  }
 }
 
 .dzial {
@@ -232,7 +344,7 @@
 }
 
 .panel h3 {
-  margin-top: -8px;
+  margin-top: -12px;
   color: inherit;
   font-size: clamp(28px, 2.4vw, 38px);
   font-weight: 700;
@@ -260,39 +372,49 @@
   line-height: 1.38;
 }
 
+/* Film jest główną treścią pokoju: na całą szerokość opisu. */
 .film {
-  display: grid;
-  grid-template-columns: 132px 1fr;
-  align-items: center;
+  position: relative;
   width: 100%;
-  max-width: 380px;
-  overflow: hidden;
-  margin-top: 4px;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: 6px;
   background: #1d1e24;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
 }
 
-.film img {
-  width: 100%;
+.opis {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 14px 28px;
+  font-size: 18px;
+  line-height: 1.4;
 }
 
-.film span {
-  padding: 10px 18px;
-  font-size: 17px;
-  line-height: 1.25;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+.opis > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
 }
 
-.film:hover span {
-  color: var(--lampa);
+.warunki {
+  display: grid;
+  gap: 3px;
+  color: var(--noc-cichy);
+  font-size: 15px;
+  line-height: 1.4;
 }
 
-.panel article > .stan {
+.panel details {
+  margin: -14px 0 -10px;
+  color: var(--noc-cichy);
+  font-size: 15px;
+}
+
+.stan {
   color: var(--noc-cichy);
   font-size: 16px;
   line-height: 1.45;
@@ -301,7 +423,14 @@
 .dalej {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
+  align-items: center;
+  gap: 6px 28px;
+  margin-top: 14px;
+}
+
+/* Zmiana napisu na przycisku nie przesuwa linków obok. */
+.dalej button:first-child {
+  min-width: 158px;
 }
 
 .noc :focus-visible {
@@ -319,28 +448,23 @@
     font-size: 52px;
   }
 
-  .panel article {
-    gap: 9px;
+  .panel article,
+  .podPlanem {
+    gap: 9px var(--odstep);
   }
 
-  .panel article > p,
-  .granica li {
+  .opis {
     font-size: 17px;
   }
 
   .dalej {
-    gap: 0 22px;
-    font-size: 17px;
-  }
-
-  .film {
-    max-width: 340px;
+    margin-top: 10px;
   }
 }
 
 @media (max-width: 1080px) {
   .tor {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    --kolumny: minmax(0, 1fr) minmax(0, 1.1fr);
   }
 
   .etykieta {
@@ -360,7 +484,8 @@
 /* Opis pod planem: na wąskim ekranie zajmuje tyle miejsca, ile ma treści (ten sam próg w FirmaNoca.tsx). */
 @media (max-width: 900px) {
   .tor {
-    grid-template-columns: minmax(0, 1fr);
+    --kolumny: minmax(0, 1fr);
+    row-gap: 20px;
   }
 
   .plan {
@@ -369,7 +494,7 @@
   }
 
   .panel {
-    padding-top: 0;
+    grid-area: 2 / 1;
   }
 
   .panel article {
@@ -377,20 +502,36 @@
   }
 
   .panel article[data-pokaz="tak"] {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel article::before {
+    content: none;
+  }
+
+  .panel article.start {
+    flex-direction: column-reverse;
   }
 
   .panel .start p {
     font-size: 32px;
   }
+}
 
-  .film {
-    max-width: none;
+/* Tablet pionowo: po wyborze pokoju plan maleje, żeby cały film i „Włącz dźwięk” stały nad dolnym paskiem. */
+@media (min-width: 761px) and (max-width: 900px) and (orientation: portrait) {
+  .noc:not([data-wybrany="brak"]) .plan {
+    width: min(106%, max(420px, calc((100svh - 700px) * 1.525)));
+    margin-inline: auto;
   }
 }
 
 @media (max-width: 760px) {
+  .opis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .noc {
     padding-block: 56px;
   }

@@ -1,44 +1,39 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { Menu } from "./Icons";
 import { SiteHeaderMenu } from "./SiteHeaderMenu";
 import { SiteHeaderLinki } from "./SiteHeaderLinki";
 import { LINKS } from "@/content/site";
 import { HOME_V4 } from "@/content/home-v4";
 import styles from "./SiteHeader.module.css";
 
-// Nagłówek jako pływająca pigułka ze szkicu S4 (uwaga Bartka 30.11: pasek w kolorze tła „się nie wyróżnia
-// i nie jest nawigacją”). Pigułka ma własne tło i cień, odsunięta od krawędzi; pasek pod nią jest przezroczysty,
-// więc strona przewija się za nią. Bieżąca sekcja jest podświetlona (SiteHeaderLinki).
-// Menu mobilne na <details> (działa przed hydratacją); na telefonie przycisk rozmowy stoi obok Menu,
-// bo to główna akcja strony (nie chowamy jej w liście).
-export function SiteHeader() {
-  const przycisk = HOME_V4.nav.przycisk;
+// Jeden nagłówek całej strony. Na głównej (naZdjeciu) leży na zdjęciu bez własnego tła, na podstronach jest ciemnym
+// pasem przyklejonym do góry ekranu. Menu mobilne na <details> działa przed hydratacją, a przycisk rozmowy stoi obok
+// Menu, bo to główna akcja strony.
+export function SiteHeader({ naZdjeciu = false }: { naZdjeciu?: boolean }) {
+  const { nav } = HOME_V4;
   return (
-    <header className={styles.header}>
-      <div className={styles.pigulka}>
+    <header className={naZdjeciu ? `${styles.naglowek} ${styles.naZdjeciu}` : styles.naglowek} data-qa="naglowek">
+      <div className={styles.gora}>
         <Link href="/" className={styles.logo} aria-label="LessManual.ai, strona główna">
-          <Logo height={30} />
+          <Logo height={30} variant="dark" />
         </Link>
-        <nav aria-label="Główna nawigacja" className={styles.nav}>
-          <SiteHeaderLinki className={styles.navLink} />
-          <a href={LINKS.form} className={`lm-btn ${styles.cta}`}>
-            {przycisk}
-          </a>
+        <nav className={styles.linki} aria-label="Główna nawigacja">
+          <SiteHeaderLinki className={styles.link} />
         </nav>
-        <div className={styles.mobileGroup}>
-          <a href={LINKS.form} className={`lm-btn ${styles.cta} ${styles.mobileCta}`} data-qa="naglowek-umow">
-            {przycisk}
-          </a>
+        <a href={LINKS.form} className={styles.goraCta} data-qa="naglowek-umow">
+          {nav.przycisk}
+        </a>
+        <div className={styles.mobilne}>
           <SiteHeaderMenu
             burger={
-              <summary className={styles.burger} aria-label="Menu" data-qa="menu">
-                <Menu />
+              <summary aria-label="Menu" data-qa="menu">
+                <span />
+                <span />
               </summary>
             }
           >
-            <nav aria-label="Menu na telefonie" className={styles.sheet} data-qa="menu-lista">
-              <SiteHeaderLinki className={styles.sheetLink} />
+            <nav aria-label="Menu na telefonie" data-qa="menu-lista">
+              <SiteHeaderLinki className={styles.linkMenu} />
             </nav>
           </SiteHeaderMenu>
         </div>

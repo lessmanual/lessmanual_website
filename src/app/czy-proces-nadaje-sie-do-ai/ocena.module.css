@@ -54,8 +54,17 @@
   justify-content: space-between;
 }
 
+.pytania > article {
+  align-content: start;
+  margin: 0;
+}
+
+.przykladGlowa a {
+  padding-block: 10px;
+}
+
 .wyliczenie {
-  margin: 8px 0 0;
+  margin: 28px 0 0;
   padding: 16px 20px;
   border-left: 3px solid var(--copper);
   background: var(--surface);

@@ -2,7 +2,7 @@
 
 .lista {
   list-style: none;
-  margin: 32px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 16px;
@@ -36,9 +36,8 @@
 
 .tytul {
   margin: 0;
-  font-size: var(--fs-h3);
-  line-height: 1.25;
-  font-weight: 600;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1;
   color: var(--ink);
 }
 
@@ -54,7 +53,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--sea);
 }
 
@@ -84,14 +83,13 @@
 }
 
 .sekcja {
-  margin-top: 40px;
+  margin-top: 56px;
 }
 
 .naglowekSekcji {
   margin: 0 0 16px;
-  font-size: var(--fs-h3);
-  line-height: 1.25;
-  font-weight: 600;
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 1;
   color: var(--ink);
 }
 
@@ -153,7 +151,7 @@
   max-height: 70vh;
   padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-sunken);
   color: var(--ink-2);
   font: inherit;
@@ -165,6 +163,29 @@
 
 .podpis {
   margin: 40px 0 0;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
+}
+
+/* Najnowsze narzędzie na całą szerokość i na ciemno: pięć kart w dwóch kolumnach zostawiało pustą połowę wiersza. */
+@media (min-width: 768px) {
+  .lista li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .lista li:first-child:nth-last-child(odd) .karta {
+    --ink: #fff;
+    --ink-2: var(--noc-cichy);
+    --sea: var(--lampa);
+    padding: 44px;
+    background: var(--noc);
+  }
+
+  .lista li:first-child:nth-last-child(odd) .tytul {
+    font-size: clamp(40px, 4.6vw, 68px);
+  }
+
+  .lista li:first-child:nth-last-child(odd) .opis {
+    max-width: 62ch;
+  }
 }

@@ -115,6 +115,8 @@ const NAV = {
     // SiteHeaderLinki nie traktuje go jak sekcji strony i nie podświetla.
     { label: "Sprawdź proces", href: adresOceny("menu") },
     { label: "Blog", href: "/blog" },
+    // Bartek 30.12: polecenia i prompty obiecane pod rolkami muszą być do znalezienia ze strony.
+    { label: "Narzędzia", href: "/narzedzia" },
   ],
   przycisk: "Umów rozmowę",
 } as const satisfies { pozycje: readonly { label: string; href: string }[]; przycisk: string };
@@ -867,6 +869,7 @@ const STOPKA = {
     { label: "Pytania", href: "/faq" },
     { label: "Kim jesteśmy", href: "/o-nas" },
     { label: "Blog", href: "/blog" },
+    { label: "Narzędzia", href: "/narzedzia" },
     { label: "Kontakt", href: "/kontakt" },
   ],
   // Adresy kontaktu żyją w LINKS (site.ts importuje ten plik, więc tu tylko klucz); SiteFooter je rozwiązuje.

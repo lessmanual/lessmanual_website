@@ -1,11 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import { DZIALY, HOME_V4, type DzialId } from "../../../content/home-v4";
+import { NARZEDZIA } from "../../../content/narzedzia";
 import { bezLamania, NAPISY_NOC } from "../../../content/strona-noc";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
+import { twardeSpacje } from "../../../lib/twarde-spacje";
 import { kliknijPokoj } from "./pokoj-klik";
 
 // Strona główna „firma nocą” (wybór Bartka 30.12.2026). Pilnujemy tego, co ma działać dla odwiedzającego: klikania w
-// pokoje, filmów, przykładu, opinii i tego, że druga sekcja mieści się na jednym ekranie laptopa.
+// pokoje, filmów, przykładu, opinii, narzędzi i tego, że firma z filmem mieszczą się razem na ekranie laptopa.
 const OPIS = '[data-qa="panel-dzialu"]:visible';
 const LAMPY = "#plan-firmy img[data-lampa]";
 
@@ -67,17 +69,53 @@ for (const vp of [
     });
 
     if (vp.width >= 1024) {
-      test("druga sekcja mieści się na jednym ekranie, a wybór pokoju nie zmienia jej wysokości", async ({ page }) => {
+      test("po wyborze pokoju firma i cały film są razem na jednym ekranie, a sekcja nie zmienia wysokości", async ({ page }) => {
         await otworz(page);
         const wysokosc = () => page.locator("#systemy").evaluate((el) => el.getBoundingClientRect().height);
         const przed = await wysokosc();
-        expect(przed).toBeLessThanOrEqual(vp.height);
         await kliknijPokoj(page, "telefony");
         expect(await wysokosc()).toBe(przed);
+        await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+        await expect(page.locator("#plan-firmy")).toBeInViewport({ ratio: 1 });
+        await expect(page.locator(`${OPIS} video`)).toBeInViewport({ ratio: 1 });
+        await expect(page.locator(`${OPIS} [data-qa="film-systemu"]`)).toBeInViewport({ ratio: 1 });
+        // Film jest główną rzeczą sekcji (Bartek 30.12): zajmuje co najmniej 45% szerokości treści.
+        const film = await page.locator(`${OPIS} video`).boundingBox();
+        expect(film?.width ?? 0).toBeGreaterThanOrEqual(Math.min(vp.width * 0.92, 1296) * 0.45);
       });
     }
   });
 }
+
+// Bartek 30.12: w prawie kwadratowym oknie twarz zajmowała pół ekranu. Kadr ma zatwierdzone proporcje 16:10 w każdym oknie.
+test.describe("proporcje pierwszego ekranu", () => {
+  for (const vp of [
+    { width: 768, height: 1024 },
+    { width: 820, height: 1180 },
+    { width: 1024, height: 1366 },
+    { width: 1260, height: 1198 },
+    { width: 1440, height: 900 },
+    { width: 1440, height: 1200 },
+    { width: 1920, height: 1400 },
+  ]) {
+    test(`kadr 16:10 w oknie ${vp.width} × ${vp.height}, a tytuł nie zasłania twarzy`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await otworz(page);
+      const [ekran, zdjecie, tytul] = await Promise.all(
+        ['[data-qa="hero"]', '[data-qa="hero"] > img', "h1"].map((s) => page.locator(s).boundingBox()),
+      );
+      if (!ekran || !zdjecie || !tytul) throw new Error("brak pierwszego ekranu");
+      expect(ekran.width / ekran.height).toBeCloseTo(1.6, 1);
+      expect(zdjecie.height / ekran.height).toBeCloseTo(1.15, 1);
+      // Twarz zaczyna się w około 30% szerokości zdjęcia.
+      expect(tytul.x + (await page.locator("h1").evaluate((el) => {
+        const zakres = document.createRange();
+        zakres.selectNodeContents(el);
+        return zakres.getBoundingClientRect().width;
+      }))).toBeLessThan(zdjecie.x + zdjecie.width * 0.3);
+    });
+  }
+});
 
 test.describe("firma nocą: zachowanie", () => {
   test("pokoje zapalają się po kolei po wjechaniu na ekran, wcześniej jest ciemno", async ({ page }) => {
@@ -171,6 +209,119 @@ test.describe("film w oknie", () => {
       for (const zakaz of karta.czegoNieZrobi) await expect(opis).toContainText(zakaz);
       await expect(opis).toContainText(karta.plakietka);
     }
+  });
+});
+
+test("na niskim laptopie zdjęcie sięga pod jasny stopień, bez czarnego pasa", async ({ page }) => {
+  for (const vp of [
+    { width: 1280, height: 600 },
+    { width: 1366, height: 650 },
+    { width: 1920, height: 800 },
+  ]) {
+    await page.setViewportSize(vp);
+    await otworz(page);
+    const zdjecie = await page.locator('[data-qa="hero"] > img').boundingBox();
+    const stopien = await page.locator("h1").locator("xpath=..").boundingBox();
+    if (!zdjecie || !stopien) throw new Error("brak pierwszego ekranu");
+    expect(zdjecie.x).toBeLessThan(stopien.x + stopien.width);
+  }
+});
+
+test.describe("film w pokoju", () => {
+  for (const vp of [
+    { width: 768, height: 1024 },
+    { width: 820, height: 1180 },
+  ]) {
+    test(`tablet ${vp.width}: cały film i „Włącz dźwięk” stoją nad dolnym paskiem`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await otworz(page);
+      await kliknijPokoj(page, "telefony");
+      const dol = async () => {
+        const przycisk = await page.locator(`${OPIS} [data-qa="film-systemu"]`).boundingBox();
+        return przycisk ? przycisk.y + przycisk.height : Infinity;
+      };
+      // Dolny pasek z „Umów rozmowę” ma 73 px.
+      await expect.poll(dol).toBeLessThanOrEqual(vp.height - 73);
+      expect((await page.locator(`${OPIS} video`).boundingBox())?.y ?? -1).toBeGreaterThan(0);
+    });
+  }
+
+  test("gdy przeglądarka odmówi odtwarzania, przycisk dalej mówi „Włącz dźwięk”", async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException("odmowa", "NotAllowedError"));
+    });
+    await otworz(page);
+    await kliknijPokoj(page, "telefony");
+    const dzwiek = page.locator(`${OPIS} [data-qa="film-systemu"]`);
+    await dzwiek.click();
+    await expect(dzwiek).toHaveText(NAPISY_NOC.wlaczDzwiek);
+    expect(await page.locator(`${OPIS} video`).evaluate((el) => (el as HTMLVideoElement).muted)).toBe(true);
+  });
+
+  // Chromium z Playwrighta nie ma kodeka H.264, więc liczymy wywołania play i pause zamiast prawdziwego odtwarzania.
+  async function podsluchaj(page: Page) {
+    await page.addInitScript(() => {
+      const wywolania: string[] = [];
+      Reflect.set(window, "__film", wywolania);
+      for (const nazwa of ["play", "pause"] as const) {
+        HTMLMediaElement.prototype[nazwa] = function () {
+          wywolania.push(`${nazwa} ${this.closest("article")?.id ?? "?"}`);
+          return Promise.resolve();
+        };
+      }
+    });
+  }
+  const wywolania = (page: Page) => page.evaluate(() => [...Reflect.get(window, "__film")] as string[]);
+
+  test("rusza bez dźwięku po wyborze pokoju, „Włącz dźwięk” gra od początku, a zmiana pokoju go zatrzymuje", async ({ page }) => {
+    await podsluchaj(page);
+    await otworz(page);
+    await kliknijPokoj(page, "telefony");
+    expect(await wywolania(page)).toContain("play panel-dzialu-telefony");
+    const wideo = page.locator(`${OPIS} video`);
+    const dzwiek = page.locator(`${OPIS} [data-qa="film-systemu"]`);
+    expect(await wideo.evaluate((el) => (el as HTMLVideoElement).muted)).toBe(true);
+    await expect(dzwiek).toHaveText(NAPISY_NOC.wlaczDzwiek);
+    await dzwiek.click();
+    expect(await wideo.evaluate((el) => (el as HTMLVideoElement).muted)).toBe(false);
+    await expect(dzwiek).toHaveText(NAPISY_NOC.wycisz);
+    await kliknijPokoj(page, "marketing");
+    expect((await wywolania(page)).slice(-2).sort()).toEqual(["pause panel-dzialu-telefony", "play panel-dzialu-marketing"]);
+    // Powrót do pokoju zaczyna się bez dźwięku.
+    await kliknijPokoj(page, "telefony");
+    expect(await wideo.evaluate((el) => (el as HTMLVideoElement).muted)).toBe(true);
+  });
+
+  test("przy ograniczonym ruchu film czeka na kliknięcie", async ({ page }) => {
+    await podsluchaj(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await otworz(page);
+    await kliknijPokoj(page, "telefony");
+    expect((await wywolania(page)).filter((w) => w.startsWith("play"))).toEqual([]);
+    await expect(page.locator(`${OPIS} video`)).toHaveAttribute("controls", "");
+  });
+
+  test("lista obok firmy ma pięć filmów, a klik otwiera film tego pokoju", async ({ page }) => {
+    await otworz(page);
+    const lista = page.locator('[data-qa="film-z-listy"]');
+    await expect(lista).toHaveCount(DZIALY.length);
+    await lista.nth(2).press("Enter");
+    // Lista znika, więc fokus nie może przepaść razem z nią.
+    await expect(page.locator(`[data-qa="pokoj"][data-dzial="${DZIALY[2]}"]`)).toBeFocused();
+    await expect(page.locator(OPIS)).toHaveAttribute("data-dzial", DZIALY[2]);
+    await expect(page.locator(`${OPIS} video`)).toBeInViewport({ ratio: 1 });
+  });
+});
+
+test.describe("narzędzia", () => {
+  test("polecenia obiecane pod rolkami mają linki na stronie głównej, w menu i w stopce", async ({ page }) => {
+    await otworz(page);
+    const linki = page.locator('[data-qa="narzedzia"] [data-qa="narzedzie"]');
+    await expect(linki).toHaveText(NARZEDZIA.lista.map((n) => twardeSpacje(n.tytul)));
+    for (const n of NARZEDZIA.lista) expect((await page.request.get(n.href)).ok()).toBe(true);
+    await expect(page.locator('[data-qa="narzedzia-wszystkie"]')).toHaveAttribute("href", "/narzedzia");
+    await expect(page.locator('nav[aria-label="Główna nawigacja"] a[href="/narzedzia"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href="/narzedzia"]')).toHaveCount(1);
   });
 });
 

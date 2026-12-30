@@ -2,7 +2,7 @@ import { sanitizeBlogHtml } from "@/lib/sanitize-blog-html";
 import { normalizePublicProse } from "@/lib/public-prose";
 import { prepareBlogHtml } from "@/lib/blog-content";
 
-// Prose v3: nagłówki Inter 600, linki morskie, tekst #0A0A0A / #3F3F46, 18 px (prose-lg).
+// Prose v3: nagłówki i tekst z tokenów globals.css, linki miedziane, tekst #0A0A0A / #3F3F46, 18 px (prose-lg).
 const PROSE_CLASSES = [
   "prose prose-lg max-w-none",
   "prose-headings:font-semibold prose-headings:text-ink prose-headings:tracking-tight",

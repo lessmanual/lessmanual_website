@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 // uwaga Bartka 08.12: Systemy zamiast Działów.
-const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Sprawdź proces", "Blog"];
+const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Sprawdź proces", "Blog", "Narzędzia"];
 
 for (const vp of [
   { width: 390, height: 844 },
@@ -12,7 +12,7 @@ for (const vp of [
   test.describe(`nagłówek ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("ma sześć pozycji z Blogiem (bez osobnego „Wszystkie systemy”, decyzja Bartka 08.12) i przycisk Umów rozmowę", async ({ page }) => {
+    test("ma siedem pozycji z Blogiem i Narzędziami (bez osobnego „Wszystkie systemy”, decyzja Bartka 08.12) i przycisk Umów rozmowę", async ({ page }) => {
       await page.goto("/");
       if (telefon) await otworzMenu(page);
       const lista = page.locator(telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a');
@@ -99,29 +99,21 @@ for (const vp of [
   { width: 1440, height: 900 },
 ]) {
   const telefon = vp.width === 390;
-  test.describe(`nagłówek-pigułka ${vp.width}`, () => {
+  test.describe(`nagłówek i przewijanie ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    // Uwaga Bartka 30.11: pasek w kolorze tła „się nie wyróżnia”. Pigułka ma własne tło, zaokrąglenie
-    // i odstęp od krawędzi ekranu, a przycisk rozmowy jest miedziany jak w szkicu S4.
-    test("podstrony mają pigułkę z tłem i miedzianym przyciskiem, która zostaje na górze przy przewijaniu", async ({
-      page,
-    }) => {
+    // Nowy wygląd podstron (Bartek 30.12): ciemny pas na całą szerokość łączy się z ciemną górą strony i zostaje przy
+    // przewijaniu, więc „Umów rozmowę” jest zawsze pod ręką.
+    test("podstrony mają ciemny nagłówek, który zostaje na górze przy przewijaniu", async ({ page }) => {
       await page.goto("/o-nas");
-      const pigulka = page.locator("header > div").first();
-      const styl = await pigulka.evaluate((el) => {
-        const s = getComputedStyle(el);
-        return { promien: parseFloat(s.borderTopLeftRadius), tlo: s.backgroundColor };
-      });
-      expect(styl.promien).toBeGreaterThanOrEqual(24);
-      expect(styl.tlo).not.toBe("rgba(0, 0, 0, 0)");
-      const przycisk = page.locator(telefon ? '[data-qa="naglowek-umow"]' : 'nav[aria-label="Główna nawigacja"] a.lm-btn');
-      expect(await przycisk.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(184, 115, 51)");
+      const naglowek = page.locator('[data-qa="naglowek"]');
+      expect(await naglowek.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(14, 15, 19)");
+      expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(255, 255, 255)");
       await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
-      const poPrzewinieciu = await pigulka.boundingBox();
-      if (!poPrzewinieciu) throw new Error("brak boundingBox po przewinięciu");
-      expect(poPrzewinieciu.y).toBeGreaterThanOrEqual(8);
-      expect(poPrzewinieciu.y).toBeLessThan(24);
+      const pudlo = await naglowek.boundingBox();
+      expect(pudlo?.y).toBe(0);
+      expect(pudlo?.width).toBe(vp.width);
+      await expect(page.locator('[data-qa="naglowek-umow"]')).toBeInViewport({ ratio: 1 });
     });
 
     // Na stronie głównej nagłówek odjeżdża z pierwszym ekranem, więc sprawdzamy sam stan pozycji.
@@ -215,6 +207,23 @@ test.describe("przycisk nagłówka a pasek mobilny 390", () => {
     await przewinDo(page, "opinie");
     expect(await page.locator(DO_GORY).evaluate((el) => getComputedStyle(el).display)).toBe("none");
   });
+});
+
+// Siedem pozycji menu z przyciskiem w jednym rzędzie: próg przejścia na menu telefonu to 1240 px.
+test("menu mieści się w jednym rzędzie tuż nad progiem i chowa się pod nim", async ({ page }) => {
+  for (const [szerokosc, widoczne] of [
+    [1241, true],
+    [1240, false],
+  ] as const) {
+    await page.setViewportSize({ width: szerokosc, height: 800 });
+    await page.goto("/o-nas");
+    const nav = page.locator('nav[aria-label="Główna nawigacja"]');
+    await expect(nav).toBeVisible({ visible: widoczne });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    if (!widoczne) continue;
+    const [n, l] = await Promise.all([nav.boundingBox(), page.getByRole("link", { name: /strona główna$/ }).first().boundingBox()]);
+    expect(n?.x ?? 0).toBeGreaterThan((l?.x ?? 0) + (l?.width ?? 0) + 16);
+  }
 });
 
 test.describe("indeks systemów poza nagłówkiem", () => {

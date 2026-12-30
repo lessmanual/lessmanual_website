@@ -40,29 +40,31 @@ export default function JakPracujemyPage() {
       <JsonLd data={breadcrumb} />
       <SiteHeader />
       <main className={pages.main}>
-        <section className={`lm-container ${styles.gora}`}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: T.okruszek }]} />
-          <div className={naStronie.goraUklad}>
-            <div>
-              {/* „model AI” w jednym wierszu tylko tutaj: linki na głównej i /faq porównują tekst z H1 co do znaku. */}
-              <h1 className={styles.h1}>{T.h1.replace("model AI", "model\u00a0AI")}</h1>
-              <p className={styles.lead}>{T.lead}</p>
+        <div className={pages.glowa}>
+          <section className={`lm-container ${styles.gora}`}>
+            <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: T.okruszek }]} />
+            <div className={naStronie.goraUklad}>
+              <div>
+                {/* „model AI” w jednym wierszu tylko tutaj: linki na głównej i /faq porównują tekst z H1 co do znaku. */}
+                <h1 className={styles.h1}>{T.h1.replace("model AI", "model\u00a0AI")}</h1>
+                <p className={styles.lead}>{T.lead}</p>
+              </div>
+              <nav className={`${naStronie.skrot} ${pages.jasna}`} aria-labelledby="w-skrocie">
+                <p id="w-skrocie" className={styles.etykieta}>
+                  {T.skrot.naglowek}
+                </p>
+                <ul role="list">
+                  {T.skrot.punkty.map((p) => (
+                    <li key={p.id}>
+                      <a href={`#${p.id}`}>{p.haslo}</a>
+                      <span>{p.tekst}</span>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
-            <nav className={naStronie.skrot} aria-labelledby="w-skrocie">
-              <p id="w-skrocie" className={styles.etykieta}>
-                {T.skrot.naglowek}
-              </p>
-              <ul role="list">
-                {T.skrot.punkty.map((p) => (
-                  <li key={p.id}>
-                    <a href={`#${p.id}`}>{p.haslo}</a>
-                    <span>{p.tekst}</span>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <section className={`${styles.sekcja} ${styles.sekcjaBiala}`} aria-labelledby="czas">
           <div className="lm-container">

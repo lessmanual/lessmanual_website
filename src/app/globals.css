@@ -1,8 +1,30 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Kroje z własnej domeny (SIL OFL), przycięte do łaciny z polskimi znakami. Pliki stoją w public/, preload daje layout.tsx. */
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("/kroje/bigshoulders-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/kroje/outfit-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/kroje/outfit-700.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
 /* ============================================
-   LessManual design system v3 (11.11.2026)
+   LessManual design system v4 (30.12.2026, kierunek „firma nocą”)
    Źródło: materialy/cmo/claude-design-2026-11-10/wyniki/design-system-tokeny.css
    + nowa skala fontów z README (decyzja Bartka 10.11).
    Jedna paleta dla całej strony: stare tokeny (accent, bg, text...) wskazują
@@ -12,106 +34,103 @@
 @theme inline {
   --color-accent: #B87333;
   --color-accent-hover: #8A4F1C;
-  --color-bg: #F4EFE8;
+  --color-bg: #F4F1EC;
   --color-white: #FFFFFF;
-  --color-text: #0A0A0A;
-  --color-text-secondary: #3F3F46;
-  --color-text-light: #52525B;
+  --color-text: #0E0F13;
+  --color-text-secondary: #55534F;
+  --color-text-light: #55534F;
   /* #94A3B8 miał kontrast 2,3:1; najjaśniejszy dopuszczalny szary to #6B7280 */
-  --color-text-muted: #6B7280;
-  --color-border: #E5E5E5;
+  --color-text-muted: #6B6963;
+  --color-border: #D8D3CA;
   --color-success: #047857;
   --color-warning: #F59E0B;
 
-  --color-ink: #0A0A0A;
-  --color-ink-2: #3F3F46;
-  --color-ink-3: #6B7280;
+  --color-ink: #0E0F13;
+  --color-ink-2: #55534F;
+  --color-ink-3: #6B6963;
   --color-copper: #B87333;
   --color-copper-strong: #8A4F1C;
-  --color-patina: #3FD0C2;
-  --color-patina-hover: #2DBDAF;
-  --color-sea: #00756F;
-  --color-sea-hover: #005F5A;
-  --color-line: #E5E5E5;
+  --color-patina: #B87333;
+  --color-patina-hover: #D9965A;
+  --color-sea: #8A4F1C;
+  --color-sea-hover: #6D3C12;
+  --color-line: #D8D3CA;
   --color-surface: #FFFFFF;
-  --color-sunken: #F3F3F3;
+  --color-sunken: #F4F1EC;
 
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Outfit", system-ui, sans-serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 :root {
-  --bg: #F4EFE8;
+  /* Kolory nowej strony (30.12.2026): czerń ze zdjęcia Bartka, jasna kość, a miedź tylko na przyciskach i akcentach. */
+  --noc: #0e0f13;
+  --jasny: #f4f1ec;
+  --cichy: #55534f;
+  --noc-cichy: #bdbbb6;
+  --linia: #d8d3ca;
+  --lampa: #e0a264;
+  --duzy: "Big Shoulders", Impact, sans-serif;
+  --bok: clamp(20px, 4.4vw, 72px);
+
+  --bg: var(--jasny);
   --surface: #FFFFFF;
-  --surface-sunken: #F3F3F3;
-  --line: #E5E5E5;
-  --line-control: #8C8C8C;
-  --ink: #0A0A0A;
-  --ink-2: #3F3F46;
-  --ink-3: #6B7280;
+  --surface-sunken: #F4F1EC;
+  --line: var(--linia);
+  --line-control: #8A867D;
+  --ink: var(--noc);
+  --ink-2: var(--cichy);
+  --ink-3: #6B6963;
   --copper: #B87333;
   --copper-strong: #8A4F1C;
   --copper-light: #D9965A;
-  --patina: #3FD0C2;
-  --patina-hover: #2DBDAF;
-  --on-patina: #0A0A0A;
+  --patina: var(--copper);
+  --patina-hover: var(--copper-light);
+  --on-patina: #170D05;
   /* Ciemna miedź akcentu z S4 (--em): akcent H1 i duże liczby. Kontrast na tle #F4EFE8 to 5,2:1. */
-  --copper-em: #96521D;
+  --copper-em: #8A4F1C;
 
   /* Jeden kolor głównego przycisku na całej stronie (uwaga Bartka 01.12): miedź jak w S4 i w nagłówku.
-     Turkus (oczy Bzyka) zostaje dla zaznaczeń i stanów aktywnych. Tekst #170D05 na #B87333 ma kontrast 5,05:1
+     Turkus zostaje tylko w oczach znaku logo. Tekst #170D05 na #B87333 ma kontrast 5,05:1
      (AA dla zwykłego tekstu), na hoverze #D9965A ponad 7:1. Każdy główny przycisk bierze kolor z tych tokenów. */
   --cta: var(--copper);
   --cta-hover: var(--copper-light);
   --on-cta: #170D05;
-  --sea: #00756F;
-  --sea-hover: #005F5A;
+  --sea: #8A4F1C;
+  --sea-hover: #6D3C12;
   --success: #047857;
   --success-tint: #ECFDF3;
   --danger: #B42318;
   --danger-tint: #FEF3F2;
-  --focus: #0A0A0A;
+  --focus: var(--noc);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --shadow-card: 0 1px 2px #0a0a0a0f, 0 0 0 1px #0a0a0a0f;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --shadow-card: none;
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --container: 1200px;
-  --gutter: 20px;
+  --container: 1296px;
+  --gutter: var(--bok);
 
   /* Skala fontów 10.11: body 18/17, lead 22/20, hero 72/44, min 15 px */
-  --fs-hero: 44px;
-  --lh-hero: 1.04;
-  --fs-h2: 32px;
-  --fs-h3: 22px;
-  --fs-body: 17px;
+  --fs-hero: clamp(48px, 7.1vw, 104px);
+  --lh-hero: 0.93;
+  --fs-h2: clamp(40px, 4.6vw, 68px);
+  --fs-h3: clamp(22px, 1.8vw, 27px);
+  --fs-body: 18px;
   --fs-lead: 20px;
   --fs-ui: 17px;
-  --fs-small: 15px;
+  --fs-small: 16px;
 }
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 40px;
-    --fs-hero: 60px;
-    --fs-h2: 40px;
-    --fs-h3: 24px;
-    --fs-body: 18px;
+    --fs-body: 19px;
     --fs-lead: 21px;
     --fs-ui: 18px;
-  }
-}
-
-@media (min-width: 1200px) {
-  :root {
-    --fs-hero: 72px;
-    --fs-h2: 48px;
-    --fs-h3: 26px;
-    --fs-lead: 22px;
   }
 }
 
@@ -145,18 +164,14 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Jeden krój na całej stronie (uwaga Bartka 01.12: wąski szeryf obok Intera wyglądał jak wklejka).
-     --font-serif zostaje jako alias Intera, żeby style innych sekcji z var(--font-serif) przeszły na krój strony
-     bez zmian w ich plikach. Szeryf zostaje tylko jako akcent: kursywa w H1 (jak w S4) i znak cudzysłowu. */
+  --font-sans: "Outfit", system-ui, sans-serif;
   --font-serif: var(--font-sans);
-  --font-akcent: var(--font-instrument-serif), Georgia, serif;
+  --font-akcent: var(--font-sans);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-variant-numeric: tabular-nums;
 }
 
 h1,
@@ -164,28 +179,30 @@ h2,
 h3,
 h4 {
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink);
   text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-family: var(--duzy);
+  line-height: 0.95;
+  letter-spacing: -0.008em;
 }
 
 h1 {
   font-size: var(--fs-hero);
   line-height: var(--lh-hero);
-  letter-spacing: -0.035em;
 }
 
 h2 {
   font-size: var(--fs-h2);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
 }
 
 h3 {
   font-size: var(--fs-h3);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  font-weight: 600;
+  line-height: 1.2;
 }
 
 p {
@@ -266,9 +283,6 @@ summary:focus-visible {
   margin-inline: auto;
   text-align: center;
   font-size: var(--fs-h2);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 600;
   text-wrap: balance;
 }
 
@@ -309,9 +323,9 @@ summary:focus-visible {
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
-  background: #e6faf7;
-  color: var(--sea);
+  border-radius: 4px;
+  background: var(--noc);
+  color: #fff;
   font-size: 22px;
   font-weight: 700;
   line-height: 1;
@@ -351,7 +365,7 @@ summary:focus-visible {
   font-family: var(--font-sans);
   font-size: var(--fs-ui);
   line-height: 1.2;
-  font-weight: 500;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -377,8 +391,6 @@ summary:focus-visible {
 .lm-btn--primary {
   background: var(--cta);
   color: var(--on-cta);
-  font-weight: 600;
-  box-shadow: inset 0 -1px 0 rgb(60 25 5 / 0.25);
 }
 
 /* Hover tylko tam, gdzie jest wskaźnik: na telefonie :hover zostaje po dotknięciu i przycisk świeci jak wciśnięty (audyt 09.12). */

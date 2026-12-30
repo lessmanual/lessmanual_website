@@ -35,9 +35,13 @@ export default function FaqPage() {
       <JsonLd data={breadcrumb} />
       <SiteHeader />
       <main className={styles.main}>
-        <div className={`lm-container ${styles.head}`}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Pytania" }]} />
-          <h1 className={`${styles.title} ${styles.titleWide}`}>{FAQ.title}</h1>
+        <div className={styles.glowa}>
+          <div className={`lm-container ${styles.glowaRamka}`}>
+            <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Pytania" }]} />
+            <h1 className={`${styles.title} ${styles.titleWide}`}>{FAQ.title}</h1>
+          </div>
+        </div>
+        <div className={`lm-container ${styles.tresc}`}>
           <div className={styles.faq}>
             {FAQ.items.map((item, index) => (
               <details key={item.q} id={`faq-${index + 1}`} className={styles.faqItem}>

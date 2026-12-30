@@ -48,25 +48,27 @@ export default function OcenaProcesuPage() {
       <JsonLd data={breadcrumb} />
       <SiteHeader />
       <main className={pages.main}>
-        <section className={`lm-container ${styles.gora}`}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: T.h1 }]} />
-          <h1 className={styles.h1}>{T.h1}</h1>
-          <div className={naStronie.tekst}>
-            <p className={styles.lead}>{T.lead}</p>
-            <p>{T.werdyktyWstep}</p>
-            <ul className={naStronie.lista}>
-              {T.werdykty.map((w) => (
-                <li key={w}>{w}</li>
-              ))}
-            </ul>
-          </div>
-          <div className={naStronie.ocenaAkcje}>
-            <a href={adresOceny("geo")} className="lm-btn lm-btn--primary" data-qa="ocena-gora">
-              {T.ocenaPrzycisk}
-              <ArrowRight className="lm-btn__arrow" />
-            </a>
-          </div>
-        </section>
+        <div className={pages.glowa}>
+          <section className={`lm-container ${styles.gora}`}>
+            <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: T.h1 }]} />
+            <h1 className={styles.h1}>{T.h1}</h1>
+            <div className={naStronie.tekst}>
+              <p className={styles.lead}>{T.lead}</p>
+              <p>{T.werdyktyWstep}</p>
+              <ul className={naStronie.lista}>
+                {T.werdykty.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </div>
+            <div className={naStronie.ocenaAkcje}>
+              <a href={adresOceny("geo")} className="lm-btn lm-btn--primary" data-qa="ocena-gora">
+                {T.ocenaPrzycisk}
+                <ArrowRight className="lm-btn__arrow" />
+              </a>
+            </div>
+          </section>
+        </div>
 
         <section className={styles.sekcja} aria-labelledby="pytania-cztery">
           <div className="lm-container">

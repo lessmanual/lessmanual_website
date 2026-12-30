@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Transkrypcja } from "@/components/home-v4/Transkrypcja";
 import { useDzial } from "@/components/home-v4/DzialProvider";
 import { przejdzDoFormularza } from "@/components/home-v4/przejdzDoFormularza";
+import { filmSeo } from "@/content/filmy-seo";
 import { DZIALY, HOME_V4, type DzialId } from "@/content/home-v4";
 import { bezLamania, NAPISY_NOC, POKOJE } from "@/content/strona-noc";
 import { prefillDlaDzialu, zglosPrefill } from "@/lib/home/prefill";
-import { FilmWOknie } from "./FilmWOknie";
+import { FilmPokoju } from "./FilmPokoju";
 import styles from "./FirmaNoca.module.css";
 import wspolne from "./strona.module.css";
 
@@ -151,7 +153,33 @@ export function FirmaNoca() {
           </div>
           <div className={styles.panel} aria-live="polite">
             <article className={styles.start} data-pokaz={wybrany ? "nie" : "tak"} data-qa="cala-firma">
-              <p>{przejscie.zdanie}</p>
+              <p className={styles.podPlanem}>{przejscie.zdanie}</p>
+              <ul className={`${styles.obok} ${styles.filmy}`} aria-label={NAPISY_NOC.listaFilmow} data-qa="lista-filmow">
+                {DZIALY.map((id) => {
+                  const karta = dzialy.lista[id].karty[0];
+                  const film = filmSeo(id);
+                  return (
+                    <li key={id}>
+                      <button type="button" data-qa="film-z-listy"
+                        data-dzial={id}
+                        onClick={() => {
+                          // Lista znika po wyborze, więc fokus przechodzi na etykietę pokoju na planie.
+                          wejdz(id);
+                          etykieta(id)?.focus({ preventScroll: true });
+                        }}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- lekki webp */}
+                        <img src={karta.film.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+                        <span>
+                          <b>{dzialy.lista[id].nazwa}</b>
+                          {film ? <i>{`${Math.round(film.czasTrwaniaS)}\u00a0s`}</i> : null}
+                          <span>{bezLamania(karta.tytul)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </article>
             {DZIALY.map((id, i) => {
               const karta = dzialy.lista[id].karty[0];
@@ -165,33 +193,17 @@ export function FirmaNoca() {
                   data-pokaz={wybrany === id ? "tak" : "nie"}
                   aria-labelledby={`dzial-${id}-tytul`}
                 >
+                  <div className={styles.obok}>
                   <p className={styles.dzial}>{dzialy.lista[id].nazwa}</p>
                   <h3 id={`dzial-${id}-tytul`}>{bezLamania(karta.tytul)}</h3>
-                  <p>{bezLamania(karta.rozwiazanie)}</p>
-                  <div className={styles.granica}>
-                    <h4>{dzialy.etykiety[3]}</h4>
-                    <ul>
-                      {karta.czegoNieZrobi.map((zakaz) => (
-                        <li key={zakaz}>{zakaz}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <FilmWOknie
-                    pomiar={`system_${id}`}
-                    film={id}
+                  <FilmPokoju
+                    dzial={id}
                     tytul={karta.tytul}
                     src={karta.film.src}
+                    plakat={karta.film.poster}
                     napisy={karta.film.napisy}
-                    warunki={karta.warunki}
-                    className={styles.film}
-                    qa="film-systemu"
+                    aktywny={wybrany === id}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- lekki webp */}
-                    <img src={karta.film.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
-                    <span>{NAPISY_NOC.obejrzyjFilm}</span>
-                  </FilmWOknie>
-                  <p className={styles.stan}>{karta.plakietka}</p>
-                  <div className={styles.dalej}>
                     <button
                       type="button"
                       className={wspolne.cichy}
@@ -218,6 +230,29 @@ export function FirmaNoca() {
                     >
                       {nastepny ? `${NAPISY_NOC.nastepnyPokoj} ${dzialy.lista[nastepny].nazwa}` : NAPISY_NOC.calaFirma}
                     </button>
+                  </FilmPokoju>
+                  </div>
+                  <div className={styles.podPlanem}>
+                  <div className={styles.opis}>
+                    <div>
+                      <p>{bezLamania(karta.rozwiazanie)}</p>
+                      <p className={styles.stan}>{karta.plakietka}</p>
+                    </div>
+                    <div className={styles.granica}>
+                      <h4>{dzialy.etykiety[3]}</h4>
+                      <ul>
+                        {karta.czegoNieZrobi.map((zakaz) => (
+                          <li key={zakaz}>{zakaz}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <ul className={styles.warunki} data-qa="warunki-systemu">
+                    {karta.warunki.map((zdanie) => (
+                      <li key={zdanie}>{zdanie}</li>
+                    ))}
+                  </ul>
+                  <Transkrypcja film={id} />
                   </div>
                 </article>
               );

@@ -4,8 +4,10 @@ import { LinkMapyAI } from "@/components/home-v4/LinkMapyAI";
 import { LeadFormLazy } from "@/components/home/LeadFormLazy";
 import { OpenDetailsOnHash } from "@/components/home/OpenDetailsOnHash";
 import { HOME_V4, LICZBY_HERO, type Opinia } from "@/content/home-v4";
+import { NARZEDZIA, SCIEZKA_NARZEDZIA } from "@/content/narzedzia";
 import { LINKS } from "@/content/site";
 import { bezLamania, NAPISY_NOC } from "@/content/strona-noc";
+import { twardeSpacje } from "@/lib/twarde-spacje";
 import { FilmWOknie } from "./FilmWOknie";
 import styles from "./strona.module.css";
 
@@ -216,6 +218,34 @@ export function Opinie() {
               <Cytat key={o.podpis} opinia={o} />
             ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// Polecenia i prompty obiecane pod rolkami i karuzelami (Bartek 30.12: link do nich musi być na stronie).
+export function Narzedzia() {
+  return (
+    <section className={`${styles.sekcja} ${styles.narzedzia}`} aria-labelledby="narzedzia-title" data-qa="narzedzia">
+      <div className={styles.ramka}>
+        <div className={styles.glowka}>
+          <h2 id="narzedzia-title">{NARZEDZIA.h1}</h2>
+          <p>{twardeSpacje(NARZEDZIA.lead)}</p>
+        </div>
+        <ul>
+          {NARZEDZIA.lista.map((n) => (
+            <li key={n.href}>
+              <Link href={n.href} data-qa="narzedzie">
+                {twardeSpacje(n.tytul)}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href={SCIEZKA_NARZEDZIA} data-qa="narzedzia-wszystkie">
+              {NAPISY_NOC.wszystkieNarzedzia}
+            </Link>
+          </li>
+        </ul>
       </div>
     </section>
   );

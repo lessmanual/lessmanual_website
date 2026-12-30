@@ -65,7 +65,7 @@ function przygotujDom(root) {
   // Skrócona wersja podpisu zakładki („Pytanie”) dubluje pełną („Pytanie klienta”): na stronie przełącza je CSS.
   for (const el of root.querySelectorAll('[aria-hidden="true"], [class*="Karty_krotka"]')) el.remove();
   // Przyciski filmów i przejścia między pokojami oraz ozdobne obrazki (alt="") nic nie mówią poza stroną.
-  const PRZYCISKI = ["hero-odtworz", "film-systemu", "film-wspolpracy", "zamknij-film", "chce-taki-system", "nastepny-pokoj", "zacheta"];
+  const PRZYCISKI = ["hero-odtworz", "film-systemu", "film-wspolpracy", "zamknij-film", "chce-taki-system", "nastepny-pokoj", "zacheta", "lista-filmow"];
   for (const el of root.querySelectorAll([...PRZYCISKI.map((qa) => `[data-qa="${qa}"]`), 'img[alt=""]'].join(", "))) el.remove();
   // Puste pola we wzorze zakresu („z __ h do __ h”).
   for (const el of root.querySelectorAll('[data-qa="umowa"] dd i:empty')) el.replaceWith(doc.createTextNode("…"));

@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { kliknijPokoj } from "./pokoj-klik";
 
 const KLUCZ = "cookie-consent";
 const WERSJA_ZGODY = "2026-12-12";
@@ -131,13 +130,12 @@ test.describe("pomiar wideo w GA4", () => {
     expect(start?.params).toMatchObject({ film: "wspolpraca", wersja: "wspolpraca-v2-169.mp4" });
   });
 
-  test("zamknięcie okna pauzuje film systemu", async ({ page }) => {
+  test("zamknięcie okna pauzuje film współpracy", async ({ page }) => {
     await przygotuj(page, true);
     await poHydratacji(page);
-    await kliknijPokoj(page, "telefony");
-    await page.locator('[data-qa="panel-dzialu"]:visible [data-qa="film-systemu"]').click();
+    await page.locator('[data-qa="film-wspolpracy"]').click();
     const wideo = page.locator('[data-qa="kino"]:visible video');
-    await expect(wideo).toHaveAttribute("src", /recepcja-v2-169\.mp4$/);
+    await expect(wideo).toHaveAttribute("src", /wspolpraca-v2-169\.mp4$/);
     await wideo.evaluate((el) => {
       if (!(el instanceof HTMLVideoElement)) throw new Error("to nie jest video");
       Reflect.set(window, "__pauzy", 0);
