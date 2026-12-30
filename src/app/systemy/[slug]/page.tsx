@@ -80,35 +80,37 @@ export default async function SystemPageRoute({ params }: { params: Promise<Para
       {film ? <JsonLd data={videoObjectSchema(film)} /> : null}
       <SiteHeader />
       <main className={pages.main}>
-        <section className={`lm-container ${styles.gora}`}>
-          <div className={styles.goraUklad}>
-            <div className={styles.goraTekst}>
-              <Breadcrumbs
-                items={[
-                  { label: "Strona główna", href: "/" },
-                  { label: "Systemy", href: "/systemy" },
-                  { label: page.h1 },
-                ]}
-              />
-              <p className={styles.stan}>{page.plakietka}</p>
-              <h1 className={styles.h1}>{page.h1}</h1>
-              <p className={styles.lead}>{page.lead}</p>
-              <div className={styles.goraCta}>
-                <PrzyciskRozmowy />
+        <div className={pages.glowa}>
+          <section className={`lm-container ${styles.gora}`}>
+            <div className={styles.goraUklad}>
+              <div className={styles.goraTekst}>
+                <Breadcrumbs
+                  items={[
+                    { label: "Strona główna", href: "/" },
+                    { label: "Systemy", href: "/systemy" },
+                    { label: page.h1 },
+                  ]}
+                />
+                <p className={styles.stan}>{page.plakietka}</p>
+                <h1 className={styles.h1}>{page.h1}</h1>
+                <p className={styles.lead}>{page.lead}</p>
+                <div className={styles.goraCta}>
+                  <PrzyciskRozmowy />
+                </div>
               </div>
+              {page.karta && page.dzial ? (
+                <div className={styles.film}>
+                  <FilmSystemu karta={page.karta} dzial={page.dzial} naGorze />
+                </div>
+              ) : (
+                <div className={`${styles.efektGora} ${pages.jasna}`}>
+                  <p className={styles.etykieta}>{labels.effect}</p>
+                  <p className={styles.efektTekst}>{page.effect}</p>
+                </div>
+              )}
             </div>
-            {page.karta && page.dzial ? (
-              <div className={styles.film}>
-                <FilmSystemu karta={page.karta} dzial={page.dzial} naGorze />
-              </div>
-            ) : (
-              <div className={styles.efektGora}>
-                <p className={styles.etykieta}>{labels.effect}</p>
-                <p className={styles.efektTekst}>{page.effect}</p>
-              </div>
-            )}
-          </div>
-        </section>
+          </section>
+        </div>
 
         {page.karta && page.dzial ? (
           <section className={styles.sekcja} aria-label="Przed, system, efekt i czego system nie zrobi">

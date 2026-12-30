@@ -14,6 +14,8 @@ export function OpenDetailsOnHash() {
       const target = document.getElementById(id);
       if (target instanceof HTMLDetailsElement) {
         target.open = true;
+        // Otwarcie zwija poprzednie pytanie (wspólne `name`), treść wyżej się skraca i cel uciekał nad ekran.
+        target.scrollIntoView({ block: "start", behavior: "instant" });
       }
     }
     open();

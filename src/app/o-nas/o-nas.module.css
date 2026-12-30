@@ -24,7 +24,7 @@
 
 /* Dowód pod opisem: trzy liczby i dwie opinie z głównej, ten sam materiał co tam (bez nowych tekstów). */
 .dowod {
-  padding-block: 0 64px;
+  padding-block: clamp(20px, 3vw, 40px) clamp(64px, 8vw, 120px);
 }
 
 .liczbyBlok {
@@ -50,7 +50,6 @@
   display: flex;
   min-width: 0;
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius-md);
 }
 

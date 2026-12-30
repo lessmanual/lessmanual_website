@@ -246,7 +246,8 @@ export function LeadForm() {
   // przeładowują stronę, więc nowy parametr i tak trafia tutaj przy montowaniu.
   useEffect(() => {
     const droga = new URLSearchParams(window.location.search).get("droga");
-    setZMapa(droga === "B");
+    // Tylko włącza: klik w link sprzed zamontowania formularza (kolejka prefill) też mógł już pokazać zdanie o Mapie.
+    if (droga === "B") setZMapa(true);
     const idOdpowiedzi = odpowiedzDlaDrogi(droga);
     if (idOdpowiedzi === null) {
       return;
@@ -646,13 +647,13 @@ export function LeadForm() {
   const kwestia = kwestiaEkranu();
   const jestBlad = bladPytania !== null || bladSerwera !== null;
 
-  const przejscie = reduce
-    ? { initial: false as const, animate: { opacity: 1 }, transition: { duration: 0 } }
-    : {
-        initial: { opacity: 0, x: 14 },
-        animate: { opacity: 1, x: 0 },
-        transition: { duration: 0.22, ease: [0.2, 0, 0, 1] as const },
-      };
+  // Serwer nie zna ustawienia „ogranicz ruch”, więc stan początkowy jest zawsze ten sam (inaczej hydratacja zostawiała
+  // pierwszy krok przesunięty o 14 px). Przy ograniczonym ruchu krok pojawia się od razu.
+  const przejscie = {
+    initial: { opacity: 0, x: 14 },
+    animate: { opacity: 1, x: 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.22, ease: [0.2, 0, 0, 1] as const },
+  };
 
   const przyciskWstecz = (
     <button type="button" className={`lm-btn lm-btn--secondary ${styles.wstecz}`} onClick={wstecz}>

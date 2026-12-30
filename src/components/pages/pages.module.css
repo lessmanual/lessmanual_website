@@ -4,14 +4,39 @@
   background: var(--bg);
 }
 
-.head {
-  padding-block: 56px 48px;
+/* Ciemna góra podstrony: przedłużenie nagłówka. Przestawia tokeny, więc linki, okruszki i teksty w środku same
+   przechodzą na jasne; jasne karty na tym tle wracają do zwykłych przez .jasna. */
+.glowa {
+  --ink: #fff;
+  --ink-2: var(--noc-cichy);
+  --ink-3: var(--noc-cichy);
+  --sea: var(--lampa);
+  --sea-hover: #fff;
+  --copper-strong: var(--lampa);
+  --line: #33343b;
+  --focus: #fff;
+  background: var(--noc);
+  color: #fff;
 }
 
-@media (min-width: 768px) {
-  .head {
-    padding-block: 88px 64px;
-  }
+.jasna {
+  --ink: var(--noc);
+  --ink-2: var(--cichy);
+  --ink-3: #6b6963;
+  --sea: #8a4f1c;
+  --sea-hover: #6d3c12;
+  --line: var(--linia);
+  --focus: var(--noc);
+  color: var(--noc);
+}
+
+.glowaRamka,
+.head {
+  padding-block: clamp(20px, 3.4vw, 52px) clamp(44px, 5.6vw, 84px);
+}
+
+.tresc {
+  padding-block: clamp(40px, 5vw, 72px) clamp(64px, 8vw, 120px);
 }
 
 .crumbs {
@@ -31,16 +56,14 @@
 }
 
 .title {
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  max-width: 22ch;
-  margin: 0 0 24px;
+  font-size: clamp(48px, 7.1vw, 104px);
+  line-height: 0.98;
+  max-width: 16ch;
+  margin: 0 0 clamp(18px, 2.2vw, 32px);
 }
 
 .titleWide {
-  max-width: 28ch;
+  max-width: 20ch;
 }
 
 .narrow {
@@ -49,7 +72,6 @@
 
 .section {
   padding-block: 56px;
-  border-top: 1px solid var(--line);
 }
 
 @media (min-width: 768px) {
@@ -59,8 +81,6 @@
 }
 
 .h2 {
-  font-size: clamp(26px, 3.4vw, 36px);
-  line-height: 1.15;
   margin: 0 0 24px;
 }
 
@@ -195,6 +215,8 @@
 .systemCard h3 {
   font-size: 20px;
   margin: 0;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
 }
 
 .systemCard p {
@@ -242,7 +264,6 @@
 .photo {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
   max-width: 320px;
 }
 
@@ -260,7 +281,7 @@
 
 /* FAQ bez JS */
 .faq {
-  max-width: 780px;
+  max-width: 920px;
   border-top: 1px solid var(--line);
 }
 
@@ -277,7 +298,7 @@
   cursor: pointer;
   list-style: none;
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
 }
@@ -323,14 +344,15 @@
 }
 
 .articleHead h1 {
-  font-size: clamp(30px, 4.5vw, 46px);
-  line-height: 1.1;
+  font-size: clamp(42px, 5.4vw, 80px);
+  line-height: 0.97;
   margin: 0 0 20px;
+  max-width: 22ch;
 }
 
 /* Bez okładki pierwszy akapit przylegał do linii z datą. Ten sam odstęp ma okładka pod sobą. */
 .bezOkladki {
-  margin-bottom: 40px;
+  margin-bottom: 0;
 }
 
 .meta {
@@ -370,7 +392,7 @@
 }
 
 .ctaBox h2 {
-  font-size: 28px;
+  font-size: clamp(34px, 3.4vw, 48px);
   margin: 0 0 12px;
 }
 

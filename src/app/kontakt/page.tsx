@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { PYTANIA } from "@/content/formularz";
 import { LINKS } from "@/content/site";
+import pages from "@/components/pages/pages.module.css";
 import styles from "./kontakt.module.css";
 
 // Liczba pytań z konfiguracji formularza: opis w wynikach wyszukiwania nie może się rozjechać z formularzem
@@ -22,24 +23,28 @@ export default function KontaktPage() {
   return (
     <>
       <SiteHeader />
-      <main className={`lm-container ${styles.strona}`}>
-        <div className={styles.waska}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Kontakt" }]} />
+      <main>
+        <div className={pages.glowa}>
+          <div className={`lm-container ${pages.glowaRamka}`}>
+            <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Kontakt" }]} />
+            <h1 className={styles.naglowek}>Umów rozmowę</h1>
+            {/* QA 10.12 runda 2, N3: inne drogi kontaktu nad formularzem, bez nowych obietnic czasu odpowiedzi. */}
+            <p className={styles.inne}>
+              Wolisz napisać? <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+              <span aria-hidden="true"> · </span>
+              <a href={LINKS.googleProfile} target="_blank" rel="noopener">
+                Wizytówka w Google
+              </a>
+              <span aria-hidden="true"> · </span>
+              <a href={LINKS.linkedinBartek} target="_blank" rel="noopener">
+                LinkedIn
+              </a>
+            </p>
+          </div>
         </div>
-        <h1 className={styles.naglowek}>Umów rozmowę</h1>
-        {/* QA 10.12 runda 2, N3: inne drogi kontaktu nad formularzem, bez nowych obietnic czasu odpowiedzi. */}
-        <p className={styles.inne}>
-          Wolisz napisać? <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
-          <span aria-hidden="true"> · </span>
-          <a href={LINKS.googleProfile} target="_blank" rel="noopener">
-            Wizytówka w Google
-          </a>
-          <span aria-hidden="true"> · </span>
-          <a href={LINKS.linkedinBartek} target="_blank" rel="noopener">
-            LinkedIn
-          </a>
-        </p>
-        <LeadForm />
+        <div className={`lm-container ${styles.formularz}`}>
+          <LeadForm />
+        </div>
       </main>
       <SiteFooter />
     </>

@@ -40,7 +40,7 @@ for (const vp of [
     test("pierwszy klik w „Umów rozmowę” w hero kończy w formularzu", async ({ page }) => {
       await zZgoda(page);
       await page.goto("/");
-      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
       await page.locator('[data-qa="hero-umow"]').click();
       await wWidoku(page, "formularz");
     });
@@ -48,7 +48,7 @@ for (const vp of [
     test("pierwszy klik w „Pytania” w nagłówku kończy w sekcji pytań", async ({ page }) => {
       await zZgoda(page);
       await page.goto("/");
-      await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+      await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
       // Na telefonie nawigacja jest schowana w menu, więc tam klikamy ten sam odnośnik po jego otwarciu.
       if (telefon) await page.locator('[data-qa="menu"]').click();
       await page.locator('header nav a[href="/#pytania"]:visible').first().click();

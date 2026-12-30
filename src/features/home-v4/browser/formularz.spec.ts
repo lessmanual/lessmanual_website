@@ -170,22 +170,13 @@ for (const vp of [
   test.describe(`formularz ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    test("opis osoby, zdjęcie i linia pod H2 pochodzą z tekstów v4", async ({ page }) => {
+    test("opis osoby i linia pod H2 pochodzą z tekstów", async ({ page }) => {
       await page.goto("/");
       const f = HOME_V4.formularz;
-      const osoba = page.locator('[data-qa="formularz-osoba"]');
       await expect(page.locator("#formularz-title")).toHaveText(f.h2);
       await expect(page.locator("#formularz")).toContainText(f.linia);
-      await expect(osoba).toContainText(f.imie);
-      await expect(osoba).toContainText(f.rola);
-      await expect(osoba).toContainText(f.opis);
+      await expect(page.locator('[data-qa="formularz-osoba"]')).toHaveText(f.opis);
       await expect(page.locator("#formularz")).not.toContainText("Dane i kod są Twoje");
-      // Zdjęcie Bartka obok imienia (uwaga Bartka 01.12): 96-112 px i po lewej od imienia.
-      const zdjecie = await osoba.locator("img").boundingBox();
-      const imie = await osoba.getByText(f.imie, { exact: true }).boundingBox();
-      expect(zdjecie?.width ?? 0).toBeGreaterThanOrEqual(96);
-      expect(zdjecie?.width ?? 999).toBeLessThanOrEqual(120);
-      expect((zdjecie?.x ?? 0) + (zdjecie?.width ?? 0)).toBeLessThanOrEqual(imie?.x ?? 0);
     });
 
     // Liczba pytań na stronie musi zgadzać się z formularzem (R1, decyzja Bartka 08.12): 7 pytań, odpowiedź w 1 dzień roboczy.
@@ -530,4 +521,17 @@ test.describe("formularz z klawiatury 1440", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator(KROK)).toContainText(DROGI.A.tekst);
   });
+});
+
+// Przegląd 30.12: przy „ogranicz ruch” pierwszy krok na /kontakt zostawał przesunięty o 14 px (inny stan na serwerze i w przeglądarce).
+test("przy ograniczonym ruchu pierwszy krok na /kontakt stoi na swoim miejscu", async ({ page }) => {
+  const bledy: string[] = [];
+  page.on("console", (wpis) => {
+    if (wpis.type() === "error") bledy.push(wpis.text());
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/kontakt");
+  const krok = page.locator("#formularz form, main form").first().locator("xpath=..");
+  await expect.poll(() => krok.evaluate((el) => `${getComputedStyle(el).transform} ${getComputedStyle(el).opacity}`)).toBe("none 1");
+  expect(bledy.filter((b) => /hydrat/i.test(b))).toEqual([]);
 });

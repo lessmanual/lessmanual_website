@@ -89,21 +89,6 @@ test.describe("formularz z „Zacznij od Mapy AI” (wada 5)", () => {
   });
 });
 
-test.describe("hero: otwarcie „Co mówi lektor” nie przesuwa tekstu (wada 16)", () => {
-  for (const szerokosc of [1024, 1280, 1440]) {
-    test(`${szerokosc}: kolumna tekstu stoi w miejscu, góra filmu na linii góry H1`, async ({ page }) => {
-      await page.setViewportSize({ width: szerokosc, height: 900 });
-      await page.goto("/");
-      const gornaH1 = async () => Math.round((await page.locator("h1").boundingBox())?.y ?? -1);
-      const przed = await gornaH1();
-      const film = await page.locator('[data-qa="hero-film"]').boundingBox();
-      expect(Math.abs((film?.y ?? 0) - przed)).toBeLessThanOrEqual(8);
-      await page.locator('[data-qa="hero-film"] [data-qa="transkrypcja"] summary').click();
-      await expect(page.locator('[data-qa="hero-film"] [data-qa="transkrypcja"]')).toHaveAttribute("open", "");
-      expect(await gornaH1()).toBe(przed);
-    });
-  }
-});
 
 test.describe("/o-nas: dowód i kolejność (wada 8)", () => {
   test("liczby i opinie z głównej, Marcin pierwszy; na telefonie zdjęcie nad tekstem", async ({ page }, info) => {
@@ -129,7 +114,7 @@ test.describe("stopka: klik w dział dosuwa panel (wada 10)", () => {
 
   test("klik w Recepcję ze stopki: panel działu zaczyna się w górnej połowie ekranu", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+    await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
     // Baner zasłaniałby dolną część ekranu; decyzja jak u wracającego odwiedzającego.
     await page.locator('[role="region"].lm-cookie-banner').getByRole("button", { name: "Odrzuć opcjonalne" }).click();
     await page.locator("footer").getByRole("link", { name: "Recepcja" }).click();
@@ -140,14 +125,3 @@ test.describe("stopka: klik w dział dosuwa panel (wada 10)", () => {
   });
 });
 
-test.describe("film współpracy: etykieta bez podwójnego prefiksu (wada 12)", () => {
-  test("czytnik ekranu dostaje „Odtwórz film: jak wygląda współpraca” raz", async ({ page }) => {
-    await page.goto("/");
-    const etykiety = await page.locator("#wspolpraca [data-qa=\"odtworz\"]").evaluateAll((el) => el.map((e) => e.getAttribute("aria-label") ?? ""));
-    expect(etykiety.length).toBeGreaterThan(0);
-    for (const e of etykiety) {
-      expect(e).not.toMatch(/Odtwórz film:\s*Odtwórz film/);
-      expect(e).toBe("Odtwórz film: jak wygląda współpraca");
-    }
-  });
-});

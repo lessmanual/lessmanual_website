@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { HOME_V4 } from "../../../content/home-v4";
 
 // Przycisk „Chcę taki system” w panelu działu zastąpił „Tak, to u nas” z karuzeli (uwaga Bartka 01.12: przycisk
 // ma mówić, co się stanie). Mechanizm prefill i przejścia do formularza jest ten sam.
@@ -9,7 +8,7 @@ const KROK = '[data-qa="krok-formularza"]';
 async function doDzialow(page: Page) {
   await page.goto("/");
   // Klik przed hydratacją przepada; data-gotowe pojawia się po niej.
-  await expect(page.locator('#dzialy-zakladki[data-gotowe="true"]')).toBeAttached();
+  await expect(page.locator('#plan-firmy[data-gotowe="true"]')).toBeAttached();
   await page.locator("#systemy").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
 }
 
@@ -60,7 +59,7 @@ for (const vp of [
       await expect(bol.locator("input:checked")).toHaveCount(1);
     });
 
-    test("zdarzenia GA4: room_open z = rzut, zakladka_open przy zmianie zakładki, review_click", async ({ page }) => {
+    test("zdarzenia GA4: room_open z = rzut przy każdym nowym pokoju", async ({ page }) => {
       await page.addInitScript(() => {
         window.dataLayer = window.dataLayer ?? [];
         window.gtag = (...a: unknown[]) => {
@@ -69,29 +68,11 @@ for (const vp of [
       });
       await doDzialow(page);
       await wybierzDzial(page, "marketing");
+      await wybierzDzial(page, "sprzedaz");
       await expect.poll(async () => (await zdarzenia(page)).filter((z) => z.nazwa === "room_open")).toEqual([
         { nazwa: "room_open", params: { dzial: "marketing", z: "rzut" } },
+        { nazwa: "room_open", params: { dzial: "sprzedaz", z: "rzut" } },
       ]);
-      // Otwarcie panelu na pierwszej zakładce (Przykład, od 08.12) nie jest zmianą zakładki.
-      expect((await zdarzenia(page)).filter((z) => z.nazwa === "zakladka_open")).toEqual([]);
-      await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="pomysly"]`).click();
-      await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="opinia"]`).click();
-      // Ponowny klik w aktywną zakładkę niczego nie zmienia, więc nie wysyła zdarzenia.
-      await page.locator(`${PANEL} [data-qa="zakladka-panelu"][data-zakladka="opinia"]`).click();
-      expect((await zdarzenia(page)).filter((z) => z.nazwa === "zakladka_open")).toEqual([
-        { nazwa: "zakladka_open", params: { dzial: "marketing", zakladka: "pomysly" } },
-        { nazwa: "zakladka_open", params: { dzial: "marketing", zakladka: "opinia" } },
-      ]);
-
-      // Link opinii otwiera nową kartę: blokujemy nawigację, zdarzenie leci z handlera kliknięcia.
-      await page.evaluate(() =>
-        document.addEventListener("click", (e) => e.preventDefault(), { capture: true }),
-      );
-      await page.locator(`${PANEL} [data-qa="link-opinii"]`).click();
-      expect((await zdarzenia(page)).filter((z) => z.nazwa === "review_click")).toEqual([
-        { nazwa: "review_click", params: { dzial: "marketing" } },
-      ]);
-      expect(HOME_V4.dzialy.lista.marketing.karty[2].opinia.zrodlo).toBe("google");
     });
   });
 }

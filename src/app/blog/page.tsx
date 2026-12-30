@@ -55,13 +55,15 @@ export default async function BlogPage() {
       />
       <SiteHeader />
       <main className={styles.main}>
-        <div className={`lm-container ${styles.head}`}>
-          <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Blog" }]} />
-          <h1 className={styles.title}>Blog</h1>
-          <p className="lm-lead">
-            Praktyczna wiedza o automatyzacji biznesu z AI. Bez teorii, same
-            konkretne rozwiązania.
-          </p>
+        <div className={styles.glowa}>
+          <div className={`lm-container ${styles.head}`}>
+            <Breadcrumbs items={[{ label: "Strona główna", href: "/" }, { label: "Blog" }]} />
+            <h1 className={styles.title}>Blog</h1>
+            <p className="lm-lead">
+              Praktyczna wiedza o automatyzacji biznesu z AI. Bez teorii, same
+              konkretne rozwiązania.
+            </p>
+          </div>
         </div>
 
         <section className={`lm-section ${styles.section}`}>

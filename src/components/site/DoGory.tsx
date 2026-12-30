@@ -22,7 +22,8 @@ function wysokoscPrzeszkod(): number {
   }
   const baner = document.querySelector(".lm-cookie-banner");
   if (baner instanceof HTMLElement && baner.getClientRects().length > 0) {
-    najwyzsza = Math.max(najwyzsza, baner.offsetHeight);
+    // Od górnej krawędzi banera do dołu ekranu: na stronie głównej baner jest kartą odsuniętą od krawędzi.
+    najwyzsza = Math.max(najwyzsza, Math.round(window.innerHeight - baner.getBoundingClientRect().top));
   }
   return najwyzsza;
 }

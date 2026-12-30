@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { preload } from "react-dom";
 import "./globals.css";
 import { CookieBanner } from "@/components/legal/CookieBanner";
 import { ORGANIZATION_SCHEMA, serializeJsonLd } from "@/lib/schema";
@@ -11,41 +11,13 @@ import { DoGory } from "@/components/site/DoGory";
 import { META, SITE_URL } from "@/content/site";
 import { SKRYPT_ZGODY_PRZED_MALOWANIEM } from "@/lib/consent";
 
-// Fonty z własnej domeny, przycięte do znaków strony (łacina podstawowa, Latin-1, polskie litery,
-// polskie cudzysłowy i myślniki; pliki z Google Fonts z parametrem text=, licencja SIL OFL).
-// Inter 400-600 ma 44 kB zamiast 133 kB (latin + latin-ext z next/font/google), Instrument Serif
-// 16 kB zamiast 24 kB. Mniej bajtów przed pierwszym malowaniem = zapas LCP na telefonie (delta QA
-// 11.11). Znak spoza zestawu (np. w treści bloga) przeglądarka pokaże fontem zastępczym.
-// Wariant B (decyzja CEO 11.11, RAPORT_BUDOWY.md, „Paczka 4”): fonty marki od pierwszej wizyty,
-// czyli preload + swap, bez inlineCss (`optional` dawał lepsze LCP, ale nowy odwiedzający widział
-// Arial i Times). Inter jest w pierwszym ekranie każdej strony i jest jednym plikiem zmiennej
-// grubości 400-600, więc nie da się preloadować samych użytych grubości. Instrument Serif jest
-// tylko w H1 strony głównej, ale preload per strona nie działa: Turbopack (Next 16.2) wpisuje font
-// do manifestu wszystkich tras także po deklaracji w app/page.tsx (sprawdzone 11.11, manifest
-// next-font). Dlatego oba fonty mają preload tutaj; serif to 16 kB.
-// Od 01.12 cała strona jest w Interze (uwaga Bartka: wąski szeryf w pytaniu Bzyka i cytatach wyglądał jak wklejka).
-// Instrument Serif zostaje tylko jako kursywa akcentu w H1 (jak w szkicu S4), więc prosty krój
-// (instrument-serif-regular-pl.woff2, 14 kB) wypadł z preloadu i z repozytorium. Gdyby prosty szeryf wrócił,
-// musi być w TEJ SAMEJ rodzinie co kursywa (jedno wywołanie localFont), inaczej tekst dostaje zły krój.
-const instrumentSerif = localFont({
-  src: [{ path: "./fonts/instrument-serif-italic-pl.woff2", weight: "400", style: "italic" }],
-  variable: "--font-instrument-serif",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-  preload: true,
-});
-
-const inter = localFont({
-  src: "./fonts/inter-pl-400-600.woff2",
-  variable: "--font-inter",
-  weight: "400 600",
-  display: "swap",
-  adjustFontFallback: "Arial",
-  preload: true,
-});
+// Kroje: Big Shoulders 700 (nagłówki) i Outfit 400/700 (tekst), pliki w public/kroje, @font-face w globals.css.
+// Pierwszy ekran każdej strony ma H1 i tekst, więc te dwa pliki mają preload (37 kB; do 30.12.2026 Inter
+// i Instrument Serif ważyły tu 60 kB). Outfit 700 dochodzi sam, bez preloadu.
+const KROJE = ["bigshoulders-700", "outfit-400"] as const;
 
 export const viewport: Viewport = {
-  themeColor: "#F4EFE8",
+  themeColor: "#0E0F13",
 };
 
 export const metadata: Metadata = {
@@ -85,13 +57,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  for (const kroj of KROJE) {
+    preload(`/kroje/${kroj}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
     <html lang="pl" suppressHydrationWarning>
       <head>
         {/* Przed malowaniem: chowa baner cookies u osób z ważną zgodą (bez czekania na JS). */}
         <script dangerouslySetInnerHTML={{ __html: SKRYPT_ZGODY_PRZED_MALOWANIEM }} />
       </head>
-      <body className={`${instrumentSerif.variable} ${inter.variable}`}>
+      <body>
         <BzykDefs />
         <GoogleAnalytics />
         <ZapamietajZrodlo />

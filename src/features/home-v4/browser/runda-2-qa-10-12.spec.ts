@@ -55,12 +55,12 @@ test.describe("stopka: nazwy systemów jak H1 podstron (wada 4, N14)", () => {
 });
 
 test.describe("/faq (N1, N9, N13)", () => {
-  test("zaczyna się od pytań z głównej, ma H1 600, okruszki i JSON-LD zgodny z widocznymi pytaniami", async ({ page }) => {
+  test("zaczyna się od pytań z głównej, ma H1 700, okruszki i JSON-LD zgodny z widocznymi pytaniami", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/faq");
     await expect(page.locator('nav[aria-label="Ścieżka"]')).toBeVisible();
-    expect(await page.getByRole("heading", { level: 1 }).evaluate((el) => getComputedStyle(el).fontWeight)).toBe("600");
-    const widoczne = await page.locator("details > summary > span").allInnerTexts();
+    expect(await page.getByRole("heading", { level: 1 }).evaluate((el) => getComputedStyle(el).fontWeight)).toBe("700");
+    const widoczne = await page.locator("main details > summary > span").allInnerTexts();
     expect(widoczne.length).toBe(FAQ.items.length);
     expect(widoczne[0]).toBe(HOME_V4.faq.pytania[0]?.q.replaceAll(NBSP, " "));
     const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -92,29 +92,13 @@ test.describe("/kontakt (N3)", () => {
   });
 });
 
-test.describe("hero: zachęta „Obejrzyj film” to przycisk (N4)", () => {
-  test("klik w zachętę startuje film, a czytnik ekranu ma jeden przycisk", async ({ page }) => {
-    await zDecyzjaOCookies(page);
-    await page.goto("/");
-    const zacheta = page.locator('[data-qa="hero-zacheta"]');
-    await expect(zacheta).toBeVisible();
-    expect(await zacheta.evaluate((el) => el.tagName)).toBe("BUTTON");
-    expect(await zacheta.evaluate((el) => getComputedStyle(el).cursor)).toBe("pointer");
-    await expect(zacheta).toHaveAttribute("aria-hidden", "true");
-    await expect(zacheta).toHaveAttribute("tabindex", "-1");
-    await zacheta.click();
-    await expect(page.locator('[data-qa="hero-film-ekran"]')).toHaveAttribute("data-gra", "tak");
-    await expect(page.locator('[data-qa="hero-odtworz"]')).toHaveCount(0);
-    await expect(zacheta).toBeHidden();
-  });
-});
 
-test.describe("strony statyczne: H1 600 i odstęp listy na 404 (wada 17, N9)", () => {
+test.describe("strony statyczne: H1 700 i odstęp listy na 404 (wada 17, N9)", () => {
   for (const adres of ["/o-nas", "/jak-pracujemy", "/faq", "/legal/polityka-prywatnosci", "/legal/polityka-cookies", "/legal/regulamin", "/nie-ma-takiej-strony"]) {
-    test(`${adres}: H1 ma grubość 600`, async ({ page }) => {
+    test(`${adres}: H1 ma grubość 700`, async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto(adres);
-      expect(await page.getByRole("heading", { level: 1 }).evaluate((el) => getComputedStyle(el).fontWeight)).toBe("600");
+      expect(await page.getByRole("heading", { level: 1 }).evaluate((el) => getComputedStyle(el).fontWeight)).toBe("700");
     });
   }
 

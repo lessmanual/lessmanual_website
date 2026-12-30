@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
 // uwaga Bartka 08.12: Systemy zamiast Działów.
-const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Blog"];
+const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Sprawdź proces", "Blog", "Narzędzia"];
 
 for (const vp of [
   { width: 390, height: 844 },
@@ -12,17 +12,13 @@ for (const vp of [
   test.describe(`nagłówek ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("ma pięć pozycji z Blogiem (bez osobnego „Wszystkie systemy”, decyzja Bartka 08.12) i przycisk Umów rozmowę", async ({ page }) => {
+    test("ma siedem pozycji z Blogiem i Narzędziami (bez osobnego „Wszystkie systemy”, decyzja Bartka 08.12) i przycisk Umów rozmowę", async ({ page }) => {
       await page.goto("/");
       if (telefon) await otworzMenu(page);
-      const lista = page.locator(
-        telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a',
-      );
-      await expect(lista).toHaveText(telefon ? POZYCJE : [...POZYCJE, "Umów rozmowę"]);
-      const blog = page.locator(telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a', {
-        hasText: "Blog",
-      });
-      await expect(blog).toHaveAttribute("href", "/blog");
+      const lista = page.locator(telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a');
+      await expect(lista).toHaveText(POZYCJE);
+      await expect(lista.filter({ hasText: "Blog" })).toHaveAttribute("href", "/blog");
+      await expect(page.locator('[data-qa="naglowek-umow"]')).toHaveText("Umów rozmowę");
     });
 
     test("na 390 logo, Umów rozmowę i Menu w jednym rzędzie, Menu co najmniej 44 × 44 px", async ({ page }) => {
@@ -103,50 +99,36 @@ for (const vp of [
   { width: 1440, height: 900 },
 ]) {
   const telefon = vp.width === 390;
-  test.describe(`nagłówek-pigułka ${vp.width}`, () => {
+  test.describe(`nagłówek i przewijanie ${vp.width}`, () => {
     test.use({ viewport: vp, hasTouch: telefon });
 
-    // Uwaga Bartka 30.11: pasek w kolorze tła „się nie wyróżnia”. Pigułka ma własne tło, zaokrąglenie
-    // i odstęp od krawędzi ekranu, a przycisk rozmowy jest miedziany jak w szkicu S4.
-    test("pigułka odsunięta od krawędzi, z tłem i miedzianym przyciskiem, zostaje na górze przy przewijaniu", async ({
-      page,
-    }) => {
-      await page.goto("/");
-      const pigulka = page.locator("header > div").first();
-      const styl = await pigulka.evaluate((el) => {
-        const s = getComputedStyle(el);
-        return { promien: parseFloat(s.borderTopLeftRadius), tlo: s.backgroundColor };
-      });
-      expect(styl.promien).toBeGreaterThanOrEqual(24);
-      expect(styl.tlo).not.toBe("rgba(0, 0, 0, 0)");
-      const box = await pigulka.boundingBox();
-      if (!box) throw new Error("brak boundingBox pigułki");
-      expect(box.y).toBeGreaterThanOrEqual(8);
-      expect(box.x).toBeGreaterThanOrEqual(8);
-      const przycisk = page.locator(telefon ? '[data-qa="naglowek-umow"]' : 'nav[aria-label="Główna nawigacja"] a.lm-btn');
-      expect(await przycisk.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(184, 115, 51)");
-      await przewinDo(page, "opinie");
-      const poPrzewinieciu = await pigulka.boundingBox();
-      if (!poPrzewinieciu) throw new Error("brak boundingBox po przewinięciu");
-      expect(poPrzewinieciu.y).toBeGreaterThanOrEqual(8);
-      expect(poPrzewinieciu.y).toBeLessThan(24);
+    // Nowy wygląd podstron (Bartek 30.12): ciemny pas na całą szerokość łączy się z ciemną górą strony i zostaje przy
+    // przewijaniu, więc „Umów rozmowę” jest zawsze pod ręką.
+    test("podstrony mają ciemny nagłówek, który zostaje na górze przy przewijaniu", async ({ page }) => {
+      await page.goto("/o-nas");
+      const naglowek = page.locator('[data-qa="naglowek"]');
+      expect(await naglowek.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(14, 15, 19)");
+      expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(255, 255, 255)");
+      await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+      const pudlo = await naglowek.boundingBox();
+      expect(pudlo?.y).toBe(0);
+      expect(pudlo?.width).toBe(vp.width);
+      await expect(page.locator('[data-qa="naglowek-umow"]')).toBeInViewport({ ratio: 1 });
     });
 
+    // Na stronie głównej nagłówek odjeżdża z pierwszym ekranem, więc sprawdzamy sam stan pozycji.
     test("pozycja menu bieżącej sekcji ma aria-current, inne nie", async ({ page }) => {
       await page.goto("/");
-      const linki = telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a:not(.lm-btn)';
+      const linki = telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a';
       for (const [id, nazwa] of [
         ["systemy", "Systemy"],
         ["opinie", "Opinie"],
         ["pytania", "Pytania"],
       ] as const) {
         await przewinDo(page, id);
-        if (telefon) await otworzMenu(page);
         await expect(page.locator(`${linki}[aria-current="location"]`)).toHaveText([nazwa]);
-        if (telefon) await page.keyboard.press("Escape");
       }
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-      if (telefon) await otworzMenu(page);
       await expect(page.locator(`${linki}[aria-current]`)).toHaveCount(0);
     });
 
@@ -205,19 +187,17 @@ for (const vp of [
 test.describe("przycisk nagłówka a pasek mobilny 390", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test("przycisk w nagłówku znika, gdy pasek mobilny jest widoczny, i wraca przy hero", async ({ page }) => {
+  // Na stronie głównej nagłówek odjeżdża z pierwszym ekranem, więc dwa „Umów rozmowę” nie stoją naraz.
+  test("przy widocznym pasku mobilnym przycisku z nagłówka nie ma na ekranie, a przy pierwszym ekranie jest", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
     const przycisk = page.locator('[data-qa="naglowek-umow"]');
     const pasek = page.locator('[data-qa="pasek-mobilny"]');
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
-    await expect(przycisk).toBeVisible();
+    await expect(przycisk).toBeInViewport();
     await przewinDo(page, "opinie");
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
-    await expect(przycisk).toBeHidden();
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await expect(pasek).toHaveAttribute("data-widoczny", "false");
-    await expect(przycisk).toBeVisible();
+    await expect(przycisk).not.toBeInViewport();
   });
 
   test("przycisk do góry jest ukryty poniżej 1024 px (też na 1023)", async ({ page }) => {
@@ -227,6 +207,23 @@ test.describe("przycisk nagłówka a pasek mobilny 390", () => {
     await przewinDo(page, "opinie");
     expect(await page.locator(DO_GORY).evaluate((el) => getComputedStyle(el).display)).toBe("none");
   });
+});
+
+// Siedem pozycji menu z przyciskiem w jednym rzędzie: próg przejścia na menu telefonu to 1240 px.
+test("menu mieści się w jednym rzędzie tuż nad progiem i chowa się pod nim", async ({ page }) => {
+  for (const [szerokosc, widoczne] of [
+    [1241, true],
+    [1240, false],
+  ] as const) {
+    await page.setViewportSize({ width: szerokosc, height: 800 });
+    await page.goto("/o-nas");
+    const nav = page.locator('nav[aria-label="Główna nawigacja"]');
+    await expect(nav).toBeVisible({ visible: widoczne });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    if (!widoczne) continue;
+    const [n, l] = await Promise.all([nav.boundingBox(), page.getByRole("link", { name: /strona główna$/ }).first().boundingBox()]);
+    expect(n?.x ?? 0).toBeGreaterThan((l?.x ?? 0) + (l?.width ?? 0) + 16);
+  }
 });
 
 test.describe("indeks systemów poza nagłówkiem", () => {
@@ -247,7 +244,7 @@ test.describe("baner cookies 768", () => {
   test.use({ viewport: { width: 768, height: 1024 } });
 
   test("tekst banera ma szerokość kontenera, przyciski pod tekstem", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/o-nas");
     const baner = page.locator('[role="region"].lm-cookie-banner');
     await expect(baner).toBeVisible();
     const tekst = baner.getByText("Ta strona używa plików cookies");

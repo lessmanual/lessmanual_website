@@ -36,19 +36,13 @@ for (const vp of SZEROKOSCI) {
   test.describe(`łamanie słów ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("instrukcja w sekcji systemów: żadne słowo nie jest rozbite", async ({ page }) => {
+    test("nagłówki, przyciski i etykiety pokoi: żadne słowo nie jest rozbite", async ({ page }) => {
       await page.goto("/");
-      const kroki = page.locator('[data-qa="instrukcja"] li');
-      await expect(kroki).toHaveCount(3);
-      expect(await slowaRozbite(kroki)).toEqual([]);
+      const teksty = page.locator("main :is(h1, h2, h3, button, dt, dd):visible");
+      expect(await teksty.count()).toBeGreaterThan(20);
+      expect(await slowaRozbite(teksty)).toEqual([]);
     });
 
-    test("kafle działów pod hero: żadne słowo nie jest rozbite", async ({ page }) => {
-      await page.goto("/");
-      const kafle = page.locator('[data-qa="hero-klawisz"]');
-      await expect(kafle).toHaveCount(5);
-      expect(await slowaRozbite(kafle)).toEqual([]);
-    });
   });
 }
 

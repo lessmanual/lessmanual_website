@@ -64,6 +64,11 @@ function przygotujDom(root) {
   // Inicjał awatara („D” przed „Dawid Kar”) jest dekoracją z aria-hidden i dla czytnika też nie istnieje.
   // Skrócona wersja podpisu zakładki („Pytanie”) dubluje pełną („Pytanie klienta”): na stronie przełącza je CSS.
   for (const el of root.querySelectorAll('[aria-hidden="true"], [class*="Karty_krotka"]')) el.remove();
+  // Przyciski filmów i przejścia między pokojami oraz ozdobne obrazki (alt="") nic nie mówią poza stroną.
+  const PRZYCISKI = ["hero-odtworz", "film-systemu", "film-wspolpracy", "zamknij-film", "chce-taki-system", "nastepny-pokoj", "zacheta", "lista-filmow"];
+  for (const el of root.querySelectorAll([...PRZYCISKI.map((qa) => `[data-qa="${qa}"]`), 'img[alt=""]'].join(", "))) el.remove();
+  // Puste pola we wzorze zakresu („z __ h do __ h”).
+  for (const el of root.querySelectorAll('[data-qa="umowa"] dd i:empty')) el.replaceWith(doc.createTextNode("…"));
   // Etykieta rozmowy i pola dokumentu: „Agent: Dzień dobry…”.
   for (const el of root.querySelectorAll('[class*="zrodloEtykieta"]')) el.after(doc.createTextNode(": "));
   // Nagłówek opinii: „imię · podpis”.
@@ -103,7 +108,8 @@ async function generate(route) {
     .replace(/\]\(\/(?!\/)/g, `](${PUBLIC_BASE}/`)
     // Twarde spacje po jednoliterowych spójnikach (src/lib/twarde-spacje.ts) służą łamaniu linii na stronie; w tekście
     // dla botów nic nie dają, a utrudniałyby wyszukiwanie fraz, więc wracają do zwykłych spacji.
-    .replaceAll("\u00A0", " ");
+    .replaceAll("\u00A0", " ")
+    .replaceAll("\u2060", "");
 
   const title = doc.querySelector("title")?.textContent || "LessManual";
   const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";

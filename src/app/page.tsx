@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { FirmaNoca } from "@/components/home-noc/FirmaNoca";
+import { PrzykladZamowienia } from "@/components/home-noc/PrzykladZamowienia";
+import { Formularz, Glos, Narzedzia, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
+import styles from "@/components/home-noc/strona.module.css";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { Wejscie } from "@/components/home-noc/Wejscie";
 import { DzialProvider } from "@/components/home-v4/DzialProvider";
-import { HeroV4 } from "@/components/home-v4/HeroV4";
-import { DowodLiczby } from "@/components/home-v4/DowodLiczby";
-import { GdzieUciekaCzas } from "@/components/home-v4/GdzieUciekaCzas";
-import { ModulDzialow } from "@/components/home-v4/ModulDzialow";
-import { WspolpracaSuwak } from "@/components/wspolpraca/WspolpracaSuwak";
-import { Bezpieczenstwo } from "@/components/home-v4/Bezpieczenstwo";
-import { OpinieRzad } from "@/components/home-v4/OpinieRzad";
-import { FaqV4 } from "@/components/home-v4/FaqV4";
 import { PasekMobilny } from "@/components/home-v4/PasekMobilny";
-import { FormSection } from "@/components/home/FormSection";
 import { JsonLd } from "@/components/pages/JsonLd";
 import { filmySeo, videoObjectSchema } from "@/content/filmy-seo";
 import { HOME_V4 } from "@/content/home-v4";
@@ -39,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Jedyny FAQPage na stronie: pytania v4, te same, które widać w FaqV4.
+// Jedyny FAQPage na stronie: pytania v4, te same, które widać w sekcji Pytania.
 const faqSchema = generateFaqPageSchema(HOME_V4.faq.pytania);
 const serviceSchema = generateServiceSchema({
   name: "Systemy AI dla firm: wdrożenie etapami i opieka co miesiąc",
@@ -62,23 +58,28 @@ export default function Home() {
       {filmySeo().map((film) => (
         <JsonLd key={film.id} data={videoObjectSchema(film)} />
       ))}
-      <SiteHeader />
-      <DzialProvider>
-        <main>
-          <HeroV4 />
-          <DowodLiczby />
-          <GdzieUciekaCzas />
-          <ModulDzialow />
-          <WspolpracaSuwak />
-          <Bezpieczenstwo />
-          <OpinieRzad />
-          <FaqV4 />
-          {/* Formularz stoi na końcu, pod pytaniami: kto doczytał, nie przewija w górę (09.12, wezwanie końcowe usunięte). */}
-          <FormSection />
-        </main>
-      </DzialProvider>
-      <SiteFooter />
-      <PasekMobilny />
+      <div className={styles.strona}>
+        <SiteHeader naZdjeciu />
+        <DzialProvider>
+          <main>
+            <Wejscie />
+            <FirmaNoca />
+            <PrzykladZamowienia />
+            <Glos />
+            <Ocena />
+            <Wspolpraca />
+            <Umowa />
+            <Serwery />
+            <Opinie />
+            <Narzedzia />
+            <Pytania />
+            {/* Formularz stoi na końcu, pod pytaniami: kto doczytał, nie przewija w górę. */}
+            <Formularz />
+          </main>
+        </DzialProvider>
+        <SiteFooter />
+        <PasekMobilny />
+      </div>
     </>
   );
 }

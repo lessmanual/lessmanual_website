@@ -17,7 +17,7 @@ function formatDate(dateString: string | null): string {
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group block h-full">
-      <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface shadow-[var(--shadow-card)] transition-shadow duration-150 group-hover:shadow-[0_0_0_1px_var(--ink)]">
+      <article className="flex h-full flex-col overflow-hidden rounded-[6px] bg-surface shadow-[var(--shadow-card)] transition-shadow duration-150 group-hover:shadow-[0_0_0_1px_var(--ink)]">
         {post.featured_image && (
           <div className="relative aspect-[16/9] overflow-hidden bg-sunken">
             {/* Lekka okładka webp idzie wprost (lekki-webp.ts), a ciężki PNG przez next/image, które podaje
@@ -38,7 +38,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
             <span className="text-[15px] font-semibold text-copper-strong">{categoryLabel(post.category)}</span>
           )}
 
-          <h2 className="text-[20px] font-semibold leading-snug text-ink group-hover:text-sea">
+          <h2 className="font-sans text-[21px] font-bold leading-snug tracking-normal text-ink group-hover:text-sea">
             {normalizePublicProse(post.title_pl)}
           </h2>
 

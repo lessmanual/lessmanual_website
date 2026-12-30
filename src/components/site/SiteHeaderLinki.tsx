@@ -55,7 +55,7 @@ export function SiteHeaderLinki({ className }: { className: string }) {
     let biezaca: "page" | "location" | undefined;
     if (celSciezka === null) {
       biezaca = sekcja === aktywna ? "location" : undefined;
-    } else if (sciezka === celSciezka || sciezka.startsWith(`${celSciezka}/`)) {
+    } else if (sciezka === celSciezka || sciezka.startsWith(`${celSciezka}/`) || (celSciezka === "/narzedzia" && sciezka === "/zarzad")) {
       biezaca = "page";
     }
     const naKlik = (zdarzenie: MouseEvent<HTMLAnchorElement>) => {

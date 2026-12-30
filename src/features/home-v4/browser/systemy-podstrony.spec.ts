@@ -76,7 +76,7 @@ for (const vp of [
   test.describe(`podstrona systemu ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("film i cztery obrazki z panelu działu, H1 jak tytuł panelu, nagłówki 600", async ({ page }) => {
+    test("film i cztery obrazki z panelu działu, H1 jak tytuł panelu, nagłówki 700", async ({ page }) => {
       await zDecyzjaOCookies(page);
       await page.goto("/systemy/odczyt-dokumentow");
       const tytul = HOME_V4.dzialy.lista.logistyka.karty[0].tytul;
@@ -84,7 +84,7 @@ for (const vp of [
       await expect(page.locator('[data-qa="film-ramka"]')).toBeVisible();
       await expect(page.locator('[data-qa="trzy-obrazki"] dt')).toHaveCount(4);
       for (const naglowek of [page.getByRole("heading", { level: 1 }), page.getByRole("heading", { level: 2 }).first()]) {
-        expect(await naglowek.evaluate((el) => getComputedStyle(el).fontWeight)).toBe("600");
+        expect(await naglowek.evaluate((el) => getComputedStyle(el).fontWeight)).toBe("700");
       }
     });
 
@@ -126,7 +126,9 @@ for (const vp of [
           });
           return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
         };
-        const tlo = kanaly(getComputedStyle(document.querySelector("main") ?? document.body).backgroundColor);
+        let przodek: Element = el;
+        while (getComputedStyle(przodek).backgroundColor === "rgba(0, 0, 0, 0)" && przodek.parentElement) przodek = przodek.parentElement;
+        const tlo = kanaly(getComputedStyle(przodek).backgroundColor);
         const a = luminancja(kanaly(getComputedStyle(el).color));
         const b = luminancja(tlo);
         return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);

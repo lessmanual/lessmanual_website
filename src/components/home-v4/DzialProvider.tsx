@@ -21,23 +21,17 @@ type Wartosc = {
 
 const Kontekst = createContext<Wartosc | null>(null);
 
-// Wysokość pływającego nagłówka plus oddech (jak NAGLOWEK w RzutFirmy).
-const ODSTEP_POD_NAGLOWKIEM = 88;
+// Od tej szerokości w dół opis systemu stoi pod planem firmy, więc link ze stopki przewija do planu: pokój i początek
+// opisu mieszczą się wtedy na jednym ekranie. Szerzej cała sekcja jest jednym ekranem (próg z FirmaNoca.module.css).
+const OPIS_POD_PLANEM = "(max-width: 900px)";
 
-// Klik w dział ze stopki lądował na nagłówku sekcji, a panel wybranego działu stał ok. 600 px niżej, pod zgięciem
-// (QA 10.12). Panel pojawia się dopiero po aktualizacji stanu, więc przewijamy dwie klatki później do jego góry.
-// Bez panelu w układzie zostaje początek sekcji.
-function przewinDoDzialow(dzial: DzialId) {
+// Dwie klatki później, bo opis pokoju pojawia się dopiero po aktualizacji stanu i zmienia wysokość strony.
+function przewinDoDzialow() {
   const bezRuchu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const zachowanie = bezRuchu ? "auto" : "smooth";
+  const cel = window.matchMedia(OPIS_POD_PLANEM).matches ? "plan-firmy" : "systemy";
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      const panel = document.getElementById(`panel-dzialu-${dzial}`);
-      if (panel && panel.getClientRects().length > 0) {
-        window.scrollBy({ top: panel.getBoundingClientRect().top - ODSTEP_POD_NAGLOWKIEM, behavior: zachowanie });
-        return;
-      }
-      document.getElementById("systemy")?.scrollIntoView({ block: "start", behavior: zachowanie });
+      document.getElementById(cel)?.scrollIntoView({ block: "start", behavior: bezRuchu ? "auto" : "smooth" });
     });
   });
 }
@@ -67,7 +61,7 @@ export function DzialProvider({ children }: { children: ReactNode }) {
       const dzial = dzialZHasha(window.location.hash);
       if (!dzial) return;
       wybierz(dzial, "kotwica");
-      przewinDoDzialow(dzial);
+      przewinDoDzialow();
     };
     // Stary link `/#dzialy` (sama sekcja) trafia w alias w HTML; hash przepisujemy na nowy, żeby adres w pasku był aktualny.
     if (window.location.hash === "#dzialy") window.history.replaceState(null, "", "/#systemy");
@@ -83,7 +77,7 @@ export function DzialProvider({ children }: { children: ReactNode }) {
       if (!dzial) return;
       zdarzenie.preventDefault();
       wybierz(dzial, "kotwica");
-      przewinDoDzialow(dzial);
+      przewinDoDzialow();
       window.history.replaceState(null, "", `/#system-${dzial}`);
     };
     naKotwice();

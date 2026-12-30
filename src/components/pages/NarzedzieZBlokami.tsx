@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { twardeSpacje } from "@/lib/twarde-spacje";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import pages from "@/components/pages/pages.module.css";
@@ -97,11 +98,15 @@ export function NarzedzieZBlokami({ tresc: T }: { tresc: Tresc }) {
     <>
       <SiteHeader />
       <main className={pages.main}>
-        <section className={`lm-container ${styles.gora}`}>
-          <h1 className={styles.h1}>{T.h1}</h1>
-          <div className={naStronieZarzad.tekst}>
-            <p className={styles.lead}>{T.lead}</p>
+        <div className={pages.glowa}>
+          <div className={`lm-container ${pages.glowaRamka}`}>
+            <h1 className={styles.h1}>{T.h1}</h1>
+            <div className={naStronieZarzad.tekst}>
+              <p className={styles.lead}>{twardeSpacje(T.lead)}</p>
+            </div>
           </div>
+        </div>
+        <section className={`lm-container ${pages.tresc}`}>
           <div className={`${naStronieZarzad.tekst} ${naStronie.tresc}`}>
             <Elementy elementy={T.wstep} tytul={T.h1} />
           </div>
