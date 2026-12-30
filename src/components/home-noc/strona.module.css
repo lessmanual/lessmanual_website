@@ -891,12 +891,22 @@
 }
 
 .odemnie {
-  max-width: 34em;
+  display: grid;
+  grid-template-columns: clamp(170px, 15vw, 216px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  max-width: 760px;
   margin-top: 12px;
   padding-top: 28px;
   border-top: 1px solid var(--linia);
-  font-size: clamp(20px, 1.6vw, 24px);
+  font-size: clamp(19px, 1.45vw, 22px);
   line-height: 1.42;
+}
+
+.odemnie img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 
 /* Wspólna stopka w tej samej czerni co reszta strony */
@@ -998,6 +1008,18 @@
 @media (max-width: 760px) {
   .strona {
     font-size: 18px;
+  }
+
+  /* Tekst opływa zdjęcie, żeby formularz był wyżej. */
+  .odemnie {
+    display: flow-root;
+    font-size: 18px;
+  }
+
+  .odemnie img {
+    float: left;
+    width: min(116px, 29vw);
+    margin: 6px 18px 8px 0;
   }
 
   .wejscie {

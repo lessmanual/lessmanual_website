@@ -292,9 +292,11 @@ export function Formularz() {
           </h2>
           <p>{linia}</p>
           <p className={styles.stan}>{odpowiedz}</p>
-          <p className={styles.odemnie} data-qa="formularz-osoba">
-            {opis}
-          </p>
+          {/* Zdjęcie przy słowach Bartka (Bartek 30.12): małe, bo duże jest na pierwszym ekranie. Ten sam plik co tam na telefonie. */}
+          <div className={styles.odemnie} data-qa="formularz-osoba">
+            <img src="/strona/bartek-640.webp" alt={HOME_V4.hero.plakatFilmu.alt} width={640} height={800} loading="lazy" />
+            <p>{opis}</p>
+          </div>
         </div>
         <LeadFormLazy />
       </div>

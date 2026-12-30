@@ -319,6 +319,21 @@ test.describe("film w pokoju", () => {
   });
 });
 
+test.describe("osoba przy formularzu", () => {
+  // Bartek 30.12: przy jego słowach ma stać jego zdjęcie, ale mniejsze niż na pierwszym ekranie.
+  test("zdjęcie Bartka stoi obok jego słów i nie spycha formularza", async ({ page }) => {
+    await otworz(page);
+    const osoba = page.locator('[data-qa="formularz-osoba"]');
+    await osoba.scrollIntoViewIfNeeded();
+    const zdjecie = osoba.locator("img");
+    await expect.poll(() => zdjecie.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    const z = (await zdjecie.boundingBox())!;
+    expect(z.width).toBeLessThanOrEqual(216);
+    expect(z.width / page.viewportSize()!.width).toBeLessThan(0.34);
+    expect((await osoba.boundingBox())!.height).toBeLessThan(380);
+  });
+});
+
 test.describe("narzędzia", () => {
   test("polecenia obiecane pod rolkami mają linki na stronie głównej, w menu i w stopce", async ({ page }) => {
     await otworz(page);
