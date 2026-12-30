@@ -141,7 +141,7 @@
 .stopien {
   position: relative;
   display: grid;
-  gap: 16px;
+  gap: 20px;
   width: 60vw;
   padding: clamp(28px, 3.4vw, 56px) clamp(28px, 4vw, 64px) clamp(28px, 3.4vw, 52px) var(--bok);
   background: var(--jasny);
@@ -151,8 +151,8 @@
 .stopien h1 {
   font-family: var(--duzy);
   font-weight: 700;
-  font-size: clamp(52px, min(9vw, calc(20svh - 64px)), 144px);
-  line-height: 0.93;
+  font-size: clamp(52px, min(9vw, calc(21svh - 60px)), 144px);
+  line-height: 1.02;
   letter-spacing: -0.008em;
 }
 
@@ -180,18 +180,17 @@
   color: var(--cichy);
 }
 
-/* Od tabletu pierwszy ekran ma stały kadr 16:10: mieści się tylko pierwsza linia. Obietnica efektu stoi niżej,
-   w sekcji „Efekt zapisany przed startem”. */
+/* Od tabletu pierwszy ekran ma stały kadr 16:10 i duży tytuł (Bartek 30.12: nie ściskać tytułu), więc obie linie stoją
+   tylko na telefonie. Na komputerze darmowa rozmowa jest w formularzu, a obietnica efektu w sekcji „Efekt zapisany przed startem”. */
 @media (min-width: 761px) {
-  .obietnice li + li {
+  .obietnice {
     display: none;
   }
 }
 
-/* Okno węższe niż 16:10 (tablet, wysokie okno): kadr liczy się od szerokości, a tytuł rośnie razem z nią, więc nie ma
-   miejsca nawet na jedną linię. Zostaje tytuł, opis i przyciski. Zwykły laptop (16:10 i szerszy) linię pokazuje. */
+/* Okno węższe niż 16:10 (tablet pionowo, wysokie okno): tytuł rośnie z szerokością i nadtytuł nie mieści się w kadrze. */
 @media (min-width: 761px) and (max-aspect-ratio: 159/100) {
-  .obietnice {
+  .nadtytul {
     display: none;
   }
 }
