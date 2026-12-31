@@ -42,6 +42,9 @@ export function Wejscie() {
             </FilmWOknie>
           ) : null}
         </div>
+        <p className={styles.dowodHero} data-qa="hero-dowod">
+          {hero.pasekDowodu}
+        </p>
         {/* Przegląd CSO 30.12: darmowa rozmowa i obietnica efektu wracają na pierwszy ekran (były tylko w treści, bez widoku). */}
         <ul className={styles.obietnice} data-qa="hero-obietnice">
           <li>{hero.liniaPodPrzyciskiem}</li>

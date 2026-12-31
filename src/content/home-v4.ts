@@ -8,7 +8,7 @@ import { adresOceny } from "./wejscia-oceny";
 
 export type { DzialId } from "./home-v4-przyklady";
 
-export const DZIALY: readonly DzialId[] = ["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"];
+export const DZIALY: readonly DzialId[] = ["logistyka", "zamowienia", "sprzedaz", "telefony", "marketing"];
 
 export type Film = { src: string; poster: string; napisy: string | null };
 
@@ -127,10 +127,10 @@ const HERO = {
   h1: "Mniej ręcznej pracy, więcej kontroli nad firmą.",
   // Fragment H1 w kolorze miedzi, jak w szkicu S4. Musi być podciągiem `h1` (pilnuje home-v4.test.ts).
   h1Akcent: "więcej kontroli",
-  podtytul: "LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.",
+  podtytul: "LessManual buduje systemy AI pod programy polskich firm 10-100 osób: dokumenty, zamówienia, sprzedaż i telefony (24+ firm, 31 wdrożeń).",
   // Nagłówek trzeciej sekcji po hero: kafle działów odpowiadają na to pytanie (Bzyk i dymek zniknęły 09.12, hero miało „za dużo tego”).
   pytanie: "Gdzie u Ciebie ucieka najwięcej czasu?",
-  klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
+  klawisze: [NAZWY.logistyka, NAZWY.zamowienia, NAZWY.sprzedaz, NAZWY.telefony, NAZWY.marketing],
   przyciskGlowny: "Umów rozmowę z Bartkiem",
   liniaPodPrzyciskiem: "Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.",
   // Lejek wariant B (decyzja Bartka 18.12): lżejsze wejście dla tych, którzy nie wiedzą, czy AI coś da. Styl linku,
@@ -139,6 +139,8 @@ const HERO = {
   // Plan x10 pkt 6 (Bartek 12.12): obietnica efektu z oferty (context/oferta.md, § 5) stała dotąd tylko przy systemach,
   // a to najmocniejszy argument przed rozmową. Osobna linia, żeby obie myśli dało się przeczytać na telefonie.
   obietnicaEfektu: "Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.",
+  // Pasek dowodu na pierwszym ekranie (Fala 1, Master Plan CEO 31.12.2026).
+  pasekDowodu: "24+ firm · 31 wdrożeń · 5,0 w Google",
   paskLiczb: "24+ firm · 31 wdrożeń · 5,0 w Google (4 opinie)",
   // Te same liczby co w pasku, rozbite na trzy duże wartości (uwaga Bartka 01.12). Pasek zostaje źródłem,
   // a home-v4.test.ts pilnuje, żeby liczby się z nim zgadzały.
@@ -740,17 +742,11 @@ const OPINIE_KARTY_PELNE = [
     // Zdjęcie profilu z wizytówki Google (01.12): budynek studia z logo, nie twarz.
     zdjecie: { src: "/images/opinie/creativedancerumia.jpg", alt: "Zdjęcie profilu Google: CreativeDanceRumia" },
   },
-  {
-    zrodlo: "google",
-    tekst:
-      "Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!",
-    podpis: "Maciej Osiecki · 8 opinii · ★★★★★",
-  },
 ] as const satisfies readonly Opinia[];
 
-// Bez referencji (flaga false) Paweł i CreativeDanceRumia stanęliby obok siebie, więc Maciej wchodzi między nich.
+// Opinia Macieja Osieckiego dotyczy strony www i logo (nie systemów AI), więc wypadła z rzędu opinii (Master Plan CEO 31.12).
 // Marcin pierwszy w obu wariantach (decyzja Bartka 08.12), Arek drugi.
-const KOLEJNOSC_BEZ_REFERENCJI = ["Marcin", "Arek", "Dawid", "Paweł", "Maciej", "CreativeDanceRumia"];
+const KOLEJNOSC_BEZ_REFERENCJI = ["Marcin", "Arek", "Dawid", "Paweł", "CreativeDanceRumia"];
 const imiePodpisu = (o: Opinia): string => o.podpis.split(/[ ,·]/)[0] ?? "";
 const OPINIE_Z_REFERENCJA: readonly Opinia[] = FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
   ? OPINIE_KARTY_PELNE
@@ -893,11 +889,11 @@ const STOPKA = {
   naglowki: { dzialy: "Działy", systemy: "Systemy", wspolpraca: "Współpraca", kontakt: "Kontakt" },
   // Pole `dzial` buduje link `/#system-<id>` (stary `/#dzial-<id>` dalej działa), który działa też spoza strony głównej.
   dzialy: [
+    { label: NAZWY.logistyka, dzial: "logistyka" },
+    { label: NAZWY.zamowienia, dzial: "zamowienia" },
+    { label: NAZWY.sprzedaz, dzial: "sprzedaz" },
     { label: NAZWY.telefony, dzial: "telefony" },
     { label: NAZWY.marketing, dzial: "marketing" },
-    { label: NAZWY.sprzedaz, dzial: "sprzedaz" },
-    { label: NAZWY.zamowienia, dzial: "zamowienia" },
-    { label: NAZWY.logistyka, dzial: "logistyka" },
   ] as const satisfies readonly { label: string; dzial: DzialId }[],
   // Podstrony systemów (R2-SEO P0-1): cztery opisy linkowane z każdej strony przez stopkę. Ich nazwy to H1 podstron
   // (QA 10.12 runda 2, wada 4), więc SiteFooter bierze je z SYSTEM_PAGES; tu stoi tylko link do indeksu.

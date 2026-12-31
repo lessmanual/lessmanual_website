@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { FirmaNoca } from "@/components/home-noc/FirmaNoca";
 import { Efekty } from "@/components/home-noc/Efekty";
-import { Formularz, Glos, Narzedzia, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
+import { Formularz, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
 import styles from "@/components/home-noc/strona.module.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Wejscie } from "@/components/home-noc/Wejscie";
@@ -66,15 +66,13 @@ export default function Home() {
         <DzialProvider>
           <main>
             <Wejscie />
+            <Opinie />
             <FirmaNoca />
             <Efekty />
-            <Glos />
             <Ocena />
             <Wspolpraca />
             <Umowa />
             <Serwery />
-            <Opinie />
-            <Narzedzia />
             <Pytania />
             {/* Formularz stoi na końcu, pod pytaniami: kto doczytał, nie przewija w górę. */}
             <Formularz />

@@ -37,7 +37,7 @@ describe("system pages", () => {
 
   it("links to a description page only for departments that have one (Recepcja and Operacje link to the panel)", () => {
     const bezPodstrony = SYSTEMY_DZIALOW.filter((system) => system.podstronaHref === null).map((system) => system.dzial);
-    expect(bezPodstrony).toEqual(["telefony", "zamowienia"]);
+    expect(bezPodstrony).toEqual(["zamowienia", "telefony"]);
   });
 
   // Recepcja: decyzja 09.12. Operacje: zgoda 28.12, system oddany 04.11.2026, bez ani jednego zamówienia od klienta.

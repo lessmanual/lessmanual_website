@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-30T16:21:07.506Z
+> Generated: 2026-12-31T11:37:37.809Z
 
 ---
 
@@ -13,7 +13,7 @@ Dla właścicieli firm, którzy wszystkiego pilnują sami
 
 # Mniej ręcznej pracy, więcej kontroli nad firmą.
 
-LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.
+LessManual buduje systemy AI pod programy polskich firm 10-100 osób: dokumenty, zamówienia, sprzedaż i telefony (24+ firm, 31 wdrożeń).
 
 [Umów rozmowę z Bartkiem](https://www.lessmanual.ai/#formularz)
 
@@ -21,21 +21,114 @@ Co mówi lektor
 
 Prowadzisz firmę, a telefony, maile, zamówienia i faktury dalej lądują na Twojej głowie? LessManual buduje systemy AI, które przejmują tę pracę. Każdy pod Twoje programy i według Twoich zasad. Robimy to dla firm od 10 do 100 osób. System odbiera telefony, odpisuje na maile, przyjmuje zamówienia i szuka klientów. Na danych Twojej firmy. Ty ustalasz, czego mu nie wolno, na przykład obiecywać rabatów. A każdy jego ruch widzisz w panelu. Zaczynamy od rozmowy z Bartkiem, bez opłat. Potem dostajesz na piśmie zakres i efekt. Pierwszy system testujemy na nowych sprawach, a po starcie dalej się nim opiekujemy. Napisz, co dziś zabiera Ci najwięcej czasu.
 
+24+ firm · 31 wdrożeń · 5,0 w Google
+
 -   Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.
 -   Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.
+
+## Co mówią firmy, dla których budujemy systemy
+
+5,0 w Google · 4 opinie [Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
+
+> Polecam LessManual – Agencję Automatyzacji AI! Zleciliśmy im automatyzację procesów na naszych mediach społecznościowych i efekt przerósł oczekiwania. Wszystko zostało świetnie pospinane: publikacje, powiadomienia, przekazywanie zadań i szybkie reakcje na wiadomości działają praktycznie „same”. Największy plus? To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
+
+Marcin Pietrasik, opinia w Google
+
+> Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.
+
+Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn
+
+Oryginał po angielsku
+
+Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.
+
+[Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)
+
+> Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.
+
+Dawid Kar, opinia w Google
+
+> Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.
+
+CreativeDanceRumia, opinia w Google
 
 ## Systemy, które zbudowaliśmy dla klientów
 
 Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane klientów są poufne. [Zobacz wszystkie systemy](https://www.lessmanual.ai/systemy)
 
-![Firma widziana z góry po zmroku: recepcja, marketing, sprzedaż, operacje i logistyka](https://www.lessmanual.ai/strona/firma-ciemno-1800.webp)
+![Firma widziana z góry po zmroku: logistyka, operacje, sprzedaż, recepcja i marketing](https://www.lessmanual.ai/strona/firma-ciemno-1800.webp)
+- Logistyka
+- Operacje
+- Sprzedaż
 - Recepcja
 - Marketing
-- Sprzedaż
-- Operacje
-- Logistyka
 
 Dziś ktoś przepisuje zamówienia i dokumenty, a Ty pilnujesz, czy nic nie umknęło. Tę pracę przejmują nasze systemy.
+
+Logistyka
+
+### Dokumenty i maile bez przepisywania
+
+**Efekt:** Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
+
+Działa w zakładzie recyklingu od kwietnia 2026
+
+#### Czego nie zrobi
+
+-   Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.
+-   Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.
+
+-   Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.
+-   Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.
+
+Co mówi lektor
+
+Ktoś u Ciebie codziennie przepisuje dokumenty z maili i odpisuje na te same pytania? System czyta dokument z maila, na przykład fakturę albo zlecenie, i wpisuje dane do Twojego programu. Gdy czegoś brakuje, prosi nadawcę o uzupełnienie. Na typowe pytania klientów przygotowuje odpowiedź z Twoich danych. Papierowe pismo ze skanera też przeczyta, a potem odłoży z opisem do właściwego folderu. Nie zgaduje. Nieczytelne pole zostawia człowiekowi do sprawdzenia. A maile o pieniądzach i reklamacjach czekają na Twoje kliknięcie. Ty widzisz na jednym ekranie, co już jest w programie, a co czeka na odpowiedź. Wypisz w formularzu dokumenty, które ktoś u Ciebie przepisuje ręcznie.
+
+Operacje
+
+### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
+
+**Efekt:** Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.
+
+System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
+
+Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+
+#### Czego nie zrobi
+
+-   Nie da rabatu i nie potwierdzi terminu, którego nie ustaliłeś.
+-   Nie podmieni produktu bez pytania. Reklamację przekaże człowiekowi.
+
+-   O dostępności mówi, gdy podłączymy Twój stan magazynu.
+
+Co mówi lektor
+
+Klient pisze wieczorem, że potrzebuje towaru na jutro. U Ciebie odpisze ktoś rano. Jeśli pamięta. System czyta SMS-a albo maila i składa zamówienie z produktów z Twojej kartoteki. Czegoś brakuje? Dopytuje klienta. Zamówienie powstaje dopiero, gdy klient je potwierdzi, i trafia do Twojego programu. Pytania o ceny i dostępność też bierze na siebie. Ma twarde zasady. Nie da rabatu i nie obieca terminu. Produktu też nie podmieni bez pytania. Reklamację albo nietypową prośbę od razu przekazuje człowiekowi, z całą rozmową. Widzisz każde zamówienie i każdą rozmowę. Nikt niczego nie przepisuje. Daj znać, jaką drogą dziś przychodzą do Ciebie zamówienia.
+
+Sprzedaż
+
+### Klienci z powodem do rozmowy
+
+**Efekt:** Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+
+System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
+
+Działa codziennie od 12.10.2026
+
+#### Czego nie zrobi
+
+-   Nie doda firmy bez sygnału i bez źródła.
+-   Nie pokaże firm, które wykluczysz.
+
+-   Źródła dobieramy do Twojej branży.
+-   Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.
+
+Co mówi lektor
+
+Twoi handlowcy dzwonią do firm z listy z internetu? Na ślepo i często za późno. Najpierw opisujemy z Tobą profil Twojego klienta i to, gdzie go szukać. Codziennie system przegląda rejestry, przetargi, ogłoszenia o pracę, media społecznościowe i strony firm, także konkurencji. Szuka sygnałów, że firma może teraz kupić. Twój zespół sprzedaży ma w panelu powód kontaktu i ściągawkę przed rozmową. Do tego kontakt do osoby, która decyduje, i to, co rejestry mówią o finansach firmy. Firma bez sygnału nie trafia na listę. Przy każdym sygnale jest źródło i data, więc zespół wie, skąd go mamy. Opisz nam swojego najlepszego klienta, a system codziennie poszuka podobnych.
 
 Recepcja
 
@@ -80,71 +173,6 @@ Co mówi lektor
 
 Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa? System zbiera pytania z maili od Twoich klientów i to, co ludzie wpisują w Google. Z nich powstają wpisy na bloga i posty z grafiką. Do tego scenariusze filmów do nagrania albo od razu gotowe krótkie filmy. Pisze na Twoich produktach i cenach, z przykładami z firmy. Nie wymyśla liczb ani opinii. I nic nie wychodzi bez Twojej akceptacji. Raz w tygodniu zatwierdzasz plan, a co miesiąc widzisz w raporcie, które treści przyniosły ruch. Napisz w formularzu pytanie, które klienci zadają Ci najczęściej.
 
-Sprzedaż
-
-### Klienci z powodem do rozmowy
-
-**Efekt:** Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
-
-System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
-
-Działa codziennie od 12.10.2026
-
-#### Czego nie zrobi
-
--   Nie doda firmy bez sygnału i bez źródła.
--   Nie pokaże firm, które wykluczysz.
-
--   Źródła dobieramy do Twojej branży.
--   Pokazujemy, co o firmie mówią rejestry: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzacja. Rejestr dłużników podłączamy na Twoim koncie.
-
-Co mówi lektor
-
-Twoi handlowcy dzwonią do firm z listy z internetu? Na ślepo i często za późno. Najpierw opisujemy z Tobą profil Twojego klienta i to, gdzie go szukać. Codziennie system przegląda rejestry, przetargi, ogłoszenia o pracę, media społecznościowe i strony firm, także konkurencji. Szuka sygnałów, że firma może teraz kupić. Twój zespół sprzedaży ma w panelu powód kontaktu i ściągawkę przed rozmową. Do tego kontakt do osoby, która decyduje, i to, co rejestry mówią o finansach firmy. Firma bez sygnału nie trafia na listę. Przy każdym sygnale jest źródło i data, więc zespół wie, skąd go mamy. Opisz nam swojego najlepszego klienta, a system codziennie poszuka podobnych.
-
-Operacje
-
-### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
-
-**Efekt:** Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.
-
-System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
-
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
-
-#### Czego nie zrobi
-
--   Nie da rabatu i nie potwierdzi terminu, którego nie ustaliłeś.
--   Nie podmieni produktu bez pytania. Reklamację przekaże człowiekowi.
-
--   O dostępności mówi, gdy podłączymy Twój stan magazynu.
-
-Co mówi lektor
-
-Klient pisze wieczorem, że potrzebuje towaru na jutro. U Ciebie odpisze ktoś rano. Jeśli pamięta. System czyta SMS-a albo maila i składa zamówienie z produktów z Twojej kartoteki. Czegoś brakuje? Dopytuje klienta. Zamówienie powstaje dopiero, gdy klient je potwierdzi, i trafia do Twojego programu. Pytania o ceny i dostępność też bierze na siebie. Ma twarde zasady. Nie da rabatu i nie obieca terminu. Produktu też nie podmieni bez pytania. Reklamację albo nietypową prośbę od razu przekazuje człowiekowi, z całą rozmową. Widzisz każde zamówienie i każdą rozmowę. Nikt niczego nie przepisuje. Daj znać, jaką drogą dziś przychodzą do Ciebie zamówienia.
-
-Logistyka
-
-### Dokumenty i maile bez przepisywania
-
-**Efekt:** Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
-
-System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
-
-Działa w zakładzie recyklingu od kwietnia 2026
-
-#### Czego nie zrobi
-
--   Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.
--   Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.
-
--   Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.
--   Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.
-
-Co mówi lektor
-
-Ktoś u Ciebie codziennie przepisuje dokumenty z maili i odpisuje na te same pytania? System czyta dokument z maila, na przykład fakturę albo zlecenie, i wpisuje dane do Twojego programu. Gdy czegoś brakuje, prosi nadawcę o uzupełnienie. Na typowe pytania klientów przygotowuje odpowiedź z Twoich danych. Papierowe pismo ze skanera też przeczyta, a potem odłoży z opisem do właściwego folderu. Nie zgaduje. Nieczytelne pole zostawia człowiekowi do sprawdzenia. A maile o pieniądzach i reklamacjach czekają na Twoje kliknięcie. Ty widzisz na jednym ekranie, co już jest w programie, a co czeka na odpowiedź. Wypisz w formularzu dokumenty, które ktoś u Ciebie przepisuje ręcznie.
-
 ## Co nasze systemy zrobiły u klientów
 
 Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.
@@ -154,22 +182,6 @@ Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby
 -   [**2 906** kliknięć z Google z artykułów opublikowanych w sklepie w 2026 roku. Sklep internetowy, raport z 21.09.2026. Marketing: obejrzyj film](https://www.lessmanual.ai/#system-marketing)
 -   **9** systemów uruchomiliśmy u jednego klienta od grudnia 2025. 8 firm ma od nas co najmniej dwa systemy.
 
-
-> To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.
-
-Marcin Pietrasik, opinia w Google o automatyzacji mediów społecznościowych
-
-firm
-
-24+
-
-wdrożeń
-
-31
-
-w Google (4 opinie)
-
-5,0
 
 ![Sortownia: koperty, telefony, dokumenty i paczki rozjeżdżają się na pięć torów](https://www.lessmanual.ai/strona/sortownia-1920.webp)
 
@@ -261,48 +273,6 @@ Hasła w sejfie haseł
 Hasła trzymamy w sejfie, a bazy danych mają kopie zapasowe.
 
 Z Microsoft 365 system łączy się przez SharePointa i widzi tylko to, czego potrzebuje.
-
-## Co mówią firmy, dla których budujemy systemy
-
-5,0 w Google · 4 opinie [Zobacz w Google](https://www.google.com/maps?cid=10191824326439953363)
-
-> W Eighteen Studio zleciliśmy LessManual budowę asystentki głosowej dla poradni Pain Clinic. Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. Bartek koordynował całość, od konfiguracji po poprawki po testach poradni. Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.
-
-Bartosz Łaskawiec, CEO Eighteen Studio · referencja
-
-> Skupienie. Precyzja. Doskonałe zarządzanie czasem i wiedza o agentach AI sprawiają, że Bartek jest wyjątkowym architektem i inżynierem.
-
-Arek Skuza, CEO and boards advisor on AI Powered Growth · rekomendacja na LinkedIn
-
-Oryginał po angielsku
-
-Focus. Precision. Excellent time management, and AI agents' knowledge are what make Bartek an exceptional architect and engineer.
-
-[Zobacz na LinkedIn](https://www.linkedin.com/in/bartlomiej-chudzik-7aa740197/details/recommendations/)
-
-> Bartek wykazuje się dużą samodzielnością i dobrą orientacją w automatyzacjach oraz integracjach systemowych. Szybko reaguje na zgłaszane problemy i sprawnie wprowadza zmiany w działających workflow. Współpraca przebiega konkretnie i technicznie na dobrym poziomie.
-
-Dawid Kar, opinia w Google
-
-> Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.
-
-CreativeDanceRumia, opinia w Google
-
-> Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!
-
-Maciej Osiecki, opinia w Google
-
-## Narzędzia
-
-Polecenia, prompty i instrukcje, które obiecałem pod rolkami i karuzelami. Każde otwierasz, kopiujesz jednym przyciskiem i wklejasz do swojego czatu.
-
-[Zobacz wszystkie narzędzia](https://www.lessmanual.ai/narzedzia)
-
--   [7 zasad na 2027 dla Twojego asystenta AI](https://www.lessmanual.ai/narzedzia/zasady-2027)
--   [Rolki bez kamery i bez awatara](https://www.lessmanual.ai/narzedzia/rolki-bez-kamery)
--   [Ujęcie 3D w darmowym Blenderze z Claude Code](https://www.lessmanual.ai/narzedzia/blender)
--   [8 rozbudowanych promptów PRO do ChatGPT i Claude](https://www.lessmanual.ai/narzedzia/prompty)
--   [Poranny dyrektor operacyjny](https://www.lessmanual.ai/zarzad)
 
 ## Pytania, które słyszymy przed pierwszą rozmową
 

@@ -515,6 +515,8 @@ test.describe("formularz z klawiatury 1440", () => {
     }
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
+    await page.keyboard.type("Z polecenia");
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Space");
     await expect(page.getByLabel(KONTAKT.zgoda)).toBeChecked();
     await tabDo(page, new RegExp(KONTAKT.przycisk));

@@ -47,9 +47,9 @@ Mniej ręcznej pracy, więcej kontroli nad firmą.
 
 Notatka: 01.12 „więcej kontroli” w kolorze miedzi i kursywą szeryfową, jak w szkicu S4. To jedyny szeryf na stronie (uwaga Bartka 01.12: jeden krój).
 
-Miejsce: Hero → podtytuł · jedno zdanie · limit 150 zn. · długość 98 zn. · 09.12
+Miejsce: Hero → podtytuł · jedno zdanie · limit 150 zn. · długość 135 zn. · 31.12 (Fala 1 SEO/GEO)
 
-LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.
+LessManual buduje systemy AI pod programy polskich firm 10-100 osób: dokumenty, zamówienia, sprzedaż i telefony (24+ firm, 31 wdrożeń).
 
 Notatka: 09.12 hero ma jedno zdanie (uwaga Bartka: „za dużo tego”). Zdanie „Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.” wypadło z hero; zostaje we Współpracy i w pytaniach.
 
@@ -57,13 +57,13 @@ Miejsce: Trzecia sekcja po hero → H2 (dawne pytanie Bzyka nad klawiszami) · b
 
 Gdzie u Ciebie ucieka najwięcej czasu?
 
-Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 9 zn. · 09.12 21:39 (jedno słowo)
+Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 9 zn. · 31.12 (Fala 1: Logistyka, Operacje, Sprzedaż, Recepcja, Marketing)
 
+- Logistyka
+- Operacje
+- Sprzedaż
 - Recepcja
 - Marketing
-- Sprzedaż
-- Operacje
-- Logistyka
 
 Notatka: 30.11 nazwy Recepcja i Operacje wracają z szkicu S4 (uwaga Bartka). Przycisk „Pokaż” usunięty: klawisz od razu przewija do kart działu, jeden klik.
 
@@ -905,11 +905,7 @@ Miejsce: Opinie → karta 5 (Google) · 1:1 · długość 289 zn.
 
 Podpis: CreativeDanceRumia · 15 opinii · ★★★★★
 
-Miejsce: Opinie → karta 6 (Google) · 1:1 · długość 184 zn.
-
-„Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!”
-
-Podpis: Maciej Osiecki · 8 opinii · ★★★★★
+Notatka: 31.12 opinia Macieja Osieckiego dotyczy strony internetowej i logo (nie systemów AI), więc wypadła z rzędu opinii na stronie głównej; nadal wchodzi do średniej 5,0 w Google (4 opinie).
 
 Miejsce: Opinie → karta 7 (wygląd LinkedIn) · 1:1 z tłumaczeniem · długość 280 zn.
 

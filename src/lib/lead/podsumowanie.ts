@@ -310,6 +310,7 @@ export function zbudujMail(
       `Strona: ${zgloszenie.kontakt.strona}`,
       `E-mail: ${zgloszenie.kontakt.email}`,
       `Telefon: ${zgloszenie.kontakt.telefon ?? "brak"}`,
+      `Skąd o nas wie: ${zgloszenie.kontakt.skad ?? "brak"}`,
     );
   }
 

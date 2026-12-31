@@ -143,7 +143,7 @@ for (const vp of [
       await expect(przycisk).toHaveAttribute("aria-label", "Przewiń do góry strony");
       await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.2, behavior: "instant" }));
       await expect(przycisk).toBeHidden();
-      await przewinDo(page, "opinie");
+      await przewinDo(page, "pytania");
       if (telefon) {
         // Bartek 30.12: na telefonie też ma być powrót na górę. Stoi w pasku obok „Umów rozmowę”, a okrągły przycisk
         // znika, bo nad paskiem zasłaniał treść (audyt 09.12).
@@ -183,7 +183,7 @@ for (const vp of [
       await page.goto("/");
       const baner = page.locator('[role="region"].lm-cookie-banner');
       await expect(baner).toBeVisible();
-      await przewinDo(page, "opinie");
+      await przewinDo(page, "pytania");
       const przycisk = page.locator(DO_GORY);
       await expect(przycisk).toBeVisible();
       await expect
@@ -209,7 +209,7 @@ test.describe("przycisk nagłówka a pasek mobilny 390", () => {
     const pasek = page.locator('[data-qa="pasek-mobilny"]');
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
     await expect(przycisk).toBeInViewport();
-    await przewinDo(page, "opinie");
+    await przewinDo(page, "pytania");
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
     await expect(przycisk).not.toBeInViewport();
   });
@@ -218,7 +218,7 @@ test.describe("przycisk nagłówka a pasek mobilny 390", () => {
     await page.setViewportSize({ width: 1023, height: 800 });
     await zDecyzjaOCookies(page);
     await page.goto("/");
-    await przewinDo(page, "opinie");
+    await przewinDo(page, "pytania");
     await expect(page.locator(DO_GORY)).toHaveCSS("display", "none");
     // Pasek z menu wraca dopiero od 1024 px, więc na tablecie nie ma dwóch „Umów rozmowę” naraz.
     await page.evaluate(() => window.scrollBy({ top: -300, behavior: "instant" }));

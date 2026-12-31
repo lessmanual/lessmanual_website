@@ -118,13 +118,13 @@ test.describe("pasek 390", () => {
     expect(luka).toBeGreaterThanOrEqual(wysokoscPaska - 1);
   });
 
-  // Uwaga Bartka 09.12: przycisk wezwania końcowego przewijał w górę przez pytania. Sekcji nie ma, a formularz kończy stronę.
-  test("koniec strony: Opinie, Pytania, Formularz, bez sekcji wezwania", async ({ page }) => {
+  // Uwaga Bartka 09.12 + Fala 1 (31.12): opinie przeszły pod hero, więc stronę kończą Bezpieczeństwo, Pytania i Formularz.
+  test("koniec strony: Bezpieczeństwo, Pytania, Formularz, bez sekcji wezwania", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
     await expect(page.locator('section#wezwanie, [data-qa="wezwanie"]')).toHaveCount(0);
     const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
-    expect(ids.slice(-3)).toEqual(["opinie", "pytania", "formularz"]);
+    expect(ids.slice(-3)).toEqual(["bezpieczenstwo", "pytania", "formularz"]);
     expect(await page.locator("main > :last-child").evaluate((el) => el.id)).toBe("formularz");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

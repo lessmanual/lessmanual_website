@@ -205,11 +205,11 @@ function Cytat({ opinia, duza = false }: { opinia: Opinia; duza?: boolean }) {
   );
 }
 
-// Referencja otwiera sekcję dużym cytatem (gdy jest wyłączona flagą, otwiera ją pierwsza opinia). Zdanie Marcina stoi już
-// wyżej, w sekcji z liczbami, więc jego opinii tu nie powtarzamy.
+// Opinie o systemach stoją raz, zaraz pod pierwszym ekranem (Fala 1, Master Plan CEO 31.12.2026).
+// Marcin Pietrasik otwiera sekcję dużym cytatem (gdy włączona jest referencja, otwiera ją referencja).
 export function Opinie() {
-  const { opinie, hero } = HOME_V4;
-  const karty = opinie.karty.filter((o) => !o.podpis.startsWith(hero.opinia.autor));
+  const { opinie } = HOME_V4;
+  const karty = opinie.karty;
   const pierwsza = karty.find((o) => o.zrodlo === "referencja") ?? karty[0];
   return (
     <section id="opinie" className={`${styles.sekcja} ${styles.opinie}`} aria-labelledby="opinie-title" data-qa="opinie">

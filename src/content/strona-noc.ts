@@ -14,7 +14,7 @@ export const NAPISY_NOC = utwardz({
   zamknijFilm: "Zamknij film",
   wszystkieNarzedzia: "Zobacz wszystkie narzędzia",
   tytulFilmuHero: "Kim jesteśmy i jak zaczynamy",
-  altFirmy: "Firma widziana z góry po zmroku: recepcja, marketing, sprzedaż, operacje i logistyka",
+  altFirmy: "Firma widziana z góry po zmroku: logistyka, operacje, sprzedaż, recepcja i marketing",
   altSortowni: "Sortownia: koperty, telefony, dokumenty i paczki rozjeżdżają się na pięć torów",
   // Wzór dokumentu z filmu o współpracy. Pola bez liczb, bo to wzór, a nie zakres konkretnego klienta.
   zakres: {

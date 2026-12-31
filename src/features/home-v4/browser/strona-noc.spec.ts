@@ -3,7 +3,6 @@ import { DZIALY, HOME_V4, PODSTRONA_SYSTEMU, type DzialId } from "../../../conte
 import { NARZEDZIA } from "../../../content/narzedzia";
 import { bezLamania, efektPokoju, NAPISY_NOC } from "../../../content/strona-noc";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
-import { twardeSpacje } from "../../../lib/twarde-spacje";
 import { kliknijPokoj } from "./pokoj-klik";
 
 // Strona główna „firma nocą” (wybór Bartka 30.12.2026). Pilnujemy tego, co ma działać dla odwiedzającego: klikania w
@@ -55,15 +54,17 @@ for (const vp of [
         expect(await bezPrzewijaniaWBok(page)).toBe(true);
       }
       // Drugi klik w ten sam pokój wraca do całej firmy.
-      await page.locator('[data-qa="pokoj"][data-dzial="logistyka"]').click();
+      await page.locator(`[data-qa="pokoj"][data-dzial="${DZIALY[DZIALY.length - 1]}"]`).click();
       await expect(page.locator(OPIS)).toHaveCount(0);
       expect(await swieca(page)).toEqual([...DZIALY]);
     });
 
-    test("pierwszy ekran: tytuł i przycisk rozmowy widać bez przewijania", async ({ page }) => {
+    test("pierwszy ekran: tytuł, definicja GEO, pasek dowodu i przycisk rozmowy widać bez przewijania", async ({ page }) => {
       await otworz(page);
       await expect(page.locator("h1")).toHaveText(HOME_V4.hero.h1);
       await expect(page.locator("h1")).toBeInViewport();
+      await expect(page.locator('[data-qa="hero-dowod"]')).toHaveText(HOME_V4.hero.pasekDowodu);
+      await expect(page.locator('[data-qa="hero"]')).toContainText("polskich firm 10-100 osób");
       // Na najmniejszym telefonie (320 × 640) przycisk może wypaść tuż pod zgięciem.
       if (vp.width > 320) await expect(page.locator('[data-qa="hero-umow"]')).toBeInViewport({ ratio: 1 });
     });
@@ -139,7 +140,7 @@ test.describe("firma nocą: zachowanie", () => {
   test("klawiatura: Enter na pokoju, „Następny pokój” przenosi fokus, na końcu powrót do całej firmy", async ({ page }) => {
     await otworz(page);
     const pokoj = (id: DzialId) => page.locator(`[data-qa="pokoj"][data-dzial="${id}"]`);
-    await pokoj("telefony").focus();
+    await pokoj(DZIALY[0]).focus();
     await page.keyboard.press("Enter");
     for (const id of DZIALY.slice(1)) {
       await page.locator(`${OPIS} [data-qa="nastepny-pokoj"]`).focus();
@@ -342,21 +343,14 @@ test.describe("osoba przy formularzu", () => {
 });
 
 test.describe("narzędzia", () => {
-  test("polecenia obiecane pod rolkami mają linki na stronie głównej, w menu i w stopce", async ({ page }) => {
+  test("sekcji Narzędzia nie ma na głównej, ale link w menu, stopce i podstrona /narzedzia działają", async ({ page }) => {
     await otworz(page);
-    const linki = page.locator('[data-qa="narzedzia"] [data-qa="narzedzie"]');
-    await expect(linki).toHaveText(NARZEDZIA.lista.map((n) => twardeSpacje(n.tytul)));
+    await expect(page.locator('[data-qa="narzedzia"]')).toHaveCount(0);
     for (const n of NARZEDZIA.lista) expect((await page.request.get(n.href)).ok()).toBe(true);
-    const przycisk = page.locator('[data-qa="narzedzia-wszystkie"]');
-    await expect(przycisk).toHaveAttribute("href", "/narzedzia");
-    // Bartek 30.12: przycisk, nie zwykły link. Stoi przed listą, więc na telefonie widać go od razu pod opisem.
-    expect((await przycisk.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    expect((await przycisk.boundingBox())!.y).toBeLessThan((await linki.last().boundingBox())!.y);
-    await przycisk.click();
-    await expect(page).toHaveURL(/\/narzedzia$/, { timeout: 20_000 });
-    await page.goBack();
     await expect(page.locator('nav[aria-label="Główna nawigacja"] a[href="/narzedzia"]')).toHaveCount(1);
     await expect(page.locator('footer a[href="/narzedzia"]')).toHaveCount(1);
+    await page.locator('footer a[href="/narzedzia"]').click();
+    await expect(page).toHaveURL(/\/narzedzia$/, { timeout: 20_000 });
   });
 });
 
@@ -376,24 +370,25 @@ test.describe("liczby z wdrożeń", () => {
 });
 
 test.describe("opinie", () => {
-  test("wszystkie opinie z tekstów są na stronie raz, z pełną treścią i podpisem", async ({ page }) => {
+  test("opinie o systemach stoją raz zaraz pod hero, bez Macieja i bez powtórki niżej", async ({ page }) => {
     await otworz(page);
+    const sekcje = await page.locator("main > section").evaluateAll((els) => els.map((el) => el.getAttribute("data-qa") ?? el.id));
+    expect(sekcje.slice(0, 2)).toEqual(["hero", "opinie"]);
+    await expect(page.locator('[data-qa="dowod-liczby"]')).toHaveCount(0);
     const tekst = await page.locator("#opinie").innerText();
-    // Marcin ma swoje zdanie wyżej, przy liczbach, więc nie powtarza się w sekcji opinii.
-    await expect(page.locator('[data-qa="dowod-liczby"]')).toContainText(HOME_V4.hero.opinia.tekst);
-    const wSekcji = HOME_V4.opinie.karty.filter((o) => !o.podpis.startsWith(HOME_V4.hero.opinia.autor));
-    await expect(page.locator('#opinie [data-qa="opinia"]')).toHaveCount(wSekcji.length);
-    for (const o of wSekcji) expect(tekst).toContain(o.zrodlo === "linkedin" ? o.tlumaczenie : o.tekst);
+    expect(tekst).not.toContain("Maciej Osiecki");
+    expect(tekst).not.toContain("Pain Clinic");
+    await expect(page.locator('#opinie [data-qa="opinia"]')).toHaveCount(HOME_V4.opinie.karty.length);
+    for (const o of HOME_V4.opinie.karty) expect(tekst).toContain(o.zrodlo === "linkedin" ? o.tlumaczenie : o.tekst);
     await page.locator('[data-qa="opinia-oryginal-przelacznik"]').click();
     await expect(page.locator('[data-qa="opinia-oryginal"]')).toBeVisible();
     await expect(page.locator('#opinie [data-qa="link-opinii"]')).toBeVisible();
   });
 
-  // Decyzja 30.11: opinie Google z żółtymi gwiazdkami; nowa strona 30.12 je zgubiła. Referencja i LinkedIn gwiazdek nie mają.
+  // Decyzja 30.11: opinie Google z żółtymi gwiazdkami; Referencja i LinkedIn gwiazdek nie mają.
   test("gwiazdki stoją przy każdej opinii Google i tylko przy nich", async ({ page }) => {
     await otworz(page);
     const gwiazdki = `[role="img"][aria-label="${HOME_V4.opinie.etykietaOceny}"]`;
-    await expect(page.locator(`[data-qa="dowod-liczby"] ${gwiazdki}`)).toBeVisible();
     for (const opinia of await page.locator('#opinie [data-qa="opinia"]').all()) {
       const google = (await opinia.getAttribute("data-zrodlo")) === "google";
       await expect(opinia.locator(gwiazdki)).toHaveCount(google ? 1 : 0);

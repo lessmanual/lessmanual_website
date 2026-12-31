@@ -103,22 +103,23 @@ describe("teksty v4 1:1", () => {
     expect(kwoty).toEqual([]);
   });
 
-  it("opinie w rzędzie w kolejności z tekstów, Marcin pierwszy (decyzja Bartka 08.12), Arek drugi", () => {
+  it("opinie w rzędzie dotyczą tylko systemów (bez opinii Macieja o stronie i logo), Marcin pierwszy, Arek drugi", () => {
     expect(HOME_V4.opinie.karty.map((o) => o.podpis.split(/[ ,·]/)[0])).toEqual([
       "Marcin",
       "Arek",
       "Dawid",
       // Paweł za flagą POKAZ_OPINIE_PAWLA (01.12: opinii nie ma na wizytówce Google).
       ...(FLAGI_TRESCI.POKAZ_OPINIE_PAWLA ? ["Paweł"] : []),
-      ...(FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA ? ["Bartosz", "CreativeDanceRumia", "Maciej"] : ["Maciej", "CreativeDanceRumia"]),
+      ...(FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA ? ["Bartosz", "CreativeDanceRumia"] : ["CreativeDanceRumia"]),
     ]);
+    expect(JSON.stringify(HOME_V4.opinie.karty)).not.toContain("Maciej Osiecki");
   });
 
-  // Uwaga Bartka 09.12 21:39: nazwy działów to jedno słowo, te same w hero, na rzucie, w panelu i w stopce.
+  // Uwaga Bartka 09.12 21:39 + Fala 1 (31.12): nazwy działów to jedno słowo w kolejności Logistyka, Operacje, Sprzedaż, Recepcja, Marketing.
   it("nazwy działów to jedno słowo, takie samo na kaflach hero, rzucie i w stopce", () => {
-    const nazwy = ["Recepcja", "Marketing", "Sprzedaż", "Operacje", "Logistyka"];
+    const nazwy = ["Logistyka", "Operacje", "Sprzedaż", "Recepcja", "Marketing"];
     expect(DZIALY.map((id) => HOME_V4.dzialy.lista[id].nazwa)).toEqual(nazwy);
-    expect(HOME_V4.hero.klawisze).toEqual(["Recepcja", "Marketing", "Sprzedaż", "Operacje", "Logistyka"]);
+    expect(HOME_V4.hero.klawisze).toEqual(nazwy);
     expect(HOME_V4.stopka.dzialy.map((d) => d.label)).toEqual(nazwy);
     // Zakaz dotyczy etykiet typu „Pokaż: Recepcja”; dymek Bzyka „Pokażę system…” (10.12) jest zwykłym zdaniem.
     expect(JSON.stringify(HOME_V4)).not.toMatch(/Pokaż(?!ę)/);
@@ -146,17 +147,17 @@ describe("teksty v4 1:1", () => {
       );
       expect(d.karty[0].film?.src).toMatch(/^\/wideo\/systemy\//);
     }
-    expect(DZIALY).toEqual(["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"]);
+    expect(DZIALY).toEqual(["logistyka", "zamowienia", "sprzedaz", "telefony", "marketing"]);
   });
 
   it("wyróżnienia kart 1 są z tekstów (TEKSTY-PANELI-V2), bo to jedyne miejsce liczby albo ikony na karcie", () => {
     const l = HOME_V4.dzialy.lista;
     expect(DZIALY.map((id) => bezTwardychSpacji(l[id].karty[0].wyroznienie))).toEqual([
+      { rodzaj: "liczba", tekst: "325" },
+      { rodzaj: "wiersz", tekst: "Zamówienie dopiero po „tak” klienta", ikona: "koszyk" },
+      { rodzaj: "wiersz", tekst: "Powód kontaktu przy każdej firmie", ikona: "lupa" },
       { rodzaj: "wiersz", tekst: "Odbiera i umawia, także wieczorem", ikona: "sluchawka" },
       { rodzaj: "wiersz", tekst: "Nic nie wychodzi bez Twojego „ok”", ikona: "pioro" },
-      { rodzaj: "wiersz", tekst: "Powód kontaktu przy każdej firmie", ikona: "lupa" },
-      { rodzaj: "wiersz", tekst: "Zamówienie dopiero po „tak” klienta", ikona: "koszyk" },
-      { rodzaj: "liczba", tekst: "325" },
     ]);
   });
 

@@ -2,7 +2,7 @@
 // pod filmem. Zasada firmy „GEO to SEO”: ta sama treść dla ludzi i botów. Transkrypcja jest widoczna dla człowieka
 // na żądanie (<details> „Co mówi lektor”), a JSON-LD niesie ten sam tekst; nic nie jest ukryte przed użytkownikiem.
 // Ścieżki plików biorą się z home-v4.ts, żeby nie rozjechały się z tym, co gra na stronie.
-import { FILM_HERO, HOME_V4, type DzialId } from "./home-v4";
+import { DZIALY, FILM_HERO, HOME_V4, type DzialId } from "./home-v4";
 import { SITE_URL } from "./site";
 import { ORGANIZATION_ID } from "@/lib/schema";
 import { DATA_STARTU_STRONY } from "@/lib/strony-indeksowane";
@@ -105,7 +105,7 @@ export type FilmSeo = {
   transkrypcja: string;
 };
 
-const DZIALY_Z_FILMEM: readonly DzialId[] = ["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"];
+const DZIALY_Z_FILMEM: readonly DzialId[] = DZIALY;
 
 function filmHero(): FilmSeo | null {
   if (FILM_HERO === null) return null;

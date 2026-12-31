@@ -9,7 +9,8 @@ export type NazwaFlagiTresci = keyof typeof fragmenty;
 
 export const FLAGI_TRESCI: Readonly<Record<NazwaFlagiTresci, boolean>> = {
   // Referencja Bartosza Łaskawca (Eighteen Studio): karta 3 w Telefonach i karta w rzędzie Opinie.
-  POKAZ_REFERENCJE_BARTOSZA: true,
+  // Wyłączona 31.12.2026 (Master Plan CEO, zasada twarda 1: nie używamy Pain Clinic jako sukcesu).
+  POKAZ_REFERENCJE_BARTOSZA: false,
   // Zdanie o alarmach w akapicie Bezpieczeństwa i wiersz „Kopie zapasowe i alarmy”.
   POKAZ_ZDANIE_O_ALARMACH: false,
   // Zdanie o modelach AI w regionach UE, zawężone do systemów na AWS i Azure (decyzja Bartka 27.11): bezpośrednie

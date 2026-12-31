@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
-import { nazwyCookiesGa, trackEvent, zbudujSkryptGa, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
+import { nazwyCookiesGa, trackEvent, zbudujSkryptGa, ZDARZENIE_KALENDARZA, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
 
 describe("trackEvent", () => {
   afterEach(() => {
@@ -67,9 +67,11 @@ describe("zdarzenie odsiewu", () => {
     expect(ZDARZENIE_ODSIEWU).not.toBe("form_submit");
   });
 
-  it("LeadForm wysyła form_submit tylko dla tras z rozmową lub dużej firmy, nigdy dla odsiewu", () => {
+  it("LeadForm wysyła form_submit tylko dla tras z rozmową lub dużej firmy, nigdy dla odsiewu, oraz calendar_click przy kalendarzu", () => {
     const zrodlo = readFileSync("src/components/form/LeadForm.tsx", "utf-8");
     expect(zrodlo).not.toMatch(/trackEvent\("form_submit",\s*\{\s*route:\s*"odsiew"/);
     expect(zrodlo).toContain("trackEvent(ZDARZENIE_ODSIEWU");
+    expect(ZDARZENIE_KALENDARZA).toBe("calendar_click");
+    expect(zrodlo).toContain("trackEvent(ZDARZENIE_KALENDARZA");
   });
 });

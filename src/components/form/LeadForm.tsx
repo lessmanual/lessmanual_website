@@ -30,7 +30,7 @@ import {
 } from "@/content/formularz";
 import { PRZERWA, trwaPrzerwa } from "@/content/przerwa";
 import { LINKS } from "@/content/site";
-import { trackEvent, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
+import { trackEvent, ZDARZENIE_KALENDARZA, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
 import { twardeSpacje } from "@/lib/twarde-spacje";
 import { zrodloDoFormularza, zrodloZAdresu, type ZrodloWejscia } from "@/lib/zrodlo-wejscia";
 import {
@@ -74,7 +74,7 @@ const KLAWISZE_STRZALEK = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRi
 function przechodziSama(pytanie: PytanieKonfig, odpowiedz: OdpowiedzKonfig): boolean {
   return pytanie.typ === "single" && odpowiedz.pole === undefined;
 }
-const PUSTY_KONTAKT: SurowyKontakt = { imie: "", firma: "", strona: "", email: "", telefon: "" };
+const PUSTY_KONTAKT: SurowyKontakt = { imie: "", firma: "", strona: "", email: "", telefon: "", skad: "" };
 
 function jestObiektem(wartosc: unknown): wartosc is Record<string, unknown> {
   return typeof wartosc === "object" && wartosc !== null && !Array.isArray(wartosc);
@@ -137,10 +137,11 @@ type PoleTekstoweProps = {
   blad?: string;
   typ?: "text" | "email" | "tel" | "url";
   autoComplete?: string;
+  placeholder?: string;
   onZmiana: (wartosc: string) => void;
 };
 
-function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete, onZmiana }: PoleTekstoweProps) {
+function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete, placeholder, onZmiana }: PoleTekstoweProps) {
   const opisId = `${id}-blad`;
   return (
     <div className={styles.pole}>
@@ -152,6 +153,7 @@ function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete,
         type={typ}
         value={wartosc}
         autoComplete={autoComplete}
+        placeholder={placeholder}
         aria-invalid={blad ? true : undefined}
         aria-describedby={blad ? opisId : undefined}
         className={styles.wejscie}
@@ -306,6 +308,7 @@ export function LeadForm() {
 
   // Po rezerwacji w ramce Cal.com przysyła `postMessage` z datą startu; przekazujemy ją do CRM.
   // Tylko wiadomości z okna tej ramki i z domeny Cal.com; jeden zapis na wizytę na ekranie.
+  const trasaDrogi = ekran.rodzaj === "droga" ? ekran.trasa : null;
   useEffect(() => {
     if (!naEkranieDrogi || !pokazKalendarz || rezerwacja === null) {
       return;
@@ -319,15 +322,21 @@ export function LeadForm() {
         return;
       }
       terminWyslanyRef.current = true;
+      if (trasaDrogi !== null) {
+        trackEvent("calendar_booked", { route: trasaDrogi });
+      }
       void wyslijTermin(rezerwacja, termin);
     };
     window.addEventListener("message", naWiadomosc);
     return () => window.removeEventListener("message", naWiadomosc);
-  }, [naEkranieDrogi, pokazKalendarz, rezerwacja]);
+  }, [naEkranieDrogi, pokazKalendarz, rezerwacja, trasaDrogi]);
 
   function pokazKalendarzPoKliknieciu() {
     // Kliknięcie to świadomy wybór: zapisujemy zgodę na „kalendarz”, zachowując wybór analityki.
     zapiszZgodeCookies({ analityczne: czytajZgodeCookies().analityczne, kalendarz: true });
+    if (trasaDrogi !== null) {
+      trackEvent(ZDARZENIE_KALENDARZA, { route: trasaDrogi, cel: "embed" });
+    }
     setPokazKalendarz(true);
   }
 
@@ -869,6 +878,14 @@ export function LeadForm() {
             autoComplete="tel"
             onZmiana={(wartosc) => zmienPoleKontaktu("telefon", wartosc)}
           />
+          <PoleTekstowe
+            id={`${identyfikator}-skad`}
+            etykieta={KONTAKT.pola.skad}
+            wartosc={kontakt.skad ?? ""}
+            blad={bledyKontaktu.skad}
+            placeholder="Np. z polecenia, z rolki, z Google, z ChatGPT"
+            onZmiana={(wartosc) => zmienPoleKontaktu("skad", wartosc)}
+          />
         </div>
         {renderZgoda(KONTAKT.zgoda)}
         {renderMarketing()}
@@ -1033,7 +1050,13 @@ export function LeadForm() {
           </div>
         )}
         <p className={styles.tekst}>
-          <a href={adresLinku} className={`lm-link ${styles.linkSamodzielny}`} target="_blank" rel="noopener noreferrer">
+          <a
+            href={adresLinku}
+            className={`lm-link ${styles.linkSamodzielny}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent(ZDARZENIE_KALENDARZA, { route: trasa, cel: "nowa_karta" })}
+          >
             {KOMUNIKATY.kalendarzLink}
           </a>
         </p>

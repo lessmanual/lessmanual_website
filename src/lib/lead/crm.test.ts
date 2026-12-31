@@ -243,6 +243,23 @@ describe("strona wejścia (most z bloga)", () => {
     expect(zbudujMetadata(z, zdecyduj(z.odpowiedzi), "ua", TERAZ).strona_wejscia).toBeNull();
     expect(zbudujMail(z, zdecyduj(z.odpowiedzi), "s", IDENTYFIKATORY, BEZ_CRM).tekst).toContain("strona wejścia: brak danych");
   });
+
+  it("opcjonalne pole „Skąd o nas wiesz?” trafia do metadata, notatki szansy i maila do Bartka", () => {
+    const wynik = parsujZgloszenie({
+      rodzaj: "zgloszenie",
+      wersja: WERSJA_FORMULARZA,
+      zgoda: true,
+      odpowiedzi: odpowiedziPodstawowe(),
+      kontakt: { ...KONTAKT_PRZYKLADOWY, skad: "Z rolki na Instagramie" },
+    });
+    if (!wynik.ok || wynik.wartosc.rodzaj !== "zgloszenie") throw new Error("Zgłoszenie powinno być poprawne");
+    const d = zdecyduj(wynik.wartosc.odpowiedzi);
+    const szansa = zbudujSzanse(wynik.wartosc, d, null, "k", "ua", TERAZ);
+    expect(szansa.metadata.skad_wiedza).toBe("Z rolki na Instagramie");
+    expect(szansa.notes).toBe("Skąd o nas wie: Z rolki na Instagramie");
+    const mail = zbudujMail(wynik.wartosc, d, "s", IDENTYFIKATORY, BEZ_CRM);
+    expect(mail.tekst).toContain("Skąd o nas wie: Z rolki na Instagramie");
+  });
 });
 
 describe("karta leada w mailu do Bartka (R1)", () => {
