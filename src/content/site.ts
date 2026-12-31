@@ -49,7 +49,7 @@ export const PROOF = {
   implementations: 31,
   bar: "24+ firm · 31 wdrożeń",
   oneClient:
-    "U jednego klienta od grudnia 2025 uruchomiliśmy 9 systemów.",
+    "U jednego klienta od grudnia 2025 uruchomiliśmy 8 systemów w dwóch spółkach.",
   asOf: "2026-11-11",
   // Ocena z wizytówki „LessManual - Agencja Automatyzacji AI” (Mapy Google, odczyt Bartka 11.11).
   // Zatwierdzone przez Bartka 11.11; ustawienie null zdejmuje ocenę i AggregateRating.
@@ -88,18 +88,18 @@ export const HERO = {
   ctaNote: "Pierwszy krok to rozmowa z Bartkiem: 45 minut, a przy Mapie AI firmy i szybkim pilocie 30 minut. Przed nią 7 pytań, około 2 minut.",
 } as const;
 
-/** Scena hero: prawdziwy system z karty 2 (325 dokumentów). Nazwy wierszy są przykładowe (notatka CSO). */
+/** Scena hero: prawdziwy system z karty 2 (330 dokumentów). Nazwy wierszy są przykładowe (notatka CSO). */
 export const HERO_SCENE = {
   title: "Dokumenty przyjęcia",
   subtitle: "Arkusz zakładu, wpisuje system",
-  counterFrom: 321,
-  counterTo: 325,
+  counterFrom: 326,
+  counterTo: 330,
   counterLabel: "dokumentów wpisanych",
   period: "od kwietnia do grudnia 2026",
   rows: ["Zamówienie Kowalski", "PZ 0412", "Przyjęcia, listopad", "WZ 1187"],
   docs: ["Zamówienie od Kowalskiego", "PZ 0412.pdf", "przyjęcia_listopad.xlsx", "zdjęcie WZ 1187.jpg"],
   caption:
-    "Przykład z wdrożenia: bot wpisał do arkusza zakładu 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
+    "Przykład z wdrożenia: bot wpisał do arkusza zakładu 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.",
 } as const;
 
 export const FOR_WHOM = {
@@ -196,7 +196,7 @@ export const SYSTEMS = {
         "Ktoś w zakładzie codziennie przepisuje te same pola z dokumentów przyjęcia do arkusza.",
       system:
         "Pracownik wysyła dokument przyjęcia mailem na jeden adres. Bot odczytuje go i wpisuje dane do arkusza właściwego handlowca. Gdy w dokumencie czegoś brakuje, odsyła mail z informacją, co uzupełnić.",
-      effect: "325 dokumentów wpisanych od kwietnia do grudnia 2026.",
+      effect: "330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026.",
       company: "Zakład recyklingu",
       visible: true,
       pageHref: "/systemy/odczyt-dokumentow",
@@ -209,7 +209,7 @@ export const SYSTEMS = {
       system:
         "Bot codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z rynku klienta, także z Niemiec i Czech. Trafne sprawy wysyła mailem handlowcom.",
       effect:
-        "Od 19 października do 11 grudnia 2026 handlowcy dostali 160 sygnałów od firm z powodem do rozmowy.",
+        "Od 19 października do 29 grudnia 2026 handlowcy dostali 182 sygnały z firm, a od 4 września 96 przetargów.",
       company: "Firma recyklingowa",
       visible: true,
       pageHref: "/systemy/okazje-sprzedazowe-i-przetargi",
@@ -222,7 +222,7 @@ export const SYSTEMS = {
       system:
         "Jeden panel dla właściciela. Widać w nim, co zrobił każdy bot i które sprawy trafiły do handlowców. Przy każdym handlowcu widać sprawy, które czekają na jego ocenę.",
       effect:
-        "Od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty.",
+        "Od 29 września do 29 grudnia 2026 panel zebrał 310 spraw (57 kontaktów podjętych, 40 próśb o ofertę).",
       company: "Firma recyklingowa",
       visible: true,
       pageHref: "/systemy/panel-firmy",
@@ -235,7 +235,7 @@ export const SYSTEMS = {
       system:
         "Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu. Właściciel zatwierdza plan, a publikacja idzie według harmonogramu.",
       effect:
-        "Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google. W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online.",
+        "Wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach).",
       company: "Sklep z oświetleniem LED",
       visible: true,
       pageHref: "/systemy/tresci-sklepu-pod-google",
@@ -248,7 +248,7 @@ export const SYSTEMS = {
       system:
         "Agent AI odpowiada klientowi na SMS, zbiera zamówienie i przekazuje je do realizacji.",
       effect: "",
-      company: "Hurtownia napojów B2B",
+      company: "Hurtownia B2B",
       visible: false,
     },
     {

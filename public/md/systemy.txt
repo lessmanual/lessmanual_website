@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-31T11:37:39.478Z
+> Generated: 2026-12-31T12:00:30.850Z
 
 ---
 
@@ -33,7 +33,7 @@ System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. 
 
 Efekt
 
-Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
+Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.
 
 [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
 
@@ -43,7 +43,7 @@ Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od 
 
 ### Klienci z powodem do rozmowy
 
-Działa codziennie od 12.10.2026
+Działa w zakładzie recyklingu od 19.10.2026
 
 Przed
 
@@ -89,7 +89,7 @@ Dane przykładowe
 
 ### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+Zbudujemy na Twoich danych
 
 Przed
 
@@ -111,7 +111,7 @@ Dane przykładowe
 
 ### Agent głosowy w recepcji
 
-Zbudowany dla poradni medycznej, oddany 21.09.2026
+Zbudujemy na Twoich danych
 
 Przed
 
@@ -143,7 +143,7 @@ Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co s
 
 Efekt
 
-Od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty.
+Od 29 września do 29 grudnia 2026 panel zebrał 310 spraw (57 kontaktów podjętych, 40 próśb o ofertę).
 
 [Zobacz opis systemu](https://www.lessmanual.ai/systemy/panel-firmy)
 

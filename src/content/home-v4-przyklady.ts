@@ -29,10 +29,10 @@ function zakladka(etykieta: string, etykietaKrotka: string | null, plakietka: st
   return { etykieta, etykietaKrotka, plakietka, dane };
 }
 
-const PLAKIETKA_WIZYTY = "Zbudowany dla poradni medycznej, oddany 21.09.2026";
+const PLAKIETKA_WIZYTY = "Zbudujemy na Twoich danych";
 const PLAKIETKA_SKLEPY = "Działa w dwóch sklepach, w pierwszym od grudnia 2025";
-const PLAKIETKA_NDA = "Działa codziennie u klienta pod NDA od 12.10.2026";
-const PLAKIETKA_NAPOJE = "Zbudowany dla dystrybutora napojów, oddany 04.11.2026";
+const PLAKIETKA_NDA = "Działa w zakładzie recyklingu od 19.10.2026";
+const PLAKIETKA_NAPOJE = "Zbudujemy na Twoich danych";
 const PLAKIETKA_MECHANIZM = "Ten sam mechanizm, przykład możliwości";
 
 const ZGLOSZENIE = "Zgłoszenie dla zespołu";
@@ -84,7 +84,7 @@ const TELEFONY: TrzyZakladki = [
       ],
     },
   }),
-  zakladka("Status zamówienia", null, "W budowie dla sklepu internetowego", {
+  zakladka("Status zamówienia", null, PLAKIETKA_WIZYTY, {
     wyglad: "rozmowa",
     zrodlo: {
       naglowek: null,
@@ -263,7 +263,7 @@ const ZAMOWIENIA: TrzyZakladki = [
       ],
     },
   }),
-  zakladka("PDF", null, "Zbudowany dla hurtowni blach, przekazany 04.09.2026", {
+  zakladka("PDF", null, PLAKIETKA_NAPOJE, {
     wyglad: "dokument",
     zrodlo: {
       naglowek: "Zamówienie od klienta (PDF)",

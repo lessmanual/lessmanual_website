@@ -22,10 +22,10 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 ## Przykłady systemów, które już pracują
 
-- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow): 325 dokumentów przyjęcia wpisanych od kwietnia do grudnia 2026 (zakład recyklingu).
-- [System, który codziennie szuka okazji sprzedażowych dla handlowców](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi): w tygodniu od 19 do 26 października handlowcy dostali 62 tematy, w kolejnym ocenili 11 z 13 sygnałów od firm jako trafne (firma recyklingowa).
-- [Panel firmy: system, który pokazuje pracę wszystkich botów](https://www.lessmanual.ai/systemy/panel-firmy): w pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom, a przy 8 trwa już przygotowanie oferty (firma recyklingowa).
-- [System, który pisze poradniki i rankingi produktów sklepu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google): artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (sklep z oświetleniem LED).
+- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow): 330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026 (zakład recyklingu).
+- [System, który codziennie szuka okazji sprzedażowych dla handlowców](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi): 182 sygnały z firm (19.10-29.12.2026) i 96 przetargów od 4 września 2026 (zakład recyklingu).
+- [Panel firmy: system, który pokazuje pracę wszystkich botów](https://www.lessmanual.ai/systemy/panel-firmy): 310 spraw w jednym panelu handlowców (29.09-29.12.2026), w tym 57 kontaktów podjętych i 40 próśb o ofertę (zakład recyklingu).
+- [System, który pisze poradniki i rankingi produktów sklepu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google): wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach z oświetleniem LED).
 
 ## Gwarancja efektu i wolność wyjścia
 

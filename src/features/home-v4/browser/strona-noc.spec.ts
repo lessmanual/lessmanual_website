@@ -219,8 +219,8 @@ test.describe("film w oknie", () => {
       if (adres) await expect(link).toHaveAttribute("href", adres);
       else await expect(link).toHaveCount(0);
     }
-    // Liczby z wdrożeń, które zniknęły razem ze starymi kartami.
-    for (const liczba of ["2 906", "967", "325"]) await expect(page.locator("#systemy")).toContainText(liczba);
+    // Liczby z wdrożeń (Katalog Prawdy CSO 31.12.2026): VIVA (9 843), Karat panel (310), Karat PZ (330).
+    for (const liczba of ["9 843", "310", "330"]) await expect(page.locator("#systemy")).toContainText(liczba);
   });
 });
 

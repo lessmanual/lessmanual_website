@@ -1,9 +1,9 @@
 # System AI do treści sklepu internetowego pod Google
 
-> Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 2 906 kliknięć z Google z artykułów z 2026.
+> Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 9 843 kliknięcia z Google w 2026.
 
 > Source: https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google
-> Generated: 2026-12-31T11:37:40.852Z
+> Generated: 2026-12-31T12:00:32.258Z
 
 ---
 
@@ -11,7 +11,7 @@ Działa w sklepie z oświetleniem LED od grudnia 2025
 
 # Treści z pytań Twoich klientów
 
-System przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. LessManual prowadzi go dla sklepu z oświetleniem LED: artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (raport z 21.09.2026).
+System przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. LessManual prowadzi go dla sklepu z oświetleniem LED: wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026).
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 
@@ -51,7 +51,7 @@ Poradniki i rankingi produktów przyciągają klientów z Google, ale ich pisani
 3.  Poradniki i rankingi publikujemy według harmonogramu, pod dotychczasowymi adresami, jeśli wpis już istnieje.
 4.  Co miesiąc pokazujemy, co weszło na stronę.
 
-W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów.
+W 2026 roku powstały 233 wpisy w dwóch sklepach z oświetleniem LED, w tym poradniki techniczne i rankingi produktów.
 
 ## Pytania o ten system
 

@@ -199,10 +199,9 @@ const PRZEJSCIE = {
   },
 } as const;
 
-// Trzecia sekcja (przegląd CSO 30.12, wybór Bartka „1”): zamiast przykładu zamówień liczby z działających wdrożeń.
-// Przykład SMS, Mail, PDF dublował film Operacji, a system zamówień nie pracuje jeszcze u klienta na co dzień.
-// Każda liczba stoi już na stronie i ma źródło: 325 (Logistyka, efekt), 967 (Sprzedaż, drugi dowód), 2 906 (Marketing,
-// drugi dowód, raport 21.09.2026), 9 i 8 (Współpraca, dowód). Kafel z działem otwiera jego pokój.
+// Trzecia sekcja (przegląd CSO 30.12 + Katalog Prawdy CSO 31.12): liczby wyłącznie z działających wdrożeń (Karat, VIVA).
+// Każda liczba ma źródło i datę odczytu w Katalogu Prawdy: 330 PZ (Logistyka), 310 spraw (Sprzedaż), 9 843 kliknięć (Marketing),
+// 8 systemów w dwóch spółkach (Karat). Kafel z działem otwiera jego pokój.
 const EFEKTY = {
   h2: "Co nasze systemy zrobiły u klientów",
   opis: "Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.",
@@ -210,27 +209,27 @@ const EFEKTY = {
   dalej: "obejrzyj film",
   kafle: [
     {
-      liczba: "325",
-      tekst: "dokumentów przyjęcia wpisanych bez przepisywania",
-      zrodlo: "Zakład recyklingu, od kwietnia do grudnia 2026",
+      liczba: "330",
+      tekst: "dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania",
+      zrodlo: "Zakład recyklingu, 23.04-11.12.2026",
       dzial: "logistyka",
     },
     {
-      liczba: "967",
-      tekst: "firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu",
-      zrodlo: "Od 12 października do 11 grudnia 2026",
+      liczba: "310",
+      tekst: "spraw sprzedażowych i przetargów w jednym panelu handlowców",
+      zrodlo: "Zakład recyklingu, 29.09-29.12.2026",
       dzial: "sprzedaz",
     },
     {
-      liczba: "2 906",
-      tekst: "kliknięć z Google z artykułów opublikowanych w sklepie w 2026 roku",
-      zrodlo: "Sklep internetowy, raport z 21.09.2026",
+      liczba: "9 843",
+      tekst: "kliknięć z Google z wpisów opublikowanych w sklepie w 2026 roku",
+      zrodlo: "Sklep z oświetleniem LED, odczyt 29.12.2026",
       dzial: "marketing",
     },
     {
-      liczba: "9",
-      tekst: "systemów uruchomiliśmy u jednego klienta od grudnia 2025",
-      zrodlo: "8 firm ma od nas co najmniej dwa systemy",
+      liczba: "8",
+      tekst: "systemów uruchomiliśmy u jednego klienta w dwóch spółkach",
+      zrodlo: "Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026",
       dzial: null,
     },
   ],
@@ -311,14 +310,12 @@ export const PODSTRONA_SYSTEMU: Partial<Record<DzialId, string>> = {
 
 export type ZakladkaPanelu = keyof typeof DZIALY_WSPOLNE.panel.zakladki;
 
-// Pełny komplet kart Telefonów. Karta 3 to referencja Bartosza. Bez niej (flaga false) dział ma trzy karty:
-// opinia CreativeDanceRumia dotyczy innej usługi niż telefony, więc nie zastępuje referencji.
+// Karty Telefonów (Recepcja): etykieta „Zbudujemy na Twoich danych” (Katalog Prawdy CSO 31.12.2026).
 const TELEFONY_KARTY_PELNE = [
     {
       rodzaj: "film",
       tytul: "Agent głosowy w recepcji",
-      // Zbudowany i oddany, ale jeszcze nie w produkcji (decyzja Bartka 09.12 21:49); po starcie wraca „Działa u klientów”.
-      plakietka: "Zbudowany dla poradni medycznej, oddany 21.09.2026",
+      plakietka: "Zbudujemy na Twoich danych",
       problem:
         "Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.",
       rozwiazanie:
@@ -344,15 +341,6 @@ const TELEFONY_KARTY_PELNE = [
       drugiDowod: null,
     },
     {
-      rodzaj: "opinia",
-      opinia: {
-        zrodlo: "referencja",
-        tekst:
-          "Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. (…) Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.",
-        podpis: "Bartosz Łaskawiec, CEO Eighteen Studio · referencja",
-      },
-    },
-    {
       rodzaj: "pomysly",
       pomysly: [
         "oddzwonienie do klienta, który rozłączył się przed odebraniem",
@@ -367,9 +355,7 @@ const TELEFONY_KARTY_PELNE = [
 const TELEFONY = {
   id: "telefony",
   nazwa: NAZWY.telefony,
-  karty: FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
-    ? TELEFONY_KARTY_PELNE
-    : ([TELEFONY_KARTY_PELNE[0], TELEFONY_KARTY_PELNE[1], TELEFONY_KARTY_PELNE[3]] as const),
+  karty: TELEFONY_KARTY_PELNE,
 } as const satisfies Dzial;
 
 const MARKETING = {
@@ -399,7 +385,7 @@ const MARKETING = {
       opis: "Wybierz źródło tematu i zobacz plan, który dostajesz do akceptacji.",
       zakladki: PRZYKLADY.marketing,
       plakietkaWspolna: PLAKIETKA_POKAZU,
-      drugiDowod: "Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).",
+      drugiDowod: "Wpisy opublikowane w 2026 roku dały sklepowi 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach).",
     },
     {
       rodzaj: "opinia",
@@ -430,7 +416,7 @@ const SPRZEDAZ = {
     {
       rodzaj: "film",
       tytul: "Klienci z powodem do rozmowy",
-      plakietka: "Działa codziennie od 12.10.2026",
+      plakietka: "Działa w zakładzie recyklingu od 19.10.2026",
       problem:
         "Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.",
       rozwiazanie:
@@ -455,7 +441,7 @@ const SPRZEDAZ = {
       zakladki: PRZYKLADY.sprzedaz,
       plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod:
-        "Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.",
+        "Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców.",
     },
     {
       rodzaj: "opinia",
@@ -490,7 +476,7 @@ const ZAMOWIENIA_PELNE = {
     {
       rodzaj: "film",
       tytul: "Zamówienia z SMS-a i maila, odpowiedzi dla klientów",
-      plakietka: "Zbudowany dla dystrybutora napojów, oddany 04.11.2026",
+      plakietka: "Zbudujemy na Twoich danych",
       problem:
         "Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.",
       rozwiazanie:
@@ -554,7 +540,7 @@ const LOGISTYKA = {
         "Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.",
       rozwiazanie:
         "System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.",
-      efekt: "Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
+      efekt: "Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.",
       czegoNieZrobi: [
         "Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.",
         "Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.",
@@ -563,7 +549,7 @@ const LOGISTYKA = {
         "Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
         "Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.",
       ],
-      wyroznienie: { rodzaj: "liczba", tekst: "325" },
+      wyroznienie: { rodzaj: "liczba", tekst: "330" },
       film: filmSystemu("logistyka"),
     },
     {
@@ -572,9 +558,7 @@ const LOGISTYKA = {
       opis: "Wybierz dokument i zobacz pola, które system z niego odczytał.",
       zakladki: PRZYKLADY.logistyka,
       plakietkaWspolna: PLAKIETKA_POKAZU,
-      // Warunek Arka ze statusu 14.12: z tekstu nie da się wywnioskować klienta. Dokładna liczba plików, miesiąc
-      // i „dokumentacja techniczna” wskazywały jeden projekt, więc zdanie opisuje archiwa u klientów (dwa wdrożenia).
-      drugiDowod: "U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.",
+      drugiDowod: "W archiwum korespondencji system przyjął 25 pism (17 zapisał w pełni automatycznie) i odrzucił 6 duplikatów (20.10-29.12.2026).",
     },
     {
       rodzaj: "opinia",
@@ -656,10 +640,10 @@ const WSPOLPRACA = {
   // Pod trzema krokami (21.12): kto czyta o współpracy, pyta o czas, dane i programy. Tekst to H1 strony /jak-pracujemy
   // (jak-pracujemy.ts zależy od tego pliku, więc tu literał; zgodność pilnuje jak-pracujemy.test.ts).
   linkJakPracujemy: { tekst: "Jak pracujemy: czas wdrożenia, model AI, dane i programy", href: "/jak-pracujemy" },
-  // Liczby z dawnego akapitu dowodu (bez „stan na”, uwaga Bartka 01.12).
+  // Liczby z Katalogu Prawdy CSO (31.12.2026): 8 systemów w dwóch spółkach i 330 dokumentów PZ (1 019 pozycji).
   dowod: [
-    { liczba: "9", podpis: "systemów uruchomiliśmy u jednego klienta od grudnia 2025" },
-    { liczba: "8", podpis: "firm, dla których zbudowaliśmy co najmniej dwa systemy" },
+    { liczba: "8", podpis: "systemów uruchomiliśmy u jednego klienta w dwóch spółkach od grudnia 2025" },
+    { liczba: "330", podpis: "dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania" },
   ],
   gwarancja: {
     naglowek: "Efekt zapisany przed startem",
@@ -729,12 +713,6 @@ const OPINIE_KARTY_PELNE = [
     podpis: "Paweł Muchewicz · 3 opinie · ★★★★★",
   },
   {
-    zrodlo: "referencja",
-    tekst:
-      "W Eighteen Studio zleciliśmy LessManual budowę asystentki głosowej dla poradni Pain Clinic. Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. Bartek koordynował całość, od konfiguracji po poprawki po testach poradni. Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.",
-    podpis: "Bartosz Łaskawiec, CEO Eighteen Studio · referencja",
-  },
-  {
     zrodlo: "google",
     tekst:
       "Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę\" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.",
@@ -748,11 +726,9 @@ const OPINIE_KARTY_PELNE = [
 // Marcin pierwszy w obu wariantach (decyzja Bartka 08.12), Arek drugi.
 const KOLEJNOSC_BEZ_REFERENCJI = ["Marcin", "Arek", "Dawid", "Paweł", "CreativeDanceRumia"];
 const imiePodpisu = (o: Opinia): string => o.podpis.split(/[ ,·]/)[0] ?? "";
-const OPINIE_Z_REFERENCJA: readonly Opinia[] = FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
-  ? OPINIE_KARTY_PELNE
-  : OPINIE_KARTY_PELNE.filter((o) => o.zrodlo !== "referencja").sort(
-      (a, b) => KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(a)) - KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(b)),
-    );
+const OPINIE_Z_REFERENCJA: readonly Opinia[] = [...OPINIE_KARTY_PELNE].sort(
+  (a, b) => KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(a)) - KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(b)),
+);
 // Opinii Pawła Muchewicza 01.12 nie ma na wizytówce Google (odczyt profilu: 4 opinie), więc bez potwierdzenia
 // nie może stać w rzędzie jako „Opinia Google”. Pozostała kolejność się nie zmienia.
 const OPINIE_KARTY: readonly Opinia[] = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA

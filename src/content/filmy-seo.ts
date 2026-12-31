@@ -20,11 +20,9 @@ export const DATA_PUBLIKACJI_FILMOW = `${DATA_STARTU_STRONY}T09:00:00+01:00`;
 
 // Zdanie kończące każdy opis (decyzja Bartka 09.12): film nie jest demem, tylko pokazem działającego systemu.
 export const ZDANIE_O_KLIENTACH = "System działa u klientów LessManual; film pokazuje go na przykładowych danych.";
-// Recepcja (agent głosowy) nie działa jeszcze na produkcji (decyzja Bartka 09.12 21:49), więc nie twierdzimy,
-// że działa u klientów. Spójne z plakietką „Zbudowany dla poradni medycznej” przy filmie.
-export const ZDANIE_O_RECEPCJI = "System zbudowaliśmy dla poradni medycznej; film pokazuje go na przykładowych danych.";
-// System zamówień jest oddany 04.11.2026, ale nie mamy zapisu, że pracuje na zamówieniach klienta (zgoda Bartka 28.12).
-export const ZDANIE_O_ZAMOWIENIACH = "System zbudowaliśmy dla dystrybutora napojów; film pokazuje go na przykładowych danych.";
+// Recepcja i Operacje: etykieta „Zbudujemy na Twoich danych” (Katalog Prawdy CSO 31.12.2026), bez twierdzenia o produkcji.
+export const ZDANIE_O_RECEPCJI = "System budujemy na Twoich danych; film pokazuje go na przykładowych danych.";
+export const ZDANIE_O_ZAMOWIENIACH = "System budujemy na Twoich danych; film pokazuje go na przykładowych danych.";
 
 // Jedno źródło prawdy: zdanie zależy od działu, żeby opis i JSON-LD nie obiecały więcej niż jest prawdą.
 export function zdanieOKlientach(id: FilmSeoId): string {

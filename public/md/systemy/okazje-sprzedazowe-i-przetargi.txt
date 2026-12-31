@@ -1,9 +1,9 @@
 # Wyszukiwanie przetargów z AI dla handlowców | LessManual
 
-> Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.
+> Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 182 sygnały z firm i 96 przetargów.
 
 > Source: https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi
-> Generated: 2026-12-31T11:37:40.540Z
+> Generated: 2026-12-31T12:00:31.963Z
 
 ---
 
@@ -11,7 +11,7 @@ Działa w zakładzie recyklingu od 19.10.2026
 
 # Klienci z powodem do rozmowy
 
-System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. LessManual zbudował go dla zakładu recyklingu: w osiem tygodni handlowcy dostali 160 sygnałów od firm.
+System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. LessManual zbudował go dla zakładu recyklingu: handlowcy dostali 182 sygnały z firm i 96 przetargów.
 
 [Umów rozmowę](https://www.lessmanual.ai/#formularz)
 

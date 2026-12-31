@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-31T11:37:37.809Z
+> Generated: 2026-12-31T12:00:29.731Z
 
 ---
 
@@ -69,7 +69,7 @@ Logistyka
 
 ### Dokumenty i maile bez przepisywania
 
-**Efekt:** Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+**Efekt:** Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
 
 System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
@@ -95,7 +95,7 @@ Operacje
 
 System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o braki. Do programu trafia dopiero po jego potwierdzeniu.
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+Zbudujemy na Twoich danych
 
 #### Czego nie zrobi
 
@@ -112,11 +112,11 @@ Sprzedaż
 
 ### Klienci z powodem do rozmowy
 
-**Efekt:** Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+**Efekt:** Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
 
 System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
 
-Działa codziennie od 12.10.2026
+Działa w zakładzie recyklingu od 19.10.2026
 
 #### Czego nie zrobi
 
@@ -138,7 +138,7 @@ Recepcja
 
 Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
 
-Zbudowany dla poradni medycznej, oddany 21.09.2026
+Zbudujemy na Twoich danych
 
 #### Czego nie zrobi
 
@@ -156,7 +156,7 @@ Marketing
 
 ### Treści z pytań Twoich klientów
 
-**Efekt:** Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026). [Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+**Efekt:** Wpisy opublikowane w 2026 roku dały sklepowi 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach). [Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
 
 System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
 
@@ -177,10 +177,10 @@ Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa
 
 Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.
 
--   [**325** dokumentów przyjęcia wpisanych bez przepisywania. Zakład recyklingu, od kwietnia do grudnia 2026. Logistyka: obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
--   [**967** firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu. Od 12 października do 11 grudnia 2026. Sprzedaż: obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
--   [**2 906** kliknięć z Google z artykułów opublikowanych w sklepie w 2026 roku. Sklep internetowy, raport z 21.09.2026. Marketing: obejrzyj film](https://www.lessmanual.ai/#system-marketing)
--   **9** systemów uruchomiliśmy u jednego klienta od grudnia 2025. 8 firm ma od nas co najmniej dwa systemy.
+-   [**330** dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania. Zakład recyklingu, 23.04-11.12.2026. Logistyka: obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
+-   [**310** spraw sprzedażowych i przetargów w jednym panelu handlowców. Zakład recyklingu, 29.09-29.12.2026. Sprzedaż: obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
+-   [**9 843** kliknięć z Google z wpisów opublikowanych w sklepie w 2026 roku. Sklep z oświetleniem LED, odczyt 29.12.2026. Marketing: obejrzyj film](https://www.lessmanual.ai/#system-marketing)
+-   **8** systemów uruchomiliśmy u jednego klienta w dwóch spółkach. Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026.
 
 
 ![Sortownia: koperty, telefony, dokumenty i paczki rozjeżdżają się na pięć torów](https://www.lessmanual.ai/strona/sortownia-1920.webp)

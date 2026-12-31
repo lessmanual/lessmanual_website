@@ -154,19 +154,19 @@ Miejsce: Sekcja pod systemami → liczby z wdrożeń, opis · 30.12
 
 Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.
 
-Miejsce: Sekcja pod systemami → kafle, opis pod liczbą (325, 967, 2 906, 9) · 30.12
+Miejsce: Sekcja pod systemami → kafle, opis pod liczbą (330, 310, 9 843, 8) · 31.12
 
-- dokumentów przyjęcia wpisanych bez przepisywania
-- firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu
-- kliknięć z Google z artykułów opublikowanych w sklepie w 2026 roku
-- systemów uruchomiliśmy u jednego klienta od grudnia 2025
+- dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania
+- spraw sprzedażowych i przetargów w jednym panelu handlowców
+- kliknięć z Google z wpisów opublikowanych w sklepie w 2026 roku
+- systemów uruchomiliśmy u jednego klienta w dwóch spółkach
 
-Miejsce: Sekcja pod systemami → kafle, źródło · 30.12
+Miejsce: Sekcja pod systemami → kafle, źródło · 31.12
 
-- Zakład recyklingu, od kwietnia do grudnia 2026
-- Od 12 października do 11 grudnia 2026
-- Sklep internetowy, raport z 21.09.2026
-- 8 firm ma od nas co najmniej dwa systemy
+- Zakład recyklingu, 23.04-11.12.2026
+- Zakład recyklingu, 29.09-29.12.2026
+- Sklep z oświetleniem LED, odczyt 29.12.2026
+- Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026
 
 Miejsce: Sekcja pod systemami → kafel z działem, dopisek po nazwie działu · 30.12
 
@@ -277,9 +277,9 @@ Miejsce: Telefony → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
 Agent głosowy w recepcji
 
-Miejsce: Telefony → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Telefony → karta 1 → plakietka · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla poradni medycznej, oddany 21.09.2026
+Zbudujemy na Twoich danych
 
 Miejsce: Telefony → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
@@ -323,13 +323,13 @@ Miejsce: Telefony → karta 2 → zakładki przykładu · limit 20 zn. · najdł
 - Przełożenie wizyty
 - Status zamówienia
 
-Miejsce: Telefony → karta 2 → plakietka przy wizytach · limit 60 zn. · długość 50 zn.
+Miejsce: Telefony → karta 2 → plakietka przy wizytach · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla poradni medycznej, oddany 21.09.2026
+Zbudujemy na Twoich danych
 
-Miejsce: Telefony → karta 2 → plakietka przy statusie zamówienia · limit 60 zn. · długość 34 zn.
+Miejsce: Telefony → karta 2 → plakietka przy statusie zamówienia · 31.12 (Katalog Prawdy CSO)
 
-W budowie dla sklepu internetowego
+Zbudujemy na Twoich danych
 
 Miejsce: Telefony → karta 2 → plakietka wspólna · limit 60 zn. · długość 34 zn.
 
@@ -420,9 +420,9 @@ Miejsce: Marketing → karta 2 → plakietka wspólna · limit 60 zn. · długo�
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Marketing → karta 2 → drugi dowód pod przykładem · 09.12 (TEKSTY-PANELI-V2; liczba z karty 1 przeszła tu)
+Miejsce: Marketing → karta 2 → drugi dowód pod przykładem · 31.12 (Katalog Prawdy CSO)
 
-Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).
+Wpisy opublikowane w 2026 roku dały sklepowi 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach).
 
 Miejsce: Marketing → karta 3 → fragment opinii w wyglądzie Google · 1:1, fragment · długość 250 zn.
 
@@ -448,9 +448,9 @@ Miejsce: Sprzedaż → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
 Klienci z powodem do rozmowy
 
-Miejsce: Sprzedaż → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Sprzedaż → karta 1 → plakietka · 31.12 (Katalog Prawdy CSO)
 
-Działa codziennie od 12.10.2026
+Działa w zakładzie recyklingu od 19.10.2026
 
 Miejsce: Sprzedaż → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
@@ -494,19 +494,19 @@ Miejsce: Sprzedaż → karta 2 → zakładki przykładu · limit 22 zn. · najd�
 - Rejestr firm
 - Ogłoszenie o pracę
 
-Miejsce: Sprzedaż → karta 2 → plakietka · limit 60 zn. · długość 49 zn.
+Miejsce: Sprzedaż → karta 2 → plakietka · 31.12 (Katalog Prawdy CSO)
 
-Działa codziennie u klienta pod NDA od 12.10.2026
+Działa w zakładzie recyklingu od 19.10.2026
 
 Miejsce: Sprzedaż → karta 2 → plakietka wspólna · limit 60 zn. · długość 32 zn.
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 09.12 (TEKSTY-PANELI-V2; zgoda partnera do rozstrzygnięcia, sekcja 5 tamtego pliku)
+Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 31.12 (Katalog Prawdy CSO)
 
-Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.
+Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców.
 
-Notatka: liczby z odczytu danych klienta z 11.12.2026 (967 firm, ponad 50 osób w panelu).
+Notatka: liczby z Katalogu Prawdy CSO (31.12.2026, wyłącznie Karat).
 
 Miejsce: Sprzedaż → karta 3 → rekomendacja w wyglądzie LinkedIn, oryginał · 1:1 · długość 131 zn.
 
@@ -536,9 +536,9 @@ Miejsce: Zamówienia → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V
 
 Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
-Miejsce: Zamówienia → karta 1 → plakietka · 28.12 (paczka CMO)
+Miejsce: Zamówienia → karta 1 → plakietka · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+Zbudujemy na Twoich danych
 
 Miejsce: Zamówienia → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
@@ -581,13 +581,13 @@ Miejsce: Zamówienia → karta 2 → zakładki przykładu · limit 10 zn. · naj
 - Mail
 - PDF
 
-Miejsce: Zamówienia → karta 2 → plakietka przy SMS i mailu · limit 60 zn. · długość 53 zn. · 28.12 (paczka CMO)
+Miejsce: Zamówienia → karta 2 → plakietka przy SMS i mailu · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+Zbudujemy na Twoich danych
 
-Miejsce: Zamówienia → karta 2 → plakietka przy PDF · limit 60 zn. · długość 51 zn.
+Miejsce: Zamówienia → karta 2 → plakietka przy PDF · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla hurtowni blach, przekazany 04.09.2026
+Zbudujemy na Twoich danych
 
 Miejsce: Zamówienia → karta 2 → plakietka wspólna · limit 60 zn. · długość 16 zn. · 28.12 (paczka CMO)
 
@@ -629,9 +629,9 @@ Miejsce: Logistyka → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
 System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
-Miejsce: Logistyka → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Logistyka → karta 1 → Efekt · 31.12 (Katalog Prawdy CSO)
 
-Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
+Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.
 
 Miejsce: Logistyka → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
 
@@ -675,9 +675,9 @@ Miejsce: Logistyka → karta 2 → plakietka wspólna · limit 60 zn. · długo�
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 118 zn.
+Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · 31.12 (Katalog Prawdy CSO)
 
-U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
+W archiwum korespondencji system przyjął 25 pism (17 zapisał w pełni automatycznie) i odrzucił 6 duplikatów (20.10-29.12.2026).
 
 Miejsce: Logistyka → karta 3 → fragment opinii w wyglądzie Google · 1:1, jedno zdanie · długość 88 zn.
 
@@ -779,13 +779,13 @@ Jak pracujemy: czas wdrożenia, model AI, dane i programy
 
 Miejsce: Współpraca → liczby dowodu
 
-- 9
 - 8
+- 330
 
-Miejsce: Współpraca → podpisy liczb · limit 70 zn.
+Miejsce: Współpraca → podpisy liczb · limit 80 zn.
 
-- systemów uruchomiliśmy u jednego klienta od grudnia 2025
-- firm, dla których zbudowaliśmy co najmniej dwa systemy
+- systemów uruchomiliśmy u jednego klienta w dwóch spółkach od grudnia 2025
+- dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania
 
 Notatka: 08.12 decyzja Bartka: 9 to łącznie systemy u jednego klienta od grudnia 2025, bez osobnej liczby systemów w budowie (9+2 czytelnik doda). 8 firm z co najmniej dwoma systemami bez zmian. Kafli kosztu i kwot nie ma (decyzja Bartka 08.12: bez cennika jawnego).
 

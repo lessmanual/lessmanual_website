@@ -153,7 +153,7 @@ describe("teksty v4 1:1", () => {
   it("wyróżnienia kart 1 są z tekstów (TEKSTY-PANELI-V2), bo to jedyne miejsce liczby albo ikony na karcie", () => {
     const l = HOME_V4.dzialy.lista;
     expect(DZIALY.map((id) => bezTwardychSpacji(l[id].karty[0].wyroznienie))).toEqual([
-      { rodzaj: "liczba", tekst: "325" },
+      { rodzaj: "liczba", tekst: "330" },
       { rodzaj: "wiersz", tekst: "Zamówienie dopiero po „tak” klienta", ikona: "koszyk" },
       { rodzaj: "wiersz", tekst: "Powód kontaktu przy każdej firmie", ikona: "lupa" },
       { rodzaj: "wiersz", tekst: "Odbiera i umawia, także wieczorem", ikona: "sluchawka" },
@@ -287,7 +287,7 @@ describe("przykłady działania na kartach 2", () => {
     for (const z of PRZYKLADY.sprzedaz) expect(z.dane.zrodlo.naglowek ?? "").toMatch(/^Przykładow/);
   });
 
-  it("PDF w Zamówieniach to zamówienie blach, bo plakietka mówi o hurtowni blach", () => {
+  it("PDF w Zamówieniach to przykładowe zamówienie materiałowe", () => {
     expect(PRZYKLADY.zamowienia[2].dane.zrodlo.linie.join(" ")).toMatch(/[Bb]lach/);
   });
 

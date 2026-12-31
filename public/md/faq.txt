@@ -3,7 +3,7 @@
 > Ile kosztuje system AI, co jeśli nie zadziała, co z danymi i RODO oraz ile zajmie uruchomienie. Odpowiedzi na pytania, które słyszymy od właścicieli firm.
 
 > Source: https://www.lessmanual.ai/faq
-> Generated: 2026-12-31T11:37:42.273Z
+> Generated: 2026-12-31T12:00:33.384Z
 
 ---
 
