@@ -128,7 +128,6 @@ export default function NarzedziaOcenaPage() {
   const faqSchema = generateFaqPageSchema(FAQ);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Strona główna", url: SITE_URL },
-    { name: "Narzędzia", url: `${SITE_URL}/narzedzia` },
     { name: "Ocena procesu", url: URL_STRONY },
   ]);
 
@@ -144,7 +143,6 @@ export default function NarzedziaOcenaPage() {
             <Breadcrumbs
               items={[
                 { label: "Strona główna", href: "/" },
-                { label: "Narzędzia", href: "/narzedzia" },
                 { label: "Ocena procesu" },
               ]}
             />

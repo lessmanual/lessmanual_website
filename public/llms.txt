@@ -44,7 +44,7 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 ## Jak zacząć
 
 - Formularz (7 krótkich pytań; zależnie od odpowiedzi termin rozmowy albo odpowiedź mailem): https://www.lessmanual.ai/#formularz
-- Ocena jednego procesu, bez opłat, wynik od razu (opis jednej pracy i cztery pytania: ile osób, ile godzin tygodniowo, w jakich programach, gdzie musi zostać człowiek; werdykt: AI przejmie, częściowo albo nie warto): https://ocena.lessmanual.ai
+- Ocena jednego procesu, bez opłat, wynik od razu (opis jednej pracy i cztery pytania: ile osób, ile godzin tygodniowo, w jakich programach, gdzie musi zostać człowiek; werdykt: AI przejmie, częściowo albo nie warto): https://www.lessmanual.ai/narzedzia/ocena
 - Jak samemu sprawdzić, czy proces da się oddać AI: https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai
 - Jak pracujemy (po jakim czasie system zaczyna pracować, jaki ma model AI, gdzie są dane i z jakimi programami się łączy): https://www.lessmanual.ai/jak-pracujemy
 - Email: kontakt@lessmanual.ai

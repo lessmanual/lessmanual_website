@@ -63,7 +63,6 @@ export default function KalkulatorZwrotuPage() {
   const faqSchema = generateFaqPageSchema(FAQ);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Strona główna", url: SITE_URL },
-    { name: "Narzędzia", url: `${SITE_URL}/narzedzia` },
     { name: "Kalkulator zwrotu", url: URL_STRONY },
   ]);
 
@@ -79,7 +78,6 @@ export default function KalkulatorZwrotuPage() {
             <Breadcrumbs
               items={[
                 { label: "Strona główna", href: "/" },
-                { label: "Narzędzia", href: "/narzedzia" },
                 { label: "Kalkulator zwrotu" },
               ]}
             />

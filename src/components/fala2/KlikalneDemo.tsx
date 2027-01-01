@@ -61,7 +61,7 @@ const DOKUMENTY_DEMO: readonly DokumentDemo[] = [
     pozycje: [
       {
         lp: 1,
-        nazwa: "Blacha gorącowalcowana 4 mm (arkusz 1500x3000)",
+        nazwa: "Profil stalowy 60x40x3 mm (sztanga 6 m)",
         kodErp: "ST-BL-004",
         ilosc: "12 szt.",
         cenaNetto: "410,00 zł",
@@ -189,7 +189,7 @@ const DOKUMENTY_DEMO: readonly DokumentDemo[] = [
     kroki: [
       { nazwa: "1. Odczyt PDF", wynik: "Numer FV-DEMO/11/402, 3 280 zł", stan: "ok" },
       { nazwa: "2. Kartoteka ERP", wynik: "Kontrahent rozpoznany po NIP", stan: "ok" },
-      { nazwa: "3. Kontrola duplikatów", wynik: "Znaleziono wpis z przed 3 dni", stan: "blad" },
+      { nazwa: "3. Kontrola duplikatów", wynik: "Znaleziono wpis sprzed 3 dni", stan: "blad" },
       { nazwa: "4. Zapis do ERP", wynik: "Zablokowany automatycznie", stan: "blad" },
     ],
     pozycje: [

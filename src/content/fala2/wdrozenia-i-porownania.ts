@@ -9,7 +9,11 @@ import { utwardz } from "@/lib/twarde-spacje";
 
 export const DATA_FALA2 = "2027-01-01";
 
-export type EtykietaPrawdy = "Działa u klientów" | "Pracuje u nas codziennie" | "Zbudujemy na Twoich danych";
+export type EtykietaPrawdy =
+  | "Działa u klientów"
+  | "Pracuje u nas codziennie"
+  | "Zbudujemy na Twoich danych"
+  | "Porównanie z jawnymi kryteriami";
 
 export type LiczbaKpi = {
   wartosc: string;
@@ -120,7 +124,7 @@ export type PorownanieItem = {
   url: string;
   metaTitle: string;
   metaDescription: string;
-  etykietaPrawdy: "Działa u klientów";
+  etykietaPrawdy: "Porównanie z jawnymi kryteriami";
   krotkiTytul: string;
   h1: string;
   pierwsze50Slow: string;
@@ -198,7 +202,7 @@ export const POROWNANIE_INDEX_RAW = {
   metaDescription:
     "Cztery uczciwe porównania dla właścicieli firm 10-100 osób: system AI na miarę czy chatbot, agencja czy programista, agent AI czy reguły, AI czy etat.",
   okruszek: "Porównania",
-  etykietaPrawdy: "Działa u klientów" as const,
+  etykietaPrawdy: "Porównanie z jawnymi kryteriami" as const,
   h1: "Uczciwe porównania opcji AI przed podjęciem decyzji",
   lead: "Zamiast pisać, że nasze rozwiązanie zawsze wygrywa, zestawiamy konkretne drogi według jawnych kryteriów. W każdym porównaniu pokazujemy wady obu stron, także tam, gdzie sami odradzamy system na miarę.",
   cta: {
@@ -422,7 +426,7 @@ const CASE_STUDIES_RAW: readonly Omit<CaseStudyItem, "path" | "url">[] = [
       kroki: [
         {
           numer: "01",
-          tytul: "Poranny skan przetargów z odsiawianiem nietrafionych pakietów",
+          tytul: "Poranny skan przetargów z odsiewaniem nietrafionych pakietów",
           opis: "System codziennie rano sprawdza listy ogłoszeń urzędów, gmin, sądów, prokuratur i spółek (3 044 z 3 880 list na odczyt 29.12), odrzucając pakiety komunalne spoza oferty zakładu.",
         },
         {
@@ -660,7 +664,7 @@ const CASE_STUDIES_RAW: readonly Omit<CaseStudyItem, "path" | "url">[] = [
     krotkiTytul: "Agent treści SEO dla agencji",
     h1: "Agent treści SEO dla agencji: 87 zleceń w 6 tygodni bez błędów",
     pierwsze50Slow:
-      "Dla firmy copywriterskiej i SEO zbudowaliśmy szyty na miarę agent AI treści połączony z Google Sheets, panelem webowym i API Senuto. W pierwsze 6 tygodni obsłużył 87 zleceń przy 0 błędów (do 30 czerwca wiersze 175+), generując długie teksty (np. 2 370 słów / 16 784 znaki) wprost do Google Docs i DOCX. Stabilności pilnują 194 testy.",
+      "Dla firmy copywriterskiej i SEO zbudowaliśmy agenta treści połączonego z Google Sheets, panelem www i API Senuto. W pierwsze 6 tygodni obsłużył 87 zleceń przy 0 błędów (do czerwca wiersze 175+), zapisując długie teksty wprost do Google Docs i DOCX. Stabilności pilnują 194 testy automatyczne.",
     kluczoweLiczby: [
       { wartosc: "87 zleceń", etykieta: "w pierwsze 6 tygodni przy 0 błędów", okres: "V - VI 2026" },
       { wartosc: "175+", etykieta: "wierszy zleceń przekroczone do 30 czerwca", okres: "V - VI 2026" },
@@ -866,7 +870,7 @@ const POROWNANIA_RAW: readonly Omit<PorownanieItem, "path" | "url">[] = [
     metaTitle: "System AI na miarę czy gotowy chatbot? | LessManual",
     metaDescription:
       "Uczciwe porównanie dla firm 10-100 osób: kiedy wystarczy gotowy chatbot w abonamencie, a kiedy potrzebny jest system AI połączony z ERP i CRM.",
-    etykietaPrawdy: "Działa u klientów",
+    etykietaPrawdy: "Porównanie z jawnymi kryteriami",
     krotkiTytul: "System AI na miarę czy gotowy chatbot",
     h1: "System AI na miarę czy gotowy chatbot: co wybrać dla firmy 10-100 osób?",
     pierwsze50Slow:
@@ -976,7 +980,7 @@ const POROWNANIA_RAW: readonly Omit<PorownanieItem, "path" | "url">[] = [
     metaTitle: "Agencja AI czy własny programista na etat? | LessManual",
     metaDescription:
       "Rachunek dla firmy 10-100 osób: kiedy opłaca się zatrudnić własnego programistę AI, a kiedy zlecić wdrożenie wyspecjalizowanej firmie.",
-    etykietaPrawdy: "Działa u klientów",
+    etykietaPrawdy: "Porównanie z jawnymi kryteriami",
     krotkiTytul: "Agencja AI czy własny programista",
     h1: "Agencja AI czy własny programista na etat: rachunek dla firmy 10-100 osób",
     pierwsze50Slow:
@@ -1086,7 +1090,7 @@ const POROWNANIA_RAW: readonly Omit<PorownanieItem, "path" | "url">[] = [
     metaTitle: "Agent AI czy klasyczna automatyzacja? | LessManual",
     metaDescription:
       "Kiedy wystarczy prosta, tańsza i w 100% przewidywalna automatyzacja regułowa, a kiedy naprawdę potrzebujesz agenta AI? Przykłady z produkcji.",
-    etykietaPrawdy: "Działa u klientów",
+    etykietaPrawdy: "Porównanie z jawnymi kryteriami",
     krotkiTytul: "Agent AI czy klasyczna automatyzacja",
     h1: "Agent AI czy klasyczna automatyzacja: kiedy wystarczy prostszy automat?",
     pierwsze50Slow:
@@ -1138,7 +1142,7 @@ const POROWNANIA_RAW: readonly Omit<PorownanieItem, "path" | "url">[] = [
     ],
     wadyNaglowek: "Uczciwe wady obu opcji",
     wadyWstep:
-      "Nie wciskamy AI tam, gdzie zwykły skrypt zrobi robotę lepiej. Zobacz ograniczenia obu podejść.",
+      "Nie wciskamy AI tam, gdzie zwykły skrypt zadziała lepiej. Zobacz ograniczenia obu podejść.",
     wadyOpcjiA: {
       tytul: "Wady agenta AI (tam, gdzie często jest nadużywany)",
       punkty: [
@@ -1196,7 +1200,7 @@ const POROWNANIA_RAW: readonly Omit<PorownanieItem, "path" | "url">[] = [
     metaTitle: "Automatyzacja AI czy zatrudnienie pracownika? | LessManual",
     metaDescription:
       "Kiedy lepiej zatrudnić nową osobę, a kiedy wdrożyć system AI? Uczciwe kryteria, wady obu dróg i realia firm 10-100 osób bez zmyślonych oszczędności.",
-    etykietaPrawdy: "Działa u klientów",
+    etykietaPrawdy: "Porównanie z jawnymi kryteriami",
     krotkiTytul: "Automatyzacja AI czy nowy pracownik",
     h1: "Automatyzacja AI czy zatrudnienie pracownika: kiedy co się naprawdę opłaca?",
     pierwsze50Slow:
