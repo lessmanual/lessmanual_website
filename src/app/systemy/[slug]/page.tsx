@@ -15,6 +15,11 @@ import styles from "@/components/pages/systemy.module.css";
 import { SITE_URL } from "@/content/site";
 import { filmSeo, videoObjectSchema } from "@/content/filmy-seo";
 import {
+  DZIALY_FALA2,
+  getDzialFala2,
+} from "@/content/fala2/dzialy-i-moduly";
+import { WidokDzialu } from "@/components/fala2/WidokDzialu";
+import {
   SYSTEM_PAGES,
   SYSTEM_PAGE_LABELS,
   SYSTEMS_INDEX,
@@ -30,7 +35,10 @@ import {
 type Params = { slug: string };
 
 export function generateStaticParams(): Params[] {
-  return SYSTEM_PAGES.map((page) => ({ slug: page.slug }));
+  return [
+    ...DZIALY_FALA2.map((d) => ({ slug: d.slug })),
+    ...SYSTEM_PAGES.map((page) => ({ slug: page.slug })),
+  ];
 }
 
 export const dynamicParams = false;
@@ -41,6 +49,14 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const dzial = getDzialFala2(slug);
+  if (dzial) {
+    return pageMetadata({
+      title: dzial.metaTitle,
+      description: dzial.metaDescription,
+      path: dzial.path,
+    });
+  }
   const page = getSystemPage(slug);
   if (!page) return { title: "Nie znaleziono strony" };
 
@@ -53,6 +69,9 @@ export async function generateMetadata({
 
 export default async function SystemPageRoute({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
+  const dzial = getDzialFala2(slug);
+  if (dzial) return <WidokDzialu dzial={dzial} />;
+
   const page = getSystemPage(slug);
   if (!page) notFound();
 

@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-31T12:00:30.850Z
+> Generated: 2027-01-01T17:26:25.263Z
 
 ---
 
@@ -35,7 +35,7 @@ Efekt
 
 Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.
 
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow)
 
 [Obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
 
@@ -57,7 +57,7 @@ Efekt
 
 Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
 
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi)
 
 [Obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
 
@@ -79,7 +79,7 @@ Efekt
 
 Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
 
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/marketing/tresci-sklepu-pod-google)
 
 [Obejrzyj film](https://www.lessmanual.ai/#system-marketing)
 
@@ -145,7 +145,21 @@ Efekt
 
 Od 29 września do 29 grudnia 2026 panel zebrał 310 spraw (57 kontaktów podjętych, 40 próśb o ofertę).
 
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/panel-firmy)
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/operacje/panel-firmy)
+
+## Działy, wdrożenia i narzędzia
+
+-   [Dział: Logistyka](https://www.lessmanual.ai/systemy/logistyka)
+-   [Dział: Operacje](https://www.lessmanual.ai/systemy/operacje)
+-   [Dział: Sprzedaż](https://www.lessmanual.ai/systemy/sprzedaz)
+-   [Dział: Recepcja](https://www.lessmanual.ai/systemy/recepcja)
+-   [Dział: Marketing](https://www.lessmanual.ai/systemy/marketing)
+-   [Wdrożenia i liczby z produkcji](https://www.lessmanual.ai/wdrozenia)
+-   [Uczciwe porównania rozwiązań](https://www.lessmanual.ai/porownanie)
+-   [Ile kosztuje system AI](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+-   [Kalkulator zwrotu](https://www.lessmanual.ai/narzedzia/kalkulator-zwrotu)
+-   [Klikalne demo systemów](https://www.lessmanual.ai/demo)
+-   [Jak działa nasz AI-OS codziennie](https://www.lessmanual.ai/ai-os-jak-pracujemy-codziennie)
 
 ## Umów rozmowę o systemie dla Twojej firmy
 

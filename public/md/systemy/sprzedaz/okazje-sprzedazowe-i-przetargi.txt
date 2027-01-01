@@ -1,0 +1,105 @@
+# Monitoring przetargów i okazji sprzedażowych AI | LessManual
+
+> Codzienny skan e-Zamówienia, BIP-ów i sygnałów z firm w Polsce i za granicą. 96 przetargów i 182 sygnały dostarczone handlowcom B2B.
+
+> Source: https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi
+> Generated: 2027-01-01T17:26:27.334Z
+
+---
+
+Działa u klientów
+
+Zakład recyklingu: 96 przetargów i 182 sygnały z firm (IX - XII 2026)
+
+# Monitoring przetargów i okazji sprzedażowych dla handlowców B2B
+
+System codziennie rano przeszukuje platformę e-Zamówienia, strony urzędów oraz wiadomości o inwestycjach firm w Polsce i za granicą, odrzuca nietrafione ogłoszenia i wysyła handlowcowi gotowy temat z uzasadnieniem. U naszego klienta od września do grudnia 2026 przekazał 96 przetargów oraz 182 sygnały z firm. Handlowiec dzwoni, zamiast szukać.
+
+[Porozmawiaj o okazjach i przetargach](https://www.lessmanual.ai/?system=okazje-sprzedazowe-i-przetargi#formularz)
+
+[Ile kosztuje system AI?](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+## Co dziś zabiera czas
+
+Informacje o przetargach w gminach, instytucjach oraz o zmianach w firmach potencjalnych klientów są publiczne, ale rozrzucone po tysiącach stron. Handlowcy nie mają czasu ich codziennie sprawdzać, więc o dobrym temacie dowiadują się po terminie.
+
+## Jak działa krok po kroku
+
+1.  Wspólnie spisujemy dokładny profil pasujących przetargów, sygnałów zmian w firmach i rynków (Polska oraz kraje eksportu).
+2.  System codziennie rano skanuje platformę e-Zamówienia, listy ogłoszeń urzędów oraz wybrane źródła branżowe.
+3.  Odrzuca ogłoszenia spoza Twojej branży (np. całe pakiety komunalne, gdy szukasz wyłącznie sprzętu), żeby nie zasypywać skrzynki.
+4.  Trafne sprawy trafiają mailem i do panelu prosto do handlowca odpowiedzialnego za dany rynek, z krótkim powodem kontaktu.
+5.  Odrzucone przez handlowca tematy z podanym powodem wykorzystujemy w ramach opieki do dalszego zawężania filtrów.
+
+## Integracje, ograniczenia i granice systemu
+
+### Integracje i formaty danych
+
+-   Platforma e-Zamówienia oraz wybrane strony BIP gmin, urzędów, sądów i spółek
+-   Publiczne rejestry i wiadomości branżowe z Polski oraz rynków zagranicznych
+-   Poczta handlowców, panel firmy albo eksport spraw do CRM
+
+### Warunki i ograniczenia
+
+-   Strony urzędów potrafią okresowo zmieniać układ albo blokować odczyt; dlatego w ramach opieki codziennie rano monitorujemy pokrycie źródeł i na bieżąco poprawiamy odczyt.
+-   System dostarcza wyselekcjonowane okazje, ale wynik sprzedażowy zależy od szybkości i jakości kontaktu handlowca.
+
+### Czego ten system nie zrobi
+
+-   Nie składa oferty przetargowej ani dokumentacji formalnej za Twoją firmę.
+-   Nie prowadzi rozmów telefonicznych i nie negocjuje warunków z kupcem.
+-   Nie gwarantuje wygranej w przetargu ani konkretnej wartości podpisanych umów.
+
+## Sprawdzone liczby z produkcji
+
+-   96 przetargów
+
+    przekazanych handlowcowi przy porannym skanie 3 044 z 3 880 list ogłoszeń (78% pokrycia)
+
+    Zakład recyklingu (dział handlowy) · 04.09 - 14.12.2026
+
+-   182 sygnały z firm
+
+    106 z zagranicy (m.in. Niemcy i Czechy) oraz 76 z Polski
+
+    Zakład recyklingu (dział handlowy) · 19.10 - 29.12.2026
+
+
+## Zobacz w praktyce
+
+Case study
+
+### 310 spraw sprzedażowych w 3 miesiące: przetargi i sygnały w przemyśle
+
+Pełne dane z produkcji oraz szczera ocena, co wymagało dopracowania.
+
+[Przejdź do materiału](https://www.lessmanual.ai/wdrozenia/panel-spraw-i-przetargow-dla-handlowcow)
+
+## Najczęstsze pytania
+
+Czym to się różni od zwykłej płatnej wyszukiwarki przetargów po słowach kluczowych?
+
+Wyszukiwarka po słowach kluczowych wysyła dziesiątki nietrafionych ogłoszeń dziennie. Nasz system czyta treść ogłoszenia, odrzuca niepasujące pakiety i łączy przetargi z sygnałami z firm prywatnych.
+
+Czy system działa dla rynków zagranicznych?
+
+Tak. U naszego klienta 106 ze 182 przekazanych sygnałów z firm pochodziło z rynków zagranicznych (m.in. z Niemiec i Czech).
+
+Jak szybko handlowcy dostają tematy?
+
+Codziennie rano na skrzynkę i do wspólnego panelu, dzięki czemu dzień pracy zaczynają od gotowych spraw do obdzwonienia.
+
+## Chcesz sprawdzić, jak to zadziała u Ciebie?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.
+
+[Porozmawiaj o okazjach i przetargach](https://www.lessmanual.ai/?system=okazje-sprzedazowe-i-przetargi#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem (45 minut, przy Mapie AI lub pilocie 30 minut). Przed nią wypełniasz 7 krótkich pytań, około 2 minut.
+
+## Inne moduły w tym dziale: Sprzedaż
+
+-   [Notatki ze spotkań do CRM](https://www.lessmanual.ai/systemy/sprzedaz/transkrypcja-spotkan-i-notatki-do-crm)
+-   [Automatyzacja ofertowania B2B](https://www.lessmanual.ai/systemy/sprzedaz/automatyzacja-ofert-b2b)
+
+[Wróć do działu Sprzedaż](https://www.lessmanual.ai/systemy/sprzedaz)

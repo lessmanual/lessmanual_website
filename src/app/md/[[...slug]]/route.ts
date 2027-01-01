@@ -11,10 +11,15 @@ const ALLOWED = new Set([
   "o-nas",
   "kontakt",
   "systemy",
-  "systemy/odczyt-dokumentow",
-  "systemy/okazje-sprzedazowe-i-przetargi",
-  "systemy/panel-firmy",
-  "systemy/tresci-sklepu-pod-google",
+  "systemy/logistyka",
+  "systemy/operacje",
+  "systemy/sprzedaz",
+  "systemy/recepcja",
+  "systemy/marketing",
+  "systemy/logistyka/odczyt-dokumentow",
+  "systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
+  "systemy/operacje/panel-firmy",
+  "systemy/marketing/tresci-sklepu-pod-google",
 ]);
 
 export async function GET(

@@ -1,0 +1,149 @@
+# Automatyzacja operacji, zamówień i dokumentów | LessManual
+
+> Łączymy skrzynkę mailową, dokumenty i programy ERP (Subiekt, Optima, enova365) w jeden proces. Archiwum pism i panel firmy działają u klientów.
+
+> Source: https://www.lessmanual.ai/systemy/operacje
+> Generated: 2027-01-01T17:26:26.271Z
+
+---
+
+Działa u klientów
+
+Archiwum pism i panel firmy w produkcji; integracje ERP budujemy na Twoich danych
+
+# Automatyzacja operacji w firmie: zamówienia, pisma i jeden panel kontroli
+
+Systemy operacyjne LessManual łączą skrzynkę mailową, dokumenty i programy magazynowe lub księgowe w jeden działający proces. U naszego klienta z branży recyklingu działają archiwum korespondencji i panel kontrolny, który zebrał 310 spraw od końca września 2026. System nie zgaduje brakujących danych: w wątpliwych przypadkach pyta wyznaczoną osobę.
+
+[Porozmawiaj o operacjach](https://www.lessmanual.ai/?system=operacje#formularz)
+
+[Ile kosztuje system AI?](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+## Jak zmienia się praca w dziale Operacje
+
+### Przed wdrożeniem
+
+-   Zamówienia przychodzą w mailach, PDF-ach i arkuszach, a dwie osoby ręcznie przepisują je do ERP.
+-   Skany pism i umów lądują w losowych folderach pod nazwami ze skanera, czasem podwójnie.
+-   W firmie działa kilka narzędzi, ale właściciel nie widzi w jednym miejscu, co utknęło i u kogo.
+
+### Po wdrożeniu
+
+-   System odczytuje zamówienie i dopasowuje kartotekę produktu, a pracownik zatwierdza gotowy szkic.
+-   Skan pisma sam dostaje nazwę z datą, spółką i nadawcą, trafia do właściwego folderu, a duplikaty są odrzucane.
+-   Właściciel otwiera jeden panel i widzi status każdej sprawy oraz cotygodniowe podsumowanie bez odpytywania zespołu.
+
+## Moduły i integracje w tym dziale
+
+-   Zbudujemy na Twoich danych
+
+    ### Zamówienia do Subiekt GT / nexo
+
+    Czyta treść maili, PDF-y i arkusze z zamówieniami, mapuje nazwy klienta na Twoją kartotekę i przygotowuje szkic zamówienia do Subiekta.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/operacje/zamowienia-z-maili-subiekt-gt)
+-   Zbudujemy na Twoich danych
+
+    ### Integracja Comarch ERP Optima
+
+    Odczyt zamówień i faktur kosztowych z maila oraz przekazanie zweryfikowanych pozycji do Comarch ERP Optima bez wymiany programu.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/operacje/integracja-comarch-optima)
+-   Zbudujemy na Twoich danych
+
+    ### Integracja z enova365
+
+    Odczyt dokumentów z maila, porządkowanie zapytań i przygotowanie danych do enova365 bez wielomiesięcznego projektu ERP.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/operacje/integracja-enova365)
+-   Działa u klientów
+
+    ### Archiwum korespondencji i pism
+
+    Odczytuje skany pism przychodzących, rozpoznaje spółkę, nadawcę i datę, odkłada plik do SharePoint lub dysku i wycina duplikaty.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/operacje/archiwum-korespondencji)
+-   Działa u klientów
+
+    ### Panel firmy dla właściciela
+
+    Jedno miejsce dla właściciela z wynikami wszystkich działających systemów, statusem spraw przy każdym pracowniku i tygodniowym podsumowaniem.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/operacje/panel-firmy)
+
+## Sprawdzone liczby z produkcji
+
+-   310 spraw
+
+    zebranych w jednym panelu właściciela (57 kontaktów podjętych, 40 próśb o ofertę)
+
+    Zakład recyklingu (11-50 osób) · 29.09 - 29.12.2026
+
+-   25 pism
+
+    17 zapisanych w pełni automatycznie, 8 po potwierdzeniu pracownika, 6 odrzuconych duplikatów
+
+    Dwie spółki z grupy przemysłowej · 20.10 - 29.12.2026
+
+-   8 systemów
+
+    uruchamianych etapami przez 12 miesięcy w dwóch spółkach jednego właściciela
+
+    Zakład recyklingu i spółka spedycyjna · XII 2025 - XII 2026
+
+
+Uczciwa granica
+
+Archiwum korespondencji i panel firmy pracują produkcyjnie u klientów. Integracje z Subiekt GT, Subiekt nexo, Comarch ERP Optima i enova365 budujemy pod konkretny układ danych klienta i bez zatwierdzenia człowieka system nie wystawia faktur.
+
+## Powiązane wdrożenia i materiały
+
+-   Wdrożenie
+
+    ### Od jednego procesu do 8 systemów AI w rok: historia dwóch spółek
+
+    Jak bezpiecznie zacząć od jednego wąskiego gardła i dokładać kolejne moduły dopiero po odbiorze.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/wdrozenia/od-jednego-procesu-do-8-systemow-recykling)
+-   Porównanie
+
+    ### Agent AI czy klasyczna automatyzacja: kiedy wystarczy prostszy automat?
+
+    Uczciwe kryteria wyboru między prostymi regułami a systemem z modelem AI.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/porownanie/agent-ai-czy-klasyczna-automatyzacja)
+
+## Najczęstsze pytania
+
+Czy muszę wymieniać Subiekta, Optimę albo enova365, żeby wdrożyć automatyzację?
+
+Nie. Budujemy system wokół programów, na których już pracuje firma. Na rozmowie sprawdzamy, czy dane najlepiej przekazać przez interfejs programu, czy przez plik importu.
+
+Co się stanie, gdy klient wyśle zamówienie z błędną nazwą towaru albo bez ilości?
+
+System nie zgaduje i nie wrzuca śmieci do ERP. Zatrzymuje pozycję do decyzji pracownika i jasno pokazuje, czego brakuje.
+
+Czy archiwum pism obsłuży więcej niż jedną spółkę?
+
+Tak. W działającym wdrożeniu jeden system rozpoznaje nadawcę, datę i właściwą spółkę dla dwóch powiązanych firm oraz odkłada pliki w osobnych strukturach folderów.
+
+Gdzie przechowywane są nasze dokumenty?
+
+Standardowo na infrastrukturze w Unii Europejskiej albo w chmurze Twojej firmy, na przykład w Microsoft 365 SharePoint. Przed przekazaniem danych podpisujemy umowę powierzenia.
+
+## Chcesz sprawdzić, jak to zadziała u Ciebie?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.
+
+[Porozmawiaj o operacjach](https://www.lessmanual.ai/?system=operacje#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem (45 minut, przy Mapie AI lub pilocie 30 minut). Przed nią wypełniasz 7 krótkich pytań, około 2 minut.
+
+## Wszystkie działy
+
+-   [Logistyka](https://www.lessmanual.ai/systemy/logistyka)
+-   [Sprzedaż](https://www.lessmanual.ai/systemy/sprzedaz)
+-   [Recepcja](https://www.lessmanual.ai/systemy/recepcja)
+-   [Marketing](https://www.lessmanual.ai/systemy/marketing)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)

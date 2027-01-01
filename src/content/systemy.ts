@@ -213,7 +213,7 @@ export type SystemPage = SystemPageCopy & {
 
 function pageForCard(card: SystemCard): SystemPage | null {
   if (!card.visible || !card.pageHref) return null;
-  const copy = PAGE_COPY.find((item) => `/systemy/${item.slug}` === card.pageHref);
+  const copy = PAGE_COPY.find((item) => item.slug === card.slug);
   if (!copy) return null;
   const dzial = dzialPodstrony(card.pageHref);
   const karta = dzial ? kartaFilmuDzialu(dzial) : null;

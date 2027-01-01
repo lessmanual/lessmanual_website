@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2026-12-31T12:00:29.731Z
+> Generated: 2027-01-01T17:26:23.643Z
 
 ---
 
@@ -69,7 +69,7 @@ Logistyka
 
 ### Dokumenty i maile bez przepisywania
 
-**Efekt:** Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
+**Efekt:** Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow)
 
 System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
@@ -112,7 +112,7 @@ Sprzedaż
 
 ### Klienci z powodem do rozmowy
 
-**Efekt:** Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+**Efekt:** Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi)
 
 System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
 
@@ -156,7 +156,7 @@ Marketing
 
 ### Treści z pytań Twoich klientów
 
-**Efekt:** Wpisy opublikowane w 2026 roku dały sklepowi 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach). [Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+**Efekt:** Wpisy opublikowane w 2026 roku dały sklepowi 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach). [Zobacz opis systemu](https://www.lessmanual.ai/systemy/marketing/tresci-sklepu-pod-google)
 
 System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
 

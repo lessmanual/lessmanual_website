@@ -1,0 +1,135 @@
+# Automatyzacja sprzedaży B2B: przetargi, CRM | LessManual
+
+> Monitoring przetargów, okazje sprzedażowe, notatki ze spotkań do CRM i oferty z cennika. 96 przetargów i 182 sygnały z firm u klienta B2B.
+
+> Source: https://www.lessmanual.ai/systemy/sprzedaz
+> Generated: 2027-01-01T17:26:26.359Z
+
+---
+
+Działa u klientów
+
+Przetargi i sygnały w produkcji u klienta; notatki CRM i oferty pracują codziennie u nas
+
+# Automatyzacja sprzedaży B2B: przetargi, okazje i porządek w CRM
+
+Automatyzacja sprzedaży B2B zdejmuje z handlowców szukanie okazji, ręczne przepisywanie notatek i składanie powtarzalnych ofert. Nasze systemy u klienta z branży przemysłowej dostarczyły od września do grudnia 2026 96 przetargów oraz 182 sygnały z firm z uzasadnieniem kontaktu. Rozmowę i zamknięcie sprzedaży zawsze prowadzi Twój handlowiec.
+
+[Porozmawiaj o sprzedaży](https://www.lessmanual.ai/?system=sprzedaz#formularz)
+
+[Ile kosztuje system AI?](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+## Jak zmienia się praca w dziale Sprzedaż
+
+### Przed wdrożeniem
+
+-   Handlowcy dowiadują się o przetargach i inwestycjach w firmach za późno, bo nikt nie ma czasu codziennie przeglądać setek stron.
+-   Po spotkaniach i telefonach ustalenia zostają w notesie albo w głowie handlowca, a CRM świeci pustkami.
+-   Złożenie powtarzalnej oferty PDF lub DOCX zajmuje kilka godzin, przez co klient wybiera szybszą konkurencję.
+
+### Po wdrożeniu
+
+-   Rano handlowiec dostaje gotową listę przetargów i sygnałów z firm z Polski i zagranicy razem z powodem kontaktu.
+-   Krótka notatka głosowa albo nagranie spotkania zamienia się w gotowy wpis w HubSpot lub Pipedrive z kolejnymi krokami.
+-   System składa projekt wyceny z aktualnego cennika w układzie graficznym firmy, a człowiek zatwierdza cenę i wysyłkę.
+
+## Moduły i integracje w tym dziale
+
+-   Działa u klientów
+
+    ### Okazje sprzedażowe i przetargi
+
+    Codziennie rano skanuje platformy przetargowe, urzędy i wiadomości o firmach w Polsce i za granicą, odsiewając szum.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi)
+-   Pracuje u nas codziennie
+
+    ### Notatki ze spotkań do CRM
+
+    Zamienia nagranie spotkania albo krótką notatkę głosową po wizycie u klienta w uporządkowany wpis w HubSpot lub Pipedrive.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/sprzedaz/transkrypcja-spotkan-i-notatki-do-crm)
+-   Pracuje u nas codziennie
+
+    ### Automatyzacja ofertowania B2B
+
+    Składa wyceny i dokumenty ofertowe DOCX/PDF na podstawie Twojego cennika, wariantów i szablonu graficznego firmy.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/sprzedaz/automatyzacja-ofert-b2b)
+
+## Sprawdzone liczby z produkcji
+
+-   96 przetargów
+
+    przekazanych handlowcom z porannego skanu ponad 3 000 list ogłoszeń dziennie
+
+    Zakład recyklingu (dział handlowy) · 04.09 - 14.12.2026
+
+-   182 sygnały z firm
+
+    106 z zagranicy i 76 z Polski, z powodem do rozmowy i przypisaniem do handlowca
+
+    Zakład recyklingu (dział handlowy) · 19.10 - 29.12.2026
+
+-   310 spraw w panelu
+
+    z widocznym statusem każdego handlowca, w tym 40 spraw na etapie prośby o ofertę
+
+    Zakład recyklingu (dział handlowy) · 29.09 - 29.12.2026
+
+
+Uczciwa granica
+
+System nie zamyka sprzedaży za handlowca i nie wysyła ofert bez zgody człowieka. U klienta w panelu widać 40 próśb o ofertę, ale na koniec grudnia 2026 nie ma jeszcze wpisanych wygranych kwot w złotych, więc nie obiecujemy konkretnego przychodu.
+
+## Powiązane wdrożenia i materiały
+
+-   Wdrożenie
+
+    ### 310 spraw sprzedażowych w 3 miesiące: przetargi i sygnały w przemyśle
+
+    Pełny obraz wdrożenia: co zadziałało od razu, a co domykamy w raportowaniu wygranych.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/wdrozenia/panel-spraw-i-przetargow-dla-handlowcow)
+-   U nas codziennie
+
+    ### AI-OS w LessManual: jak nasze systemy pracują codziennie w firmie
+
+    Zobacz, jak sami korzystamy z automatycznych notatek, poczty i ofertowania każdego dnia.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/ai-os-jak-pracujemy-codziennie)
+
+## Najczęstsze pytania
+
+Czy system sam wysyła maile lub oferty do klientów?
+
+Nie bez Twojej wyraźnej decyzji. W ofertowaniu i notatkach CRM system przygotowuje gotowy szkic, a handlowiec albo właściciel zatwierdza cenę i wysyłkę.
+
+Czy monitoring przetargów działa także poza Polską?
+
+Tak. U naszego klienta system codziennie szuka okazji w Polsce, Niemczech i Czechach, a trafne sprawy kieruje do handlowca odpowiedzialnego za dany rynek.
+
+Z jakimi CRM-ami łączycie notatki ze spotkań?
+
+Najczęściej z HubSpot i Pipedrive, ale łączymy się też z własnymi bazami i arkuszami, jeśli firma jeszcze nie korzysta z klasycznego CRM.
+
+Co, jeśli system podsuwa nietrafione przetargi albo sygnały?
+
+Handlowiec oznacza sprawę jako odrzuconą i jednym zdaniem podaje powód. Na tej podstawie w ramach opieki zawężamy kryteria i wycinamy nietrafione kategorie.
+
+## Chcesz sprawdzić, jak to zadziała u Ciebie?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.
+
+[Porozmawiaj o sprzedaży](https://www.lessmanual.ai/?system=sprzedaz#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem (45 minut, przy Mapie AI lub pilocie 30 minut). Przed nią wypełniasz 7 krótkich pytań, około 2 minut.
+
+## Wszystkie działy
+
+-   [Logistyka](https://www.lessmanual.ai/systemy/logistyka)
+-   [Operacje](https://www.lessmanual.ai/systemy/operacje)
+-   [Recepcja](https://www.lessmanual.ai/systemy/recepcja)
+-   [Marketing](https://www.lessmanual.ai/systemy/marketing)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)

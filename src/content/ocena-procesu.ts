@@ -94,21 +94,21 @@ const SUROWE = {
   przyklady: [
     {
       nazwa: "Dokumenty z maila do arkusza",
-      href: "/systemy/odczyt-dokumentow",
+      href: "/systemy/logistyka/odczyt-dokumentow",
       programy: "Mail i arkusze, do których zespół wpisywał dane ręcznie.",
       czlowiek: "Gdy brakuje danych, system niczego nie zgaduje. Odsyła mail z informacją, co uzupełnić.",
       efekt: "330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026 (zakład recyklingu).",
     },
     {
       nazwa: "Okazje sprzedażowe i przetargi dla handlowców",
-      href: "/systemy/okazje-sprzedazowe-i-przetargi",
+      href: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
       programy: "Publiczne serwisy z przetargami, rejestry i wiadomości branżowe, a wynik trafia mailem do handlowca.",
       czlowiek: "Handlowiec ocenia każdą sprawę, a odrzucone z powodem zawężają wyszukiwanie.",
       efekt: "182 sygnały z firm od 19 października do 29 grudnia 2026 oraz 96 przetargów od 4 września (zakład recyklingu).",
     },
     {
       nazwa: "Poradniki i rankingi produktów sklepu",
-      href: "/systemy/tresci-sklepu-pod-google",
+      href: "/systemy/marketing/tresci-sklepu-pod-google",
       programy: "Dane produktów ze sklepu internetowego.",
       czlowiek: "Właściciel zatwierdza plan wpisów, zanim cokolwiek wejdzie na stronę.",
       efekt: "9 843 kliknięcia z Google z wpisów opublikowanych w 2026 roku (sklep z oświetleniem LED, odczyt GSC 29.12.2026).",

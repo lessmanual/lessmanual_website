@@ -1,0 +1,135 @@
+# Automatyzacja logistyki i spedycji AI | LessManual
+
+> Systemy AI dla logistyki: odczyt dokumentów PZ, awizacje dostaw oraz giełdy TIMOCOM i Trans.eu. Sprawdzone w zakładzie recyklingu i spedycji.
+
+> Source: https://www.lessmanual.ai/systemy/logistyka
+> Generated: 2027-01-01T17:26:26.177Z
+
+---
+
+Działa u klientów
+
+Zakład recyklingu i spółka spedycyjna (odczyt 29.12.2026)
+
+# Automatyzacja logistyki i spedycji: dokumenty, przywozy i giełdy transportowe
+
+Systemy AI dla logistyki w LessManual przejmują przepisywanie dokumentów przyjęcia, awizacje dostaw oraz sprawdzanie opłacalności ładunków na giełdach TIMOCOM i Trans.eu. Pracują u klientów w branży recyklingu i spedycji: odczytały 330 dokumentów przyjęcia i sprawdziły 344 824 oferty transportowe w grudniu 2026. Zaczynamy od jednego procesu, bez zatrzymywania firmy.
+
+[Porozmawiaj o logistyce](https://www.lessmanual.ai/?system=logistyka#formularz)
+
+[Ile kosztuje system AI?](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+## Jak zmienia się praca w dziale Logistyka
+
+### Przed wdrożeniem
+
+-   Ktoś codziennie przepisuje dokumenty przyjęcia, wagi i ceny ze skanów do arkuszy handlowców.
+-   Handlowiec, logistyka i magazyn ustalają przywozy przez telefon, a właściciel sam pilnuje, co przyjechało.
+-   Spedytor ręcznie odświeża giełdę transportową i liczy na kalkulatorze, czy stawka pokrywa paliwo i myto.
+
+### Po wdrożeniu
+
+-   Dokument wysłany mailem sam trafia do właściwego arkusza, a przy brakującym polu system odsyła pytanie.
+-   Handlowiec zgłasza przywóz w jednym panelu, logistyka planuje transport, a magazyn wpisuje przyjęcie.
+-   System co 5 minut skanuje relacje na TIMOCOM, wylicza koszt trasy i podsyła tylko opłacalne ładunki.
+
+## Moduły i integracje w tym dziale
+
+-   Działa u klientów
+
+    ### Odczyt dokumentów i faktur
+
+    Odbiera PDF-y i skany ze skrzynki mailowej, wyciąga pozycje, wagi i ceny oraz wpisuje dane do arkusza albo pliku importu ERP.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow)
+-   Działa u klientów
+
+    ### Awizacja przywozów i dostaw
+
+    Wspólny panel awizacji dla handlowca, logistyki i magazynu z codziennym przypomnieniem o niezamkniętych dostawach.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/logistyka/awizacja-przywozow)
+-   Działa u klientów
+
+    ### Giełdy TIMOCOM i Trans.eu
+
+    Skanuje wybrane relacje co 5 minut, liczy realny koszt trasy z paliwem i mytem oraz pomaga wystawić wygrany ładunek na Trans.eu.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/logistyka/gieldy-transportowe-timocom-transeu)
+
+## Sprawdzone liczby z produkcji
+
+-   330 dokumentów PZ
+
+    1 019 pozycji wpisanych przez system ze statusem sukces
+
+    Zakład recyklingu (11-50 osób) · 23.04 - 11.12.2026
+
+-   344 824 oferty
+
+    przejrzane z TIMOCOM na 88 relacjach, 100 maili do spedytorów i 7 wygranych spraw
+
+    Spółka spedycyjno-transportowa · 16.12 - 29.12.2026
+
+-   25 awizacji
+
+    19 przyjętych na zakład po starcie etapu zbudowanego w 15 dni (476 testów odbiorczych)
+
+    Zakład recyklingu (11-50 osób) · 27.11 - 29.12.2026
+
+
+Uczciwa granica
+
+Systemy nie negocjują stawek przez telefon i nie podpisują zleceń transportowych za spedytora. Przy wątpliwych polach na dokumencie system zatrzymuje wpis i kieruje sprawę do wyznaczonej osoby.
+
+## Powiązane wdrożenia i materiały
+
+-   Wdrożenie
+
+    ### Jak zakład recyklingu zautomatyzował dokumenty PZ, przywozy i archiwum pism
+
+    330 dokumentów PZ, 25 awizacji dostaw i 25 pism w archiwum z automatycznym odrzucaniem duplikatów.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/wdrozenia/odczyt-dokumentow-i-przywozy-recykling)
+-   Wdrożenie
+
+    ### 344 tys. ofert z TIMOCOM w dwa tygodnie: automatyzacja w firmie spedycyjnej
+
+    Skanowanie 88 relacji co 5 minut, wycena kosztów paliwa i myta oraz wystawianie wygranych zleceń na Trans.eu.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/wdrozenia/automatyzacja-spedycji-timocom-trans-eu)
+
+## Najczęstsze pytania
+
+Czy muszę zatrzymać magazyn lub spedycję na czas wdrożenia?
+
+Nie. Nowy system testujemy obok bieżącej pracy na nowych dokumentach albo wybranej grupie relacji. Zespół przechodzi na niego dopiero po odbiorze.
+
+Od którego modułu w logistyce najlepiej zacząć?
+
+Od jednego procesu z największą liczbą powtarzalnych dokumentów albo ręcznego sprawdzania. W zakładzie recyklingu zaczęliśmy od prostego etapu, a potem dokładaliśmy kolejne moduły po odbiorze poprzedniego.
+
+Czy system łączy się bezpośrednio z wagą i programem magazynowym?
+
+Zależy od programu i tego, jakie połączenie udostępnia. Sprawdzamy to na pierwszej rozmowie. Gdy bezpośrednie połączenie nie ma sensu na start, dane trafiają do arkusza lub pliku importu.
+
+Ile kosztuje pierwszy system dla logistyki?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto. Dokładny zakres, efekt zapisany liczbą i cenę każdego etapu dostajesz na piśmie po rozmowie.
+
+## Chcesz sprawdzić, jak to zadziała u Ciebie?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.
+
+[Porozmawiaj o logistyce](https://www.lessmanual.ai/?system=logistyka#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem (45 minut, przy Mapie AI lub pilocie 30 minut). Przed nią wypełniasz 7 krótkich pytań, około 2 minut.
+
+## Wszystkie działy
+
+-   [Operacje](https://www.lessmanual.ai/systemy/operacje)
+-   [Sprzedaż](https://www.lessmanual.ai/systemy/sprzedaz)
+-   [Recepcja](https://www.lessmanual.ai/systemy/recepcja)
+-   [Marketing](https://www.lessmanual.ai/systemy/marketing)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)

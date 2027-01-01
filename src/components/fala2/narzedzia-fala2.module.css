@@ -1,0 +1,836 @@
+/* Style wspólne dla narzędzi Fali 2 (/narzedzia/kalkulator-zwrotu, /narzedzia/ocena, /demo).
+   Wyłącznie tokeny z src/app/globals.css, bez własnej palety i bez poziomego przewijania od 320 px. */
+
+.heroEtykieta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.heroEtykieta::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--copper-light);
+  flex: none;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 64ch;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.heroAkcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+/* Przycisk wtórny na ciemnym tle .glowa potrzebuje jasnej ramki i jasnego napisu. */
+.przyciskNaCiemnym {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+@media (hover: hover) {
+  .przyciskNaCiemnym:hover {
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+}
+
+/* ---------- Kalkulator zwrotu ---------- */
+.kalkulatorUklad {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .kalkulatorUklad {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: 32px;
+  }
+}
+
+.panelWynik {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .panelWynik {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .panelWynik {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.panelTytul {
+  margin: 0 0 6px;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.panelOpis {
+  margin: 0 0 20px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.procesySiatka {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .procesySiatka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.procesPrzycisk {
+  appearance: none;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 56px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  transition:
+    border-color 120ms var(--ease-out),
+    background-color 120ms var(--ease-out);
+}
+
+.procesPrzycisk[aria-checked="true"] {
+  border-color: var(--copper-strong);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--copper-strong);
+}
+
+.procesNazwa {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.procesPodpis {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.polaLista {
+  display: grid;
+  gap: 20px;
+}
+
+.pole {
+  display: grid;
+  gap: 8px;
+}
+
+.poleGora {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.poleEtykieta {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.poleWartoscKontener {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.poleLiczba {
+  width: 92px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.poleJednostka {
+  font-size: 15px;
+  color: var(--ink-2);
+  min-width: 34px;
+}
+
+.suwak {
+  width: 100%;
+  height: 28px;
+  accent-color: var(--copper-strong);
+  cursor: pointer;
+}
+
+.polePomoc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.etykietaSzacunku {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  justify-self: start;
+}
+
+.metrykiSiatka {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .metrykiSiatka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.metryka {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+
+.metrykaWyrozniona {
+  border-color: var(--copper);
+  background: var(--surface);
+}
+
+.metrykaNazwa {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.metrykaLiczba {
+  font-family: var(--duzy);
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.metrykaMiedz {
+  color: var(--copper-strong);
+}
+
+.metrykaDopisek {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.werdyktBox {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--ink-2);
+  background: var(--bg);
+  display: grid;
+  gap: 8px;
+}
+
+.werdyktMaSens {
+  border-left-color: var(--success);
+  background: var(--success-tint);
+}
+
+.werdyktNaGranicy {
+  border-left-color: var(--copper-strong);
+  background: var(--bg);
+}
+
+.werdyktNieTeraz {
+  border-left-color: var(--ink-3);
+  background: var(--bg);
+}
+
+.werdyktTytul {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.werdyktTekst {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.werdyktZwrot {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.czlowiekRamka {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.czlowiekRamka strong {
+  color: var(--ink);
+}
+
+.ctaKolumna {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wzoryLista {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .wzoryLista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wzorKarta {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.wzorKarta h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.wzorKarta p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ---------- Klikalne demo (/demo) ---------- */
+.demoBaner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--noc);
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.demoBanerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lampa);
+}
+
+.demoBanerTekst {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--noc-cichy);
+}
+
+.zakladki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.zakladka {
+  appearance: none;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 120ms var(--ease-out),
+    border-color 120ms var(--ease-out);
+}
+
+.zakladka[aria-selected="true"] {
+  background: var(--noc);
+  border-color: var(--noc);
+  color: #fff;
+}
+
+.demoObszar {
+  display: grid;
+  gap: 24px;
+}
+
+.wyborKart {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .wyborKart {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wyborKartDwa {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .wyborKartDwa {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wyborKarta {
+  appearance: none;
+  text-align: left;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.wyborKarta[aria-pressed="true"] {
+  border-color: var(--copper-strong);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--copper-strong);
+}
+
+.wyborTag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--copper-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.wyborTytul {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.wyborOpis {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.krokiPasek {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .krokiPasek {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.krokPunkt {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  display: grid;
+  gap: 4px;
+}
+
+.krokPunktOk {
+  border-color: var(--success);
+  background: var(--success-tint);
+  color: var(--ink);
+}
+
+.krokPunktUwaga {
+  border-color: var(--copper-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.krokPunktBlad {
+  border-color: var(--danger);
+  background: var(--danger-tint);
+  color: var(--ink);
+}
+
+.tabelaWrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.tabela {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: var(--surface);
+}
+
+.tabela th,
+.tabela td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.tabela th {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--bg);
+}
+
+.tabela tr:last-child td {
+  border-bottom: 0;
+}
+
+.wierszUwaga {
+  background: var(--danger-tint);
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusOk {
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.statusUwaga {
+  background: #fdf3e7;
+  color: var(--copper-strong);
+}
+
+.statusBlad {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.statusNeutral {
+  background: var(--surface-sunken);
+  color: var(--ink-2);
+}
+
+.alertBox {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--copper-strong);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.alertOk {
+  border-left-color: var(--success);
+  background: var(--success-tint);
+}
+
+.alertBlad {
+  border-left-color: var(--danger);
+  background: var(--danger-tint);
+}
+
+.erpPodglad {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--noc);
+  color: #f4f1ec;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.dwukolumnowy {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .dwukolumnowy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.szkicMaila {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: grid;
+  gap: 12px;
+}
+
+.szkicTemat {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.szkicTresc {
+  margin: 0;
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.rozmowaLista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.wypowiedz {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+
+.wypowiedzKlient {
+  background: var(--bg);
+}
+
+.wypowiedzAgent {
+  background: var(--surface);
+  border-left: 3px solid var(--copper-strong);
+}
+
+.wypowiedzKto {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+}
+
+.wypowiedzTekst {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.wypowiedzAkcja {
+  margin: 0;
+  font-size: 14px;
+  color: var(--copper-strong);
+  font-weight: 600;
+}
+
+.granicaSiatka {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .granicaSiatka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.granicaKarta {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.granicaKarta h4 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.granicaLista {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* ---------- Ocena procesu (/narzedzia/ocena) ---------- */
+.ocenaKartaGlowna {
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .ocenaKartaGlowna {
+    padding: 36px;
+  }
+}
+
+.ocenaDwieDrogi {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .ocenaDwieDrogi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.drogaBox {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.drogaBox h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.drogaBox p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}

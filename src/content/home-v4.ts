@@ -301,11 +301,11 @@ const DZIALY_WSPOLNE = {
 } as const;
 
 // Podstrona opisu systemu dla działu, o ile ma ona tę samą treść co panel (po tytule i opisie). Telefony i Operacje
-// nie mają własnej podstrony; Panel firmy (/systemy/panel-firmy) nie pasuje do żadnego pokoju, więc jest w stopce.
+// nie mają własnej podstrony panelu; Panel firmy (/systemy/operacje/panel-firmy) nie pasuje do żadnego pokoju, więc jest w stopce.
 export const PODSTRONA_SYSTEMU: Partial<Record<DzialId, string>> = {
-  marketing: "/systemy/tresci-sklepu-pod-google",
-  sprzedaz: "/systemy/okazje-sprzedazowe-i-przetargi",
-  logistyka: "/systemy/odczyt-dokumentow",
+  marketing: "/systemy/marketing/tresci-sklepu-pod-google",
+  sprzedaz: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
+  logistyka: "/systemy/logistyka/odczyt-dokumentow",
 };
 
 export type ZakladkaPanelu = keyof typeof DZIALY_WSPOLNE.panel.zakladki;
@@ -888,6 +888,12 @@ const STOPKA = {
     { label: "Blog", href: "/blog" },
     { label: "Narzędzia", href: "/narzedzia" },
     { label: "Kontakt", href: "/kontakt" },
+    { label: "Wdrożenia", href: "/wdrozenia" },
+    { label: "Porównania", href: "/porownanie" },
+    { label: "Ile kosztuje system AI", href: "/ile-kosztuje-system-ai" },
+    { label: "Kalkulator zwrotu", href: "/narzedzia/kalkulator-zwrotu" },
+    { label: "Klikalne demo", href: "/demo" },
+    { label: "Jak działa nasz AI-OS", href: "/ai-os-jak-pracujemy-codziennie" },
   ],
   // Adresy kontaktu żyją w LINKS (site.ts importuje ten plik, więc tu tylko klucz); SiteFooter je rozwiązuje.
   kontakt: [

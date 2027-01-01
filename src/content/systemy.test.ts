@@ -32,7 +32,7 @@ describe("system pages", () => {
       expect(system.tytul).toBe(HOME_V4.dzialy.lista[system.dzial].karty[0].tytul);
       expect(system.panelHref).toBe(`/#system-${system.dzial}`);
     }
-    expect(PANEL_FIRMY.podstronaHref).toBe("/systemy/panel-firmy");
+    expect(PANEL_FIRMY.podstronaHref).toBe("/systemy/operacje/panel-firmy");
   });
 
   it("links to a description page only for departments that have one (Recepcja and Operacje link to the panel)", () => {
@@ -98,9 +98,10 @@ describe("system pages", () => {
     }
   });
 
-  it("has a canonical URL under www.lessmanual.ai/systemy", () => {
+  it("has a canonical URL under www.lessmanual.ai/systemy/<dzial>/<modul>", () => {
     for (const page of SYSTEM_PAGES) {
-      expect(page.url).toBe(`https://www.lessmanual.ai/systemy/${page.slug}`);
+      expect(page.url).toBe(`https://www.lessmanual.ai${page.path}`);
+      expect(page.path).toMatch(new RegExp(`^/systemy/[a-z]+/${page.slug}$`));
     }
   });
 

@@ -13,6 +13,7 @@ import styles from "@/components/pages/systemy.module.css";
 import { HOME_V4, type DzialId, type KartaFilm } from "@/content/home-v4";
 import { FINAL_CTA, SITE_URL } from "@/content/site";
 import { PANEL_FIRMY, SYSTEMS_INDEX, SYSTEMY_DZIALOW, SYSTEM_PAGES } from "@/content/systemy";
+import { DZIALY_FALA2 } from "@/content/fala2/dzialy-i-moduly";
 import { twardeSpacje } from "@/lib/twarde-spacje";
 import { generateBreadcrumbSchema, generateItemListSchema } from "@/lib/schema";
 
@@ -206,6 +207,60 @@ export default function SystemyPage() {
               </header>
               <KartaDzialu karta={PANEL} />
             </section>
+          </div>
+        </section>
+
+        <section className={styles.sekcja} aria-labelledby="katalog-dzialow-fala2">
+          <div className="lm-container">
+            <h2 id="katalog-dzialow-fala2" className={styles.h2}>
+              Działy, wdrożenia i narzędzia
+            </h2>
+            <ul className={styles.inne}>
+              {DZIALY_FALA2.map((dzial) => (
+                <li key={dzial.slug}>
+                  <Link href={dzial.path} className={styles.inneLink}>
+                    Dział: {dzial.nazwa}
+                    <ArrowRight />
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/wdrozenia" className={styles.inneLink}>
+                  Wdrożenia i liczby z produkcji
+                  <ArrowRight />
+                </Link>
+              </li>
+              <li>
+                <Link href="/porownanie" className={styles.inneLink}>
+                  Uczciwe porównania rozwiązań
+                  <ArrowRight />
+                </Link>
+              </li>
+              <li>
+                <Link href="/ile-kosztuje-system-ai" className={styles.inneLink}>
+                  Ile kosztuje system AI
+                  <ArrowRight />
+                </Link>
+              </li>
+              <li>
+                <Link href="/narzedzia/kalkulator-zwrotu" className={styles.inneLink}>
+                  Kalkulator zwrotu
+                  <ArrowRight />
+                </Link>
+              </li>
+              <li>
+                <Link href="/demo" className={styles.inneLink}>
+                  Klikalne demo systemów
+                  <ArrowRight />
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-os-jak-pracujemy-codziennie" className={styles.inneLink}>
+                  Jak działa nasz AI-OS codziennie
+                  <ArrowRight />
+                </Link>
+              </li>
+            </ul>
           </div>
         </section>
 

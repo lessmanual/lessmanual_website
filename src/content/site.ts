@@ -199,7 +199,7 @@ export const SYSTEMS = {
       effect: "330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026.",
       company: "Zakład recyklingu",
       visible: true,
-      pageHref: "/systemy/odczyt-dokumentow",
+      pageHref: "/systemy/logistyka/odczyt-dokumentow",
     },
     {
       slug: "okazje-sprzedazowe-i-przetargi",
@@ -212,7 +212,7 @@ export const SYSTEMS = {
         "Od 19 października do 29 grudnia 2026 handlowcy dostali 182 sygnały z firm, a od 4 września 96 przetargów.",
       company: "Firma recyklingowa",
       visible: true,
-      pageHref: "/systemy/okazje-sprzedazowe-i-przetargi",
+      pageHref: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
     },
     {
       slug: "panel-firmy",
@@ -225,7 +225,7 @@ export const SYSTEMS = {
         "Od 29 września do 29 grudnia 2026 panel zebrał 310 spraw (57 kontaktów podjętych, 40 próśb o ofertę).",
       company: "Firma recyklingowa",
       visible: true,
-      pageHref: "/systemy/panel-firmy",
+      pageHref: "/systemy/operacje/panel-firmy",
     },
     {
       slug: "tresci-sklepu-pod-google",
@@ -238,7 +238,7 @@ export const SYSTEMS = {
         "Wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach).",
       company: "Sklep z oświetleniem LED",
       visible: true,
-      pageHref: "/systemy/tresci-sklepu-pod-google",
+      pageHref: "/systemy/marketing/tresci-sklepu-pod-google",
     },
     {
       slug: "zamowienia-sms",
