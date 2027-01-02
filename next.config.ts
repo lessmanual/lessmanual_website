@@ -32,30 +32,36 @@ const nextConfig: NextConfig = {
     // Stara oferta (/oferta/*) zastąpiona stroną systemów (11.11.2026). Kolejność ma znaczenie:
     // konkretne adresy przed catch-allem /oferta/:path*.
     return [
+      // Przyciski w 18 starych wpisach bloga prowadziły do stron, których nie ma (przegląd 30.12).
+      { source: "/chatbot-ai", destination: "/kontakt", statusCode: 301 },
+      { source: "/offer-generator", destination: "/kontakt", statusCode: 301 },
+      { source: "/seo-content", destination: "/kontakt", statusCode: 301 },
+      { source: "/ai-sdr", destination: "/kontakt", statusCode: 301 },
+      { source: "/voice-agent", destination: "/kontakt", statusCode: 301 },
       { source: "/oferta", destination: "/systemy", statusCode: 301 },
       {
         source: "/oferta/hot-lead-catcher",
-        destination: "/systemy/okazje-sprzedazowe-i-przetargi",
+        destination: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
         statusCode: 301,
       },
       {
         source: "/oferta/content-machine",
-        destination: "/systemy/tresci-sklepu-pod-google",
+        destination: "/systemy/marketing/tresci-sklepu-pod-google",
         statusCode: 301,
       },
       {
         source: "/oferta/content-machine/:path*",
-        destination: "/systemy/tresci-sklepu-pod-google",
+        destination: "/systemy/marketing/tresci-sklepu-pod-google",
         statusCode: 301,
       },
       {
         source: "/oferta/seo-content",
-        destination: "/systemy/tresci-sklepu-pod-google",
+        destination: "/systemy/marketing/tresci-sklepu-pod-google",
         statusCode: 301,
       },
       {
         source: "/oferta/seo-content/:path*",
-        destination: "/systemy/tresci-sklepu-pod-google",
+        destination: "/systemy/marketing/tresci-sklepu-pod-google",
         statusCode: 301,
       },
       { source: "/oferta/pipeline-machine", destination: "/systemy", statusCode: 301 },
@@ -66,18 +72,39 @@ const nextConfig: NextConfig = {
       { source: "/oferta/generator-ofert", destination: "/blog/generator-ofert-agencja-marketingowa", statusCode: 301 },
       { source: "/oferta/indywidualne-wdrozenia", destination: "/", statusCode: 301 },
       { source: "/oferta/:path*", destination: "/systemy", statusCode: 301 },
-      // Slugi z poprzedniej wersji podstron systemów (wersja 2 tekstów) przeniesione na slugi v3.
+      // Slugi z poprzedniej wersji podstron systemów (wersja 2 tekstów) przeniesione na hierarchię działów Fali 2.
       {
         source: "/systemy/wyszukiwanie-przetargow",
-        destination: "/systemy/okazje-sprzedazowe-i-przetargi",
+        destination: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
         statusCode: 301,
       },
       {
         source: "/systemy/tresci-sklepu",
-        destination: "/systemy/tresci-sklepu-pod-google",
+        destination: "/systemy/marketing/tresci-sklepu-pod-google",
         statusCode: 301,
       },
       { source: "/systemy/zapytania-ofertowe", destination: "/systemy", statusCode: 301 },
+      // Fala 2 (01.01.2027): 4 dawne podstrony /systemy/* przeniesione 301 do hierarchii działów /systemy/<dzial>/<modul>.
+      {
+        source: "/systemy/odczyt-dokumentow",
+        destination: "/systemy/logistyka/odczyt-dokumentow",
+        statusCode: 301,
+      },
+      {
+        source: "/systemy/panel-firmy",
+        destination: "/systemy/operacje/panel-firmy",
+        statusCode: 301,
+      },
+      {
+        source: "/systemy/okazje-sprzedazowe-i-przetargi",
+        destination: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
+        statusCode: 301,
+      },
+      {
+        source: "/systemy/tresci-sklepu-pod-google",
+        destination: "/systemy/marketing/tresci-sklepu-pod-google",
+        statusCode: 301,
+      },
       // Krótki adres do przepisania ręcznie ze slajdu na TikToku (Bartek 22.12). `http://ocena...` nie odpowiada, a ta domena sama
       // przechodzi na https. Znacznik `rolka` liczy wejścia z karuzel i rolek w raporcie oceny.
       { source: "/ocena", destination: "https://ocena.lessmanual.ai/?z=rolka", statusCode: 301 },

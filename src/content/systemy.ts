@@ -25,6 +25,11 @@ type SystemPageCopy = {
   afterList?: string;
   effect: string;
   faq: readonly FaqItem[];
+  /**
+   * Plakietka nad H1, gdy podstrona opisuje inne wdrożenie niż panel działu. Bez niej plakietka idzie z panelu
+   * (przegląd CSO 30.12: przetargi pokazywały datę startu systemu klienta pod NDA nad treścią o zakładzie recyklingu).
+   */
+  plakietka?: string;
 };
 
 const PRICE_FAQ: FaqItem = {
@@ -38,9 +43,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     nazwaKrotka: "Dokumenty i maile",
     metaTitle: "OCR dokumentów z maila do arkusza i ERP | LessManual",
     metaDescription:
-      "Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
+      "Bot odczytuje dokumenty z maila i wpisuje dane do arkusza albo programu firmy. Przykład: 330 dokumentów przyjęcia (1 019 pozycji) w 2026.",
     h1: "System, który przepisuje dokumenty z maila do arkusza",
-    lead: "System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. LessManual zbudował go dla zakładu recyklingu: od kwietnia do grudnia 2026 system wpisał 325 dokumentów przyjęcia.",
+    lead: "System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół. LessManual zbudował go dla zakładu recyklingu: od kwietnia do grudnia 2026 system wpisał 330 dokumentów przyjęcia (1 019 pozycji).",
     problem:
       "W wielu firmach ktoś codziennie przepisuje te same pola z zamówień, faktur albo dokumentów przyjęcia. To praca, która nie wymaga decyzji, a zajmuje czas i daje literówki. Gdy ta osoba jest na urlopie, dokumenty czekają.",
     howItWorks: [
@@ -52,7 +57,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     afterList:
       "W przykładzie dane trafiają do arkuszy handlowców i do wspólnego rejestru zakładu. Jeśli Twój program księgowy albo ERP przyjmuje dane z zewnątrz, system można połączyć bezpośrednio z nim; sprawdzamy to na pierwszej rozmowie.",
     effect:
-      "325 dokumentów przyjęcia wpisanych od kwietnia do grudnia 2026 (zakład recyklingu).",
+      "330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026 (zakład recyklingu).",
     faq: [
       {
         q: "Jakie dokumenty odczyta system?",
@@ -72,11 +77,12 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
   {
     slug: "okazje-sprzedazowe-i-przetargi",
     nazwaKrotka: "Klienci z powodem do rozmowy",
+    plakietka: "Działa w zakładzie recyklingu od 19.10.2026",
     metaTitle: "Wyszukiwanie przetargów z AI dla handlowców | LessManual",
     metaDescription:
-      "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 160 sygnałów od firm w osiem tygodni.",
+      "Bot codziennie przegląda przetargi i wiadomości o firmach i wysyła handlowcom trafne sprawy. Przykład: 182 sygnały z firm i 96 przetargów.",
     h1: "System, który codziennie szuka okazji sprzedażowych dla handlowców",
-    lead: "System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. LessManual zbudował go dla zakładu recyklingu: w osiem tygodni handlowcy dostali 160 sygnałów od firm.",
+    lead: "System codziennie przegląda ogłoszenia przetargowe i wiadomości o firmach z Twojego rynku, a trafne sprawy wysyła mailem handlowcom. LessManual zbudował go dla zakładu recyklingu: handlowcy dostali 182 sygnały z firm i 96 przetargów.",
     problem:
       "Informacja o zakupie, przetargu albo zmianie w firmie klienta jest publiczna, ale rozproszona po wielu stronach. Handlowcy nie mają czasu ich codziennie przeglądać, więc o okazji dowiadują się za późno albo wcale.",
     howItWorks: [
@@ -88,7 +94,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     afterList:
       "W przykładzie handlowcy odrzucili przetargi spoza branży firmy, więc ten typ ogłoszeń wyłączyliśmy z wyszukiwania.",
     effect:
-      "Od 19 października do 11 grudnia 2026 handlowcy dostali 160 sygnałów od firm z powodem do rozmowy (zakład recyklingu).",
+      "Od 19 października do 29 grudnia 2026 handlowcy dostali 182 sygnały z firm, a od 4 września 96 przetargów (zakład recyklingu).",
     faq: [
       {
         q: "Skąd system bierze informacje?",
@@ -110,9 +116,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     nazwaKrotka: "Panel firmy",
     metaTitle: "Panel firmy: wszystkie boty i systemy AI w jednym miejscu",
     metaDescription:
-      "Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 283 sprawy, 147 doszło do rozmowy albo oferty.",
+      "Jeden panel dla właściciela: co zrobił każdy bot, które sprawy trafiły do handlowców i co czeka. Przykład: 310 spraw, 57 kontaktów i 40 próśb o ofertę.",
     h1: "Panel firmy: jedno miejsce z wynikami wszystkich systemów",
-    lead: "Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. LessManual zbudował go dla zakładu recyklingu: od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy, a 147 z nich doszło do rozmowy albo oferty.",
+    lead: "Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co stało się dalej ze sprawą. LessManual zbudował go dla zakładu recyklingu: od 29 września do 29 grudnia 2026 panel zebrał 310 spraw (57 kontaktów podjętych, 40 próśb o ofertę).",
     problem:
       "Gdy w firmie pracuje kilka systemów, każdy wysyła wyniki w inne miejsce. Właściciel nie wie, co faktycznie działa, ile spraw trafiło do handlowców i co się z nimi stało.",
     howItWorks: [
@@ -122,7 +128,7 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "właściciel widzi stan bez pytania zespołu.",
     ],
     effect:
-      "U klienta z branży recyklingu: od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty, a odrzucone mają podany powód.",
+      "U klienta z branży recyklingu: od 29 września do 29 grudnia 2026 panel zebrał 310 spraw (57 kontaktów podjętych, 40 próśb o ofertę, a odrzucone mają podany powód).",
     faq: [
       {
         q: "Kiedy warto zbudować panel?",
@@ -140,9 +146,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
     nazwaKrotka: "Treści z pytań klientów",
     metaTitle: "System AI do treści sklepu internetowego pod Google",
     metaDescription:
-      "Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 2 906 kliknięć z Google z artykułów z 2026.",
+      "Agent AI przygotowuje poradniki i rankingi produktów na danych sklepu, a właściciel zatwierdza plan. Przykład: 9 843 kliknięcia z Google w 2026.",
     h1: "System, który pisze poradniki i rankingi produktów sklepu",
-    lead: "System przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. LessManual prowadzi go dla sklepu z oświetleniem LED: artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (raport z 21.09.2026).",
+    lead: "System przygotowuje poradniki i rankingi produktów na danych Twojego sklepu, a Ty zatwierdzasz plan publikacji. LessManual prowadzi go dla sklepu z oświetleniem LED: wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026).",
     problem:
       "Poradniki i rankingi produktów przyciągają klientów z Google, ale ich pisanie i aktualizacja zajmują dużo czasu. Stare wpisy tracą ruch, bo Google coraz częściej sam odpowiada na pytania.",
     howItWorks: [
@@ -152,9 +158,9 @@ const SUROWE_TRESCI: readonly SystemPageCopy[] = [
       "co miesiąc pokazujemy, co weszło na stronę.",
     ],
     afterList:
-      "W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów (raport z 21.09.2026).",
+      "W 2026 roku powstały 233 wpisy w dwóch sklepach z oświetleniem LED, w tym poradniki techniczne i rankingi produktów.",
     effect:
-      "Artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (raport z 21.09.2026). W listopadzie 6 przebudowanych poradników i 14 odświeżonych rankingów jest już online; wcześniej sprawdziliśmy dane 140 produktów.",
+      "Wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach z oświetleniem LED).",
     faq: [
       {
         q: "Czy treści publikują się bez mojej wiedzy?",
@@ -207,7 +213,7 @@ export type SystemPage = SystemPageCopy & {
 
 function pageForCard(card: SystemCard): SystemPage | null {
   if (!card.visible || !card.pageHref) return null;
-  const copy = PAGE_COPY.find((item) => `/systemy/${item.slug}` === card.pageHref);
+  const copy = PAGE_COPY.find((item) => item.slug === card.slug);
   if (!copy) return null;
   const dzial = dzialPodstrony(card.pageHref);
   const karta = dzial ? kartaFilmuDzialu(dzial) : null;
@@ -221,7 +227,7 @@ function pageForCard(card: SystemCard): SystemPage | null {
     url: `${SITE_URL}${card.pageHref}`,
     dzial,
     karta,
-    plakietka: karta ? karta.plakietka : HOME_V4.dzialy.plakietkaPokazu,
+    plakietka: copy.plakietka ?? (karta ? karta.plakietka : HOME_V4.dzialy.plakietkaPokazu),
   };
 }
 

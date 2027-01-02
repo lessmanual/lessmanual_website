@@ -29,11 +29,11 @@ test.describe("pasek 390", () => {
     await page.goto("/");
     const pasek = page.locator(PASEK);
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
-    // Przykład zamówienia: hero jest już całkiem poza ekranem.
-    await przewinDo(page, '[data-qa="przyklad"]');
+    // Liczby z wdrożeń: hero jest już całkiem poza ekranem.
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
-    await expect(pasek.locator("button")).toHaveText(HOME_V4.cta.pasek);
-    const przycisk = await pasek.locator("button").boundingBox();
+    await expect(pasek.locator("button").first()).toHaveText(HOME_V4.cta.pasek);
+    const przycisk = await pasek.locator("button").first().boundingBox();
     expect(przycisk?.height ?? 0).toBeGreaterThanOrEqual(44);
     await przewinDo(page, "#formularz");
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
@@ -69,7 +69,7 @@ test.describe("pasek 390", () => {
   test("odstęp przewijania znika po przejściu przez 1024 px i wraca po powrocie", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
-    await przewinDo(page, '[data-qa="przyklad"]');
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");
     const odstep = () => page.evaluate(() => document.documentElement.style.scrollPaddingBottom);
     await expect.poll(odstep).toContain("73px");
@@ -77,14 +77,14 @@ test.describe("pasek 390", () => {
     await expect.poll(odstep).toBe("");
     await page.setViewportSize({ width: 390, height: 844 });
     // Zmiana szerokości przesuwa układ: wracamy do wezwania, żeby formularz nie wszedł do ekranu i nie schował paska.
-    await przewinDo(page, '[data-qa="przyklad"]');
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect.poll(odstep).toContain("73px");
   });
 
   test("ponownie otwarty baner zgody chowa pasek, po zamknięciu pasek wraca", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
-    await przewinDo(page, '[data-qa="przyklad"]');
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");
     await page.evaluate(() => window.dispatchEvent(new Event("open-cookie-settings")));
     await expect(page.locator('[role="region"].lm-cookie-banner')).toBeVisible();
@@ -104,8 +104,8 @@ test.describe("pasek 390", () => {
 
   test("po decyzji w banerze pasek się pojawia, a pod stopką jest miejsce na pasek", async ({ page }) => {
     await page.goto("/");
-    // Przykład zamówienia: hero jest już całkiem poza ekranem.
-    await przewinDo(page, '[data-qa="przyklad"]');
+    // Liczby z wdrożeń: hero jest już całkiem poza ekranem.
+    await przewinDo(page, '[data-qa="efekty"]');
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "false");
     await page.getByRole("button", { name: /akceptuj/i }).first().click();
     await expect(page.locator(PASEK)).toHaveAttribute("data-widoczny", "true");
@@ -118,13 +118,13 @@ test.describe("pasek 390", () => {
     expect(luka).toBeGreaterThanOrEqual(wysokoscPaska - 1);
   });
 
-  // Uwaga Bartka 09.12: przycisk wezwania końcowego przewijał w górę przez pytania. Sekcji nie ma, a formularz kończy stronę.
-  test("koniec strony: Opinie, Pytania, Formularz, bez sekcji wezwania", async ({ page }) => {
+  // Uwaga Bartka 09.12 + Fala 1 (31.12): opinie przeszły pod hero, więc stronę kończą Bezpieczeństwo, Pytania i Formularz.
+  test("koniec strony: Bezpieczeństwo, Pytania, Formularz, bez sekcji wezwania", async ({ page }) => {
     await zDecyzjaOCookies(page);
     await page.goto("/");
     await expect(page.locator('section#wezwanie, [data-qa="wezwanie"]')).toHaveCount(0);
     const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
-    expect(ids.slice(-3)).toEqual(["opinie", "pytania", "formularz"]);
+    expect(ids.slice(-3)).toEqual(["bezpieczenstwo", "pytania", "formularz"]);
     expect(await page.locator("main > :last-child").evaluate((el) => el.id)).toBe("formularz");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

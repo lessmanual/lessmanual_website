@@ -70,7 +70,7 @@ for (const vp of [
       });
       const tekst = bezTwardychSpacji((await most.innerText()).replace(/\s+/g, " "));
       expect(tekst).toContain("System odbiera dokumenty wysłane mailem, odczytuje z nich dane i wpisuje je tam, gdzie pracuje Twój zespół.");
-      expect(tekst).toContain("od kwietnia do grudnia 2026 system wpisał 325 dokumentów przyjęcia.");
+      expect(tekst).toContain("od kwietnia do grudnia 2026 system wpisał 330 dokumentów przyjęcia (1 019 pozycji).");
       expect(tekst).toContain(
         "Pierwszy system zwykle kosztuje od kilkunastu tys. zł netto. Cenę dla Twojej firmy dostajesz na piśmie po rozmowie.",
       );

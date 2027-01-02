@@ -179,13 +179,15 @@ for (const vp of [
       await expect(page.locator("#formularz")).not.toContainText("Dane i kod są Twoje");
     });
 
-    // Liczba pytań na stronie musi zgadzać się z formularzem (R1, decyzja Bartka 08.12): 7 pytań, odpowiedź w 1 dzień roboczy.
-    test("strona obiecuje tyle pytań, ile ma formularz, i odpowiedź w 1 dzień roboczy", async ({ page }) => {
+    // Liczba pytań na stronie musi zgadzać się z formularzem: 7 pytań, wybór terminu od razu w kalendarzu.
+    test("strona obiecuje tyle pytań, ile ma formularz, i wybór terminu w kalendarzu", async ({ page }) => {
       await page.goto("/");
       expect(LICZBA_PYTAN).toBe(7);
       await expect(page.locator("#formularz")).toContainText(HOME_V4.formularz.linia);
       await expect(page.locator("#formularz")).toContainText(HOME_V4.formularz.odpowiedz);
-      await expect(page.locator("#formularz")).toContainText("1 dnia roboczego");
+      await expect(page.locator("#formularz")).toContainText("Rozmowę prowadzę osobiście");
+      await expect(page.locator("#formularz")).not.toContainText("1 dnia roboczego");
+      await expect(page.locator('[data-qa="przerwa"]')).toHaveCount(0);
     });
 
     test("pierwsze pytanie widać od razu, z podpowiedzią i licznikiem „Pytanie 1 z 7”", async ({ page }) => {
@@ -514,6 +516,8 @@ test.describe("formularz z klawiatury 1440", () => {
       await page.keyboard.type(wartosc);
     }
     await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("Z polecenia");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Space");
     await expect(page.getByLabel(KONTAKT.zgoda)).toBeChecked();

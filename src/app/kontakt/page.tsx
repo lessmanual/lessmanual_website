@@ -30,12 +30,10 @@ export default function KontaktPage() {
             <h1 className={styles.naglowek}>Umów rozmowę</h1>
             {/* QA 10.12 runda 2, N3: inne drogi kontaktu nad formularzem, bez nowych obietnic czasu odpowiedzi. */}
             <p className={styles.inne}>
-              Wolisz napisać? <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
-              <span aria-hidden="true"> · </span>
+              <span>Wolisz napisać?</span> <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>{" "}
               <a href={LINKS.googleProfile} target="_blank" rel="noopener">
                 Wizytówka w Google
-              </a>
-              <span aria-hidden="true"> · </span>
+              </a>{" "}
               <a href={LINKS.linkedinBartek} target="_blank" rel="noopener">
                 LinkedIn
               </a>

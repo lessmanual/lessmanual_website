@@ -10,8 +10,8 @@ for (const vp of [
     test("sekcje w kolejności z projektu", async ({ page }) => {
       await page.goto("/");
       const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
-      // Pierwszy ekran, głos klienta, ocena pracy i umowa nie mają id; formularz kończy stronę (09.12).
-      expect(ids).toEqual(["systemy", "przyklad", "wspolpraca", "bezpieczenstwo", "opinie", "pytania", "formularz"]);
+      // Pierwszy ekran, ocena pracy i umowa nie mają id; opinie stoją zaraz pod hero (Fala 1), formularz kończy stronę.
+      expect(ids).toEqual(["opinie", "systemy", "efekty", "wspolpraca", "bezpieczenstwo", "pytania", "formularz"]);
       const pierwsza = await page.locator("main > :first-child").evaluate((el) => el.getAttribute("aria-labelledby"));
       expect(pierwsza).toBe("hero-title");
     });

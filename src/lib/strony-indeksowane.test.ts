@@ -12,6 +12,9 @@ const APP_DIR = path.join(process.cwd(), "src/app");
 const POZA_MAPA = new Set([
   "/blog/[slug]",
   "/systemy/[slug]",
+  "/systemy/[slug]/[modul]",
+  "/wdrozenia/[slug]",
+  "/porownanie/[slug]",
   "/informacja-kontakt-b2b",
   "/zarzad",
   "/narzedzia/blender",
@@ -54,5 +57,18 @@ describe("mapa witryny", () => {
     for (const s of STRONY_INDEKSOWANE) {
       if (s.lastModified !== null) expect(s.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
+  });
+
+  it("zawiera 36 nowych kanonicznych tras Fali 2 i nie zawiera 4 starych przekierowanych /systemy/*", () => {
+    const wMapie = new Set(STRONY_INDEKSOWANE.map((s) => s.path));
+    for (const stara of [
+      "/systemy/odczyt-dokumentow",
+      "/systemy/panel-firmy",
+      "/systemy/okazje-sprzedazowe-i-przetargi",
+      "/systemy/tresci-sklepu-pod-google",
+    ]) {
+      expect(wMapie.has(stara), stara).toBe(false);
+    }
+    expect(wMapie.size).toBe(47);
   });
 });

@@ -28,8 +28,9 @@ import {
   type Trasa,
   type TrasaZKalendarzem,
 } from "@/content/formularz";
+import { PRZERWA, trwaPrzerwa } from "@/content/przerwa";
 import { LINKS } from "@/content/site";
-import { trackEvent, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
+import { trackEvent, ZDARZENIE_KALENDARZA, ZDARZENIE_ODSIEWU } from "@/lib/analytics";
 import { twardeSpacje } from "@/lib/twarde-spacje";
 import { zrodloDoFormularza, zrodloZAdresu, type ZrodloWejscia } from "@/lib/zrodlo-wejscia";
 import {
@@ -73,7 +74,7 @@ const KLAWISZE_STRZALEK = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRi
 function przechodziSama(pytanie: PytanieKonfig, odpowiedz: OdpowiedzKonfig): boolean {
   return pytanie.typ === "single" && odpowiedz.pole === undefined;
 }
-const PUSTY_KONTAKT: SurowyKontakt = { imie: "", firma: "", strona: "", email: "", telefon: "" };
+const PUSTY_KONTAKT: SurowyKontakt = { imie: "", firma: "", strona: "", email: "", telefon: "", skad: "" };
 
 function jestObiektem(wartosc: unknown): wartosc is Record<string, unknown> {
   return typeof wartosc === "object" && wartosc !== null && !Array.isArray(wartosc);
@@ -129,6 +130,42 @@ function dopiszTekst(wybrane: WybranaOdpowiedz | undefined, id: string, wartosc:
   return { ids: wybrane?.ids ?? [], teksty: { ...(wybrane?.teksty ?? {}), [id]: wartosc } };
 }
 
+const MAKS_DLUGOSC_KALKULATORA = 300;
+
+/** Bezpieczne oczyszczenie parametru `?kalkulator=...` z adresu URL przed wstawieniem do opisu problemu. */
+function oczyscParametrKalkulatora(surowy: string | null): string | null {
+  if (surowy === null) return null;
+  const czysty = surowy
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, MAKS_DLUGOSC_KALKULATORA);
+  return czysty.length > 0 ? czysty : null;
+}
+
+/** Mapowanie parametru `?system=...` (z kalkulatora zwrotu) na identyfikatory odpowiedzi w pierwszym pytaniu (`bol`). */
+function bolDlaParametruSystem(system: string | null, notatka: string | null): readonly string[] {
+  const opisMalymi = (notatka ?? "").toLowerCase();
+  switch (system) {
+    case "sprzedaz":
+      return ["szukanie_klientow", "oferty"];
+    case "operacje":
+      if (opisMalymi.includes("raport")) {
+        return ["raporty", "programy_nie_lacza"];
+      }
+      if (opisMalymi.includes("zamów") || opisMalymi.includes("zamow") || opisMalymi.includes("ofert")) {
+        return ["zamowienia", "oferty"];
+      }
+      return ["zamowienia", "raporty"];
+    case "logistyka":
+      return ["dokumenty"];
+    case "recepcja":
+      return ["telefony", "maile"];
+    default:
+      return [];
+  }
+}
+
 type PoleTekstoweProps = {
   id: string;
   etykieta: string;
@@ -136,10 +173,11 @@ type PoleTekstoweProps = {
   blad?: string;
   typ?: "text" | "email" | "tel" | "url";
   autoComplete?: string;
+  placeholder?: string;
   onZmiana: (wartosc: string) => void;
 };
 
-function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete, onZmiana }: PoleTekstoweProps) {
+function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete, placeholder, onZmiana }: PoleTekstoweProps) {
   const opisId = `${id}-blad`;
   return (
     <div className={styles.pole}>
@@ -151,6 +189,7 @@ function PoleTekstowe({ id, etykieta, wartosc, blad, typ = "text", autoComplete,
         type={typ}
         value={wartosc}
         autoComplete={autoComplete}
+        placeholder={placeholder}
         aria-invalid={blad ? true : undefined}
         aria-describedby={blad ? opisId : undefined}
         className={styles.wejscie}
@@ -177,6 +216,8 @@ export function LeadForm() {
   // Wejście z „Zacznij od Mapy AI” (`?droga=B`): nad pierwszym pytaniem jedno zdanie o Mapie, żeby formularz
   // nie milczał o tym, po co kliknięto (QA 10.12).
   const [zMapa, setZMapa] = useState(false);
+  // Wejście z kalkulatora zwrotu (`?kalkulator=...`): krótka notatka trafia automatycznie do pola opisu.
+  const [notatkaKalkulatora, setNotatkaKalkulatora] = useState<string | null>(null);
   const [kontakt, setKontakt] = useState<SurowyKontakt>(PUSTY_KONTAKT);
   const [bledyKontaktu, setBledyKontaktu] = useState<BledyKontaktu>({});
   const [zgoda, setZgoda] = useState(false);
@@ -237,22 +278,49 @@ export function LeadForm() {
     if (poprzedni === null || poprzedni === kluczEkranu) {
       return;
     }
-    naglowekRef.current?.focus();
+    // Sam fokus przewijał tylko do nagłówka pytania, więc na telefonie „Pytanie 5 z 7” i podpowiedź z ceną zostawały nad
+    // ekranem (przegląd 30.12). Pokazujemy kartę od góry, gdy jej początek jest nad ekranem albo pytanie pod nim.
+    const naglowek = naglowekRef.current;
+    naglowek?.focus({ preventScroll: true });
+    const karta = document.getElementById("formularz-karta");
+    if (!naglowek || !karta) return;
+    const pasek = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (karta.getBoundingClientRect().top < pasek || naglowek.getBoundingClientRect().bottom > window.innerHeight) {
+      karta.scrollIntoView({ block: "start" });
+    }
   }, [kluczEkranu]);
 
-  // Wstępne zaznaczenie pytania o decyzję z `?droga=A|B|C`, raz po zamontowaniu (bez useSearchParams, żeby
+  // Wstępne zaznaczenie pytania o decyzję z `?droga=A|B|C` oraz bezpieczny prefill z kalkulatora
+  // (`?system=<dzial>&kalkulator=<podsumowanie>`), raz po zamontowaniu (bez useSearchParams, żeby
   // strona nie traciła statycznego renderu). Tylko raz: nasłuch hashchange nadpisywał własny wybór
-  // użytkownika po kliknięciu dowolnej kotwicy (QA 11.11). Przyciski dróg to zwykłe <a>, które
-  // przeładowują stronę, więc nowy parametr i tak trafia tutaj przy montowaniu.
+  // użytkownika po kliknięciu dowolnej kotwicy (QA 11.11).
   useEffect(() => {
-    const droga = new URLSearchParams(window.location.search).get("droga");
+    const parametry = new URLSearchParams(window.location.search);
+    const droga = parametry.get("droga");
     // Tylko włącza: klik w link sprzed zamontowania formularza (kolejka prefill) też mógł już pokazać zdanie o Mapie.
     if (droga === "B") setZMapa(true);
     const idOdpowiedzi = odpowiedzDlaDrogi(droga);
-    if (idOdpowiedzi === null) {
+    const wynikKalkulatora = oczyscParametrKalkulatora(parametry.get("kalkulator"));
+    const bolZSystemu = bolDlaParametruSystem(parametry.get("system"), wynikKalkulatora);
+    if (wynikKalkulatora !== null) {
+      setNotatkaKalkulatora(wynikKalkulatora);
+    }
+    if (idOdpowiedzi === null && wynikKalkulatora === null && bolZSystemu.length === 0) {
       return;
     }
-    setOdpowiedzi((poprzednie) => ({ ...poprzednie, [PYTANIE_DROGA]: { ids: [idOdpowiedzi], teksty: {} } }));
+    setOdpowiedzi((poprzednie) => {
+      let wynik = poprzednie;
+      if (idOdpowiedzi !== null) {
+        wynik = { ...wynik, [PYTANIE_DROGA]: { ids: [idOdpowiedzi], teksty: {} } };
+      }
+      if (bolZSystemu.length > 0) {
+        wynik = zastosujPrefill(wynik, { rodzaj: "bol", ids: bolZSystemu, inne: null });
+      }
+      if (wynikKalkulatora !== null && (wynik[ID_OPISU]?.teksty[ID_OPISU] ?? "").trim() === "") {
+        wynik = { ...wynik, [ID_OPISU]: { ids: [ID_OPISU], teksty: { [ID_OPISU]: wynikKalkulatora } } };
+      }
+      return wynik;
+    });
   }, []);
 
   useEffect(() => {
@@ -296,6 +364,7 @@ export function LeadForm() {
 
   // Po rezerwacji w ramce Cal.com przysyła `postMessage` z datą startu; przekazujemy ją do CRM.
   // Tylko wiadomości z okna tej ramki i z domeny Cal.com; jeden zapis na wizytę na ekranie.
+  const trasaDrogi = ekran.rodzaj === "droga" ? ekran.trasa : null;
   useEffect(() => {
     if (!naEkranieDrogi || !pokazKalendarz || rezerwacja === null) {
       return;
@@ -309,15 +378,21 @@ export function LeadForm() {
         return;
       }
       terminWyslanyRef.current = true;
+      if (trasaDrogi !== null) {
+        trackEvent("calendar_booked", { route: trasaDrogi });
+      }
       void wyslijTermin(rezerwacja, termin);
     };
     window.addEventListener("message", naWiadomosc);
     return () => window.removeEventListener("message", naWiadomosc);
-  }, [naEkranieDrogi, pokazKalendarz, rezerwacja]);
+  }, [naEkranieDrogi, pokazKalendarz, rezerwacja, trasaDrogi]);
 
   function pokazKalendarzPoKliknieciu() {
     // Kliknięcie to świadomy wybór: zapisujemy zgodę na „kalendarz”, zachowując wybór analityki.
     zapiszZgodeCookies({ analityczne: czytajZgodeCookies().analityczne, kalendarz: true });
+    if (trasaDrogi !== null) {
+      trackEvent(ZDARZENIE_KALENDARZA, { route: trasaDrogi, cel: "embed" });
+    }
     setPokazKalendarz(true);
   }
 
@@ -695,6 +770,13 @@ export function LeadForm() {
             {twardeSpacje(OPIS_MAPY)}
           </p>
         ) : null}
+        {indeks === 0 && notatkaKalkulatora !== null ? (
+          <p className={styles.opisMapy} data-qa="formularz-notatka-kalkulatora">
+            {twardeSpacje(
+              `Dołączono wynik z kalkulatora (${notatkaKalkulatora}). Znajdziesz go w polu opisu na końcu formularza.`,
+            )}
+          </p>
+        ) : null}
         {/* Błąd pytania stoi w regionie aria-live nad kartą; aria-describedby wiąże go z grupą, żeby czytnik ekranu
             czytał go razem z pytaniem, a nie tylko jako luźną zapowiedź. */}
         <fieldset
@@ -858,6 +940,14 @@ export function LeadForm() {
             typ="tel"
             autoComplete="tel"
             onZmiana={(wartosc) => zmienPoleKontaktu("telefon", wartosc)}
+          />
+          <PoleTekstowe
+            id={`${identyfikator}-skad`}
+            etykieta={KONTAKT.pola.skad}
+            wartosc={kontakt.skad ?? ""}
+            blad={bledyKontaktu.skad}
+            placeholder="Np. z polecenia, z rolki, z Google, z ChatGPT"
+            onZmiana={(wartosc) => zmienPoleKontaktu("skad", wartosc)}
           />
         </div>
         {renderZgoda(KONTAKT.zgoda)}
@@ -1023,7 +1113,13 @@ export function LeadForm() {
           </div>
         )}
         <p className={styles.tekst}>
-          <a href={adresLinku} className={`lm-link ${styles.linkSamodzielny}`} target="_blank" rel="noopener noreferrer">
+          <a
+            href={adresLinku}
+            className={`lm-link ${styles.linkSamodzielny}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent(ZDARZENIE_KALENDARZA, { route: trasa, cel: "nowa_karta" })}
+          >
             {KOMUNIKATY.kalendarzLink}
           </a>
         </p>
@@ -1055,6 +1151,7 @@ export function LeadForm() {
               {EKRAN_DUZA_FIRMA.naglowek}
             </h2>
             <p className={styles.tekst}>{EKRAN_DUZA_FIRMA.tekst[autoodpowiedz]}</p>
+            {trwaPrzerwa() ? <p className={styles.tekst}>{PRZERWA.zdanie}</p> : null}
           </div>
         );
       case "droga":

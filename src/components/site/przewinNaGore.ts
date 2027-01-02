@@ -5,6 +5,13 @@ export function przewinNaGore(): void {
   window.scrollTo({ top: 0, behavior: bezRuchu ? "instant" : "smooth" });
 }
 
+/** Przyciski „do góry”: fokus wraca na początek strony (logo w nagłówku), bo sam przycisk zaraz się schowa. */
+export function wrocNaPoczatek(): void {
+  przewinNaGore();
+  const logo = document.querySelector("header a");
+  if (logo instanceof HTMLElement) logo.focus({ preventScroll: true });
+}
+
 export function czyZModyfikatorem(zdarzenie: {
   button: number;
   metaKey: boolean;

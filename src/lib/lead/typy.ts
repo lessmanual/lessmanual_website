@@ -17,6 +17,8 @@ export type DaneKontaktowe = {
   /** Małymi literami. */
   email: string;
   telefon: string | null;
+  /** Opcjonalna odpowiedź klienta na „Skąd o nas wiesz?” (Fala 1, 31.12.2026). */
+  skad: string | null;
 };
 
 export type ZgloszeniePelne = {
@@ -48,4 +50,4 @@ export type Zgloszenie = ZgloszeniePelne | ZgloszenieOdsiew;
 
 export type Wynik<T> = { ok: true; wartosc: T } | { ok: false; blad: string };
 
-export type PoleKontaktu = "imie" | "firma" | "strona" | "email" | "telefon";
+export type PoleKontaktu = "imie" | "firma" | "strona" | "email" | "telefon" | "skad";

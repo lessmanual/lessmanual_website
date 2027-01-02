@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
 import { PRZEKIEROWANE_BLOG_SLUGS, WPIS_O_AGENCIE } from "./blog-przekierowane";
 
-// Mapa 301 ze starej oferty na nowe systemy (11.11.2026): ruch z Google na /oferta/* nie ma trafić w 404.
+// Mapa 301 ze starej oferty na nowe systemy (11.11.2026) i z Fali 1 na hierarchię działów Fali 2 (01.01.2027).
 async function redirectMap() {
   const rules = (await nextConfig.redirects?.()) ?? [];
   return rules;
@@ -30,20 +30,24 @@ describe("redirects from the retired offer pages", () => {
 
   it.each([
     ["/oferta", "/systemy"],
-    ["/oferta/hot-lead-catcher", "/systemy/okazje-sprzedazowe-i-przetargi"],
-    ["/oferta/content-machine", "/systemy/tresci-sklepu-pod-google"],
-    ["/oferta/content-machine/cennik", "/systemy/tresci-sklepu-pod-google"],
-    ["/oferta/seo-content", "/systemy/tresci-sklepu-pod-google"],
-    ["/oferta/seo-content/x", "/systemy/tresci-sklepu-pod-google"],
+    ["/oferta/hot-lead-catcher", "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi"],
+    ["/oferta/content-machine", "/systemy/marketing/tresci-sklepu-pod-google"],
+    ["/oferta/content-machine/cennik", "/systemy/marketing/tresci-sklepu-pod-google"],
+    ["/oferta/seo-content", "/systemy/marketing/tresci-sklepu-pod-google"],
+    ["/oferta/seo-content/x", "/systemy/marketing/tresci-sklepu-pod-google"],
     ["/oferta/pipeline-machine", "/systemy"],
     ["/oferta/ai-sdr", "/systemy"],
     ["/oferta/obsluga-klienta", "/blog/automatyzacja-obslugi-klienta-5-procesow"],
     ["/oferta/generator-ofert", "/blog/generator-ofert-agencja-marketingowa"],
     ["/oferta/indywidualne-wdrozenia", "/"],
     ["/oferta/cokolwiek-innego", "/systemy"],
-    ["/systemy/wyszukiwanie-przetargow", "/systemy/okazje-sprzedazowe-i-przetargi"],
-    ["/systemy/tresci-sklepu", "/systemy/tresci-sklepu-pod-google"],
+    ["/systemy/wyszukiwanie-przetargow", "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi"],
+    ["/systemy/tresci-sklepu", "/systemy/marketing/tresci-sklepu-pod-google"],
     ["/systemy/zapytania-ofertowe", "/systemy"],
+    ["/systemy/odczyt-dokumentow", "/systemy/logistyka/odczyt-dokumentow"],
+    ["/systemy/panel-firmy", "/systemy/operacje/panel-firmy"],
+    ["/systemy/okazje-sprzedazowe-i-przetargi", "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi"],
+    ["/systemy/tresci-sklepu-pod-google", "/systemy/marketing/tresci-sklepu-pod-google"],
     ["/ocena", "https://ocena.lessmanual.ai/?z=rolka"],
     ["/demo-hero", "/"],
     ["/demo-hero-final", "/"],
@@ -74,6 +78,23 @@ describe("redirects from the retired offer pages", () => {
 
   it("nie przekierowuje wpisu „Co to jest agent AI?”, bo powstałaby pętla", async () => {
     expect(resolve(await redirectMap(), `/blog/${WPIS_O_AGENCIE}`)).toBeUndefined();
+  });
+
+  it("nie przekierowuje nowych kanonicznych tras działów ani modułów Fali 2", async () => {
+    const rules = await redirectMap();
+    for (const sciezka of [
+      "/systemy/logistyka",
+      "/systemy/operacje",
+      "/systemy/sprzedaz",
+      "/systemy/recepcja",
+      "/systemy/marketing",
+      "/systemy/logistyka/odczyt-dokumentow",
+      "/systemy/operacje/panel-firmy",
+      "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
+      "/systemy/marketing/tresci-sklepu-pod-google",
+    ]) {
+      expect(resolve(rules, sciezka), sciezka).toBeUndefined();
+    }
   });
 
   it("lista ukrytych wpisów i przekierowania do wpisu o agencie to te same adresy", async () => {

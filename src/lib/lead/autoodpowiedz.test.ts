@@ -139,7 +139,7 @@ describe("zdarzenie lead-responder/1", () => {
     }
     const z = pelne(odppodst(), {
       odpowiedzi,
-      kontakt: { imie: dlugi(LIMITY.imie), firma: dlugi(LIMITY.firma), strona: `https://${"a".repeat(180)}.pl`, email: `${"a".repeat(240)}@b.pl`, telefon: "+48123456789" },
+      kontakt: { imie: dlugi(LIMITY.imie), firma: dlugi(LIMITY.firma), strona: `https://${"a".repeat(180)}.pl`, email: `${"a".repeat(240)}@b.pl`, telefon: "+48123456789", skad: "" },
       kanal: dlugi(LIMITY.zrodlo),
     });
     const cialo = JSON.stringify(zdarzenie(z));

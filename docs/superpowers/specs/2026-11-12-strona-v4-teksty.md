@@ -16,14 +16,29 @@ Jak czytać: „limit” i „długość” to znaki ze spacjami, długość pol
 
 ## 1. Nawigacja
 
-Miejsce: Nagłówek → pozycje menu · limit 15 zn. na pozycję · najdłuższy punkt 14 zn. · 18.12 (lejek wariant B)
+Miejsce: Nagłówek → pozycje menu · 02.01.2027 (6 pozycji + rozwijane listy)
 
 - Systemy
-- Współpraca
-- Opinie
-- Pytania
-- Sprawdź proces
+- Wdrożenia
+- Demo i narzędzia
+- Ile kosztuje AI
+- Porównania
 - Blog
+
+Miejsce: Nagłówek → podpozycje rozwijanych list · 02.01.2027
+
+- Logistyka
+- Operacje
+- Sprzedaż
+- Recepcja
+- Marketing
+- Wszystkie systemy
+- 7 wdrożeń u klientów
+- Jak pracujemy na co dzień (AI-OS)
+- Klikalne demo
+- Kalkulator zwrotu
+- Sprawdź swoją pracę
+- Prompty z rolek
 
 Notatka: 18.12 „Sprawdź proces” prowadzi do oceny jednego procesu (`ocena.lessmanual.ai/?z=menu`), decyzja Bartka „wariant B” (plan `materialy/cso/lejek-strona-ocena-2026-12-18/REVIEW.md` w AI-OS).
 
@@ -47,9 +62,9 @@ Mniej ręcznej pracy, więcej kontroli nad firmą.
 
 Notatka: 01.12 „więcej kontroli” w kolorze miedzi i kursywą szeryfową, jak w szkicu S4. To jedyny szeryf na stronie (uwaga Bartka 01.12: jeden krój).
 
-Miejsce: Hero → podtytuł · jedno zdanie · limit 150 zn. · długość 98 zn. · 09.12
+Miejsce: Hero → podtytuł · jedno zdanie · limit 150 zn. · długość 135 zn. · 31.12 (Fala 1 SEO/GEO)
 
-LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.
+LessManual buduje systemy AI pod programy polskich firm 10-100 osób: dokumenty, zamówienia, sprzedaż i telefony (24+ firm, 31 wdrożeń).
 
 Notatka: 09.12 hero ma jedno zdanie (uwaga Bartka: „za dużo tego”). Zdanie „Jeśli system nie daje efektu zapisanego przed startem, poprawiamy go na nasz koszt.” wypadło z hero; zostaje we Współpracy i w pytaniach.
 
@@ -57,13 +72,13 @@ Miejsce: Trzecia sekcja po hero → H2 (dawne pytanie Bzyka nad klawiszami) · b
 
 Gdzie u Ciebie ucieka najwięcej czasu?
 
-Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 9 zn. · 09.12 21:39 (jedno słowo)
+Miejsce: Hero → klawisze działów · limit 29 zn. · najdłuższy punkt 9 zn. · 31.12 (Fala 1: Logistyka, Operacje, Sprzedaż, Recepcja, Marketing)
 
+- Logistyka
+- Operacje
+- Sprzedaż
 - Recepcja
 - Marketing
-- Sprzedaż
-- Operacje
-- Logistyka
 
 Notatka: 30.11 nazwy Recepcja i Operacje wracają z szkicu S4 (uwaga Bartka). Przycisk „Pokaż” usunięty: klawisz od razu przewija do kart działu, jeden klik.
 
@@ -143,6 +158,34 @@ Miejsce: Trzecia sekcja po hero → karta oceny, przycisk · limit 24 zn. · 18.
 Sprawdź swoją pracę
 
 Notatka: 18.12 karta prowadzi do `ocena.lessmanual.ai/?z=strona-dzialy`: klient właśnie myśli o swojej pracy, więc to miejsce na lżejsze wejście niż rozmowa.
+
+Notatka: 30.12 (przegląd CSO, wybór Bartka „1”): sekcja „Wiadomość klienta staje się zamówieniem” zniknęła ze strony głównej. Zamiast niej, pod systemami, stoją liczby z wdrożeń. Każda liczba stała już na stronie z tym samym źródłem (Logistyka, Sprzedaż, Marketing, Współpraca). Karta 2 Zamówień zostaje w danych działu.
+
+Miejsce: Sekcja pod systemami → liczby z wdrożeń, H2 · 30.12
+
+Co nasze systemy zrobiły u klientów
+
+Miejsce: Sekcja pod systemami → liczby z wdrożeń, opis · 30.12
+
+Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.
+
+Miejsce: Sekcja pod systemami → kafle, opis pod liczbą (330, 967, 9 843, 8) · 02.01.2027
+
+- dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania
+- firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu
+- kliknięć z Google z wpisów opublikowanych w sklepie w 2026 roku
+- systemów uruchomiliśmy u jednego klienta w dwóch spółkach
+
+Miejsce: Sekcja pod systemami → kafle, źródło · 02.01.2027
+
+- Zakład recyklingu, 23.04-11.12.2026
+- Od 12 października do 11 grudnia 2026
+- Sklep z oświetleniem LED, odczyt 29.12.2026
+- Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026
+
+Miejsce: Sekcja pod systemami → kafel z działem, dopisek po nazwie działu · 30.12
+
+obejrzyj film
 
 ---
 
@@ -249,9 +292,9 @@ Miejsce: Telefony → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
 Agent głosowy w recepcji
 
-Miejsce: Telefony → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Telefony → karta 1 → plakietka · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla poradni medycznej, oddany 21.09.2026
+Zbudujemy na Twoich danych
 
 Miejsce: Telefony → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
@@ -295,13 +338,13 @@ Miejsce: Telefony → karta 2 → zakładki przykładu · limit 20 zn. · najdł
 - Przełożenie wizyty
 - Status zamówienia
 
-Miejsce: Telefony → karta 2 → plakietka przy wizytach · limit 60 zn. · długość 50 zn.
+Miejsce: Telefony → karta 2 → plakietka przy wizytach · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla poradni medycznej, oddany 21.09.2026
+Zbudujemy na Twoich danych
 
-Miejsce: Telefony → karta 2 → plakietka przy statusie zamówienia · limit 60 zn. · długość 34 zn.
+Miejsce: Telefony → karta 2 → plakietka przy statusie zamówienia · 31.12 (Katalog Prawdy CSO)
 
-W budowie dla sklepu internetowego
+Zbudujemy na Twoich danych
 
 Miejsce: Telefony → karta 2 → plakietka wspólna · limit 60 zn. · długość 34 zn.
 
@@ -392,9 +435,9 @@ Miejsce: Marketing → karta 2 → plakietka wspólna · limit 60 zn. · długo�
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Marketing → karta 2 → drugi dowód pod przykładem · 09.12 (TEKSTY-PANELI-V2; liczba z karty 1 przeszła tu)
+Miejsce: Marketing → karta 2 → drugi dowód pod przykładem · 31.12 (Katalog Prawdy CSO)
 
-Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).
+Wpisy opublikowane w 2026 roku dały sklepowi 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach).
 
 Miejsce: Marketing → karta 3 → fragment opinii w wyglądzie Google · 1:1, fragment · długość 250 zn.
 
@@ -420,7 +463,7 @@ Miejsce: Sprzedaż → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
 Klienci z powodem do rozmowy
 
-Miejsce: Sprzedaż → karta 1 → plakietka · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Sprzedaż → karta 1 → plakietka · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
 Działa codziennie od 12.10.2026
 
@@ -466,7 +509,7 @@ Miejsce: Sprzedaż → karta 2 → zakładki przykładu · limit 22 zn. · najd�
 - Rejestr firm
 - Ogłoszenie o pracę
 
-Miejsce: Sprzedaż → karta 2 → plakietka · limit 60 zn. · długość 49 zn.
+Miejsce: Sprzedaż → karta 2 → plakietka · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
 Działa codziennie u klienta pod NDA od 12.10.2026
 
@@ -474,11 +517,11 @@ Miejsce: Sprzedaż → karta 2 → plakietka wspólna · limit 60 zn. · długo�
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 09.12 (TEKSTY-PANELI-V2; zgoda partnera do rozstrzygnięcia, sekcja 5 tamtego pliku)
+Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
 Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.
 
-Notatka: liczby z odczytu danych klienta z 11.12.2026 (967 firm, ponad 50 osób w panelu).
+Notatka: liczby z Katalogu Prawdy CSO (31.12.2026, wyłącznie Karat).
 
 Miejsce: Sprzedaż → karta 3 → rekomendacja w wyglądzie LinkedIn, oryginał · 1:1 · długość 131 zn.
 
@@ -508,9 +551,9 @@ Miejsce: Zamówienia → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V
 
 Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
-Miejsce: Zamówienia → karta 1 → plakietka · 28.12 (paczka CMO)
+Miejsce: Zamówienia → karta 1 → plakietka · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+Zbudujemy na Twoich danych
 
 Miejsce: Zamówienia → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
@@ -553,13 +596,13 @@ Miejsce: Zamówienia → karta 2 → zakładki przykładu · limit 10 zn. · naj
 - Mail
 - PDF
 
-Miejsce: Zamówienia → karta 2 → plakietka przy SMS i mailu · limit 60 zn. · długość 53 zn. · 28.12 (paczka CMO)
+Miejsce: Zamówienia → karta 2 → plakietka przy SMS i mailu · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+Zbudujemy na Twoich danych
 
-Miejsce: Zamówienia → karta 2 → plakietka przy PDF · limit 60 zn. · długość 51 zn.
+Miejsce: Zamówienia → karta 2 → plakietka przy PDF · 31.12 (Katalog Prawdy CSO)
 
-Zbudowany dla hurtowni blach, przekazany 04.09.2026
+Zbudujemy na Twoich danych
 
 Miejsce: Zamówienia → karta 2 → plakietka wspólna · limit 60 zn. · długość 16 zn. · 28.12 (paczka CMO)
 
@@ -601,9 +644,9 @@ Miejsce: Logistyka → karta 1 → Rozwiązanie · 09.12 (TEKSTY-PANELI-V2)
 
 System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
-Miejsce: Logistyka → karta 1 → Efekt · 09.12 (TEKSTY-PANELI-V2)
+Miejsce: Logistyka → karta 1 → Efekt · 31.12 (Katalog Prawdy CSO)
 
-Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
+Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.
 
 Miejsce: Logistyka → karta 1 → Czego nie zrobi, dwa punkty · 09.12 (TEKSTY-PANELI-V2)
 
@@ -647,7 +690,7 @@ Miejsce: Logistyka → karta 2 → plakietka wspólna · limit 60 zn. · długo�
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · limit 160 zn. · długość 118 zn.
+Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
 U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
 
@@ -751,13 +794,13 @@ Jak pracujemy: czas wdrożenia, model AI, dane i programy
 
 Miejsce: Współpraca → liczby dowodu
 
-- 9
 - 8
+- 330
 
-Miejsce: Współpraca → podpisy liczb · limit 70 zn.
+Miejsce: Współpraca → podpisy liczb · limit 80 zn.
 
-- systemów uruchomiliśmy u jednego klienta od grudnia 2025
-- firm, dla których zbudowaliśmy co najmniej dwa systemy
+- systemów uruchomiliśmy u jednego klienta w dwóch spółkach od grudnia 2025
+- dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania
 
 Notatka: 08.12 decyzja Bartka: 9 to łącznie systemy u jednego klienta od grudnia 2025, bez osobnej liczby systemów w budowie (9+2 czytelnik doda). 8 firm z co najmniej dwoma systemami bez zmian. Kafli kosztu i kwot nie ma (decyzja Bartka 08.12: bez cennika jawnego).
 
@@ -877,11 +920,7 @@ Miejsce: Opinie → karta 5 (Google) · 1:1 · długość 289 zn.
 
 Podpis: CreativeDanceRumia · 15 opinii · ★★★★★
 
-Miejsce: Opinie → karta 6 (Google) · 1:1 · długość 184 zn.
-
-„Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!”
-
-Podpis: Maciej Osiecki · 8 opinii · ★★★★★
+Notatka: 31.12 opinia Macieja Osieckiego dotyczy strony internetowej i logo (nie systemów AI), więc wypadła z rzędu opinii na stronie głównej; nadal wchodzi do średniej 5,0 w Google (4 opinie).
 
 Miejsce: Opinie → karta 7 (wygląd LinkedIn) · 1:1 z tłumaczeniem · długość 280 zn.
 
@@ -903,22 +942,22 @@ Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zm
 
 7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
-Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · limit 80 zn. · długość 56 zn. · nowe 08.12 (R1)
+Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · 02.01.2027 (decyzja Bartka)
 
-Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+Po 7 pytaniach od razu wybierasz termin rozmowy w kalendarzu, a nasz system w kilka minut wysyła Ci potwierdzenie i krótkie podsumowanie Twojego zgłoszenia. Rozmowę prowadzę osobiście. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
 Miejsce: Formularz → imię i rola pod zdjęciem · bez zmian · najdłuższy punkt 21 zn.
 
 - Bartłomiej Chudzik
 - Założyciel LessManual
 
-Miejsce: Formularz → opis przy zdjęciu, pierwsza osoba (rekomendowany) · limit 300 zn. · długość 259 zn.
+Miejsce: Formularz → opis przy zdjęciu, pierwsza osoba (rekomendowany) · 02.01.2027 (decyzja Bartka)
 
-Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
+Jestem Bartek, założyciel LessManual. Przez 8 lat pracowałem od środka w operacjach firm logistycznych i produkcyjnych, więc znam codzienny chaos w mailach, arkuszach i zleceniach. Dziś z moim zespołem buduję systemy AI, które zdejmują to z ludzi: od paneli sprzedaży, na których codziennie pracuje ponad 50 handlowców, po automaty wpisujące dokumenty prosto do ERP. Pierwszą rozmowę prowadzę osobiście.
 
-Miejsce: Formularz → opis przy zdjęciu, trzecia osoba (zamiennik) · limit 300 zn. · długość 153 zn.
+Miejsce: Formularz → opis przy zdjęciu, trzecia osoba (zamiennik) · 02.01.2027
 
-Od 2017 do 2025 roku pracował w transporcie i logistyce, od dyspozytora po specjalistę. Każdą pierwszą rozmowę prowadzi sam i sam spisuje po niej zakres.
+Przez 8 lat pracował od środka w operacjach firm logistycznych i produkcyjnych. Dziś ze swoim zespołem buduje systemy AI, które zdejmują ręczną pracę z ludzi, a pierwszą rozmowę prowadzi osobiście.
 
 Notatka: zamiast „Przez 8 lat” z S4, bo `context/profil.md` daje 2017-2025 z przerwą (Raben 2017-2018, Saint-Gobain 2020-2022, Mondi 2022-2025). Napis „Dane i kod są Twoje” pod opisem znika; ta treść jest w karcie Dane i kod.
 
@@ -1060,7 +1099,7 @@ Skąd mam wiedzieć, czy moją pracę da się oddać AI?
 
 Miejsce: FAQ → odpowiedź o ocenie jednej pracy · limit 420 zn. (pierwsze zdanie odpowiada wprost, pod GEO)
 
-Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
+Sprawdź ją w ocenie jednej pracy, przyciskiem „Sprawdź swoją pracę”: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.
 
 Miejsce: FAQ → link pod odpowiedzią o ocenie jednej pracy · 18.12
 

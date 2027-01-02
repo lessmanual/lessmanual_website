@@ -1,0 +1,113 @@
+# Odczyt dokumentów i faktur AI z maila do ERP | LessManual
+
+> Automatyczny odczyt PZ, WZ i faktur z maila do arkusza lub ERP. W zakładzie recyklingu system wpisał 330 dokumentów przyjęcia (1 019 pozycji).
+
+> Source: https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow
+> Generated: 2027-01-02T10:02:57.634Z
+
+---
+
+Działa u klientów
+
+Zakład recyklingu: 330 dokumentów PZ (1 019 pozycji), 23.04 - 11.12.2026
+
+# Automatyczny odczyt dokumentów i faktur z maila do programu firmy
+
+System odczytu dokumentów pobiera PDF-y i skany z wyznaczonej skrzynki mailowej, wyciąga pozycje, ilości, wagi oraz ceny i wpisuje je wprost do arkusza lub programu firmy. W zakładzie recyklingu od kwietnia do grudnia 2026 wpisał 330 dokumentów przyjęcia (1 019 pozycji). Nieczytelnych pól nie zgaduje, tylko wysyła pytanie do pracownika.
+
+[Sprawdź na swoich dokumentach](https://www.lessmanual.ai/?system=odczyt-dokumentow#formularz)
+
+[Ile kosztuje system AI?](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+## Co dziś zabiera czas
+
+W firmach logistycznych, produkcyjnych i handlowych ktoś codziennie przepisuje te same pola z dokumentów PZ, WZ, faktur kosztowych albo listów przewozowych. To mechaniczna praca pełna literówek, a gdy ta osoba idzie na urlop, dokumenty stoją w miejscu.
+
+## Jak działa krok po kroku
+
+1.  Pracownik albo kontrahent wysyła PDF lub skan dokumentu mailem na jeden ustalony adres firmy.
+2.  System pobiera załącznik, odczytuje nagłówek oraz wszystkie wiersze z nazwą towaru, wagą, ilością i ceną.
+3.  Sprawdza poprawność sum, datę dokumentu oraz to, czy ten sam numer nie został już wcześniej zapisany.
+4.  Wpisuje dane do właściwego arkusza, tabeli albo pliku importu dla programu magazynowo-księgowego.
+5.  Gdy skan jest ucięty albo brakuje kluczowego pola, nie zgaduje wartości, tylko wysyła mail z listą braków do pracownika.
+
+W działającym wdrożeniu po aktualizacji na rok 2027 system sam dobiera właściwy plik po roku z daty dokumentu, a poprawności pilnuje 525 testów automatycznych.
+
+## Integracje, ograniczenia i granice systemu
+
+### Integracje i formaty danych
+
+-   Skrzynki mailowe (Microsoft 365, Google Workspace, IMAP)
+-   Arkusze Google Sheets oraz pliki Excel w SharePoint / OneDrive
+-   Pliki importu i interfejsy programów magazynowych i księgowych (np. Subiekt GT, Comarch ERP Optima)
+-   PDF cyfrowe, skany wielostronicowe oraz czytelne zdjęcia dokumentów
+
+### Warunki i ograniczenia
+
+-   Przed startem potrzebujemy 15-30 prawdziwych, zanonimizowanych albo roboczych przykładów dokumentów z różnych źródeł.
+-   Bezpośredni zapis do programu ERP zależy od tego, czy dany program udostępnia interfejs albo import plików; sprawdzamy to na pierwszej rozmowie.
+-   Nie obiecujemy konkretnej liczby oszczędzonych godzin bez wcześniejszego zmierzenia czasu ręcznego wpisu w Twojej firmie.
+
+### Czego ten system nie zrobi
+
+-   Nie zgaduje nieczytelnych kwot, wag ani numerów dokumentów z zamazanego zdjęcia.
+-   Nie księguje dokumentów kosztowych i nie wysyła przelewów bez zatwierdzenia człowieka.
+-   Nie zastępuje fizycznej weryfikacji towaru na magazynie ani kontroli merytorycznej faktury.
+
+## Sprawdzone liczby z produkcji
+
+-   330 dokumentów PZ
+
+    1 019 pozycji wpisanych przez system ze statusem sukces
+
+    Zakład recyklingu (11-50 osób) · 23.04 - 11.12.2026
+
+-   525 testów
+
+    testów automatycznych przeszło bez błędu po aktualizacji obsługi roku 2027
+
+    Zakład recyklingu (11-50 osób) · stan 29.12.2026
+
+
+## Zobacz w praktyce
+
+Case study
+
+### Jak zakład recyklingu zautomatyzował dokumenty PZ, przywozy i archiwum pism
+
+Zobacz pełny opis wdrożenia z twardymi liczbami i granicami systemu.
+
+[Przejdź do materiału](https://www.lessmanual.ai/wdrozenia/odczyt-dokumentow-i-przywozy-recykling)
+
+## Najczęstsze pytania
+
+Jakie typy dokumentów może odczytywać system?
+
+Dokumenty przyjęcia PZ, wydania WZ, faktury kosztowe, zamówienia klientów i listy przewozowe. Zawsze budujemy zestaw reguł pod konkretny typ dokumentu, z którym pracujesz.
+
+Co się dzieje, gdy ktoś wyśle ten sam dokument dwa razy?
+
+System rozpoznaje numer i parametry dokumentu, więc duplikat nie wpada ponownie do arkusza ani do rejestru.
+
+Czy zespół musi zmieniać swój obecny program?
+
+Nie. Dokument dalej idzie mailem tak jak dziś, a dane pojawiają się w arkuszu albo programie, z którego zespół już korzysta.
+
+Ile kosztuje wdrożenie odczytu dokumentów?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto. Dokładną wycenę dostajesz na piśmie po obejrzeniu próbki Twoich dokumentów.
+
+## Chcesz sprawdzić, jak to zadziała u Ciebie?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.
+
+[Sprawdź na swoich dokumentach](https://www.lessmanual.ai/?system=odczyt-dokumentow#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem (45 minut, przy Mapie AI lub pilocie 30 minut). Przed nią wypełniasz 7 krótkich pytań, około 2 minut.
+
+## Inne moduły w tym dziale: Logistyka
+
+-   [Awizacja przywozów i dostaw](https://www.lessmanual.ai/systemy/logistyka/awizacja-przywozow)
+-   [Giełdy TIMOCOM i Trans.eu](https://www.lessmanual.ai/systemy/logistyka/gieldy-transportowe-timocom-transeu)
+
+[Wróć do działu Logistyka](https://www.lessmanual.ai/systemy/logistyka)

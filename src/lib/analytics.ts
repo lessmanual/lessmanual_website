@@ -2,6 +2,8 @@ type EventParams = Record<string, string | number | boolean>;
 
 // Odsiew (sam e-mail bez rozmowy) nie jest leadem. Zdarzenie kluczowe GA4 to `form_submit`, więc odsiew ma własną nazwę (R6 P7).
 export const ZDARZENIE_ODSIEWU = "form_odsiew";
+// Klik w kalendarz Cal.com (otwarcie ramki albo nowej karty) na ekranie wyniku formularza: drugie zdarzenie kluczowe GA4 (Fala 1).
+export const ZDARZENIE_KALENDARZA = "calendar_click";
 
 export function trackEvent(eventName: string, params?: EventParams): boolean {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {

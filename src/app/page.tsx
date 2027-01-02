@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { FirmaNoca } from "@/components/home-noc/FirmaNoca";
-import { PrzykladZamowienia } from "@/components/home-noc/PrzykladZamowienia";
-import { Formularz, Glos, Narzedzia, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
+import { Efekty } from "@/components/home-noc/Efekty";
+import { Formularz, Ocena, Opinie, Pytania, Serwery, Umowa, Wspolpraca } from "@/components/home-noc/Sekcje";
 import styles from "@/components/home-noc/strona.module.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Wejscie } from "@/components/home-noc/Wejscie";
@@ -43,6 +43,9 @@ const serviceSchema = generateServiceSchema({
   url: SITE_URL,
 });
 
+// Zdanie o przerwie przy formularzu zależy od daty (przerwa.ts), więc strona odświeża się co godzinę.
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <>
@@ -63,15 +66,13 @@ export default function Home() {
         <DzialProvider>
           <main>
             <Wejscie />
+            <Opinie />
             <FirmaNoca />
-            <PrzykladZamowienia />
-            <Glos />
+            <Efekty />
             <Ocena />
             <Wspolpraca />
             <Umowa />
             <Serwery />
-            <Opinie />
-            <Narzedzia />
             <Pytania />
             {/* Formularz stoi na końcu, pod pytaniami: kto doczytał, nie przewija w górę. */}
             <Formularz />

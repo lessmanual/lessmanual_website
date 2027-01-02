@@ -16,6 +16,7 @@ export const LIMITY = {
   strona: 200,
   email: 254,
   telefon: 30,
+  skad: 200,
   wersja: 40,
   zrodlo: 200,
 } as const;
@@ -62,6 +63,7 @@ export type SurowyKontakt = {
   strona: string;
   email: string;
   telefon: string;
+  skad?: string;
 };
 
 /** Wspólna walidacja dla przeglądarki (komunikaty przy polach) i serwera (ta sama reguła). */
@@ -84,6 +86,10 @@ export function sprawdzKontakt(kontakt: SurowyKontakt): Partial<Record<PoleKonta
   const telefon = kontakt.telefon.trim();
   if (telefon.length > 0 && !WZORZEC_TELEFON.test(telefon)) {
     bledy.telefon = "Wpisz numer telefonu albo zostaw pole puste.";
+  }
+  const skad = (kontakt.skad ?? "").trim();
+  if (skad.length > LIMITY.skad) {
+    bledy.skad = `Skróć odpowiedź do ${LIMITY.skad} znaków.`;
   }
   return bledy;
 }
@@ -178,6 +184,7 @@ function parsujKontakt(surowy: unknown): Wynik<DaneKontaktowe> {
     strona: tekst(surowy.strona) ?? "",
     email: tekst(surowy.email) ?? "",
     telefon: tekst(surowy.telefon) ?? "",
+    skad: tekst(surowy.skad) ?? "",
   };
   if (Object.keys(sprawdzKontakt(pola)).length > 0) {
     return { ok: false, blad: "Nieprawidłowe dane kontaktowe." };
@@ -186,6 +193,7 @@ function parsujKontakt(surowy: unknown): Wynik<DaneKontaktowe> {
   if (strona === null) {
     return { ok: false, blad: "Nieprawidłowy adres strony." };
   }
+  const skad = (pola.skad ?? "").trim();
   return {
     ok: true,
     wartosc: {
@@ -194,6 +202,7 @@ function parsujKontakt(surowy: unknown): Wynik<DaneKontaktowe> {
       strona,
       email: pola.email.toLowerCase(),
       telefon: pola.telefon.length > 0 ? pola.telefon : null,
+      skad: skad.length > 0 ? skad : null,
     },
   };
 }

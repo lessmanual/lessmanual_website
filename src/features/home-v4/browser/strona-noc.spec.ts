@@ -1,9 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DZIALY, HOME_V4, type DzialId } from "../../../content/home-v4";
+import { DZIALY, HOME_V4, PODSTRONA_SYSTEMU, type DzialId } from "../../../content/home-v4";
 import { NARZEDZIA } from "../../../content/narzedzia";
-import { bezLamania, NAPISY_NOC } from "../../../content/strona-noc";
+import { bezLamania, efektPokoju, NAPISY_NOC } from "../../../content/strona-noc";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
-import { twardeSpacje } from "../../../lib/twarde-spacje";
 import { kliknijPokoj } from "./pokoj-klik";
 
 // Strona główna „firma nocą” (wybór Bartka 30.12.2026). Pilnujemy tego, co ma działać dla odwiedzającego: klikania w
@@ -55,15 +54,17 @@ for (const vp of [
         expect(await bezPrzewijaniaWBok(page)).toBe(true);
       }
       // Drugi klik w ten sam pokój wraca do całej firmy.
-      await page.locator('[data-qa="pokoj"][data-dzial="logistyka"]').click();
+      await page.locator(`[data-qa="pokoj"][data-dzial="${DZIALY[DZIALY.length - 1]}"]`).click();
       await expect(page.locator(OPIS)).toHaveCount(0);
       expect(await swieca(page)).toEqual([...DZIALY]);
     });
 
-    test("pierwszy ekran: tytuł i przycisk rozmowy widać bez przewijania", async ({ page }) => {
+    test("pierwszy ekran: tytuł, definicja GEO, pasek dowodu i przycisk rozmowy widać bez przewijania", async ({ page }) => {
       await otworz(page);
       await expect(page.locator("h1")).toHaveText(HOME_V4.hero.h1);
       await expect(page.locator("h1")).toBeInViewport();
+      await expect(page.locator('[data-qa="hero-dowod"]')).toHaveText(HOME_V4.hero.pasekDowodu);
+      await expect(page.locator('[data-qa="hero"]')).toContainText("polskich firm 10-100 osób");
       // Na najmniejszym telefonie (320 × 640) przycisk może wypaść tuż pod zgięciem.
       if (vp.width > 320) await expect(page.locator('[data-qa="hero-umow"]')).toBeInViewport({ ratio: 1 });
     });
@@ -139,7 +140,7 @@ test.describe("firma nocą: zachowanie", () => {
   test("klawiatura: Enter na pokoju, „Następny pokój” przenosi fokus, na końcu powrót do całej firmy", async ({ page }) => {
     await otworz(page);
     const pokoj = (id: DzialId) => page.locator(`[data-qa="pokoj"][data-dzial="${id}"]`);
-    await pokoj("telefony").focus();
+    await pokoj(DZIALY[0]).focus();
     await page.keyboard.press("Enter");
     for (const id of DZIALY.slice(1)) {
       await page.locator(`${OPIS} [data-qa="nastepny-pokoj"]`).focus();
@@ -212,7 +213,14 @@ test.describe("film w oknie", () => {
       await expect(opis.locator('[data-qa="warunki-systemu"] li')).toHaveText([...karta.warunki]);
       for (const zakaz of karta.czegoNieZrobi) await expect(opis).toContainText(zakaz);
       await expect(opis).toContainText(karta.plakietka);
+      await expect(opis.locator('[data-qa="efekt-systemu"]')).toContainText(bezLamania(efektPokoju(id)));
+      const link = opis.locator('[data-qa="opis-systemu"]');
+      const adres = PODSTRONA_SYSTEMU[id];
+      if (adres) await expect(link).toHaveAttribute("href", adres);
+      else await expect(link).toHaveCount(0);
     }
+    // Liczby z wdrożeń (Katalog Prawdy + pisemna zgoda Arka 15.12): VIVA (9 843), 967 firm/50+ osób, Karat PZ (330).
+    for (const liczba of ["9 843", "967", "330"]) await expect(page.locator("#systemy")).toContainText(liczba);
   });
 });
 
@@ -319,56 +327,72 @@ test.describe("film w pokoju", () => {
   });
 });
 
-test.describe("narzędzia", () => {
-  test("polecenia obiecane pod rolkami mają linki na stronie głównej, w menu i w stopce", async ({ page }) => {
+test.describe("osoba przy formularzu", () => {
+  // Bartek 30.12: przy jego słowach ma stać jego zdjęcie, ale mniejsze niż na pierwszym ekranie.
+  test("zdjęcie Bartka stoi obok jego słów i nie spycha formularza", async ({ page }) => {
     await otworz(page);
-    const linki = page.locator('[data-qa="narzedzia"] [data-qa="narzedzie"]');
-    await expect(linki).toHaveText(NARZEDZIA.lista.map((n) => twardeSpacje(n.tytul)));
-    for (const n of NARZEDZIA.lista) expect((await page.request.get(n.href)).ok()).toBe(true);
-    const przycisk = page.locator('[data-qa="narzedzia-wszystkie"]');
-    await expect(przycisk).toHaveAttribute("href", "/narzedzia");
-    // Bartek 30.12: przycisk, nie zwykły link. Stoi przed listą, więc na telefonie widać go od razu pod opisem.
-    expect((await przycisk.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    expect((await przycisk.boundingBox())!.y).toBeLessThan((await linki.last().boundingBox())!.y);
-    await przycisk.click();
-    await expect(page).toHaveURL(/\/narzedzia$/, { timeout: 20_000 });
-    await page.goBack();
-    await expect(page.locator('nav[aria-label="Główna nawigacja"] a[href="/narzedzia"]')).toHaveCount(1);
-    await expect(page.locator('footer a[href="/narzedzia"]')).toHaveCount(1);
+    const osoba = page.locator('[data-qa="formularz-osoba"]');
+    await osoba.scrollIntoViewIfNeeded();
+    const zdjecie = osoba.locator("img");
+    await expect.poll(() => zdjecie.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    const z = (await zdjecie.boundingBox())!;
+    expect(z.width).toBeLessThanOrEqual(216);
+    expect(z.width / page.viewportSize()!.width).toBeLessThan(0.34);
+    expect((await osoba.boundingBox())!.height).toBeLessThan(420);
   });
 });
 
-test.describe("przykład zamówienia", () => {
-  test("zakładki SMS, Mail i PDF przełączają się myszą i strzałkami", async ({ page }) => {
+test.describe("narzędzia", () => {
+  test("sekcji Narzędzia nie ma na głównej, ale link w menu, stopce i podstrona /narzedzia działają", async ({ page }) => {
     await otworz(page);
-    const zakladki = page.locator('[data-qa="zakladka-przykladu"]');
-    const [, przyklad] = HOME_V4.dzialy.lista.zamowienia.karty;
-    await expect(zakladki).toHaveText(przyklad.zakladki.map((z) => z.etykieta));
-    await zakladki.nth(1).click();
-    await expect(page.locator("#przyklad-1-panel")).toBeVisible();
-    await expect(page.locator("#przyklad-0-panel")).toBeHidden();
-    await page.keyboard.press("ArrowRight");
-    await expect(zakladki.nth(2)).toBeFocused();
-    await expect(page.locator("#przyklad-2-panel")).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await expect(zakladki.nth(0)).toBeFocused();
-    await expect(zakladki.nth(0)).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#przyklad-0-panel")).toContainText(przyklad.zakladki[0].plakietka);
+    await expect(page.locator('[data-qa="narzedzia"]')).toHaveCount(0);
+    for (const n of NARZEDZIA.lista) expect((await page.request.get(n.href)).ok()).toBe(true);
+    await expect(page.locator('nav[aria-label="Główna nawigacja"] a[href="/narzedzia"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href="/narzedzia"]')).toHaveCount(1);
+    await page.locator('footer a[href="/narzedzia"]').click();
+    await expect(page).toHaveURL(/\/narzedzia$/, { timeout: 20_000 });
+  });
+});
+
+test.describe("liczby z wdrożeń", () => {
+  test("cztery kafle z liczbami, a kafel z działem otwiera jego pokój z filmem", async ({ page }) => {
+    await otworz(page);
+    const sekcja = page.locator('[data-qa="efekty"]');
+    for (const kafel of HOME_V4.efekty.kafle) await expect(sekcja).toContainText(kafel.liczba);
+    // Przykład zamówień zniknął ze strony głównej (przegląd CSO 30.12): nie może wrócić przez stary komponent.
+    await expect(page.locator('[data-qa="zakladka-przykladu"]')).toHaveCount(0);
+    const kafle = page.locator('[data-qa="kafel-efektu"]');
+    await expect(kafle).toHaveCount(HOME_V4.efekty.kafle.filter((k) => k.dzial !== null).length);
+    await kafle.first().click();
+    await expect(page).toHaveURL(/#system-logistyka$/);
+    await expect(page.locator("#panel-dzialu-logistyka")).toBeVisible();
   });
 });
 
 test.describe("opinie", () => {
-  test("wszystkie opinie z tekstów są na stronie raz, z pełną treścią i podpisem", async ({ page }) => {
+  test("opinie o systemach stoją raz zaraz pod hero, bez Macieja i bez powtórki niżej", async ({ page }) => {
     await otworz(page);
+    const sekcje = await page.locator("main > section").evaluateAll((els) => els.map((el) => el.getAttribute("data-qa") ?? el.id));
+    expect(sekcje.slice(0, 2)).toEqual(["hero", "opinie"]);
+    await expect(page.locator('[data-qa="dowod-liczby"]')).toHaveCount(0);
     const tekst = await page.locator("#opinie").innerText();
-    // Marcin ma swoje zdanie wyżej, przy liczbach, więc nie powtarza się w sekcji opinii.
-    await expect(page.locator('[data-qa="dowod-liczby"]')).toContainText(HOME_V4.hero.opinia.tekst);
-    const wSekcji = HOME_V4.opinie.karty.filter((o) => !o.podpis.startsWith(HOME_V4.hero.opinia.autor));
-    await expect(page.locator('#opinie [data-qa="opinia"]')).toHaveCount(wSekcji.length);
-    for (const o of wSekcji) expect(tekst).toContain(o.zrodlo === "linkedin" ? o.tlumaczenie : o.tekst);
+    expect(tekst).not.toContain("Maciej Osiecki");
+    expect(tekst).not.toContain("Pain Clinic");
+    await expect(page.locator('#opinie [data-qa="opinia"]')).toHaveCount(HOME_V4.opinie.karty.length);
+    for (const o of HOME_V4.opinie.karty) expect(tekst).toContain(o.zrodlo === "linkedin" ? o.tlumaczenie : o.tekst);
     await page.locator('[data-qa="opinia-oryginal-przelacznik"]').click();
     await expect(page.locator('[data-qa="opinia-oryginal"]')).toBeVisible();
     await expect(page.locator('#opinie [data-qa="link-opinii"]')).toBeVisible();
+  });
+
+  // Decyzja 30.11: opinie Google z żółtymi gwiazdkami; Referencja i LinkedIn gwiazdek nie mają.
+  test("gwiazdki stoją przy każdej opinii Google i tylko przy nich", async ({ page }) => {
+    await otworz(page);
+    const gwiazdki = `[role="img"][aria-label="${HOME_V4.opinie.etykietaOceny}"]`;
+    for (const opinia of await page.locator('#opinie [data-qa="opinia"]').all()) {
+      const google = (await opinia.getAttribute("data-zrodlo")) === "google";
+      await expect(opinia.locator(gwiazdki)).toHaveCount(google ? 1 : 0);
+    }
   });
 });
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 import { HOME_V4 } from "./home-v4";
 import { EKRAN_WCZESNIE } from "./formularz";
 import { SCIEZKA_OCENY_PROCESU } from "./ocena-procesu";
@@ -12,12 +13,10 @@ function znacznik(adres: string): string | null {
 }
 
 describe("wejścia do oceny ze strony", () => {
-  it("każde miejsce na stronie ma własny znacznik z listy S01, żeby lejek rozróżniał źródła", () => {
-    const menu = HOME_V4.nav.pozycje.find((p) => p.href.startsWith(ADRES_OCENY));
+  it("każde zewnętrzne wejście na subdomenę oceny ma własny znacznik z listy S01", () => {
     const adresy = {
       "strona-hero": HOME_V4.hero.linkOceny.href,
       "strona-dzialy": HOME_V4.przejscie.kartaOceny.href,
-      menu: menu?.href ?? "brak pozycji w menu",
       "formularz-wczesnie": EKRAN_WCZESNIE.linkOceny.href,
     };
     for (const [oczekiwany, adres] of Object.entries(adresy)) {
@@ -26,11 +25,11 @@ describe("wejścia do oceny ze strony", () => {
     }
   });
 
-  it("menu ma dokładnie jedną pozycję do oceny, przed Blogiem", () => {
-    const etykiety = HOME_V4.nav.pozycje.map((p) => p.label);
-    const doOceny = HOME_V4.nav.pozycje.filter((p) => p.href.startsWith(ADRES_OCENY));
-    expect(doOceny).toHaveLength(1);
-    expect(etykiety.indexOf("Sprawdź proces")).toBe(etykiety.indexOf("Blog") - 1);
+  it("menu prowadzi do oceny na głównej domenie (/narzedzia/ocena) w grupie Demo i narzędzia", () => {
+    const demoNarzedzia = HOME_V4.nav.pozycje.find((p) => bezTwardychSpacji(p.label) === "Demo i narzędzia");
+    const podpozycje = demoNarzedzia && "podpozycje" in demoNarzedzia ? demoNarzedzia.podpozycje : [];
+    const linkOceny = podpozycje.find((sub) => sub.href === "/narzedzia/ocena");
+    expect(linkOceny?.label).toBe("Sprawdź swoją pracę");
   });
 
   it("pytanie FAQ o ocenę linkuje stronę pod GEO, a odpowiedź odróżnia ocenę od płatnej Mapy", () => {

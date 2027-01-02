@@ -7,6 +7,10 @@
 }
 
 .inne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
   margin: 16px 0 0;
   font-size: var(--fs-small);
   line-height: 1.5;

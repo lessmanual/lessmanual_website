@@ -13,7 +13,6 @@ describe("strona /jak-pracujemy", () => {
   it("nie obiecuje Outlooka i mówi wprost, co dopiero czeka na start", () => {
     expect(JSON.stringify([JAK_PRACUJEMY, HOME_V4])).not.toMatch(/outlook/i);
     expect(JAK_PRACUJEMY.programy.karty.filter((k) => !k.dziala).map((k) => k.nazwa)).toEqual([
-      "Medfile",
       "Subiekt GT",
       "Comarch ERP Optima",
     ]);

@@ -104,6 +104,12 @@
   width: 100%;
 }
 
+/* Safari gubi dolny margines nagłówka w <legend>, więc odstęp od odpowiedzi jest wewnątrz (30.12). */
+.legenda .naglowek {
+  margin-bottom: 0;
+  padding-bottom: 16px;
+}
+
 /* Jedna kolumna równych przycisków na pełną szerokość karty (uwaga Bartka 01.12: dwie kolumny o różnej
    wysokości męczyły oko). */
 .opcje {

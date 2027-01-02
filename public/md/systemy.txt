@@ -3,7 +3,7 @@
 > Systemy AI, które pracują w polskich firmach: przetargi, dokumenty, treści sklepu i panel właściciela. Zobacz przykłady z liczbami.
 
 > Source: https://www.lessmanual.ai/systemy
-> Generated: 2026-12-30T08:24:05.048Z
+> Generated: 2027-01-02T10:02:55.020Z
 
 ---
 
@@ -17,27 +17,27 @@ Na filmach i w przykładach pokazujemy systemy na zmienionych danych, bo dane kl
 
 Działa u klientów, dane przykładowe
 
-## Marketing
+## Logistyka
 
-### Treści z pytań Twoich klientów
+### Dokumenty i maile bez przepisywania
 
-Działa w sklepie z oświetleniem LED od grudnia 2025
+Działa w zakładzie recyklingu od kwietnia 2026
 
 Przed
 
-Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
+Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
 
 System
 
-System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
+System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
 
 Efekt
 
-Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
+Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.
 
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow)
 
-[Obejrzyj film](https://www.lessmanual.ai/#system-marketing)
+[Obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
 
 ## Sprzedaż
 
@@ -57,53 +57,31 @@ Efekt
 
 Handlowiec dostaje w panelu powód kontaktu, brief przed rozmową, kontakt do osoby decyzyjnej ze źródłem i dane z rejestrów o finansach firmy.
 
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi)
 
 [Obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
 
-## Logistyka
+## Marketing
 
-### Dokumenty i maile bez przepisywania
+### Treści z pytań Twoich klientów
 
-Działa w zakładzie recyklingu od kwietnia 2026
-
-Przed
-
-Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.
-
-System
-
-System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.
-
-Efekt
-
-Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.
-
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
-
-[Obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
-
-## Recepcja
-
-Dane przykładowe
-
-### Agent głosowy w recepcji
-
-Zbudowany dla poradni medycznej, oddany 21.09.2026
+Działa w sklepie z oświetleniem LED od grudnia 2025
 
 Przed
 
-Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
+Klienci w kółko pytają o to samo, a na Twojej stronie i w mediach społecznościowych nie ma o tym ani słowa.
 
 System
 
-Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
+System zbiera pytania klientów z firmy i z Google. Z nich pisze wpisy na blog i posty z grafiką, a do filmów scenariusze. Wszystko na wiedzy Twojej firmy.
 
 Efekt
 
-Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
+Raz w tygodniu zatwierdzasz plan, a treści odpowiadają na pytania, które klienci naprawdę zadają.
 
-Obejrzyj film
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/marketing/tresci-sklepu-pod-google)
+
+[Obejrzyj film](https://www.lessmanual.ai/#system-marketing)
 
 ## Operacje
 
@@ -111,7 +89,7 @@ Dane przykładowe
 
 ### Zamówienia z SMS-a i maila, odpowiedzi dla klientów
 
-Zbudowany dla dystrybutora napojów, oddany 04.11.2026
+Zbudujemy na Twoich danych
 
 Przed
 
@@ -124,6 +102,28 @@ System składa zamówienie z produktów z Twojej kartoteki i dopytuje klienta o 
 Efekt
 
 Zamówienie trafia do programu bez przepisywania, a Ty możesz sprawdzić każdą rozmowę z klientem.
+
+Obejrzyj film
+
+## Recepcja
+
+Dane przykładowe
+
+### Agent głosowy w recepcji
+
+Zbudujemy na Twoich danych
+
+Przed
+
+Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.
+
+System
+
+Agent odbiera telefon i umawia wizyty w kalendarzu Twojego programu. Przełożenia wpisuje sam albo przekazuje recepcji, zależnie od programu.
+
+Efekt
+
+Telefon jest odebrany w godzinach, które ustalisz, także wieczorem, a zespół dostaje zapisaną sprawę do załatwienia.
 
 Obejrzyj film
 
@@ -143,9 +143,23 @@ Panel pokazuje właścicielowi w jednym miejscu, co zrobił każdy system i co s
 
 Efekt
 
-Od 24 października do 11 grudnia 2026 panel zebrał 283 sprawy. 147 z nich doszło do rozmowy albo oferty.
+Od 29 września do 29 grudnia 2026 panel zebrał 310 spraw (57 kontaktów podjętych, 40 próśb o ofertę).
 
-[Zobacz opis systemu](https://www.lessmanual.ai/systemy/panel-firmy)
+[Zobacz opis systemu](https://www.lessmanual.ai/systemy/operacje/panel-firmy)
+
+## Działy, wdrożenia i narzędzia
+
+-   [Dział: Logistyka](https://www.lessmanual.ai/systemy/logistyka)
+-   [Dział: Operacje](https://www.lessmanual.ai/systemy/operacje)
+-   [Dział: Sprzedaż](https://www.lessmanual.ai/systemy/sprzedaz)
+-   [Dział: Recepcja](https://www.lessmanual.ai/systemy/recepcja)
+-   [Dział: Marketing](https://www.lessmanual.ai/systemy/marketing)
+-   [Wdrożenia i liczby z produkcji](https://www.lessmanual.ai/wdrozenia)
+-   [Uczciwe porównania rozwiązań](https://www.lessmanual.ai/porownanie)
+-   [Ile kosztuje system AI](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+-   [Kalkulator zwrotu](https://www.lessmanual.ai/narzedzia/kalkulator-zwrotu)
+-   [Klikalne demo systemów](https://www.lessmanual.ai/demo)
+-   [Jak działa nasz AI-OS codziennie](https://www.lessmanual.ai/ai-os-jak-pracujemy-codziennie)
 
 ## Umów rozmowę o systemie dla Twojej firmy
 

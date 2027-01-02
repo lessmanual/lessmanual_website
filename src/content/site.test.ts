@@ -14,10 +14,10 @@ describe("opinieLabel", () => {
   });
 });
 
-// decyzja Bartka 11.11 i 12.11: 6 opinii (Search Console); widok Map bez logowania pokazuje 4.
+// Ujednolicone 31.12.2026 (audyt CMO): wizytówka Google pokazuje 5,0 i 4 opinie (zgodnie z home-v4.ts i llms.txt).
 describe("ocena Google", () => {
-  it("ma 6 opinii i 5,0 (decyzja Bartka 12.11, Search Console)", () => {
-    expect(PROOF.google?.reviews).toBe(6);
+  it("ma 4 opinie i 5,0 (ujednolicone z wizytówką Google, home-v4.ts i llms.txt)", () => {
+    expect(PROOF.google?.reviews).toBe(4);
     expect(PROOF.google?.ratingValue).toBe(5);
   });
 });

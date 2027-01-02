@@ -8,7 +8,7 @@ import { adresOceny } from "./wejscia-oceny";
 
 export type { DzialId } from "./home-v4-przyklady";
 
-export const DZIALY: readonly DzialId[] = ["telefony", "marketing", "sprzedaz", "zamowienia", "logistyka"];
+export const DZIALY: readonly DzialId[] = ["logistyka", "zamowienia", "sprzedaz", "telefony", "marketing"];
 
 export type Film = { src: string; poster: string; napisy: string | null };
 
@@ -104,32 +104,59 @@ const NAZWY = {
   logistyka: "Logistyka",
 } as const;
 
+export type NavLink = { label: string; href: string };
+
+export type NavPozycja = {
+  label: string;
+  href?: string;
+  podpozycje?: readonly NavLink[];
+};
+
 const NAV = {
   pozycje: [
-    // uwaga Bartka 08.12: Systemy zamiast Działów (nikt nie rozumie „działów”). Stara kotwica #dzialy dalej działa (alias).
-    { label: "Systemy", href: "/#systemy" },
-    { label: "Współpraca", href: "/#wspolpraca" },
-    { label: "Opinie", href: "/#opinie" },
-    { label: "Pytania", href: "/#pytania" },
-    // Lejek wariant B (decyzja Bartka 18.12): drugie wejście, ocena jednej pracy na subdomenie. Adres pełny, więc
-    // SiteHeaderLinki nie traktuje go jak sekcji strony i nie podświetla.
-    { label: "Sprawdź proces", href: adresOceny("menu") },
+    {
+      label: "Systemy",
+      podpozycje: [
+        { label: "Logistyka", href: "/systemy/logistyka" },
+        { label: "Operacje", href: "/systemy/operacje" },
+        { label: "Sprzedaż", href: "/systemy/sprzedaz" },
+        { label: "Recepcja", href: "/systemy/recepcja" },
+        { label: "Marketing", href: "/systemy/marketing" },
+        { label: "Wszystkie systemy", href: "/systemy" },
+      ],
+    },
+    {
+      label: "Wdrożenia",
+      podpozycje: [
+        { label: "7 wdrożeń u klientów", href: "/wdrozenia" },
+        { label: "Jak pracujemy na co dzień (AI-OS)", href: "/ai-os-jak-pracujemy-codziennie" },
+      ],
+    },
+    {
+      label: "Demo i narzędzia",
+      podpozycje: [
+        { label: "Klikalne demo", href: "/demo" },
+        { label: "Kalkulator zwrotu", href: "/narzedzia/kalkulator-zwrotu" },
+        { label: "Sprawdź swoją pracę", href: "/narzedzia/ocena" },
+        { label: "Prompty z rolek", href: "/narzedzia" },
+      ],
+    },
+    { label: "Ile kosztuje AI", href: "/ile-kosztuje-system-ai" },
+    { label: "Porównania", href: "/porownanie" },
     { label: "Blog", href: "/blog" },
-    // Bartek 30.12: polecenia i prompty obiecane pod rolkami muszą być do znalezienia ze strony.
-    { label: "Narzędzia", href: "/narzedzia" },
   ],
   przycisk: "Umów rozmowę",
-} as const satisfies { pozycje: readonly { label: string; href: string }[]; przycisk: string };
+} as const satisfies { pozycje: readonly NavPozycja[]; przycisk: string };
 
 const HERO = {
   nadtytul: "Dla właścicieli firm, którzy wszystkiego pilnują sami",
   h1: "Mniej ręcznej pracy, więcej kontroli nad firmą.",
   // Fragment H1 w kolorze miedzi, jak w szkicu S4. Musi być podciągiem `h1` (pilnuje home-v4.test.ts).
   h1Akcent: "więcej kontroli",
-  podtytul: "LessManual buduje systemy AI pod programy i sposób pracy Twojej firmy i pilnuje ich po wdrożeniu.",
+  podtytul: "LessManual buduje systemy AI pod programy polskich firm 10-100 osób: dokumenty, zamówienia, sprzedaż i telefony (24+ firm, 31 wdrożeń).",
   // Nagłówek trzeciej sekcji po hero: kafle działów odpowiadają na to pytanie (Bzyk i dymek zniknęły 09.12, hero miało „za dużo tego”).
   pytanie: "Gdzie u Ciebie ucieka najwięcej czasu?",
-  klawisze: [NAZWY.telefony, NAZWY.marketing, NAZWY.sprzedaz, NAZWY.zamowienia, NAZWY.logistyka],
+  klawisze: [NAZWY.logistyka, NAZWY.zamowienia, NAZWY.sprzedaz, NAZWY.telefony, NAZWY.marketing],
   przyciskGlowny: "Umów rozmowę z Bartkiem",
   liniaPodPrzyciskiem: "Rozmowa bez opłat. Po niej dostajesz na piśmie pierwszy krok z ceną.",
   // Lejek wariant B (decyzja Bartka 18.12): lżejsze wejście dla tych, którzy nie wiedzą, czy AI coś da. Styl linku,
@@ -138,6 +165,8 @@ const HERO = {
   // Plan x10 pkt 6 (Bartek 12.12): obietnica efektu z oferty (context/oferta.md, § 5) stała dotąd tylko przy systemach,
   // a to najmocniejszy argument przed rozmową. Osobna linia, żeby obie myśli dało się przeczytać na telefonie.
   obietnicaEfektu: "Efekt zapisujemy liczbą przed startem. Jeśli system go nie daje, poprawiamy na nasz koszt.",
+  // Pasek dowodu na pierwszym ekranie (Fala 1, Master Plan CEO 31.12.2026).
+  pasekDowodu: "24+ firm · 31 wdrożeń · 5,0 w Google",
   paskLiczb: "24+ firm · 31 wdrożeń · 5,0 w Google (4 opinie)",
   // Te same liczby co w pasku, rozbite na trzy duże wartości (uwaga Bartka 01.12). Pasek zostaje źródłem,
   // a home-v4.test.ts pilnuje, żeby liczby się z nim zgadzały.
@@ -152,6 +181,8 @@ const HERO = {
     tekst: "To, co wcześniej zajmowało nam długie godziny, teraz trwa dosłownie chwilę.",
     autor: "Marcin Pietrasik",
     zrodlo: "opinia w Google",
+    // Cytat stoi pod przykładem zamówień, a opinia dotyczy mediów społecznościowych, więc podpis mówi to wprost (30.12).
+    oCzym: "o automatyzacji mediów społecznościowych",
     gwiazdki: "5 na 5 gwiazdek",
     zdjecie: { src: "/images/opinie/marcin-pietrasik.jpg", alt: "Zdjęcie profilu Google: Marcin Pietrasik" },
   },
@@ -193,6 +224,51 @@ const PRZEJSCIE = {
     href: adresOceny("strona-dzialy"),
   },
 } as const;
+
+// Trzecia sekcja: liczby z działających wdrożeń. Kafel 967 / ponad 50 osób z pisemną zgodą Arka (15.12.2026),
+// bez nazwy klienta i bez branży. Pozostałe liczby z Katalogu Prawdy CSO (330 PZ, 9 843 kliknięć, 8 systemów).
+const EFEKTY = {
+  h2: "Co nasze systemy zrobiły u klientów",
+  opis: "Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.",
+  // Dopisek kafla z działem, po nazwie działu: „Logistyka: obejrzyj film”.
+  dalej: "obejrzyj film",
+  kafle: [
+    {
+      liczba: "330",
+      tekst: "dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania",
+      zrodlo: "Zakład recyklingu, 23.04-11.12.2026",
+      dzial: "logistyka",
+    },
+    {
+      liczba: "967",
+      tekst: "firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu",
+      zrodlo: "Od 12 października do 11 grudnia 2026",
+      dzial: "sprzedaz",
+    },
+    {
+      liczba: "9 843",
+      tekst: "kliknięć z Google z wpisów opublikowanych w sklepie w 2026 roku",
+      zrodlo: "Sklep z oświetleniem LED, odczyt 29.12.2026",
+      dzial: "marketing",
+    },
+    {
+      liczba: "8",
+      tekst: "systemów uruchomiliśmy u jednego klienta w dwóch spółkach",
+      zrodlo: "Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026",
+      dzial: null,
+    },
+  ],
+  przejscia: [
+    { label: "Zobacz 7 wdrożeń", href: "/wdrozenia" },
+    { label: "Sprawdź klikalne demo", href: "/demo" },
+  ],
+} as const satisfies {
+  h2: string;
+  opis: string;
+  dalej: string;
+  kafle: readonly { liczba: string; tekst: string; zrodlo: string; dzial: DzialId | null }[];
+  przejscia: readonly NavLink[];
+};
 
 // Jedna plakietka dla każdego przykładu. Decyzja Bartka 09.12: systemy działają u klientów, a dane w filmach i przykładach
 // są zmienione, bo dane klientów są poufne; nikt nie ma pomyśleć, że to demo albo coś, czego nie robiliśmy.
@@ -255,23 +331,21 @@ const DZIALY_WSPOLNE = {
 } as const;
 
 // Podstrona opisu systemu dla działu, o ile ma ona tę samą treść co panel (po tytule i opisie). Telefony i Operacje
-// nie mają własnej podstrony; Panel firmy (/systemy/panel-firmy) nie pasuje do żadnego pokoju, więc jest w stopce.
+// nie mają własnej podstrony panelu; Panel firmy (/systemy/operacje/panel-firmy) nie pasuje do żadnego pokoju, więc jest w stopce.
 export const PODSTRONA_SYSTEMU: Partial<Record<DzialId, string>> = {
-  marketing: "/systemy/tresci-sklepu-pod-google",
-  sprzedaz: "/systemy/okazje-sprzedazowe-i-przetargi",
-  logistyka: "/systemy/odczyt-dokumentow",
+  marketing: "/systemy/marketing/tresci-sklepu-pod-google",
+  sprzedaz: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi",
+  logistyka: "/systemy/logistyka/odczyt-dokumentow",
 };
 
 export type ZakladkaPanelu = keyof typeof DZIALY_WSPOLNE.panel.zakladki;
 
-// Pełny komplet kart Telefonów. Karta 3 to referencja Bartosza. Bez niej (flaga false) dział ma trzy karty:
-// opinia CreativeDanceRumia dotyczy innej usługi niż telefony, więc nie zastępuje referencji.
+// Karty Telefonów (Recepcja): etykieta „Zbudujemy na Twoich danych” (Katalog Prawdy CSO 31.12.2026).
 const TELEFONY_KARTY_PELNE = [
     {
       rodzaj: "film",
       tytul: "Agent głosowy w recepcji",
-      // Zbudowany i oddany, ale jeszcze nie w produkcji (decyzja Bartka 09.12 21:49); po starcie wraca „Działa u klientów”.
-      plakietka: "Zbudowany dla poradni medycznej, oddany 21.09.2026",
+      plakietka: "Zbudujemy na Twoich danych",
       problem:
         "Gdy wszyscy są zajęci albo jest po godzinach, klient często wybiera numer kolejnej firmy.",
       rozwiazanie:
@@ -297,15 +371,6 @@ const TELEFONY_KARTY_PELNE = [
       drugiDowod: null,
     },
     {
-      rodzaj: "opinia",
-      opinia: {
-        zrodlo: "referencja",
-        tekst:
-          "Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. (…) Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.",
-        podpis: "Bartosz Łaskawiec, CEO Eighteen Studio · referencja",
-      },
-    },
-    {
       rodzaj: "pomysly",
       pomysly: [
         "oddzwonienie do klienta, który rozłączył się przed odebraniem",
@@ -320,9 +385,7 @@ const TELEFONY_KARTY_PELNE = [
 const TELEFONY = {
   id: "telefony",
   nazwa: NAZWY.telefony,
-  karty: FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
-    ? TELEFONY_KARTY_PELNE
-    : ([TELEFONY_KARTY_PELNE[0], TELEFONY_KARTY_PELNE[1], TELEFONY_KARTY_PELNE[3]] as const),
+  karty: TELEFONY_KARTY_PELNE,
 } as const satisfies Dzial;
 
 const MARKETING = {
@@ -352,7 +415,7 @@ const MARKETING = {
       opis: "Wybierz źródło tematu i zobacz plan, który dostajesz do akceptacji.",
       zakladki: PRZYKLADY.marketing,
       plakietkaWspolna: PLAKIETKA_POKAZU,
-      drugiDowod: "Artykuły opublikowane w 2026 roku dały sklepowi 2 906 kliknięć z Google (raport z 21.09.2026).",
+      drugiDowod: "Wpisy opublikowane w 2026 roku dały sklepowi 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach).",
     },
     {
       rodzaj: "opinia",
@@ -443,7 +506,7 @@ const ZAMOWIENIA_PELNE = {
     {
       rodzaj: "film",
       tytul: "Zamówienia z SMS-a i maila, odpowiedzi dla klientów",
-      plakietka: "Zbudowany dla dystrybutora napojów, oddany 04.11.2026",
+      plakietka: "Zbudujemy na Twoich danych",
       problem:
         "Klienci zamawiają SMS-em i mailem, a ktoś w biurze przepisuje to do programu i odpisuje na pytania o ceny.",
       rozwiazanie:
@@ -507,7 +570,7 @@ const LOGISTYKA = {
         "Ktoś codziennie przepisuje dokumenty z maili i odpisuje na te same pytania. Gdy ma urlop, wszystko czeka.",
       rozwiazanie:
         "System czyta dokument z maila albo ze skanu i wpisuje dane do Twojego programu. Na powtarzalne maile przygotowuje szkic odpowiedzi.",
-      efekt: "Dane są w programie bez przepisywania. U klienta 325 dokumentów przyjęcia od kwietnia do grudnia 2026.",
+      efekt: "Dane są w programie bez przepisywania. U klienta 330 dokumentów przyjęcia (1 019 pozycji) od kwietnia do grudnia 2026.",
       czegoNieZrobi: [
         "Nie zgaduje nieczytelnych pól. Oznacza je do sprawdzenia.",
         "Nie wyśle maila o pieniądzach ani reklamacji bez Twojej zgody.",
@@ -516,7 +579,7 @@ const LOGISTYKA = {
         "Gdy Twój program nie ma połączenia, dane trafiają do pliku importu albo arkusza.",
         "Odpowiedź przygotowuje jako szkic. Sam wysyła tylko te maile, które wskażesz.",
       ],
-      wyroznienie: { rodzaj: "liczba", tekst: "325" },
+      wyroznienie: { rodzaj: "liczba", tekst: "330" },
       film: filmSystemu("logistyka"),
     },
     {
@@ -525,8 +588,7 @@ const LOGISTYKA = {
       opis: "Wybierz dokument i zobacz pola, które system z niego odczytał.",
       zakladki: PRZYKLADY.logistyka,
       plakietkaWspolna: PLAKIETKA_POKAZU,
-      // Warunek Arka ze statusu 14.12: z tekstu nie da się wywnioskować klienta. Dokładna liczba plików, miesiąc
-      // i „dokumentacja techniczna” wskazywały jeden projekt, więc zdanie opisuje archiwa u klientów (dwa wdrożenia).
+      // Warunek Arka ze statusu 14.12 (pisemna zgoda 15.12.2026): z tekstu nie da się wywnioskować klienta.
       drugiDowod: "U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.",
     },
     {
@@ -609,10 +671,14 @@ const WSPOLPRACA = {
   // Pod trzema krokami (21.12): kto czyta o współpracy, pyta o czas, dane i programy. Tekst to H1 strony /jak-pracujemy
   // (jak-pracujemy.ts zależy od tego pliku, więc tu literał; zgodność pilnuje jak-pracujemy.test.ts).
   linkJakPracujemy: { tekst: "Jak pracujemy: czas wdrożenia, model AI, dane i programy", href: "/jak-pracujemy" },
-  // Liczby z dawnego akapitu dowodu (bez „stan na”, uwaga Bartka 01.12).
+  przejscia: [
+    { label: "Zobacz, od czego zależy koszt systemu AI", href: "/ile-kosztuje-system-ai" },
+    { label: "Policz koszt ręcznej pracy w kalkulatorze", href: "/narzedzia/kalkulator-zwrotu" },
+  ],
+  // Liczby z Katalogu Prawdy CSO (31.12.2026): 8 systemów w dwóch spółkach i 330 dokumentów PZ (1 019 pozycji).
   dowod: [
-    { liczba: "9", podpis: "systemów uruchomiliśmy u jednego klienta od grudnia 2025" },
-    { liczba: "8", podpis: "firm, dla których zbudowaliśmy co najmniej dwa systemy" },
+    { liczba: "8", podpis: "systemów uruchomiliśmy u jednego klienta w dwóch spółkach od grudnia 2025" },
+    { liczba: "330", podpis: "dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania" },
   ],
   gwarancja: {
     naglowek: "Efekt zapisany przed startem",
@@ -682,12 +748,6 @@ const OPINIE_KARTY_PELNE = [
     podpis: "Paweł Muchewicz · 3 opinie · ★★★★★",
   },
   {
-    zrodlo: "referencja",
-    tekst:
-      "W Eighteen Studio zleciliśmy LessManual budowę asystentki głosowej dla poradni Pain Clinic. Asystentka odbiera telefon, odpowiada na pytania pacjentów i umawia wizyty od razu w Medfile, a prośby o odwołanie lub przełożenie wizyty przekazuje mailem do recepcji. Bartek koordynował całość, od konfiguracji po poprawki po testach poradni. Zawsze jasno mówił, co da się zrobić w obecnym systemie, a co wymaga dodatkowej integracji, i to bardzo ułatwiało nam decyzje.",
-    podpis: "Bartosz Łaskawiec, CEO Eighteen Studio · referencja",
-  },
-  {
     zrodlo: "google",
     tekst:
       "Bartek to ekspert, który nie tylko zna się na AI, ale przede wszystkim rozumie, jak to przełożyć na realne zyski w firmie. Proponowane przez LessManual.ai rozwiązania były „szyte na miarę\" i przyniosły efekty szybciej, niż zakładaliśmy. 5 gwiazdek za terminowość i merytoryczne wsparcie.",
@@ -695,23 +755,15 @@ const OPINIE_KARTY_PELNE = [
     // Zdjęcie profilu z wizytówki Google (01.12): budynek studia z logo, nie twarz.
     zdjecie: { src: "/images/opinie/creativedancerumia.jpg", alt: "Zdjęcie profilu Google: CreativeDanceRumia" },
   },
-  {
-    zrodlo: "google",
-    tekst:
-      "Polecam z całego serca, zleciłem stworzenie strony internetowej a dostałem dużo więcej nowe Logo nową wizję na marketing i dobre pozycjonowanie w Google. Naprawdę bez zastrzeżeń 5/5!",
-    podpis: "Maciej Osiecki · 8 opinii · ★★★★★",
-  },
 ] as const satisfies readonly Opinia[];
 
-// Bez referencji (flaga false) Paweł i CreativeDanceRumia stanęliby obok siebie, więc Maciej wchodzi między nich.
+// Opinia Macieja Osieckiego dotyczy strony www i logo (nie systemów AI), więc wypadła z rzędu opinii (Master Plan CEO 31.12).
 // Marcin pierwszy w obu wariantach (decyzja Bartka 08.12), Arek drugi.
-const KOLEJNOSC_BEZ_REFERENCJI = ["Marcin", "Arek", "Dawid", "Paweł", "Maciej", "CreativeDanceRumia"];
+const KOLEJNOSC_BEZ_REFERENCJI = ["Marcin", "Arek", "Dawid", "Paweł", "CreativeDanceRumia"];
 const imiePodpisu = (o: Opinia): string => o.podpis.split(/[ ,·]/)[0] ?? "";
-const OPINIE_Z_REFERENCJA: readonly Opinia[] = FLAGI_TRESCI.POKAZ_REFERENCJE_BARTOSZA
-  ? OPINIE_KARTY_PELNE
-  : OPINIE_KARTY_PELNE.filter((o) => o.zrodlo !== "referencja").sort(
-      (a, b) => KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(a)) - KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(b)),
-    );
+const OPINIE_Z_REFERENCJA: readonly Opinia[] = [...OPINIE_KARTY_PELNE].sort(
+  (a, b) => KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(a)) - KOLEJNOSC_BEZ_REFERENCJI.indexOf(imiePodpisu(b)),
+);
 // Opinii Pawła Muchewicza 01.12 nie ma na wizytówce Google (odczyt profilu: 4 opinie), więc bez potwierdzenia
 // nie może stać w rzędzie jako „Opinia Google”. Pozostała kolejność się nie zmienia.
 const OPINIE_KARTY: readonly Opinia[] = FLAGI_TRESCI.POKAZ_OPINIE_PAWLA
@@ -737,18 +789,14 @@ const FORMULARZ = {
   h2: "Umów rozmowę o systemie dla Twojej firmy",
   linia:
     "7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.",
-  // R1 (decyzja Bartka 08.12): obietnica czasu odpowiedzi stoi obok formularza, bo dotyczy też firm bez kalendarza.
-  // Zdanie o limicie firm przeniesione z usuniętego wezwania końcowego (09.12): to jedyne miejsce strony głównej z tym faktem.
-  // 12.12 (E3, decyzja Bartka): pierwszą odpowiedź pisze agent w kilka minut; gdy agent stoi dłużej niż do końca dnia,
-  // to zdanie wraca do wersji „Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.” (PLAN-X10, wycofanie agenta).
   odpowiedz:
-    "Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
+    "Po 7 pytaniach od razu wybierasz termin rozmowy w kalendarzu, a nasz system w kilka minut wysyła Ci potwierdzenie i krótkie podsumowanie Twojego zgłoszenia. Rozmowę prowadzę osobiście. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
   imie: "Bartłomiej Chudzik",
   rola: "Założyciel LessManual",
-  opis: "Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.",
+  opis: "Jestem Bartek, założyciel LessManual. Przez 8 lat pracowałem od środka w operacjach firm logistycznych i produkcyjnych, więc znam codzienny chaos w mailach, arkuszach i zleceniach. Dziś z moim zespołem buduję systemy AI, które zdejmują to z ludzi: od paneli sprzedaży, na których codziennie pracuje ponad 50 handlowców, po automaty wpisujące dokumenty prosto do ERP. Pierwszą rozmowę prowadzę osobiście.",
   // Zamiennik opisu, nie renderowany.
   opisTrzeciaOsoba:
-    "Od 2017 do 2025 roku pracował w transporcie i logistyce, od dyspozytora po specjalistę. Każdą pierwszą rozmowę prowadzi sam i sam spisuje po niej zakres.",
+    "Przez 8 lat pracował od środka w operacjach firm logistycznych i produkcyjnych. Dziś ze swoim zespołem buduje systemy AI, które zdejmują ręczną pracę z ludzi, a pierwszą rozmowę prowadzi osobiście.",
 } as const;
 
 // Zdanie o cenie jest jedno dla FAQ i mostu z bloga (src/content/blog-most.ts), żeby zmiana kwoty zmieniała oba miejsca.
@@ -805,7 +853,7 @@ const FAQ = {
     {
       id: "ocena-pracy",
       q: "Skąd mam wiedzieć, czy moją pracę da się oddać AI?",
-      a: "Sprawdź ją w ocenie procesu: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta o cztery rzeczy: ile osób przy niej pracuje, ile godzin tygodniowo zajmuje, w jakich programach się dzieje i gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.",
+      a: "Sprawdź ją w ocenie jednej pracy, przyciskiem „Sprawdź swoją pracę”: opisujesz pracę i od razu widzisz, czy system przejmie ją w całości, w części, czy lepiej jej nie ruszać. Ocena pyta, ile osób przy niej pracuje, ile godzin tygodniowo zajmuje i w jakich programach się dzieje, a w wyniku pokazuje też, gdzie musi zostać człowiek. To co innego niż Mapa AI firmy: ocena dotyczy jednej pracy i jest bez opłat, a Mapa jest płatna i obejmuje całą firmę.",
       link: { tekst: "Jak sprawdzić, czy proces nadaje się do AI", href: "/czy-proces-nadaje-sie-do-ai" },
     },
     // Raty, koszty narzędzi i pilot przeniesione z karty kosztów Współpracy (uwaga Bartka 01.12: karta nieczytelna).
@@ -848,11 +896,11 @@ const STOPKA = {
   naglowki: { dzialy: "Działy", systemy: "Systemy", wspolpraca: "Współpraca", kontakt: "Kontakt" },
   // Pole `dzial` buduje link `/#system-<id>` (stary `/#dzial-<id>` dalej działa), który działa też spoza strony głównej.
   dzialy: [
+    { label: NAZWY.logistyka, dzial: "logistyka" },
+    { label: NAZWY.zamowienia, dzial: "zamowienia" },
+    { label: NAZWY.sprzedaz, dzial: "sprzedaz" },
     { label: NAZWY.telefony, dzial: "telefony" },
     { label: NAZWY.marketing, dzial: "marketing" },
-    { label: NAZWY.sprzedaz, dzial: "sprzedaz" },
-    { label: NAZWY.zamowienia, dzial: "zamowienia" },
-    { label: NAZWY.logistyka, dzial: "logistyka" },
   ] as const satisfies readonly { label: string; dzial: DzialId }[],
   // Podstrony systemów (R2-SEO P0-1): cztery opisy linkowane z każdej strony przez stopkę. Ich nazwy to H1 podstron
   // (QA 10.12 runda 2, wada 4), więc SiteFooter bierze je z SYSTEM_PAGES; tu stoi tylko link do indeksu.
@@ -871,6 +919,12 @@ const STOPKA = {
     { label: "Blog", href: "/blog" },
     { label: "Narzędzia", href: "/narzedzia" },
     { label: "Kontakt", href: "/kontakt" },
+    { label: "Wdrożenia", href: "/wdrozenia" },
+    { label: "Porównania", href: "/porownanie" },
+    { label: "Ile kosztuje system AI", href: "/ile-kosztuje-system-ai" },
+    { label: "Kalkulator zwrotu", href: "/narzedzia/kalkulator-zwrotu" },
+    { label: "Klikalne demo", href: "/demo" },
+    { label: "Jak działa nasz AI-OS", href: "/ai-os-jak-pracujemy-codziennie" },
   ],
   // Adresy kontaktu żyją w LINKS (site.ts importuje ten plik, więc tu tylko klucz); SiteFooter je rozwiązuje.
   kontakt: [
@@ -889,6 +943,7 @@ export const HOME_V4 = utwardz({
   nav: NAV,
   hero: HERO,
   przejscie: PRZEJSCIE,
+  efekty: EFEKTY,
   dzialy: DZIALY_SEKCJA,
   wspolpraca: WSPOLPRACA,
   bezpieczenstwo: BEZPIECZENSTWO,

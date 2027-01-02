@@ -236,6 +236,7 @@ export const KONTAKT = {
     strona: "Adres strony firmy",
     email: "E-mail służbowy",
     telefon: "Telefon (opcjonalnie)",
+    skad: "Skąd o nas wiesz? (opcjonalnie)",
   },
   // Treści zgód i klauzul: materialy/cto/strona-2026-11-11/prawne/treść-zgód.md § 1-3.
   zgoda:

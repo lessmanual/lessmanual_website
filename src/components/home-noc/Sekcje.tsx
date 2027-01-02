@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { LinkOpinii } from "@/components/home-v4/KartaOpinia";
+import { ArrowRight } from "@/components/site/Icons";
+import { Gwiazdki, LinkOpinii } from "@/components/home-v4/KartaOpinia";
 import { LinkMapyAI } from "@/components/home-v4/LinkMapyAI";
 import { LeadFormLazy } from "@/components/home/LeadFormLazy";
 import { OpenDetailsOnHash } from "@/components/home/OpenDetailsOnHash";
@@ -22,7 +23,12 @@ export function Glos() {
           <blockquote>{opinia.tekst}</blockquote>
           <figcaption>
             <img src={opinia.zdjecie.src} alt="" width={52} height={52} loading="lazy" />
-            {opinia.autor}, {opinia.zrodlo}
+            <span className={styles.podpis}>
+              <span>
+                {opinia.autor}, {opinia.zrodlo} {opinia.oCzym}
+              </span>
+              <Gwiazdki />
+            </span>
           </figcaption>
         </figure>
         <dl className={styles.liczby} data-qa="hero-liczby">
@@ -98,6 +104,14 @@ export function Wspolpraca() {
             ))}
           </ol>
         </div>
+        <div className={styles.przejsciaPasek} data-qa="wspolpraca-przejscia">
+          {w.przejscia.map((link) => (
+            <Link key={link.href} href={link.href} className={styles.przejsciePrzycisk}>
+              <span>{link.label}</span>
+              <ArrowRight size={18} />
+            </Link>
+          ))}
+        </div>
         <p className={styles.odnosniki}>
           <Link href={w.linkJakPracujemy.href} data-qa="link-jak-pracujemy">
             {w.linkJakPracujemy.tekst}
@@ -168,7 +182,7 @@ export function Serwery() {
   );
 }
 
-// Gwiazdki z podpisu zastępują słowa „opinia w Google”; liczba opinii autora nic nie mówi o firmie, więc wypada.
+// „★★★★★” z podpisu rysują żółte ikony (decyzja 30.11: jak w Google); liczba opinii autora nic nie mówi o firmie, więc wypada.
 function podpisOpinii(opinia: Opinia): string {
   if (opinia.zrodlo !== "google") return opinia.podpis;
   return `${(opinia.podpis.split("·")[0] ?? "").trim()}, opinia w\u00a0Google`;
@@ -181,7 +195,10 @@ function Cytat({ opinia, duza = false }: { opinia: Opinia; duza?: boolean }) {
       <blockquote>{opinia.zrodlo === "linkedin" ? opinia.tlumaczenie : opinia.tekst}</blockquote>
       <figcaption>
         {opinia.zdjecie ? <img src={opinia.zdjecie.src} alt="" width={44} height={44} loading="lazy" /> : null}
-        <span>{podpisOpinii(opinia)}</span>
+        <span className={styles.podpis}>
+          <span>{podpisOpinii(opinia)}</span>
+          {opinia.zrodlo === "google" ? <Gwiazdki /> : null}
+        </span>
       </figcaption>
       {opinia.zrodlo === "linkedin" ? (
         <details className={styles.oryginal}>
@@ -196,18 +213,19 @@ function Cytat({ opinia, duza = false }: { opinia: Opinia; duza?: boolean }) {
   );
 }
 
-// Referencja otwiera sekcję dużym cytatem (gdy jest wyłączona flagą, otwiera ją pierwsza opinia). Zdanie Marcina stoi już
-// wyżej, w sekcji z liczbami, więc jego opinii tu nie powtarzamy.
+// Opinie o systemach stoją raz, zaraz pod pierwszym ekranem (Fala 1, Master Plan CEO 31.12.2026).
+// Marcin Pietrasik otwiera sekcję dużym cytatem (gdy włączona jest referencja, otwiera ją referencja).
 export function Opinie() {
-  const { opinie, hero } = HOME_V4;
-  const karty = opinie.karty.filter((o) => !o.podpis.startsWith(hero.opinia.autor));
+  const { opinie } = HOME_V4;
+  const karty = opinie.karty;
   const pierwsza = karty.find((o) => o.zrodlo === "referencja") ?? karty[0];
   return (
     <section id="opinie" className={`${styles.sekcja} ${styles.opinie}`} aria-labelledby="opinie-title" data-qa="opinie">
       <div className={styles.ramka}>
         <h2 id="opinie-title">{opinie.h2}</h2>
         <p className={styles.tabliczka} data-qa="opinie-tabliczka">
-          {opinie.tabliczka}.{" "}
+          <Gwiazdki rozmiar={22} />
+          <span>{opinie.tabliczka}</span>{" "}
           <LinkOpinii href={LINKS.googleProfile} tekst={opinie.linkGoogle} dzial="opinie" qa="opinie-wizytowka" className={styles.linkJasny} />
         </p>
         <div className={styles.kolumny}>
@@ -292,9 +310,11 @@ export function Formularz() {
           </h2>
           <p>{linia}</p>
           <p className={styles.stan}>{odpowiedz}</p>
-          <p className={styles.odemnie} data-qa="formularz-osoba">
-            {opis}
-          </p>
+          {/* Zdjęcie przy słowach Bartka (Bartek 30.12): małe, bo duże jest na pierwszym ekranie. Ten sam plik co tam na telefonie. */}
+          <div className={styles.odemnie} data-qa="formularz-osoba">
+            <img src="/strona/bartek-640.webp" alt={HOME_V4.hero.plakatFilmu.alt} width={640} height={800} loading="lazy" />
+            <p>{opis}</p>
+          </div>
         </div>
         <LeadFormLazy />
       </div>

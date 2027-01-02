@@ -1,8 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { KLUCZ_ZGODY_COOKIES, WERSJA_ZGODY_COOKIES } from "../../../lib/consent";
 
-// uwaga Bartka 08.12: Systemy zamiast Działów.
-const POZYCJE = ["Systemy", "Współpraca", "Opinie", "Pytania", "Sprawdź proces", "Blog", "Narzędzia"];
+const POZYCJE_GLOWNE = ["Systemy", "Wdrożenia", "Demo i\u00a0narzędzia", "Ile kosztuje AI", "Porównania", "Blog"];
 
 for (const vp of [
   { width: 390, height: 844 },
@@ -12,12 +11,16 @@ for (const vp of [
   test.describe(`nagłówek ${vp.width}`, () => {
     test.use({ viewport: vp });
 
-    test("ma siedem pozycji z Blogiem i Narzędziami (bez osobnego „Wszystkie systemy”, decyzja Bartka 08.12) i przycisk Umów rozmowę", async ({ page }) => {
+    test("ma 6 pozycji z rozwijanymi listami i przycisk Umów rozmowę", async ({ page }) => {
       await page.goto("/");
       if (telefon) await otworzMenu(page);
-      const lista = page.locator(telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a');
-      await expect(lista).toHaveText(POZYCJE);
-      await expect(lista.filter({ hasText: "Blog" })).toHaveAttribute("href", "/blog");
+      const elementy = page.locator(
+        telefon
+          ? '[data-qa="menu-lista"] > div > div > button, [data-qa="menu-lista"] > div > a'
+          : 'nav[aria-label="Główna nawigacja"] > div > div > button, nav[aria-label="Główna nawigacja"] > div > a',
+      );
+      await expect(elementy).toHaveText(POZYCJE_GLOWNE);
+      await expect(elementy.filter({ hasText: "Blog" })).toHaveAttribute("href", "/blog");
       await expect(page.locator('[data-qa="naglowek-umow"]')).toHaveText("Umów rozmowę");
     });
 
@@ -116,20 +119,13 @@ for (const vp of [
       await expect(page.locator('[data-qa="naglowek-umow"]')).toBeInViewport({ ratio: 1 });
     });
 
-    // Na stronie głównej nagłówek odjeżdża z pierwszym ekranem, więc sprawdzamy sam stan pozycji.
-    test("pozycja menu bieżącej sekcji ma aria-current, inne nie", async ({ page }) => {
-      await page.goto("/");
+    // Na podstronie jej pozycja w menu (albo grupa) dostaje aria-current="page".
+    test("aktywna podstrona podświetla swoją pozycję w menu przez aria-current", async ({ page }) => {
+      await page.goto("/blog");
       const linki = telefon ? '[data-qa="menu-lista"] a' : 'nav[aria-label="Główna nawigacja"] a';
-      for (const [id, nazwa] of [
-        ["systemy", "Systemy"],
-        ["opinie", "Opinie"],
-        ["pytania", "Pytania"],
-      ] as const) {
-        await przewinDo(page, id);
-        await expect(page.locator(`${linki}[aria-current="location"]`)).toHaveText([nazwa]);
-      }
-      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-      await expect(page.locator(`${linki}[aria-current]`)).toHaveCount(0);
+      await expect(page.locator(`${linki}[aria-current="page"]`)).toHaveText(["Blog"]);
+      await page.goto("/porownanie");
+      await expect(page.locator(`${linki}[aria-current="page"]`)).toHaveText(["Porównania"]);
     });
 
     test("przycisk do góry: ukryty na górze, po 1,5 ekranu w prawym dolnym rogu, przewija na początek", async ({
@@ -143,13 +139,17 @@ for (const vp of [
       await expect(przycisk).toHaveAttribute("aria-label", "Przewiń do góry strony");
       await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.2, behavior: "instant" }));
       await expect(przycisk).toBeHidden();
-      await przewinDo(page, "opinie");
+      await przewinDo(page, "pytania");
       if (telefon) {
-        // Audyt 09.12: poniżej 1024 px przycisk nie istnieje (zasłaniał treść nad paskiem mobilnym), a pasek
-        // „Umów rozmowę” zostaje jedyną stałą akcją na dole ekranu.
-        await expect(przycisk).toBeHidden();
+        // Bartek 30.12: na telefonie też ma być powrót na górę. Stoi w pasku obok „Umów rozmowę”, a okrągły przycisk
+        // znika, bo nad paskiem zasłaniał treść (audyt 09.12).
         await expect(page.locator('[data-qa="pasek-mobilny"]')).toHaveAttribute("data-widoczny", "true");
-        expect(await przycisk.evaluate((el) => getComputedStyle(el).display)).toBe("none");
+        await expect(przycisk).toBeHidden();
+        const wPasku = page.locator('[data-qa="pasek-do-gory"]');
+        await expect(wPasku).toBeInViewport({ ratio: 1 });
+        expect((await wPasku.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+        await wPasku.click();
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
         return;
       }
       await expect(przycisk).toBeVisible();
@@ -163,13 +163,23 @@ for (const vp of [
       await expect(przycisk).toBeHidden();
     });
 
+    test("przycisk do góry działa też na podstronie", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await zDecyzjaOCookies(page);
+      await page.goto("/narzedzia/prompty");
+      const przycisk = page.locator(DO_GORY);
+      await expect(przycisk).toBeHidden();
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await expect(przycisk).toBeInViewport({ ratio: 1 });
+      await przycisk.click();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    });
+
     test("przycisk do góry nie zasłania banera cookies", async ({ page }) => {
-      // Na telefonie przycisku nie ma (poniżej 1024 px), więc nie ma czego zasłaniać.
-      test.skip(telefon, "przycisk do góry istnieje od 1024 px");
       await page.goto("/");
       const baner = page.locator('[role="region"].lm-cookie-banner');
       await expect(baner).toBeVisible();
-      await przewinDo(page, "opinie");
+      await przewinDo(page, "pytania");
       const przycisk = page.locator(DO_GORY);
       await expect(przycisk).toBeVisible();
       await expect
@@ -195,7 +205,7 @@ test.describe("przycisk nagłówka a pasek mobilny 390", () => {
     const pasek = page.locator('[data-qa="pasek-mobilny"]');
     await expect(pasek).toHaveAttribute("data-widoczny", "false");
     await expect(przycisk).toBeInViewport();
-    await przewinDo(page, "opinie");
+    await przewinDo(page, "pytania");
     await expect(pasek).toHaveAttribute("data-widoczny", "true");
     await expect(przycisk).not.toBeInViewport();
   });
@@ -204,16 +214,21 @@ test.describe("przycisk nagłówka a pasek mobilny 390", () => {
     await page.setViewportSize({ width: 1023, height: 800 });
     await zDecyzjaOCookies(page);
     await page.goto("/");
-    await przewinDo(page, "opinie");
-    expect(await page.locator(DO_GORY).evaluate((el) => getComputedStyle(el).display)).toBe("none");
+    await przewinDo(page, "pytania");
+    await expect(page.locator(DO_GORY)).toHaveCSS("display", "none");
+    // Pasek z menu wraca dopiero od 1024 px, więc na tablecie nie ma dwóch „Umów rozmowę” naraz.
+    await page.evaluate(() => window.scrollBy({ top: -300, behavior: "instant" }));
+    await expect(page.locator('[data-qa="pasek-mobilny"]')).toHaveAttribute("data-widoczny", "true");
+    await expect(page.locator('[data-qa="naglowek-umow"]')).not.toBeInViewport();
   });
 });
 
-// Siedem pozycji menu z przyciskiem w jednym rzędzie: próg przejścia na menu telefonu to 1240 px.
-test("menu mieści się w jednym rzędzie tuż nad progiem i chowa się pod nim", async ({ page }) => {
+// Sześć pozycji menu z przyciskiem w jednym rzędzie: próg przejścia na menu telefonu to 1024 px.
+test("menu mieści się w jednym rzędzie na 1024-1440 px i chowa się pod progiem", async ({ page }) => {
   for (const [szerokosc, widoczne] of [
-    [1241, true],
-    [1240, false],
+    [1440, true],
+    [1024, true],
+    [1023, false],
   ] as const) {
     await page.setViewportSize({ width: szerokosc, height: 800 });
     await page.goto("/o-nas");
@@ -222,17 +237,31 @@ test("menu mieści się w jednym rzędzie tuż nad progiem i chowa się pod nim"
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     if (!widoczne) continue;
     const [n, l] = await Promise.all([nav.boundingBox(), page.getByRole("link", { name: /strona główna$/ }).first().boundingBox()]);
-    expect(n?.x ?? 0).toBeGreaterThan((l?.x ?? 0) + (l?.width ?? 0) + 16);
+    expect(n?.x ?? 0).toBeGreaterThan((l?.x ?? 0) + (l?.width ?? 0) + 12);
   }
 });
 
-test.describe("indeks systemów poza nagłówkiem", () => {
+test.describe("rozwijane listy w nagłówku i indeks systemów", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  // Decyzja Bartka 08.12: nagłówek ma samo „Systemy”, a link do /systemy stoi w sekcji Systemy i w stopce.
-  test("link do /systemy jest w sekcji Systemy i w stopce, a nie w nagłówku", async ({ page }) => {
+  test("dropdown Systemy otwiera się po kliknięciu, pokazuje 6 pozycji i zamyka po Escape", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('nav[aria-label="Główna nawigacja"] a[href="/systemy"]')).toHaveCount(0);
+    const trigger = page.locator('nav[aria-label="Główna nawigacja"] button', { hasText: "Systemy" });
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await trigger.click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    const menu = page.locator('nav[aria-label="Główna nawigacja"] [role="menu"][aria-label="Systemy"]');
+    await expect(menu).toBeVisible();
+    await expect(menu.locator("a")).toHaveText([
+      "Logistyka",
+      "Operacje",
+      "Sprzedaż",
+      "Recepcja",
+      "Marketing",
+      "Wszystkie systemy",
+    ]);
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
     await expect(page.locator('#systemy a[href="/systemy"]')).toHaveText("Zobacz wszystkie systemy");
     await expect(page.locator('footer a[href="/systemy"]')).toHaveText("Wszystkie systemy");
   });

@@ -57,6 +57,8 @@ export type MetadataZgloszenia = {
   zgody: readonly ZgodaWpis[];
   /** Pierwsza ścieżka w karcie (np. `/blog/ile-kosztuje-...`): skąd w serwisie przyszedł lead. Bez nowej kolumny, w istniejącym JSON. */
   strona_wejscia: string | null;
+  /** Opcjonalna odpowiedź klienta z pola „Skąd o nas wiesz?” (Fala 1, 31.12.2026). */
+  skad_wiedza: string | null;
 };
 
 export type MetadataOceny = {
@@ -197,6 +199,7 @@ export function zbudujMetadata(
     user_agent: userAgent.slice(0, 120),
     zgody: zbudujZgody(zgloszenie, terazIso),
     strona_wejscia: zgloszenie.stronaWejscia,
+    skad_wiedza: zgloszenie.rodzaj === "zgloszenie" ? zgloszenie.kontakt.skad : null,
   };
 }
 
@@ -307,6 +310,10 @@ export function zbudujSzanse(
       metadata,
     };
   }
+  const notatki = [
+    decyzja.trasa === "duza_firma" ? "duża firma, odpowiedź Bartka mailem bez kalendarza" : null,
+    zgloszenie.kontakt.skad !== null ? `Skąd o nas wie: ${zgloszenie.kontakt.skad}` : null,
+  ].filter((n): n is string => n !== null);
   return {
     tenant_id: TENANT_ID,
     company_id: companyId,
@@ -316,7 +323,7 @@ export function zbudujSzanse(
     stage: "formularz",
     source,
     next_step: decyzja.trasa === "odsiew" ? NASTEPNY_KROK : NASTEPNE_KROKI[decyzja.trasa],
-    notes: decyzja.trasa === "duza_firma" ? "duża firma, odpowiedź Bartka mailem bez kalendarza" : null,
+    notes: notatki.length > 0 ? notatki.join(" · ") : null,
     metadata,
   };
 }

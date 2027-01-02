@@ -26,10 +26,10 @@ const SUROWE = {
   skrot: {
     naglowek: "W skrócie",
     punkty: [
-      { id: "czas", haslo: "Czas", tekst: "U klienta z branży recyklingu pierwszy etap ruszył po 20 dniach, a po 22 mieli dostęp pracownicy." },
+      { id: "czas", haslo: "Czas", tekst: "U klienta z branży recyklingu pierwszy etap ruszył po 20 dniach od podpisu zamówienia (15 dni budowy), a po 22 dniach mieli dostęp pracownicy." },
       { id: "model-ai", haslo: "Model AI", tekst: "Dobieramy go do zadania, a później można go zmienić." },
       { id: "dane", haslo: "Dane", tekst: "System działa w Unii Europejskiej, a na życzenie w chmurze Twojej firmy." },
-      { id: "programy", haslo: "Programy", tekst: "Trans.eu, e-Zamówienia, Medfile i Microsoft 365." },
+      { id: "programy", haslo: "Programy", tekst: "Trans.eu, e-Zamówienia i Microsoft 365 działają u klientów. Subiekt GT i Comarch ERP Optima są sprawdzone na wersji testowej." },
     ],
   },
   czas: {
@@ -37,7 +37,7 @@ const SUROWE = {
     wstep: "Klient z branży recyklingu, pierwszy etap systemu, listopad 2026:",
     os: [
       { dzien: "Dzień 0", tekst: "Podpisane zamówienie" },
-      { dzien: "Dzień 20", tekst: "Pierwszy etap uruchomiony" },
+      { dzien: "Dzień 20", tekst: "Pierwszy etap uruchomiony (15 dni budowy)" },
       { dzien: "Dzień 22", tekst: "Pracownicy mają dostęp" },
     ],
     akapity: [
@@ -86,7 +86,6 @@ const SUROWE = {
     karty: [
       { nazwa: "Trans.eu", rodzaj: "Giełda transportowa", tekst: "System wystawia ładunki firmy spedycyjnej.", stan: "Uruchomione u klienta", dziala: true },
       { nazwa: "e-Zamówienia", rodzaj: "Platforma zamówień publicznych", tekst: "System czyta ogłoszenia i dokumenty przetargów.", stan: "Uruchomione u klienta", dziala: true },
-      { nazwa: "Medfile", rodzaj: "Program dla gabinetów i poradni", tekst: "Agent głosowy umawia wizyty w kalendarzu.", stan: "Zbudowane, czeka na start", dziala: false },
       { nazwa: "Microsoft 365", rodzaj: "Dokumenty w SharePoincie", tekst: "System zapisuje pisma w bibliotece firmy.", stan: "Uruchomione u klienta", dziala: true },
       { nazwa: "inFakt", rodzaj: "Faktury i księgowość", tekst: "System codziennie porównuje faktury z panelem firmy.", stan: "Działa w naszej firmie", dziala: true },
       { nazwa: "Subiekt GT", rodzaj: "Sprzedaż i magazyn", tekst: "Zamówienie z maila albo PDF wchodzi do programu przez plik importu jako zamówienie od klienta.", stan: "Sprawdzone na wersji testowej", dziala: false },

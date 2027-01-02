@@ -40,10 +40,10 @@
   outline-offset: 3px;
 }
 
-/* Poniżej 1024 px przycisk nie istnieje: stał nad paskiem mobilnym i zasłaniał treść (audyt 09.12). Na telefonie
-   i tablecie wystarcza przewijanie palcem oraz „Umów rozmowę” w pasku. */
+/* Nad paskiem mobilnym przycisk zasłaniał treść (audyt 09.12), więc przy widocznym pasku strzałka stoi w samym pasku.
+   Na podstronach paska nie ma i przycisk działa też na telefonie (Bartek 30.12). */
 @media (max-width: 1023px) {
-  .przycisk {
+  :global(body):has([data-qa="pasek-mobilny"][data-widoczny="true"]) .przycisk {
     display: none;
   }
 }

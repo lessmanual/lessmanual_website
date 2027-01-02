@@ -26,7 +26,18 @@ describe("parsujZgloszenie", () => {
       expect(wynik.wartosc.kontakt.email).toBe("jan@kowalski-logistyka.pl");
       expect(wynik.wartosc.kontakt.strona).toBe("https://kowalski-logistyka.pl");
       expect(wynik.wartosc.kontakt.telefon).toBeNull();
+      expect(wynik.wartosc.kontakt.skad).toBeNull();
     }
+  });
+
+  it("przyjmuje opcjonalne pole „Skąd o nas wiesz?” i odrzuca za długi wpis", () => {
+    const ok = parsujZgloszenie(poprawneZgloszenie({ kontakt: { ...KONTAKT_PRZYKLADOWY, skad: "  Z polecenia od Dawida  " } }));
+    expect(ok.ok).toBe(true);
+    if (ok.ok && ok.wartosc.rodzaj === "zgloszenie") {
+      expect(ok.wartosc.kontakt.skad).toBe("Z polecenia od Dawida");
+    }
+    const zaDlugie = parsujZgloszenie(poprawneZgloszenie({ kontakt: { ...KONTAKT_PRZYKLADOWY, skad: "x".repeat(201) } }));
+    expect(zaDlugie.ok).toBe(false);
   });
 
   it("odrzuca zgłoszenie bez zgody, bo zapis danych osobowych wymaga zgody z ekranu kontaktowego", () => {

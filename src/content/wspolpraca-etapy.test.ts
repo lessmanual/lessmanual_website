@@ -10,13 +10,12 @@ describe("etapy Współpracy", () => {
 });
 
 describe("liczby dowodu", () => {
-  it("9 systemów u jednego klienta od grudnia 2025 (decyzja Bartka 08.12), bez osobnej liczby systemów w budowie", () => {
-    const [systemy, firmy] = bezTwardychSpacji(HOME_V4.wspolpraca.dowod);
+  it("8 systemów u jednego klienta w dwóch spółkach i 330 dokumentów PZ (Katalog Prawdy CSO 31.12.2026)", () => {
+    const [systemy, dokumenty] = bezTwardychSpacji(HOME_V4.wspolpraca.dowod);
     expect(HOME_V4.wspolpraca.dowod).toHaveLength(2);
-    expect(systemy.liczba).toBe("9");
-    expect(systemy.podpis).toBe("systemów uruchomiliśmy u jednego klienta od grudnia 2025");
-    expect(firmy.liczba).toBe("8");
-    // 9 to łącznie, więc „2 kolejne” obok 9 czytelnik doda do 11: zakaz.
+    expect(systemy.liczba).toBe("8");
+    expect(systemy.podpis).toBe("systemów uruchomiliśmy u jednego klienta w dwóch spółkach od grudnia 2025");
+    expect(dokumenty.liczba).toBe("330");
     expect(JSON.stringify(HOME_V4.wspolpraca.dowod)).not.toMatch(/w budowie|kolejne/i);
   });
 });

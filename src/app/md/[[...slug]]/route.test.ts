@@ -19,12 +19,17 @@ describe("Markdown route cache headers", () => {
   });
 
   it.each([
-    "odczyt-dokumentow",
-    "okazje-sprzedazowe-i-przetargi",
-    "panel-firmy",
-    "tresci-sklepu-pod-google",
-  ])("serves the Markdown variant for system %s", async (systemSlug) => {
-    const response = await fetchMarkdown(["systemy", systemSlug]);
+    ["systemy", "logistyka"],
+    ["systemy", "operacje"],
+    ["systemy", "sprzedaz"],
+    ["systemy", "recepcja"],
+    ["systemy", "marketing"],
+    ["systemy", "logistyka", "odczyt-dokumentow"],
+    ["systemy", "sprzedaz", "okazje-sprzedazowe-i-przetargi"],
+    ["systemy", "operacje", "panel-firmy"],
+    ["systemy", "marketing", "tresci-sklepu-pod-google"],
+  ])("serves the Markdown variant for %s/%s", async (...segments) => {
+    const response = await fetchMarkdown(segments);
 
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("text/markdown");

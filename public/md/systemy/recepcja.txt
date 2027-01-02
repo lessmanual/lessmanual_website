@@ -1,0 +1,96 @@
+# AI recepcja i obsługa telefonów dla firm | LessManual
+
+> System AI dla recepcji odbiera powtarzalne pytania z telefonu i maila, sprawdza wolne terminy i przekazuje trudne sprawy zespołowi.
+
+> Source: https://www.lessmanual.ai/systemy/recepcja
+> Generated: 2027-01-02T10:02:56.566Z
+
+---
+
+Zbudujemy na Twoich danych
+
+Opis procesu, integracji i ograniczeń; zero udawanych liczb z produkcji
+
+# AI recepcja i obsługa zapytań: telefony, maile i umawianie terminów
+
+System AI dla recepcji odbiera powtarzalne pytania z maila i telefonu, sprawdza wolne terminy w kalendarzu firmy i przekazuje trudne sprawy od razu do właściwej osoby. Budujemy go pod Twoje reguły i cennik, na Twoich danych. System nie udziela porad prawnych ani medycznych i nie zmyśla terminów.
+
+[Porozmawiaj o recepcji AI](https://www.lessmanual.ai/?system=recepcja#formularz)
+
+[Ile kosztuje system AI?](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+## Jak zmienia się praca w dziale Recepcja
+
+### Przed wdrożeniem
+
+-   Gdy linia jest zajęta albo klient dzwoni po godzinach pracy, połączenie przepada i dzwoni do konkurencji.
+-   Recepcja albo biuro odpowiada dziesiątki razy dziennie na te same pytania o cennik, dojazd i wolne terminy.
+-   Po rozmowie telefonicznej brakuje notatki, o co klient pytał i kto ma oddzwonić.
+
+### Po wdrożeniu
+
+-   Agent głosowy lub asystent mailowy odpowiada od razu po polsku według aktualnego cennika i zasad firmy.
+-   System sprawdza wolne okienka w kalendarzu, zbiera dane do kontaktu i zapisuje propozycję terminu.
+-   Nietypowe reklamacje, prośby o wyjątki i pytania spoza bazy wiedzy trafiają od razu do pracownika z krótkim podsumowaniem.
+
+## Moduły i integracje w tym dziale
+
+-   Zbudujemy na Twoich danych
+
+    ### Agent głosowy AI
+
+    Odbiera telefony po polsku przy zajętej linii lub po godzinach pracy, odpowiada z bazy wiedzy i zapisuje termin albo oddzwonienie.
+
+    [Zobacz szczegóły modułu](https://www.lessmanual.ai/systemy/recepcja/agent-glosowy-ai-recepcja)
+
+## Powiązane wdrożenia i materiały
+
+-   Porównanie
+
+    ### System AI na miarę czy gotowy chatbot: co wybrać dla firmy 10-100 osób?
+
+    Kiedy wystarczy prosty gotowy chatbot w abonamencie, a kiedy potrzebujesz integracji z kalendarzem i programami firmy.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/porownanie/system-ai-na-miare-czy-gotowy-chatbot)
+-   Artykuł
+
+    ### Automatyzacja obsługi klienta: 5 procesów, od których warto zacząć
+
+    Praktyczny przegląd zapytań, które da się odciążyć bez pogorszenia kontaktu z klientem.
+
+    [Przeczytaj materiał](https://www.lessmanual.ai/blog/automatyzacja-obslugi-klienta-5-procesow)
+
+## Najczęstsze pytania
+
+Czy klient usłyszy, że rozmawia z systemem AI?
+
+Tak. Stawiamy na pełną przejrzystość: rozmówca od początku wie, że łączy się z asystentem głosowym firmy, i w każdej chwili może poprosić o kontakt z człowiekiem.
+
+Czy agent głosowy zastąpi całą recepcję?
+
+Nie. Przejmuje powtarzalne pytania, połączenia przy zajętej linii i godziny poza pracą biura. Złożone rozmowy, reklamacje i sprzedaż zostają po stronie Twojego zespołu.
+
+Jak dbacie o to, żeby system nie obiecał klientowi złej ceny albo nieistniejącego terminu?
+
+Agent odpowiada wyłącznie z zatwierdzonej bazy wiedzy i sprawdza prawdziwy kalendarz. Jeśli nie ma odpowiedzi w materiałach firmy, nie zgaduje, tylko zapisuje prośbę o oddzwonienie.
+
+Czy można najpierw przetestować recepcję AI bez ryzyka?
+
+Tak. Możemy zacząć od dwutygodniowego pilota na ograniczonym zestawie pytań i testowym numerze, zanim podłączysz system pod główną linię firmy.
+
+## Chcesz sprawdzić, jak to zadziała u Ciebie?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.
+
+[Porozmawiaj o recepcji AI](https://www.lessmanual.ai/?system=recepcja#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem (45 minut, przy Mapie AI lub pilocie 30 minut). Przed nią wypełniasz 7 krótkich pytań, około 2 minut.
+
+## Wszystkie działy
+
+-   [Logistyka](https://www.lessmanual.ai/systemy/logistyka)
+-   [Operacje](https://www.lessmanual.ai/systemy/operacje)
+-   [Sprzedaż](https://www.lessmanual.ai/systemy/sprzedaz)
+-   [Marketing](https://www.lessmanual.ai/systemy/marketing)
+
+[Wszystkie systemy](https://www.lessmanual.ai/systemy)

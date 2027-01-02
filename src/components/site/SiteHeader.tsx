@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { NaglowekWraca } from "./NaglowekWraca";
 import { SiteHeaderMenu } from "./SiteHeaderMenu";
 import { SiteHeaderLinki } from "./SiteHeaderLinki";
 import { LINKS } from "@/content/site";
@@ -13,12 +14,13 @@ export function SiteHeader({ naZdjeciu = false }: { naZdjeciu?: boolean }) {
   const { nav } = HOME_V4;
   return (
     <header className={naZdjeciu ? `${styles.naglowek} ${styles.naZdjeciu}` : styles.naglowek} data-qa="naglowek">
+      {naZdjeciu ? <NaglowekWraca /> : null}
       <div className={styles.gora}>
         <Link href="/" className={styles.logo} aria-label="LessManual.ai, strona główna">
           <Logo height={30} variant="dark" />
         </Link>
         <nav className={styles.linki} aria-label="Główna nawigacja">
-          <SiteHeaderLinki className={styles.link} />
+          <SiteHeaderLinki wariant="desktop" />
         </nav>
         <a href={LINKS.form} className={styles.goraCta} data-qa="naglowek-umow">
           {nav.przycisk}
@@ -33,7 +35,7 @@ export function SiteHeader({ naZdjeciu = false }: { naZdjeciu?: boolean }) {
             }
           >
             <nav aria-label="Menu na telefonie" data-qa="menu-lista">
-              <SiteHeaderLinki className={styles.linkMenu} />
+              <SiteHeaderLinki wariant="mobile" />
             </nav>
           </SiteHeaderMenu>
         </div>

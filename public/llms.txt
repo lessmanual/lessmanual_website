@@ -22,10 +22,10 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 ## Przykłady systemów, które już pracują
 
-- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/odczyt-dokumentow): 325 dokumentów przyjęcia wpisanych od kwietnia do grudnia 2026 (zakład recyklingu).
-- [System, który codziennie szuka okazji sprzedażowych dla handlowców](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi): w tygodniu od 19 do 26 października handlowcy dostali 62 tematy, w kolejnym ocenili 11 z 13 sygnałów od firm jako trafne (firma recyklingowa).
-- [Panel firmy: system, który pokazuje pracę wszystkich botów](https://www.lessmanual.ai/systemy/panel-firmy): w pierwszym tygodniu panel pokazał 38 spraw przekazanych handlowcom, a przy 8 trwa już przygotowanie oferty (firma recyklingowa).
-- [System, który pisze poradniki i rankingi produktów sklepu](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google): artykuły opublikowane w 2026 roku dały 2 906 kliknięć z Google (sklep z oświetleniem LED).
+- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow): 330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026 (zakład recyklingu); u klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
+- [System, który codziennie szuka okazji sprzedażowych dla handlowców](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi): od 12 października do 11 grudnia 2026 system dał handlowcom 967 firm z powodem do rozmowy, a ponad 50 osób pracuje na nich w jednym panelu; podobny bot szuka przetargów i sygnałów dla zakładu recyklingu (182 sygnały z firm od 19.10.2026 i 96 przetargów od 4.09.2026).
+- [Panel firmy: system, który pokazuje pracę wszystkich botów](https://www.lessmanual.ai/systemy/operacje/panel-firmy): 310 spraw w jednym panelu handlowców (29.09-29.12.2026), w tym 57 kontaktów podjętych i 40 próśb o ofertę (zakład recyklingu).
+- [System, który pisze poradniki i rankingi produktów sklepu](https://www.lessmanual.ai/systemy/marketing/tresci-sklepu-pod-google): wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach z oświetleniem LED).
 
 ## Gwarancja efektu i wolność wyjścia
 
@@ -44,7 +44,7 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 ## Jak zacząć
 
 - Formularz (7 krótkich pytań; zależnie od odpowiedzi termin rozmowy albo odpowiedź mailem): https://www.lessmanual.ai/#formularz
-- Ocena jednego procesu, bez opłat, wynik od razu (opis jednej pracy i cztery pytania: ile osób, ile godzin tygodniowo, w jakich programach, gdzie musi zostać człowiek; werdykt: AI przejmie, częściowo albo nie warto): https://ocena.lessmanual.ai
+- Ocena jednego procesu, bez opłat, wynik od razu (opis jednej pracy i cztery pytania: ile osób, ile godzin tygodniowo, w jakich programach, gdzie musi zostać człowiek; werdykt: AI przejmie, częściowo albo nie warto): https://www.lessmanual.ai/narzedzia/ocena
 - Jak samemu sprawdzić, czy proces da się oddać AI: https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai
 - Jak pracujemy (po jakim czasie system zaczyna pracować, jaki ma model AI, gdzie są dane i z jakimi programami się łączy): https://www.lessmanual.ai/jak-pracujemy
 - Email: kontakt@lessmanual.ai
@@ -54,10 +54,42 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 - [Strona główna](https://www.lessmanual.ai/)
 - [Systemy](https://www.lessmanual.ai/systemy)
-- [Odczyt dokumentów](https://www.lessmanual.ai/systemy/odczyt-dokumentow)
-- [Okazje sprzedażowe i przetargi](https://www.lessmanual.ai/systemy/okazje-sprzedazowe-i-przetargi)
-- [Panel firmy](https://www.lessmanual.ai/systemy/panel-firmy)
-- [Treści sklepu pod Google](https://www.lessmanual.ai/systemy/tresci-sklepu-pod-google)
+- [Logistyka](https://www.lessmanual.ai/systemy/logistyka)
+- [Operacje](https://www.lessmanual.ai/systemy/operacje)
+- [Sprzedaż](https://www.lessmanual.ai/systemy/sprzedaz)
+- [Recepcja](https://www.lessmanual.ai/systemy/recepcja)
+- [Marketing](https://www.lessmanual.ai/systemy/marketing)
+- [Odczyt dokumentów](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow)
+- [Awizacja przywozów](https://www.lessmanual.ai/systemy/logistyka/awizacja-przywozow)
+- [Giełdy transportowe TIMOCOM i Trans.eu](https://www.lessmanual.ai/systemy/logistyka/gieldy-transportowe-timocom-transeu)
+- [Zamówienia z maili do Subiekt GT](https://www.lessmanual.ai/systemy/operacje/zamowienia-z-maili-subiekt-gt)
+- [Integracja Comarch ERP Optima](https://www.lessmanual.ai/systemy/operacje/integracja-comarch-optima)
+- [Integracja enova365](https://www.lessmanual.ai/systemy/operacje/integracja-enova365)
+- [Archiwum korespondencji](https://www.lessmanual.ai/systemy/operacje/archiwum-korespondencji)
+- [Panel firmy](https://www.lessmanual.ai/systemy/operacje/panel-firmy)
+- [Okazje sprzedażowe i przetargi](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi)
+- [Transkrypcja spotkań i notatki do CRM](https://www.lessmanual.ai/systemy/sprzedaz/transkrypcja-spotkan-i-notatki-do-crm)
+- [Automatyzacja ofert B2B](https://www.lessmanual.ai/systemy/sprzedaz/automatyzacja-ofert-b2b)
+- [Agent głosowy AI w recepcji](https://www.lessmanual.ai/systemy/recepcja/agent-glosowy-ai-recepcja)
+- [Treści sklepu pod Google](https://www.lessmanual.ai/systemy/marketing/tresci-sklepu-pod-google)
+- [Ile kosztuje system AI](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+- [Wdrożenia](https://www.lessmanual.ai/wdrozenia)
+- [Wyszukiwarka firm B2B dla ponad 50 handlowców (klient pod NDA)](https://www.lessmanual.ai/wdrozenia/wyszukiwarka-firm-dla-50-handlowcow)
+- [Odczyt dokumentów i przywozy w zakładzie recyklingu](https://www.lessmanual.ai/wdrozenia/odczyt-dokumentow-i-przywozy-recykling)
+- [Automatyzacja spedycji TIMOCOM i Trans.eu](https://www.lessmanual.ai/wdrozenia/automatyzacja-spedycji-timocom-trans-eu)
+- [Panel spraw i przetargów dla handlowców](https://www.lessmanual.ai/wdrozenia/panel-spraw-i-przetargow-dla-handlowcow)
+- [Od jednego procesu do 8 systemów w rok](https://www.lessmanual.ai/wdrozenia/od-jednego-procesu-do-8-systemow-recykling)
+- [Treści SEO dla sklepu LED w Google](https://www.lessmanual.ai/wdrozenia/tresci-seo-sklep-led-google)
+- [Agent treści SEO dla agencji](https://www.lessmanual.ai/wdrozenia/agent-tresci-seo-agencja)
+- [AI-OS: jak pracujemy codziennie](https://www.lessmanual.ai/ai-os-jak-pracujemy-codziennie)
+- [Porównania rozwiązań](https://www.lessmanual.ai/porownanie)
+- [System AI na miarę czy gotowy chatbot](https://www.lessmanual.ai/porownanie/system-ai-na-miare-czy-gotowy-chatbot)
+- [Agencja AI czy własny programista](https://www.lessmanual.ai/porownanie/agencja-ai-czy-wlasny-programista)
+- [Agent AI czy klasyczna automatyzacja](https://www.lessmanual.ai/porownanie/agent-ai-czy-klasyczna-automatyzacja)
+- [Automatyzacja AI czy zatrudnienie pracownika](https://www.lessmanual.ai/porownanie/automatyzacja-ai-czy-zatrudnienie-pracownika)
+- [Kalkulator zwrotu z automatyzacji AI](https://www.lessmanual.ai/narzedzia/kalkulator-zwrotu)
+- [Ocena procesu bez maila](https://www.lessmanual.ai/narzedzia/ocena)
+- [Klikalne demo systemów AI](https://www.lessmanual.ai/demo)
 - [Jak pracujemy: czas wdrożenia, model AI, dane i programy](https://www.lessmanual.ai/jak-pracujemy)
 - [Kim jesteśmy](https://www.lessmanual.ai/o-nas)
 - [Jak sprawdzić, czy proces w firmie da się oddać AI](https://www.lessmanual.ai/czy-proces-nadaje-sie-do-ai)

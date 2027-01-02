@@ -1,0 +1,100 @@
+# Panel firmy: kontrola systemów AI i spraw | LessManual
+
+> Jeden panel dla właściciela: status wszystkich spraw, odpowiedzialne osoby i tygodniowe podsumowanie. 310 spraw u klienta w IV kw. 2026.
+
+> Source: https://www.lessmanual.ai/systemy/operacje/panel-firmy
+> Generated: 2027-01-02T10:02:57.944Z
+
+---
+
+Działa u klientów
+
+Zakład recyklingu: 310 spraw w jednym panelu (29.09 - 29.12.2026)
+
+# Panel firmy: wyniki wszystkich systemów i spraw w jednym widoku
+
+Panel firmy zbiera w jednym miejscu sprawy ze wszystkich działających automatyzacji, pokazuje osobę odpowiedzialną oraz aktualny status każdej z nich. U klienta w branży przemysłowej od końca września do grudnia 2026 panel zebrał 310 spraw, w tym 40 na etapie prośby o ofertę. Co tydzień właściciel dostaje gotowe podsumowanie.
+
+[Porozmawiaj o panelu firmy](https://www.lessmanual.ai/?system=panel-firmy#formularz)
+
+[Ile kosztuje system AI?](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+## Co dziś zabiera czas
+
+Gdy w firmie pracuje kilka automatyzacji albo źródeł zapytań, każda wysyła wyniki w inne miejsce. Właściciel nie wie, ile spraw faktycznie trafiło do zespołu, co zostało podjęte, a co leży bez odpowiedzi od dwóch tygodni.
+
+## Jak działa krok po kroku
+
+1.  Każdy podłączony system (np. przetargi, sygnały z firm, kampanie mailowe, dokumenty) zapisuje nowe sprawy w jednej wspólnej bazie.
+2.  Sprawa od razu dostaje właściciela w zespole i czytelny status: czeka na ocenę, kontakt podjęty, prośba o ofertę lub odrzucona z powodem.
+3.  Pracownik zmienia status jednym kliknięciem bez przepisywania danych do dodatkowych tabelek.
+4.  Właściciel w każdej chwili widzi stan firmy na jednym ekranie, a raz w tygodniu dostaje gotowe podsumowanie zmian.
+
+## Integracje, ograniczenia i granice systemu
+
+### Integracje i formaty danych
+
+-   Wszystkie systemy AI zbudowane przez LessManual w Twojej firmie
+-   Cotygodniowe raporty mailowe dla właściciela lub zarządu
+-   Możliwość eksportu zestawień do arkuszy lub połączenia z firmowym CRM
+
+### Warunki i ograniczenia
+
+-   Panel ma największy sens, gdy w firmie działają przynajmniej dwa procesy lub źródła spraw; u naszego klienta powstał jako kolejny etap po pierwszych systemach.
+-   Panel pokazuje to, co zespół w nim zaznacza: wymaga prostego nawyku oznaczania statusu sprawy przez pracowników.
+
+### Czego ten system nie zrobi
+
+-   Nie zmusi zespołu do oddzwonienia do klienta, ale od razu pokaże, które sprawy czekają na reakcję.
+-   Nie zastępuje pełnego programu księgowego ani magazynowego ERP.
+-   Nie wymyśla kwot wygranych ofert, dopóki handlowiec albo system fakturujący ich nie wpisze.
+
+## Sprawdzone liczby z produkcji
+
+-   310 spraw
+
+    zebranych w jednym panelu (57 kontaktów podjętych, 40 próśb o ofertę, 123 odrzucone z powodem)
+
+    Zakład recyklingu (3 handlowców + zarząd) · 29.09 - 29.12.2026
+
+
+## Zobacz w praktyce
+
+Case study
+
+### 310 spraw sprzedażowych w 3 miesiące: przetargi i sygnały w przemyśle
+
+Zobacz, jak panel firmy spina kilka systemów w jeden widok dla właściciela.
+
+[Przejdź do materiału](https://www.lessmanual.ai/wdrozenia/panel-spraw-i-przetargow-dla-handlowcow)
+
+## Najczęstsze pytania
+
+Czy warto zaczynać współpracę od samego panelu firmy?
+
+Zwykle lepiej najpierw uruchomić jeden lub dwa konkretne systemy, które dostarczają sprawy lub przetwarzają dokumenty, a potem spiąć je w panelu. Tak zrobiliśmy w zakładzie recyklingu.
+
+Czy panel pokazuje tylko ogólne słupki, czy konkretne sprawy?
+
+Pokazuje konkretne firmy, źródło sprawy, osobę odpowiedzialną i powód odrzucenia, więc od razu widać, co działa, a co poprawić.
+
+Czy pracownicy widzą tylko swoje sprawy, czy całą firmę?
+
+Uprawnienia ustawiamy tak, jak chcesz: właściciel widzi całość, a pracownik może widzieć wyłącznie swój dział albo swoje sprawy.
+
+## Chcesz sprawdzić, jak to zadziała u Ciebie?
+
+Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.
+
+[Porozmawiaj o panelu firmy](https://www.lessmanual.ai/?system=panel-firmy#formularz)
+
+Pierwszy krok to rozmowa z Bartkiem (45 minut, przy Mapie AI lub pilocie 30 minut). Przed nią wypełniasz 7 krótkich pytań, około 2 minut.
+
+## Inne moduły w tym dziale: Operacje
+
+-   [Zamówienia do Subiekt GT / nexo](https://www.lessmanual.ai/systemy/operacje/zamowienia-z-maili-subiekt-gt)
+-   [Integracja Comarch ERP Optima](https://www.lessmanual.ai/systemy/operacje/integracja-comarch-optima)
+-   [Integracja z enova365](https://www.lessmanual.ai/systemy/operacje/integracja-enova365)
+-   [Archiwum korespondencji i pism](https://www.lessmanual.ai/systemy/operacje/archiwum-korespondencji)
+
+[Wróć do działu Operacje](https://www.lessmanual.ai/systemy/operacje)
