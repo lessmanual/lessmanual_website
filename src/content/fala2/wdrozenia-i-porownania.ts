@@ -1,8 +1,9 @@
-// Warstwa danych Fali 2: 6 prawdziwych Case Studies (/wdrozenia), strona naszego AI-OS
+// Warstwa danych Fali 2: 7 prawdziwych Case Studies (/wdrozenia), strona naszego AI-OS
 // (/ai-os-jak-pracujemy-codziennie) oraz 4 uczciwe porównania „X vs Y” (/porownanie).
-// Źródła faktów: materialy/cto/strona-2027/fala1-cso/01-katalog-prawdy.md (stan 29-31.12.2026)
+// Źródła faktów: materialy/cto/strona-2027/fala1-cso/01-katalog-prawdy.md (stan 02.01.2027,
+// w tym pisemna zgoda Arka z 15.12.2026 na anonimowe dane 967 firm / 50+ osób bez nazwy i branży)
 // oraz materialy/cto/strona-2027/fala1-cmo/01-mapa-intencji-fala2.md.
-// Przed pisemną zgodą klientów opisujemy wyłącznie branżę i zweryfikowane liczby produkcyjne.
+// Przed pisemną zgodą klientów opisujemy wyłącznie branżę i zweryfikowane liczby produkcyjne (lub NDA).
 
 import { SITE_URL } from "@/content/site";
 import { utwardz } from "@/lib/twarde-spacje";
@@ -177,13 +178,13 @@ export type PorownanieItem = {
 export const WDROZENIA_INDEX_RAW = {
   path: "/wdrozenia",
   url: `${SITE_URL}/wdrozenia`,
-  metaTitle: "Wdrożenia systemów AI: 6 przykładów z produkcji | LessManual",
+  metaTitle: "Wdrożenia systemów AI: 7 przykładów z produkcji | LessManual",
   metaDescription:
-    "Sześć prawdziwych wdrożeń AI u polskich klientów: dokumenty PZ i przywozy, spedycja TIMOCOM, przetargi B2B oraz treści SEO z twardymi liczbami.",
+    "Siedem prawdziwych wdrożeń AI: wyszukiwarka 967 firm dla 50+ handlowców (NDA), dokumenty PZ, spedycja TIMOCOM, przetargi B2B oraz treści SEO.",
   okruszek: "Wdrożenia",
   etykietaPrawdy: "Działa u klientów" as const,
   h1: "Wdrożenia systemów AI, które pracują w firmach na co dzień",
-  lead: "Pokazujemy wyłącznie systemy uruchomione na produkcji u naszych klientów bezpośrednich, ze zweryfikowanymi liczbami z 2026 roku i uczciwą listą ograniczeń. Nazwy firm publikujemy dopiero po pisemnej zgodzie właścicieli, dlatego poniżej widzisz branżę, mechanizm i fakty.",
+  lead: "Pokazujemy wyłącznie systemy uruchomione na produkcji ze zweryfikowanymi liczbami z 2026 roku i uczciwą listą ograniczeń. Nazwy firm publikujemy dopiero po pisemnej zgodzie właścicieli, a wdrożenie objęte umową NDA opisujemy wyłącznie anonimowo, bez nazwy i branży klienta.",
   zasadaNaglowek: "Jak czytać te liczby",
   zasadaTekst:
     "Przy każdym wdrożeniu podajemy dokładny okres pomiaru i piszemy wprost, czego system nie robi. Nie dopisujemy szacowanych godzin oszczędności, jeśli klient nie zmierzył wcześniej ręcznego czasu pracy.",
@@ -212,6 +213,92 @@ export const POROWNANIE_INDEX_RAW = {
 };
 
 const CASE_STUDIES_RAW: readonly Omit<CaseStudyItem, "path" | "url">[] = [
+  {
+    slug: "wyszukiwarka-firm-dla-50-handlowcow",
+    metaTitle: "Wyszukiwarka firm B2B: 967 firm dla 50+ osób | LessManual",
+    metaDescription:
+      "Codzienna wyszukiwarka firm B2B u klienta pod NDA: 967 firm z powodem kontaktu i ponad 50 handlowców w jednym panelu od 12.10.2026.",
+    etykietaPrawdy: "Działa u klientów",
+    branza: "Zespół sprzedaży B2B (klient pod NDA)",
+    okres: "Od 12 października 2026",
+    krotkiTytul: "Wyszukiwarka firm B2B dla 50+ handlowców",
+    h1: "967 firm z powodem do rozmowy: codzienny panel dla ponad 50 handlowców",
+    pierwsze50Slow:
+      "U klienta pod NDA wdrożyliśmy codzienną wyszukiwarkę firm B2B dla zespołu sprzedaży. Od 12 października do 11 grudnia 2026 system dostarczył handlowcom 967 firm z powodem do rozmowy, briefem przed kontaktem, osobą decyzyjną ze źródłem i danymi z rejestrów. Ponad 50 osób pracuje na tych sprawach w jednym panelu.",
+    kluczoweLiczby: [
+      { wartosc: "967 firm", etykieta: "z powodem do rozmowy przekazanych handlowcom", okres: "12.10 - 11.12.2026" },
+      { wartosc: "50+ osób", etykieta: "pracuje codziennie na tych sprawach w jednym panelu", okres: "od 12.10.2026" },
+      { wartosc: "Codziennie", etykieta: "skan rejestrów, przetargów, ogłoszeń i stron firm", okres: "od 12.10.2026" },
+      { wartosc: "Ze źródłem", etykieta: "każda firma z sygnałem, briefem i osobą decyzyjną", okres: "klient pod NDA" },
+    ],
+    coBolaloPrzed: {
+      naglowek: "Co bolało przed wdrożeniem",
+      wstep:
+        "Duży zespół sprzedaży tracił czas na ręczne szukanie firm i zimne telefony bez wyraźnego powodu rozmowy, a ważne sygnały z rynku uciekały.",
+      punkty: [
+        "Handlowcy dzwonili do firm z ogólnych list z internetu, bez konkretnego powodu kontaktu i bez wiedzy o bieżących zmianach w firmie.",
+        "O inwestycji, przetargu albo nowej potrzebie potencjalnego klienta zespół dowiadywał się za późno.",
+        "Ręczne sprawdzanie rejestrów, statusu VAT, sprawozdań finansowych i wyszukiwanie osoby decyzyjnej przed każdą rozmową zabierało godziny pracy całego zespołu.",
+      ],
+    },
+    jakDzialaWewnatrz: {
+      naglowek: "Jak działa system w środku",
+      wstep:
+        "System codziennie sam zbiera i weryfikuje sygnały z publicznych źródeł, a handlowcom podaje gotową kartę firmy w jednym wspólnym panelu.",
+      kroki: [
+        {
+          numer: "01",
+          tytul: "Codzienny skan źródeł pod profil klienta",
+          opis: "System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu klienta, pomijając firmy spoza kryteriów.",
+        },
+        {
+          numer: "02",
+          tytul: "Powód kontaktu i brief przed rozmową",
+          opis: "Dla każdej zakwalifikowanej firmy powstaje krótki powód rozmowy ze źródłem oraz brief przygotowujący handlowca do pierwszego kontaktu.",
+        },
+        {
+          numer: "03",
+          tytul: "Osoba decyzyjna i dane z rejestrów o finansach",
+          opis: "Karta zawiera kontakt do osoby decyzyjnej ze źródłem oraz informacje z rejestrów: status VAT, ostatnie sprawozdanie, upadłość albo restrukturyzację.",
+        },
+        {
+          numer: "04",
+          tytul: "Jeden wspólny panel dla ponad 50 osób",
+          opis: "Ponad 50 osób z zespołu sprzedaży pracuje codziennie na tych samych, uporządkowanych kartach w jednym panelu, z automatycznym wykluczaniem wskazanych firm.",
+        },
+      ],
+      uwaga:
+        "System działa codziennie u klienta pod NDA od 12 października 2026. Z uwagi na poufność umowy nie ujawniamy nazwy, branży ani danych wewnętrznych klienta.",
+    },
+    twardeLiczby: {
+      naglowek: "Twarde liczby z produkcji",
+      metryki: [
+        { fakt: "Firmy dostarczone handlowcom z powodem do rozmowy", wartosc: "967 firm", okres: "12.10 - 11.12.2026" },
+        { fakt: "Skala codziennego użycia w zespole sprzedaży", wartosc: "ponad 50 osób w jednym panelu", okres: "od 12.10.2026" },
+        { fakt: "Tryb pracy systemu", wartosc: "działa codziennie u klienta pod NDA", okres: "od 12.10.2026" },
+        { fakt: "Zakres każdej karty firmy w panelu", wartosc: "powód kontaktu, brief, osoba decyzyjna ze źródłem, dane z rejestrów", okres: "każda sprawa" },
+        { fakt: "Kontrola rejestrów finansowych przed kontaktem", wartosc: "status VAT, ostatnie sprawozdanie, upadłość/restrukturyzacja", okres: "każda sprawa" },
+      ],
+      czegoNieZrobiNaglowek: "Czego system nie zrobi (uczciwa granica)",
+      czegoNieZrobi: [
+        "Nie doda firmy bez potwierdzonego sygnału i bez wyraźnego źródła.",
+        "Nie pokaże firm z listy wykluczeń wskazanej przez klienta.",
+        "Nie prowadzi rozmów i nie zamyka sprzedaży za handlowca: daje powód kontaktu i pełny brief, a wynik zależy od pracy zespołu sprzedaży.",
+      ],
+      podsumowanieUczciwe:
+        "Zamiast zimnych list bez kontekstu zespół ponad 50 handlowców codziennie dostaje w jednym panelu sprawdzone firmy z konkretnym powodem rozmowy i danymi z rejestrów.",
+    },
+    cta: {
+      naglowek: "Twój zespół sprzedaży traci czas na ręczny research firm?",
+      opis: "Dobierzemy źródła sygnałów do Twojej branży i pokażemy na próbce firm, jakie karty trafią do handlowców. Pierwszy system zwykle kosztuje od kilkunastu tysięcy złotych netto.",
+      nota: "Formularz przed rozmową zajmuje około 2 minut.",
+    },
+    powiazane: [
+      { tytul: "Monitoring przetargów i okazji sprzedażowych dla handlowców", href: "/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi", etykieta: "Moduł" },
+      { tytul: "310 spraw sprzedażowych i przetargów w zakładzie recyklingu", href: "/wdrozenia/panel-spraw-i-przetargow-dla-handlowcow", etykieta: "Case study" },
+      { tytul: "Policz zwrot z automatyzacji researchu leadów B2B", href: "/narzedzia/kalkulator-zwrotu", etykieta: "Kalkulator" },
+    ],
+  },
   {
     slug: "odczyt-dokumentow-i-przywozy-recykling",
     metaTitle: "Odczyt dokumentów PZ i przywozy w recyklingu | LessManual",
@@ -825,7 +912,7 @@ const AI_OS_RAW: AiOsPageData = {
     nota: "Formularz zajmuje około 2 minut.",
   },
   powiazane: [
-    { tytul: "Zobacz 6 wdrożeń działających u klientów", href: "/wdrozenia", etykieta: "Wdrożenia" },
+    { tytul: "Zobacz 7 wdrożeń działających u klientów", href: "/wdrozenia", etykieta: "Wdrożenia" },
     { tytul: "Jak pracujemy: czas, model AI, dane i programy", href: "/jak-pracujemy", etykieta: "Zasady" },
     { tytul: "Agent AI czy klasyczna automatyzacja?", href: "/porownanie/agent-ai-czy-klasyczna-automatyzacja", etykieta: "Porównanie" },
   ],

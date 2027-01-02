@@ -3,7 +3,7 @@
 > Jeden panel dla właściciela: status wszystkich spraw, odpowiedzialne osoby i tygodniowe podsumowanie. 310 spraw u klienta w IV kw. 2026.
 
 > Source: https://www.lessmanual.ai/systemy/operacje/panel-firmy
-> Generated: 2027-01-02T09:13:32.620Z
+> Generated: 2027-01-02T10:02:57.944Z
 
 ---
 

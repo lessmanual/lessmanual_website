@@ -1,19 +1,19 @@
 # Monitoring przetargów i okazji sprzedażowych AI | LessManual
 
-> Codzienny skan e-Zamówienia, BIP-ów i sygnałów z firm w Polsce i za granicą. 96 przetargów i 182 sygnały dostarczone handlowcom B2B.
+> Wyszukiwarka firm B2B i przetargów: 967 firm dla 50+ handlowców (klient pod NDA) oraz 96 przetargów i 182 sygnały z firm u drugiego klienta.
 
 > Source: https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi
-> Generated: 2027-01-02T09:13:32.459Z
+> Generated: 2027-01-02T10:02:57.796Z
 
 ---
 
 Działa u klientów
 
-Zakład recyklingu: 96 przetargów i 182 sygnały z firm (IX - XII 2026)
+Działa codziennie od 12.10.2026 (967 firm dla 50+ osób pod NDA) oraz 96 przetargów i 182 sygnały w recyklingu
 
 # Monitoring przetargów i okazji sprzedażowych dla handlowców B2B
 
-System codziennie rano przeszukuje platformę e-Zamówienia, strony urzędów oraz wiadomości o inwestycjach firm w Polsce i za granicą, odrzuca nietrafione ogłoszenia i wysyła handlowcowi gotowy temat z uzasadnieniem. U naszego klienta od września do grudnia 2026 przekazał 96 przetargów oraz 182 sygnały z firm. Handlowiec dzwoni, zamiast szukać.
+System codziennie skanuje rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta. U klienta pod NDA dostarczył 967 firm dla ponad 50 handlowców w jednym panelu (X-XII 2026), a w zakładzie recyklingu 96 przetargów i 182 sygnały. Handlowiec dzwoni z gotowym powodem rozmowy.
 
 [Porozmawiaj o okazjach i przetargach](https://www.lessmanual.ai/?system=okazje-sprzedazowe-i-przetargi#formularz)
 
@@ -52,6 +52,12 @@ Informacje o przetargach w gminach, instytucjach oraz o zmianach w firmach poten
 
 ## Sprawdzone liczby z produkcji
 
+-   967 firm · 50+ osób
+
+    do 11.12.2026 system dał handlowcom 967 firm z powodem kontaktu i briefem, a ponad 50 osób pracuje na nich w jednym panelu
+
+    Zespół sprzedaży B2B (klient pod NDA) · 12.10 - 11.12.2026
+
 -   96 przetargów
 
     przekazanych handlowcowi przy porannym skanie 3 044 z 3 880 list ogłoszeń (78% pokrycia)
@@ -69,11 +75,11 @@ Informacje o przetargach w gminach, instytucjach oraz o zmianach w firmach poten
 
 Case study
 
-### 310 spraw sprzedażowych w 3 miesiące: przetargi i sygnały w przemyśle
+### 967 firm z powodem do rozmowy: codzienny panel dla ponad 50 handlowców (NDA)
 
-Pełne dane z produkcji oraz szczera ocena, co wymagało dopracowania.
+Działa codziennie od 12.10.2026 u klienta pod NDA: powód kontaktu, brief przed rozmową, osoba decyzyjna ze źródłem i dane z rejestrów.
 
-[Przejdź do materiału](https://www.lessmanual.ai/wdrozenia/panel-spraw-i-przetargow-dla-handlowcow)
+[Przejdź do materiału](https://www.lessmanual.ai/wdrozenia/wyszukiwarka-firm-dla-50-handlowcow)
 
 ## Najczęstsze pytania
 

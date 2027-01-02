@@ -33,7 +33,7 @@ Miejsce: Nagłówek → podpozycje rozwijanych list · 02.01.2027
 - Recepcja
 - Marketing
 - Wszystkie systemy
-- 6 wdrożeń u klientów
+- 7 wdrożeń u klientów
 - Jak pracujemy na co dzień (AI-OS)
 - Klikalne demo
 - Kalkulator zwrotu

@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2027-01-02T09:13:28.083Z
+> Generated: 2027-01-02T10:02:54.207Z
 
 ---
 
@@ -183,7 +183,7 @@ Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby
 -   **8** systemów uruchomiliśmy u jednego klienta w dwóch spółkach. Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026.
 
 
-[Zobacz 6 wdrożeń](https://www.lessmanual.ai/wdrozenia)
+[Zobacz 7 wdrożeń](https://www.lessmanual.ai/wdrozenia)
 
 [Sprawdź klikalne demo](https://www.lessmanual.ai/demo)
 

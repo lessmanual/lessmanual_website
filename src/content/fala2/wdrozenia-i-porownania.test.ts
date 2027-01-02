@@ -11,6 +11,7 @@ import {
 } from "./wdrozenia-i-porownania";
 
 const EXPECTED_CASE_STUDY_SLUGS = [
+  "wyszukiwarka-firm-dla-50-handlowcow",
   "odczyt-dokumentow-i-przywozy-recykling",
   "automatyzacja-spedycji-timocom-trans-eu",
   "panel-spraw-i-przetargow-dla-handlowcow",
@@ -30,9 +31,9 @@ const ALL_PUBLIC_TEXT = bezTwardychSpacji(
   JSON.stringify([WDROZENIA_INDEX, CASE_STUDIES, AI_OS_PAGE, POROWNANIE_INDEX, POROWNANIA]),
 );
 
-describe("Fala 2: 6 Case Studies, AI-OS i 4 porównania X vs Y", () => {
-  it("contains exactly 6 case studies with the expected slugs and canonical URLs", () => {
-    expect(CASE_STUDIES).toHaveLength(6);
+describe("Fala 2: 7 Case Studies, AI-OS i 4 porównania X vs Y", () => {
+  it("contains exactly 7 case studies with the expected slugs and canonical URLs", () => {
+    expect(CASE_STUDIES).toHaveLength(7);
     expect(CASE_STUDIES.map((item) => item.slug)).toEqual(EXPECTED_CASE_STUDY_SLUGS);
     for (const item of CASE_STUDIES) {
       expect(item.path).toBe(`/wdrozenia/${item.slug}`);
@@ -54,7 +55,16 @@ describe("Fala 2: 6 Case Studies, AI-OS i 4 porównania X vs Y", () => {
     }
   });
 
-  it("contains verified production facts for all 6 case studies", () => {
+  it("contains verified production facts for all 7 case studies", () => {
+    const cs0Item = getCaseStudy("wyszukiwarka-firm-dla-50-handlowcow");
+    const cs0 = bezTwardychSpacji(JSON.stringify(cs0Item));
+    const cs0Body = bezTwardychSpacji(JSON.stringify({ ...cs0Item, powiazane: [] }));
+    expect(cs0).toContain("967 firm");
+    expect(cs0).toContain("ponad 50");
+    expect(cs0).toContain("12.10");
+    expect(cs0).toContain("klient pod NDA");
+    expect(cs0Body).not.toMatch(/recykling|samochod|motoryzac|dealer/i);
+
     const cs1 = bezTwardychSpacji(JSON.stringify(getCaseStudy("odczyt-dokumentow-i-przywozy-recykling")));
     expect(cs1).toContain("330 PZ");
     expect(cs1).toContain("1 019");
@@ -175,15 +185,16 @@ describe("Fala 2: 6 Case Studies, AI-OS i 4 porównania X vs Y", () => {
       /Paweł/i,
       /smd-led/i,
       /profil-led/i,
-      // Wykluczone projekty nieprodukcyjne i wycofane liczby
+      // Wykluczone projekty nieprodukcyjne oraz branże NDA (967/50+ dozwolone wyłącznie anonimowo po zgodzie 15.12.2026)
       /\bBP2\b/i,
       /\bD2C\b/i,
       /WęgielSklep/i,
       /WegielSklep/i,
       /Pain Clinic/i,
       /Medfile/i,
-      /\b967\b/,
-      /ponad 50 osób/i,
+      /motoryzac/i,
+      /samochod/i,
+      /dealer/i,
     ];
 
     for (const pattern of forbiddenClientAndProjectPatterns) {

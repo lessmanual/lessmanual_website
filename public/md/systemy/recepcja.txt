@@ -3,7 +3,7 @@
 > System AI dla recepcji odbiera powtarzalne pytania z telefonu i maila, sprawdza wolne terminy i przekazuje trudne sprawy zespołowi.
 
 > Source: https://www.lessmanual.ai/systemy/recepcja
-> Generated: 2027-01-02T09:13:31.065Z
+> Generated: 2027-01-02T10:02:56.566Z
 
 ---
 

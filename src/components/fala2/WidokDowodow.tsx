@@ -90,7 +90,7 @@ export function IndeksWdrozenView() {
         <section className={styles.sekcja} aria-labelledby="lista-wdrozen">
           <div className="lm-container">
             <h2 id="lista-wdrozen" className={styles.h2}>
-              Sześć wdrożeń z twardymi liczbami
+              Siedem wdrożeń z twardymi liczbami
             </h2>
             <p className={styles.akapit} style={{ marginBottom: 28 }}>
               <strong>{WDROZENIA_INDEX.zasadaNaglowek}:</strong> {WDROZENIA_INDEX.zasadaTekst}
@@ -194,7 +194,7 @@ export function SzczegolWdrozeniaView({ item }: { item: CaseStudyItem }) {
             <div className={styles.goraCta}>
               <PrzyciskRozmowy />
               <Link href={WDROZENIA_INDEX.path} className="lm-link">
-                Wszystkie 6 wdrożeń
+                Wszystkie 7 wdrożeń
               </Link>
             </div>
             <ul className={styles.kpiSiatka} aria-label="Kluczowe liczby wdrożenia">
@@ -318,7 +318,7 @@ export function SzczegolWdrozeniaView({ item }: { item: CaseStudyItem }) {
           tytul="Zobacz kolejne wdrożenia i porównania"
           linki={item.powiazane}
           wszystkieHref={WDROZENIA_INDEX.path}
-          wszystkieTekst="Wróć do wszystkich 6 wdrożeń"
+          wszystkieTekst="Wróć do wszystkich 7 wdrożeń"
         />
       </main>
       <SiteFooter />
@@ -417,7 +417,7 @@ export function AiOsView({ page }: { page: AiOsPageData }) {
           tytul="Sprawdź dowody u klientów i nasze zasady"
           linki={page.powiazane}
           wszystkieHref={WDROZENIA_INDEX.path}
-          wszystkieTekst="Przejdź do wszystkich 6 wdrożeń"
+          wszystkieTekst="Przejdź do wszystkich 7 wdrożeń"
         />
       </main>
       <SiteFooter />

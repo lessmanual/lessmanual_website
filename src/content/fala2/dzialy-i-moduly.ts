@@ -329,9 +329,9 @@ const SUROWE_DZIALY: readonly DzialFala2[] = [
       "Monitoring przetargów, okazje sprzedażowe, notatki ze spotkań do CRM i oferty z cennika. 96 przetargów i 182 sygnały z firm u klienta B2B.",
     h1: "Automatyzacja sprzedaży B2B: przetargi, okazje i porządek w CRM",
     pierwsze50Slow:
-      "Automatyzacja sprzedaży B2B zdejmuje z handlowców szukanie okazji, ręczne przepisywanie notatek i składanie powtarzalnych ofert. Nasze systemy u klienta z branży przemysłowej dostarczyły od września do grudnia 2026 96 przetargów oraz 182 sygnały z firm z uzasadnieniem kontaktu. Rozmowę i zamknięcie sprzedaży zawsze prowadzi Twój handlowiec.",
+      "Automatyzacja sprzedaży B2B zdejmuje z handlowców szukanie okazji, przepisywanie notatek i składanie ofert. U klienta pod NDA system dostarczył 967 firm dla ponad 50 handlowców (X-XII 2026), a w zakładzie recyklingu 96 przetargów i 182 sygnały z firm. Rozmowę i zamknięcie sprzedaży zawsze prowadzi Twój handlowiec.",
     etykietaPrawdy: "Działa u klientów",
-    etykietaDopisek: "Przetargi i sygnały w produkcji u klienta; notatki CRM i oferty pracują codziennie u nas",
+    etykietaDopisek: "967 firm dla 50+ handlowców (NDA) oraz przetargi i sygnały w produkcji; notatki CRM i oferty pracują u nas",
     przedPo: {
       przed: [
         "Handlowcy dowiadują się o przetargach i inwestycjach w firmach za późno, bo nikt nie ma czasu codziennie przeglądać setek stron.",
@@ -345,6 +345,12 @@ const SUROWE_DZIALY: readonly DzialFala2[] = [
       ],
     },
     dowody: [
+      {
+        liczba: "967 firm · 50+ osób",
+        opis: "firm z powodem do rozmowy, briefem i osobą decyzyjną ze źródłem; ponad 50 osób pracuje na nich w jednym panelu",
+        okres: "12.10 - 11.12.2026",
+        branza: "Zespół sprzedaży B2B (klient pod NDA)",
+      },
       {
         liczba: "96 przetargów",
         opis: "przekazanych handlowcom z porannego skanu ponad 3 000 list ogłoszeń dziennie",
@@ -367,6 +373,12 @@ const SUROWE_DZIALY: readonly DzialFala2[] = [
     uczciwaUwaga:
       "System nie zamyka sprzedaży za handlowca i nie wysyła ofert bez zgody człowieka. U klienta w panelu widać 40 próśb o ofertę, ale na koniec grudnia 2026 nie ma jeszcze wpisanych wygranych kwot w złotych, więc nie obiecujemy konkretnego przychodu.",
     powiazaneWdrozenia: [
+      {
+        tytul: "967 firm z powodem do rozmowy: codzienny panel dla ponad 50 handlowców (NDA)",
+        opis: "Wyszukiwarka firm B2B działająca codziennie od 12.10.2026 z briefem, osobą decyzyjną ze źródłem i danymi z rejestrów.",
+        href: "/wdrozenia/wyszukiwarka-firm-dla-50-handlowcow",
+        etykieta: "Wdrożenie",
+      },
       {
         tytul: "310 spraw sprzedażowych w 3 miesiące: przetargi i sygnały w przemyśle",
         opis: "Pełny obraz wdrożenia: co zadziałało od razu, a co domykamy w raportowaniu wygranych.",
@@ -1161,12 +1173,12 @@ const SUROWE_MODULY: readonly ModulFala2[] = [
     url: `${SITE_URL}/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi`,
     metaTitle: "Monitoring przetargów i okazji sprzedażowych AI | LessManual",
     metaDescription:
-      "Codzienny skan e-Zamówienia, BIP-ów i sygnałów z firm w Polsce i za granicą. 96 przetargów i 182 sygnały dostarczone handlowcom B2B.",
+      "Wyszukiwarka firm B2B i przetargów: 967 firm dla 50+ handlowców (klient pod NDA) oraz 96 przetargów i 182 sygnały z firm u drugiego klienta.",
     h1: "Monitoring przetargów i okazji sprzedażowych dla handlowców B2B",
     pierwsze50Slow:
-      "System codziennie rano przeszukuje platformę e-Zamówienia, strony urzędów oraz wiadomości o inwestycjach firm w Polsce i za granicą, odrzuca nietrafione ogłoszenia i wysyła handlowcowi gotowy temat z uzasadnieniem. U naszego klienta od września do grudnia 2026 przekazał 96 przetargów oraz 182 sygnały z firm. Handlowiec dzwoni, zamiast szukać.",
+      "System codziennie skanuje rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta. U klienta pod NDA dostarczył 967 firm dla ponad 50 handlowców w jednym panelu (X-XII 2026), a w zakładzie recyklingu 96 przetargów i 182 sygnały. Handlowiec dzwoni z gotowym powodem rozmowy.",
     etykietaPrawdy: "Działa u klientów",
-    etykietaDopisek: "Zakład recyklingu: 96 przetargów i 182 sygnały z firm (IX - XII 2026)",
+    etykietaDopisek: "Działa codziennie od 12.10.2026 (967 firm dla 50+ osób pod NDA) oraz 96 przetargów i 182 sygnały w recyklingu",
     krotkiOpis:
       "Codziennie rano skanuje platformy przetargowe, urzędy i wiadomości o firmach w Polsce i za granicą, odsiewając szum.",
     problem:
@@ -1179,6 +1191,12 @@ const SUROWE_MODULY: readonly ModulFala2[] = [
       "Odrzucone przez handlowca tematy z podanym powodem wykorzystujemy w ramach opieki do dalszego zawężania filtrów.",
     ],
     dowody: [
+      {
+        liczba: "967 firm · 50+ osób",
+        opis: "do 11.12.2026 system dał handlowcom 967 firm z powodem kontaktu i briefem, a ponad 50 osób pracuje na nich w jednym panelu",
+        okres: "12.10 - 11.12.2026",
+        branza: "Zespół sprzedaży B2B (klient pod NDA)",
+      },
       {
         liczba: "96 przetargów",
         opis: "przekazanych handlowcowi przy porannym skanie 3 044 z 3 880 list ogłoszeń (78% pokrycia)",
@@ -1207,9 +1225,9 @@ const SUROWE_MODULY: readonly ModulFala2[] = [
       "Nie gwarantuje wygranej w przetargu ani konkretnej wartości podpisanych umów.",
     ],
     caseStudy: {
-      tytul: "310 spraw sprzedażowych w 3 miesiące: przetargi i sygnały w przemyśle",
-      opis: "Pełne dane z produkcji oraz szczera ocena, co wymagało dopracowania.",
-      href: "/wdrozenia/panel-spraw-i-przetargow-dla-handlowcow",
+      tytul: "967 firm z powodem do rozmowy: codzienny panel dla ponad 50 handlowców (NDA)",
+      opis: "Działa codziennie od 12.10.2026 u klienta pod NDA: powód kontaktu, brief przed rozmową, osoba decyzyjna ze źródłem i dane z rejestrów.",
+      href: "/wdrozenia/wyszukiwarka-firm-dla-50-handlowcow",
       etykieta: "Case study",
     },
     faq: [

@@ -128,7 +128,7 @@ const NAV = {
     {
       label: "Wdrożenia",
       podpozycje: [
-        { label: "6 wdrożeń u klientów", href: "/wdrozenia" },
+        { label: "7 wdrożeń u klientów", href: "/wdrozenia" },
         { label: "Jak pracujemy na co dzień (AI-OS)", href: "/ai-os-jak-pracujemy-codziennie" },
       ],
     },
@@ -259,7 +259,7 @@ const EFEKTY = {
     },
   ],
   przejscia: [
-    { label: "Zobacz 6 wdrożeń", href: "/wdrozenia" },
+    { label: "Zobacz 7 wdrożeń", href: "/wdrozenia" },
     { label: "Sprawdź klikalne demo", href: "/demo" },
   ],
 } as const satisfies {

@@ -30,8 +30,8 @@ export const DATA_STARTU_STRONY = "2026-12-16";
 export const DATA_ZMIANY_TEKSTOW = "2026-12-28";
 
 /**
- * Data uruchomienia architektury Fali 2 (35 nowych podstron SEO/GEO: 5 działów, 13 modułów, strona kosztowa,
- * 6 wdrożeń + indeks, AI-OS, 4 porównania + indeks, kalkulator zwrotu, ocena procesu, klikalne demo).
+ * Data uruchomienia architektury Fali 2 (36 nowych podstron SEO/GEO: 5 działów, 13 modułów, strona kosztowa,
+ * 7 wdrożeń + indeks, AI-OS, 4 porównania + indeks, kalkulator zwrotu, ocena procesu, klikalne demo).
  */
 export const DATA_FALI_2 = "2027-01-01";
 
@@ -52,7 +52,7 @@ export const STRONY_INDEKSOWANE: readonly StronaIndeksowana[] = [
   ...DZIALY_FALA2.map((dzial) => ({ path: dzial.path, lastModified: DATA_FALI_2 })),
   ...MODULY_FALA2.map((modul) => ({ path: modul.path, lastModified: DATA_FALI_2 })),
   { path: STRONA_KOSZTOWA_FALA2.path, lastModified: DATA_FALI_2 },
-  // Fala 2: wdrożenia (indeks + 6 case studies), własny AI-OS oraz porównania (indeks + 4 X vs Y).
+  // Fala 2: wdrożenia (indeks + 7 case studies), własny AI-OS oraz porównania (indeks + 4 X vs Y).
   { path: WDROZENIA_INDEX.path, lastModified: DATA_FALI_2 },
   ...CASE_STUDIES.map((cs) => ({ path: cs.path, lastModified: DATA_FALI_2 })),
   { path: AI_OS_PAGE.path, lastModified: DATA_FALI_2 },

@@ -72,7 +72,7 @@ describe("Fala 2: 5 działów, 13 modułów i strona kosztowa (19 pozycji)", () 
     expect(CALY_TEKST_PUBLICZNY).not.toContain("—");
   });
 
-  it("nie zawiera nazw NDA partnera, wykluczonych klientów ani frazy 967 / ponad 50 osób", () => {
+  it("nie zawiera nazw NDA partnera, jego branż ani wykluczonych klientów (967/50+ wyłącznie anonimowo w Sprzedaży)", () => {
     const zakazaneNdaIWykluczone = [
       /\bWedel\b/i,
       /\bRenault\b/i,
@@ -80,18 +80,25 @@ describe("Fala 2: 5 działów, 13 modułów i strona kosztowa (19 pozycji)", () 
       /\bDentsu\b/i,
       /\bHumaneva\b/i,
       /\bSkuzaAI\b/i,
+      /motoryzac/i,
+      /dealer/i,
       /\bBP2\b/i,
       /\bD2C\b/i,
       /WęgielSklep/i,
       /Pain\s*Clinic/i,
       /\bMedfile\b/i,
-      /\b967\b/,
-      /ponad\s+50\s+osób/i,
     ];
 
     for (const wzorzec of zakazaneNdaIWykluczone) {
       expect(CALY_TEKST_PUBLICZNY).not.toMatch(wzorzec);
     }
+
+    const sprzedaz = getDzialFala2("sprzedaz");
+    const okazje = getModulFala2("sprzedaz", "okazje-sprzedazowe-i-przetargi");
+    const tekstSprzedazy = bezTwardychSpacji(JSON.stringify([sprzedaz, okazje]));
+    expect(tekstSprzedazy).toContain("967 firm");
+    expect(tekstSprzedazy).toContain("ponad 50");
+    expect(tekstSprzedazy).not.toMatch(/samochod|motoryzac|dealer/i);
   });
 
   it("nie ujawnia nazw klientów bezpośrednich (Karat, VIVA, Karoń) przed pisemną zgodą", () => {

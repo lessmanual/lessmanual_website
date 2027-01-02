@@ -59,7 +59,7 @@ describe("mapa witryny", () => {
     }
   });
 
-  it("zawiera 35 nowych kanonicznych tras Fali 2 i nie zawiera 4 starych przekierowanych /systemy/*", () => {
+  it("zawiera 36 nowych kanonicznych tras Fali 2 i nie zawiera 4 starych przekierowanych /systemy/*", () => {
     const wMapie = new Set(STRONY_INDEKSOWANE.map((s) => s.path));
     for (const stara of [
       "/systemy/odczyt-dokumentow",
@@ -69,6 +69,6 @@ describe("mapa witryny", () => {
     ]) {
       expect(wMapie.has(stara), stara).toBe(false);
     }
-    expect(wMapie.size).toBe(46);
+    expect(wMapie.size).toBe(47);
   });
 });
