@@ -31,7 +31,7 @@ function zakladka(etykieta: string, etykietaKrotka: string | null, plakietka: st
 
 const PLAKIETKA_WIZYTY = "Zbudujemy na Twoich danych";
 const PLAKIETKA_SKLEPY = "Działa w dwóch sklepach, w pierwszym od grudnia 2025";
-const PLAKIETKA_NDA = "Działa w zakładzie recyklingu od 19.10.2026";
+const PLAKIETKA_NDA = "Działa codziennie u klienta pod NDA od 12.10.2026";
 const PLAKIETKA_NAPOJE = "Zbudujemy na Twoich danych";
 const PLAKIETKA_MECHANIZM = "Ten sam mechanizm, przykład możliwości";
 

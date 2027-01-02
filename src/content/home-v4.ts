@@ -104,23 +104,49 @@ const NAZWY = {
   logistyka: "Logistyka",
 } as const;
 
+export type NavLink = { label: string; href: string };
+
+export type NavPozycja = {
+  label: string;
+  href?: string;
+  podpozycje?: readonly NavLink[];
+};
+
 const NAV = {
   pozycje: [
-    // uwaga Bartka 08.12: Systemy zamiast Działów (nikt nie rozumie „działów”). Stara kotwica #dzialy dalej działa (alias).
-    { label: "Systemy", href: "/#systemy" },
-    { label: "Współpraca", href: "/#wspolpraca" },
-    { label: "Opinie", href: "/#opinie" },
-    { label: "Pytania", href: "/#pytania" },
-    // Lejek wariant B (decyzja Bartka 18.12): drugie wejście, ocena jednej pracy na subdomenie. Adres pełny, więc
-    // SiteHeaderLinki nie traktuje go jak sekcji strony i nie podświetla.
-    // Przegląd CSO 30.12: ta sama nazwa oceny w menu i na przycisku sekcji, bo „proces” i „praca” to dla klienta dwie rzeczy.
-    { label: "Sprawdź swoją pracę", href: adresOceny("menu") },
+    {
+      label: "Systemy",
+      podpozycje: [
+        { label: "Logistyka", href: "/systemy/logistyka" },
+        { label: "Operacje", href: "/systemy/operacje" },
+        { label: "Sprzedaż", href: "/systemy/sprzedaz" },
+        { label: "Recepcja", href: "/systemy/recepcja" },
+        { label: "Marketing", href: "/systemy/marketing" },
+        { label: "Wszystkie systemy", href: "/systemy" },
+      ],
+    },
+    {
+      label: "Wdrożenia",
+      podpozycje: [
+        { label: "6 wdrożeń u klientów", href: "/wdrozenia" },
+        { label: "Jak pracujemy na co dzień (AI-OS)", href: "/ai-os-jak-pracujemy-codziennie" },
+      ],
+    },
+    {
+      label: "Demo i narzędzia",
+      podpozycje: [
+        { label: "Klikalne demo", href: "/demo" },
+        { label: "Kalkulator zwrotu", href: "/narzedzia/kalkulator-zwrotu" },
+        { label: "Sprawdź swoją pracę", href: "/narzedzia/ocena" },
+        { label: "Prompty z rolek", href: "/narzedzia" },
+      ],
+    },
+    { label: "Ile kosztuje AI", href: "/ile-kosztuje-system-ai" },
+    { label: "Porównania", href: "/porownanie" },
     { label: "Blog", href: "/blog" },
-    // Bartek 30.12: polecenia i prompty obiecane pod rolkami muszą być do znalezienia ze strony.
-    { label: "Narzędzia", href: "/narzedzia" },
   ],
   przycisk: "Umów rozmowę",
-} as const satisfies { pozycje: readonly { label: string; href: string }[]; przycisk: string };
+} as const satisfies { pozycje: readonly NavPozycja[]; przycisk: string };
 
 const HERO = {
   nadtytul: "Dla właścicieli firm, którzy wszystkiego pilnują sami",
@@ -199,9 +225,8 @@ const PRZEJSCIE = {
   },
 } as const;
 
-// Trzecia sekcja (przegląd CSO 30.12 + Katalog Prawdy CSO 31.12): liczby wyłącznie z działających wdrożeń (Karat, VIVA).
-// Każda liczba ma źródło i datę odczytu w Katalogu Prawdy: 330 PZ (Logistyka), 310 spraw (Sprzedaż), 9 843 kliknięć (Marketing),
-// 8 systemów w dwóch spółkach (Karat). Kafel z działem otwiera jego pokój.
+// Trzecia sekcja: liczby z działających wdrożeń. Kafel 967 / ponad 50 osób z pisemną zgodą Arka (15.12.2026),
+// bez nazwy klienta i bez branży. Pozostałe liczby z Katalogu Prawdy CSO (330 PZ, 9 843 kliknięć, 8 systemów).
 const EFEKTY = {
   h2: "Co nasze systemy zrobiły u klientów",
   opis: "Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.",
@@ -215,9 +240,9 @@ const EFEKTY = {
       dzial: "logistyka",
     },
     {
-      liczba: "310",
-      tekst: "spraw sprzedażowych i przetargów w jednym panelu handlowców",
-      zrodlo: "Zakład recyklingu, 29.09-29.12.2026",
+      liczba: "967",
+      tekst: "firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu",
+      zrodlo: "Od 12 października do 11 grudnia 2026",
       dzial: "sprzedaz",
     },
     {
@@ -233,11 +258,16 @@ const EFEKTY = {
       dzial: null,
     },
   ],
+  przejscia: [
+    { label: "Zobacz 6 wdrożeń", href: "/wdrozenia" },
+    { label: "Sprawdź klikalne demo", href: "/demo" },
+  ],
 } as const satisfies {
   h2: string;
   opis: string;
   dalej: string;
   kafle: readonly { liczba: string; tekst: string; zrodlo: string; dzial: DzialId | null }[];
+  przejscia: readonly NavLink[];
 };
 
 // Jedna plakietka dla każdego przykładu. Decyzja Bartka 09.12: systemy działają u klientów, a dane w filmach i przykładach
@@ -416,7 +446,7 @@ const SPRZEDAZ = {
     {
       rodzaj: "film",
       tytul: "Klienci z powodem do rozmowy",
-      plakietka: "Działa w zakładzie recyklingu od 19.10.2026",
+      plakietka: "Działa codziennie od 12.10.2026",
       problem:
         "Handlowcy dzwonią do firm z listy z internetu, a o inwestycji albo przetargu dowiadują się za późno.",
       rozwiazanie:
@@ -441,7 +471,7 @@ const SPRZEDAZ = {
       zakladki: PRZYKLADY.sprzedaz,
       plakietkaWspolna: PLAKIETKA_POKAZU,
       drugiDowod:
-        "Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców.",
+        "Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.",
     },
     {
       rodzaj: "opinia",
@@ -558,7 +588,8 @@ const LOGISTYKA = {
       opis: "Wybierz dokument i zobacz pola, które system z niego odczytał.",
       zakladki: PRZYKLADY.logistyka,
       plakietkaWspolna: PLAKIETKA_POKAZU,
-      drugiDowod: "W archiwum korespondencji system przyjął 25 pism (17 zapisał w pełni automatycznie) i odrzucił 6 duplikatów (20.10-29.12.2026).",
+      // Warunek Arka ze statusu 14.12 (pisemna zgoda 15.12.2026): z tekstu nie da się wywnioskować klienta.
+      drugiDowod: "U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.",
     },
     {
       rodzaj: "opinia",
@@ -640,6 +671,10 @@ const WSPOLPRACA = {
   // Pod trzema krokami (21.12): kto czyta o współpracy, pyta o czas, dane i programy. Tekst to H1 strony /jak-pracujemy
   // (jak-pracujemy.ts zależy od tego pliku, więc tu literał; zgodność pilnuje jak-pracujemy.test.ts).
   linkJakPracujemy: { tekst: "Jak pracujemy: czas wdrożenia, model AI, dane i programy", href: "/jak-pracujemy" },
+  przejscia: [
+    { label: "Zobacz, od czego zależy koszt systemu AI", href: "/ile-kosztuje-system-ai" },
+    { label: "Policz koszt ręcznej pracy w kalkulatorze", href: "/narzedzia/kalkulator-zwrotu" },
+  ],
   // Liczby z Katalogu Prawdy CSO (31.12.2026): 8 systemów w dwóch spółkach i 330 dokumentów PZ (1 019 pozycji).
   dowod: [
     { liczba: "8", podpis: "systemów uruchomiliśmy u jednego klienta w dwóch spółkach od grudnia 2025" },
@@ -754,18 +789,14 @@ const FORMULARZ = {
   h2: "Umów rozmowę o systemie dla Twojej firmy",
   linia:
     "7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.",
-  // R1 (decyzja Bartka 08.12): obietnica czasu odpowiedzi stoi obok formularza, bo dotyczy też firm bez kalendarza.
-  // Zdanie o limicie firm przeniesione z usuniętego wezwania końcowego (09.12): to jedyne miejsce strony głównej z tym faktem.
-  // 12.12 (E3, decyzja Bartka): pierwszą odpowiedź pisze agent w kilka minut; gdy agent stoi dłużej niż do końca dnia,
-  // to zdanie wraca do wersji „Bartek odpisuje na zgłoszenia w ciągu 1 dnia roboczego.” (PLAN-X10, wycofanie agenta).
   odpowiedz:
-    "Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
+    "Po 7 pytaniach od razu wybierasz termin rozmowy w kalendarzu, a nasz system w kilka minut wysyła Ci potwierdzenie i krótkie podsumowanie Twojego zgłoszenia. Rozmowę prowadzę osobiście. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.",
   imie: "Bartłomiej Chudzik",
   rola: "Założyciel LessManual",
-  opis: "Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.",
+  opis: "Jestem Bartek, założyciel LessManual. Przez 8 lat pracowałem od środka w operacjach firm logistycznych i produkcyjnych, więc znam codzienny chaos w mailach, arkuszach i zleceniach. Dziś z moim zespołem buduję systemy AI, które zdejmują to z ludzi: od paneli sprzedaży, na których codziennie pracuje ponad 50 handlowców, po automaty wpisujące dokumenty prosto do ERP. Pierwszą rozmowę prowadzę osobiście.",
   // Zamiennik opisu, nie renderowany.
   opisTrzeciaOsoba:
-    "Od 2017 do 2025 roku pracował w transporcie i logistyce, od dyspozytora po specjalistę. Każdą pierwszą rozmowę prowadzi sam i sam spisuje po niej zakres.",
+    "Przez 8 lat pracował od środka w operacjach firm logistycznych i produkcyjnych. Dziś ze swoim zespołem buduje systemy AI, które zdejmują ręczną pracę z ludzi, a pierwszą rozmowę prowadzi osobiście.",
 } as const;
 
 // Zdanie o cenie jest jedno dla FAQ i mostu z bloga (src/content/blog-most.ts), żeby zmiana kwoty zmieniała oba miejsca.

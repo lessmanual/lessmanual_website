@@ -3,7 +3,7 @@
 > Automatyczny odczyt PZ, WZ i faktur z maila do arkusza lub ERP. W zakładzie recyklingu system wpisał 330 dokumentów przyjęcia (1 019 pozycji).
 
 > Source: https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow
-> Generated: 2027-01-01T17:26:27.244Z
+> Generated: 2027-01-02T09:13:32.287Z
 
 ---
 

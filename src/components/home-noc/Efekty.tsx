@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "@/components/site/Icons";
 import { HOME_V4 } from "@/content/home-v4";
 import { twardeSpacje } from "@/lib/twarde-spacje";
 import styles from "./strona.module.css";
@@ -44,6 +46,14 @@ export function Efekty() {
             );
           })}
         </ul>
+        <div className={styles.przejsciaPasek} data-qa="efekty-przejscia">
+          {efekty.przejscia.map((link) => (
+            <Link key={link.href} href={link.href} className={styles.przejsciePrzycisk}>
+              <span>{link.label}</span>
+              <ArrowRight size={18} />
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -130,6 +130,42 @@ function dopiszTekst(wybrane: WybranaOdpowiedz | undefined, id: string, wartosc:
   return { ids: wybrane?.ids ?? [], teksty: { ...(wybrane?.teksty ?? {}), [id]: wartosc } };
 }
 
+const MAKS_DLUGOSC_KALKULATORA = 300;
+
+/** Bezpieczne oczyszczenie parametru `?kalkulator=...` z adresu URL przed wstawieniem do opisu problemu. */
+function oczyscParametrKalkulatora(surowy: string | null): string | null {
+  if (surowy === null) return null;
+  const czysty = surowy
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, MAKS_DLUGOSC_KALKULATORA);
+  return czysty.length > 0 ? czysty : null;
+}
+
+/** Mapowanie parametru `?system=...` (z kalkulatora zwrotu) na identyfikatory odpowiedzi w pierwszym pytaniu (`bol`). */
+function bolDlaParametruSystem(system: string | null, notatka: string | null): readonly string[] {
+  const opisMalymi = (notatka ?? "").toLowerCase();
+  switch (system) {
+    case "sprzedaz":
+      return ["szukanie_klientow", "oferty"];
+    case "operacje":
+      if (opisMalymi.includes("raport")) {
+        return ["raporty", "programy_nie_lacza"];
+      }
+      if (opisMalymi.includes("zamów") || opisMalymi.includes("zamow") || opisMalymi.includes("ofert")) {
+        return ["zamowienia", "oferty"];
+      }
+      return ["zamowienia", "raporty"];
+    case "logistyka":
+      return ["dokumenty"];
+    case "recepcja":
+      return ["telefony", "maile"];
+    default:
+      return [];
+  }
+}
+
 type PoleTekstoweProps = {
   id: string;
   etykieta: string;
@@ -180,6 +216,8 @@ export function LeadForm() {
   // Wejście z „Zacznij od Mapy AI” (`?droga=B`): nad pierwszym pytaniem jedno zdanie o Mapie, żeby formularz
   // nie milczał o tym, po co kliknięto (QA 10.12).
   const [zMapa, setZMapa] = useState(false);
+  // Wejście z kalkulatora zwrotu (`?kalkulator=...`): krótka notatka trafia automatycznie do pola opisu.
+  const [notatkaKalkulatora, setNotatkaKalkulatora] = useState<string | null>(null);
   const [kontakt, setKontakt] = useState<SurowyKontakt>(PUSTY_KONTAKT);
   const [bledyKontaktu, setBledyKontaktu] = useState<BledyKontaktu>({});
   const [zgoda, setZgoda] = useState(false);
@@ -252,19 +290,37 @@ export function LeadForm() {
     }
   }, [kluczEkranu]);
 
-  // Wstępne zaznaczenie pytania o decyzję z `?droga=A|B|C`, raz po zamontowaniu (bez useSearchParams, żeby
+  // Wstępne zaznaczenie pytania o decyzję z `?droga=A|B|C` oraz bezpieczny prefill z kalkulatora
+  // (`?system=<dzial>&kalkulator=<podsumowanie>`), raz po zamontowaniu (bez useSearchParams, żeby
   // strona nie traciła statycznego renderu). Tylko raz: nasłuch hashchange nadpisywał własny wybór
-  // użytkownika po kliknięciu dowolnej kotwicy (QA 11.11). Przyciski dróg to zwykłe <a>, które
-  // przeładowują stronę, więc nowy parametr i tak trafia tutaj przy montowaniu.
+  // użytkownika po kliknięciu dowolnej kotwicy (QA 11.11).
   useEffect(() => {
-    const droga = new URLSearchParams(window.location.search).get("droga");
+    const parametry = new URLSearchParams(window.location.search);
+    const droga = parametry.get("droga");
     // Tylko włącza: klik w link sprzed zamontowania formularza (kolejka prefill) też mógł już pokazać zdanie o Mapie.
     if (droga === "B") setZMapa(true);
     const idOdpowiedzi = odpowiedzDlaDrogi(droga);
-    if (idOdpowiedzi === null) {
+    const wynikKalkulatora = oczyscParametrKalkulatora(parametry.get("kalkulator"));
+    const bolZSystemu = bolDlaParametruSystem(parametry.get("system"), wynikKalkulatora);
+    if (wynikKalkulatora !== null) {
+      setNotatkaKalkulatora(wynikKalkulatora);
+    }
+    if (idOdpowiedzi === null && wynikKalkulatora === null && bolZSystemu.length === 0) {
       return;
     }
-    setOdpowiedzi((poprzednie) => ({ ...poprzednie, [PYTANIE_DROGA]: { ids: [idOdpowiedzi], teksty: {} } }));
+    setOdpowiedzi((poprzednie) => {
+      let wynik = poprzednie;
+      if (idOdpowiedzi !== null) {
+        wynik = { ...wynik, [PYTANIE_DROGA]: { ids: [idOdpowiedzi], teksty: {} } };
+      }
+      if (bolZSystemu.length > 0) {
+        wynik = zastosujPrefill(wynik, { rodzaj: "bol", ids: bolZSystemu, inne: null });
+      }
+      if (wynikKalkulatora !== null && (wynik[ID_OPISU]?.teksty[ID_OPISU] ?? "").trim() === "") {
+        wynik = { ...wynik, [ID_OPISU]: { ids: [ID_OPISU], teksty: { [ID_OPISU]: wynikKalkulatora } } };
+      }
+      return wynik;
+    });
   }, []);
 
   useEffect(() => {
@@ -712,6 +768,13 @@ export function LeadForm() {
         {indeks === 0 && zMapa ? (
           <p className={styles.opisMapy} data-qa="formularz-opis-mapy">
             {twardeSpacje(OPIS_MAPY)}
+          </p>
+        ) : null}
+        {indeks === 0 && notatkaKalkulatora !== null ? (
+          <p className={styles.opisMapy} data-qa="formularz-notatka-kalkulatora">
+            {twardeSpacje(
+              `Dołączono wynik z kalkulatora (${notatkaKalkulatora}). Znajdziesz go w polu opisu na końcu formularza.`,
+            )}
           </p>
         ) : null}
         {/* Błąd pytania stoi w regionie aria-live nad kartą; aria-describedby wiąże go z grupą, żeby czytnik ekranu

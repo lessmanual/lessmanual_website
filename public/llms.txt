@@ -22,8 +22,8 @@ Liczby ze strony głównej: 24+ firm, 31 wdrożeń, ocena 5,0 w Google (4 opinie
 
 ## Przykłady systemów, które już pracują
 
-- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow): 330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026 (zakład recyklingu).
-- [System, który codziennie szuka okazji sprzedażowych dla handlowców](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi): 182 sygnały z firm (19.10-29.12.2026) i 96 przetargów od 4 września 2026 (zakład recyklingu).
+- [System, który przepisuje dokumenty z maila do arkusza](https://www.lessmanual.ai/systemy/logistyka/odczyt-dokumentow): 330 dokumentów przyjęcia (1 019 pozycji) wpisanych od 23 kwietnia do 11 grudnia 2026 (zakład recyklingu); u klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
+- [System, który codziennie szuka okazji sprzedażowych dla handlowców](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi): od 12 października do 11 grudnia 2026 system dał handlowcom 967 firm z powodem do rozmowy, a ponad 50 osób pracuje na nich w jednym panelu; podobny bot szuka przetargów i sygnałów dla zakładu recyklingu (182 sygnały z firm od 19.10.2026 i 96 przetargów od 4.09.2026).
 - [Panel firmy: system, który pokazuje pracę wszystkich botów](https://www.lessmanual.ai/systemy/operacje/panel-firmy): 310 spraw w jednym panelu handlowców (29.09-29.12.2026), w tym 57 kontaktów podjętych i 40 próśb o ofertę (zakład recyklingu).
 - [System, który pisze poradniki i rankingi produktów sklepu](https://www.lessmanual.ai/systemy/marketing/tresci-sklepu-pod-google): wpisy opublikowane w 2026 roku dały 9 843 kliknięcia z Google (odczyt GSC 29.12.2026, 233 wpisy w dwóch sklepach z oświetleniem LED).
 

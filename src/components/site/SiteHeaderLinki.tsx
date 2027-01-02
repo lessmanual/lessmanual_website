@@ -1,72 +1,230 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { NAV } from "@/content/site";
+import type { NavPozycja } from "@/content/home-v4";
 import { czyZModyfikatorem, przewinNaGore } from "./przewinNaGore";
+import styles from "./SiteHeader.module.css";
 
-// Kotwice sekcji strony głównej z menu („/#dzialy” -> „dzialy”). Blog to osobna strona, nie sekcja.
-const SEKCJE: readonly string[] = NAV.flatMap((item) => (item.href.startsWith("/#") ? [item.href.slice(2)] : []));
-
-// Pas obserwacji w środku ekranu (od 40% do 45% wysokości): sekcja, która go przecina, jest „tą, w której jest
-// użytkownik”. Sekcje bez pozycji w menu (hero, Bezpieczeństwo, formularz) nie zapalają niczego, bo menu ich nie ma.
-const PAS_OBSERWACJI = "-40% 0px -55% 0px";
-
-function useAktywnaSekcja(naGlownej: boolean): string | null {
-  const [aktywna, setAktywna] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!naGlownej) return;
-    const widoczne = new Set<string>();
-    const obserwator = new IntersectionObserver(
-      (wpisy) => {
-        for (const wpis of wpisy) {
-          if (wpis.isIntersecting) widoczne.add(wpis.target.id);
-          else widoczne.delete(wpis.target.id);
-        }
-        // Przy dwóch sekcjach w pasie wygrywa późniejsza w kolejności menu (ta, do której użytkownik wjeżdża).
-        const ostatnia = SEKCJE.filter((id) => widoczne.has(id)).at(-1) ?? null;
-        setAktywna(ostatnia);
-      },
-      { rootMargin: PAS_OBSERWACJI },
+function czyAktywnyLink(sciezka: string, href: string): boolean {
+  if (href === "/systemy") return sciezka === "/systemy";
+  if (href === "/narzedzia") {
+    return (
+      sciezka === "/narzedzia" ||
+      sciezka === "/zarzad" ||
+      (sciezka.startsWith("/narzedzia/") &&
+        !sciezka.startsWith("/narzedzia/kalkulator-zwrotu") &&
+        !sciezka.startsWith("/narzedzia/ocena"))
     );
-    for (const id of SEKCJE) {
-      const sekcja = document.getElementById(id);
-      if (sekcja) obserwator.observe(sekcja);
-    }
-    return () => obserwator.disconnect();
-  }, [naGlownej]);
-
-  return naGlownej ? aktywna : null;
+  }
+  return sciezka === href || sciezka.startsWith(`${href}/`);
 }
 
-// Pozycje menu z podświetleniem miejsca: na głównej sekcja w środku ekranu dostaje aria-current="location",
-// na podstronie jej pozycja dostaje aria-current="page" i przewija na górę zamiast nic nie robić (QA 10.12, wada 20).
-// Ten sam komponent rysuje menu w pigułce i w liście na telefonie.
-export function SiteHeaderLinki({ className }: { className: string }) {
+function czyAktywnaPozycja(sciezka: string, item: NavPozycja): boolean {
+  if (item.podpozycje) return item.podpozycje.some((sub) => czyAktywnyLink(sciezka, sub.href));
+  return item.href ? czyAktywnyLink(sciezka, item.href) : false;
+}
+
+function Chevron({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width={14}
+      height={14}
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 6l4 4 4-4" />
+    </svg>
+  );
+}
+
+// 6 prostych pozycji menu + rozwijane listy (Systemy, Wdrożenia, Demo i narzędzia).
+// Desktop: otwierane na hover i klik, zamykane po kliknięciu, Escape lub kliknięciu poza listą.
+// Mobile: rozwijane sekcje z pełną obsługą klawiatury i celami dotyku min. 44 px.
+export function SiteHeaderLinki({ wariant }: { wariant: "desktop" | "mobile" }) {
   const sciezka = usePathname();
-  const aktywna = useAktywnaSekcja(sciezka === "/");
-  return NAV.map((item) => {
-    const sekcja = item.href.startsWith("/#") ? item.href.slice(2) : null;
-    // Poza stroną główną „Systemy” prowadzi do indeksu /systemy, bo kotwica #systemy istnieje tylko na głównej
-    // (QA 10.12 runda 2, N10: jedna etykieta, jeden cel na danej stronie).
-    const href = sciezka !== "/" && sekcja === "systemy" ? "/systemy" : item.href;
-    const celSciezka = href.startsWith("/#") ? null : href;
-    let biezaca: "page" | "location" | undefined;
-    if (celSciezka === null) {
-      biezaca = sekcja === aktywna ? "location" : undefined;
-    } else if (sciezka === celSciezka || sciezka.startsWith(`${celSciezka}/`) || (celSciezka === "/narzedzia" && sciezka === "/zarzad")) {
-      biezaca = "page";
-    }
-    const naKlik = (zdarzenie: MouseEvent<HTMLAnchorElement>) => {
-      if (celSciezka === null || sciezka !== celSciezka || czyZModyfikatorem(zdarzenie)) return;
-      zdarzenie.preventDefault();
-      przewinNaGore();
+  const baseId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [otwarteDesktop, setOtwarteDesktop] = useState<string | null>(null);
+  const otwartoPrzezHoverRef = useRef<string | null>(null);
+  const [otwarteMobile, setOtwarteMobile] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    setOtwarteDesktop(null);
+  }, [sciezka]);
+
+  useEffect(() => {
+    if (wariant !== "desktop" || !otwarteDesktop) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        const aktualne = otwarteDesktop;
+        setOtwarteDesktop(null);
+        const btn = containerRef.current?.querySelector<HTMLButtonElement>(`button[data-grupa="${aktualne}"]`);
+        btn?.focus();
+      }
     };
+    const onPointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && containerRef.current && !containerRef.current.contains(event.target)) {
+        setOtwarteDesktop(null);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [wariant, otwarteDesktop]);
+
+  const obsluzKlikLinku = (zdarzenie: MouseEvent<HTMLAnchorElement>, href: string) => {
+    setOtwarteDesktop(null);
+    if (sciezka !== href || czyZModyfikatorem(zdarzenie)) return;
+    zdarzenie.preventDefault();
+    przewinNaGore();
+  };
+
+  if (wariant === "mobile") {
     return (
-      <a key={item.href} href={href} className={className} aria-current={biezaca} onClick={naKlik}>
-        {item.label}
-      </a>
+      <div className={styles.mobileLista}>
+        {NAV.map((item: NavPozycja, idx: number) => {
+          if (item.podpozycje) {
+            const otwarte = Boolean(otwarteMobile[item.label]);
+            const panelId = `${baseId}-m-${idx}`;
+            const aktywna = czyAktywnaPozycja(sciezka, item);
+            return (
+              <div key={item.label} className={styles.mobileGrupa} data-otwarte={otwarte ? "tak" : "nie"}>
+                <button
+                  type="button"
+                  className={styles.mobileGrupaPrzycisk}
+                  aria-expanded={otwarte}
+                  aria-controls={panelId}
+                  aria-current={aktywna ? "page" : undefined}
+                  data-qa="mobile-dropdown-trigger"
+                  onClick={() =>
+                    setOtwarteMobile((prev) => ({
+                      ...prev,
+                      [item.label]: !prev[item.label],
+                    }))
+                  }
+                >
+                  <span>{item.label}</span>
+                  <Chevron className={styles.strzalka} />
+                </button>
+                <div id={panelId} className={styles.mobilePodlista} hidden={!otwarte}>
+                  {item.podpozycje.map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      className={styles.mobilePodlink}
+                      aria-current={czyAktywnyLink(sciezka, sub.href) ? "page" : undefined}
+                      onClick={(e) => obsluzKlikLinku(e, sub.href)}
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          }
+          const href = item.href ?? "/";
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={styles.linkMenu}
+              aria-current={czyAktywnyLink(sciezka, href) ? "page" : undefined}
+              onClick={(e) => obsluzKlikLinku(e, href)}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </div>
     );
-  });
+  }
+
+  return (
+    <div ref={containerRef} className={styles.desktopLista}>
+      {NAV.map((item: NavPozycja, idx: number) => {
+        if (item.podpozycje) {
+          const otwarte = otwarteDesktop === item.label;
+          const panelId = `${baseId}-d-${idx}`;
+          const aktywna = czyAktywnaPozycja(sciezka, item);
+          return (
+            <div
+              key={item.label}
+              className={styles.grupa}
+              data-otwarte={otwarte ? "tak" : "nie"}
+              onMouseEnter={() => {
+                if (otwarteDesktop !== item.label) {
+                  otwartoPrzezHoverRef.current = item.label;
+                  setOtwarteDesktop(item.label);
+                }
+              }}
+              onMouseLeave={() => {
+                if (otwartoPrzezHoverRef.current === item.label) otwartoPrzezHoverRef.current = null;
+                setOtwarteDesktop((prev) => (prev === item.label ? null : prev));
+              }}
+            >
+              <button
+                type="button"
+                className={styles.linkPrzycisk}
+                data-grupa={item.label}
+                data-qa="nav-dropdown-trigger"
+                aria-expanded={otwarte}
+                aria-haspopup="menu"
+                aria-controls={panelId}
+                aria-current={aktywna ? "page" : undefined}
+                onClick={() => {
+                  if (otwartoPrzezHoverRef.current === item.label) {
+                    otwartoPrzezHoverRef.current = null;
+                    setOtwarteDesktop(item.label);
+                    return;
+                  }
+                  setOtwarteDesktop((prev) => (prev === item.label ? null : item.label));
+                }}
+              >
+                <span>{item.label}</span>
+                <Chevron className={styles.strzalka} />
+              </button>
+              <div id={panelId} className={styles.dropdown} role="menu" aria-label={item.label} hidden={!otwarte}>
+                {item.podpozycje.map((sub) => (
+                  <Link
+                    key={sub.href}
+                    href={sub.href}
+                    role="menuitem"
+                    className={styles.dropdownLink}
+                    aria-current={czyAktywnyLink(sciezka, sub.href) ? "page" : undefined}
+                    onClick={(e) => obsluzKlikLinku(e, sub.href)}
+                  >
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        }
+        const href = item.href ?? "/";
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={styles.link}
+            aria-current={czyAktywnyLink(sciezka, href) ? "page" : undefined}
+            onClick={(e) => obsluzKlikLinku(e, href)}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
+    </div>
+  );
 }

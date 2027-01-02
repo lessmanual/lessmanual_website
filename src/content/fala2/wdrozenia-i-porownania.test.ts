@@ -103,21 +103,31 @@ describe("Fala 2: 6 Case Studies, AI-OS i 4 porównania X vs Y", () => {
     expect(cs6).toContain("DOCX");
   });
 
-  it("configures the AI-OS page with verified daily metrics and human gate", () => {
+  it("configures the AI-OS page with 3 strong daily systems, zero uczciwaUwaga, and human gate", () => {
     expect(AI_OS_PAGE.path).toBe("/ai-os-jak-pracujemy-codziennie");
     expect(AI_OS_PAGE.url).toBe("https://www.lessmanual.ai/ai-os-jak-pracujemy-codziennie");
     expect(AI_OS_PAGE.etykietaPrawdy).toBe("Pracuje u nas codziennie");
-    expect(AI_OS_PAGE.systemy.length).toBeGreaterThanOrEqual(4);
+    expect(AI_OS_PAGE.systemy.map((s) => s.id)).toEqual([
+      "monitoring-645",
+      "asystent-poczty",
+      "straznik-finansow",
+    ]);
     expect(AI_OS_PAGE.bramkaZasady.length).toBeGreaterThanOrEqual(4);
 
     const aiOsText = bezTwardychSpacji(JSON.stringify(AI_OS_PAGE));
     expect(aiOsText).toContain("16 systemów");
     expect(aiOsText).toContain("6:45");
+    expect(aiOsText).toContain("0 postojów");
     expect(aiOsText).toContain("378 spraw");
     expect(aiOsText).toContain("842 testy");
     expect(aiOsText).toContain("130 operacji");
     expect(aiOsText).toContain("2 groszy");
-    expect(aiOsText).toContain("558 testów");
+    expect(aiOsText).not.toContain("uczciwaUwaga");
+    expect(aiOsText).not.toContain("ocena-procesu");
+    expect(aiOsText).not.toContain("research-sygnalow");
+    expect(aiOsText).not.toContain("0 odpowiedzi");
+    expect(aiOsText).not.toContain("13 wejść");
+    expect(aiOsText).not.toContain("nie zadziałało od razu");
   });
 
   it("contains exactly 4 honest X vs Y comparisons with flaws for BOTH options", () => {

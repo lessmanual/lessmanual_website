@@ -1,11 +1,11 @@
 import Link from "next/link";
+import { ArrowRight } from "@/components/site/Icons";
 import { Gwiazdki, LinkOpinii } from "@/components/home-v4/KartaOpinia";
 import { LinkMapyAI } from "@/components/home-v4/LinkMapyAI";
 import { LeadFormLazy } from "@/components/home/LeadFormLazy";
 import { OpenDetailsOnHash } from "@/components/home/OpenDetailsOnHash";
 import { HOME_V4, LICZBY_HERO, type Opinia } from "@/content/home-v4";
 import { NARZEDZIA, SCIEZKA_NARZEDZIA } from "@/content/narzedzia";
-import { PRZERWA, trwaPrzerwa } from "@/content/przerwa";
 import { LINKS } from "@/content/site";
 import { bezLamania, NAPISY_NOC } from "@/content/strona-noc";
 import { twardeSpacje } from "@/lib/twarde-spacje";
@@ -103,6 +103,14 @@ export function Wspolpraca() {
               </li>
             ))}
           </ol>
+        </div>
+        <div className={styles.przejsciaPasek} data-qa="wspolpraca-przejscia">
+          {w.przejscia.map((link) => (
+            <Link key={link.href} href={link.href} className={styles.przejsciePrzycisk}>
+              <span>{link.label}</span>
+              <ArrowRight size={18} />
+            </Link>
+          ))}
         </div>
         <p className={styles.odnosniki}>
           <Link href={w.linkJakPracujemy.href} data-qa="link-jak-pracujemy">
@@ -302,11 +310,6 @@ export function Formularz() {
           </h2>
           <p>{linia}</p>
           <p className={styles.stan}>{odpowiedz}</p>
-          {trwaPrzerwa() ? (
-            <p className={styles.przerwa} data-qa="przerwa">
-              {twardeSpacje(PRZERWA.zdanie)}
-            </p>
-          ) : null}
           {/* Zdjęcie przy słowach Bartka (Bartek 30.12): małe, bo duże jest na pierwszym ekranie. Ten sam plik co tam na telefonie. */}
           <div className={styles.odemnie} data-qa="formularz-osoba">
             <img src="/strona/bartek-640.webp" alt={HOME_V4.hero.plakatFilmu.alt} width={640} height={800} loading="lazy" />

@@ -8,6 +8,7 @@ import {
   LIMITY_KALKULATORA,
   PROG_CENOWY_ZASADA,
   TYPY_PROCESOW,
+  budujLinkDoFormularza,
   formatujLiczbe,
   formatujPln,
   obliczZwrot,
@@ -29,6 +30,7 @@ export function KalkulatorZwrotu() {
   );
 
   const wynik = obliczZwrot(wejscie);
+  const linkDoFormularza = budujLinkDoFormularza(wynik);
 
   function wybierzProces(procesId: TypProcesuId) {
     const proces = znajdzTypProcesu(procesId);
@@ -50,10 +52,10 @@ export function KalkulatorZwrotu() {
 
   const klasaWerdyktu =
     wynik.werdykt.kod === "ma_sens"
-      ? styles.werdyktMaSens
+      ? styles.werdyktCiemnyMaSens
       : wynik.werdykt.kod === "na_granicy"
-        ? styles.werdyktNaGranicy
-        : styles.werdyktNieTeraz;
+        ? styles.werdyktCiemnyNaGranicy
+        : styles.werdyktCiemnyNieTeraz;
 
   return (
     <div className={styles.kalkulatorUklad} data-qa="kalkulator-zwrotu">
@@ -62,8 +64,8 @@ export function KalkulatorZwrotu() {
           1. Wybierz proces i wpisz swoje liczby
         </h2>
         <p className={styles.panelOpis}>
-          Wybór procesu ustawia orientacyjne liczby startowe. Zmień je na
-          realne dane swojej firmy.
+          Każdy z pięciu procesów ma realistyczne liczby startowe dla firmy B2B.
+          Przesuń suwaki albo wpisz dokładne wartości z Twojego zespołu.
         </p>
 
         <div
@@ -71,7 +73,7 @@ export function KalkulatorZwrotu() {
           role="radiogroup"
           aria-label="Typ procesu do policzenia"
         >
-          {TYPY_PROCESOW.map((proces) => {
+          {TYPY_PROCESOW.map((proces, indeks) => {
             const wybrany = wynik.proces.id === proces.id;
             return (
               <button
@@ -79,9 +81,17 @@ export function KalkulatorZwrotu() {
                 type="button"
                 role="radio"
                 aria-checked={wybrany}
-                className={styles.procesPrzycisk}
+                className={`${styles.procesPrzycisk} ${indeks === 0 ? styles.procesGlowny : ""}`}
                 onClick={() => wybierzProces(proces.id)}
               >
+                <span className={styles.procesMeta}>
+                  <span className={styles.procesTag}>{proces.dzialEtykieta}</span>
+                  {indeks === 0 ? (
+                    <span className={styles.procesNajczestszy}>
+                      Najczęstszy start
+                    </span>
+                  ) : null}
+                </span>
                 <span className={styles.procesNazwa}>{proces.nazwa}</span>
                 <span className={styles.procesPodpis}>{proces.opis}</span>
               </button>
@@ -168,8 +178,8 @@ export function KalkulatorZwrotu() {
               className={styles.suwak}
             />
             <p className={styles.polePomoc}>
-              Policz każdą osobę, która regularnie przepisuje dane, sprawdza
-              skrzynkę albo odbiera te sprawy.
+              Policz każdą osobę, która regularnie szuka danych, przepisuje
+              dokumenty, składa raporty albo odbiera te zapytania.
             </p>
           </div>
 
@@ -210,9 +220,8 @@ export function KalkulatorZwrotu() {
               className={styles.suwak}
             />
             <p className={styles.polePomoc}>
-              Wartość startowa to wyłącznie orientacyjny koszt pracodawcy
-              (wynagrodzenie z narzutami i stanowiskiem). Edytuj ją pod realia
-              swojej firmy.
+              Wartość startowa to orientacyjny koszt pracodawcy (wynagrodzenie z
+              narzutami i stanowiskiem). Edytuj ją pod realia swojej firmy.
             </p>
           </div>
 
@@ -256,9 +265,8 @@ export function KalkulatorZwrotu() {
               className={styles.suwak}
             />
             <p className={styles.polePomoc}>
-              Dodatkowy czas na wyjaśnianie literówek, braków i pomyłek z
-              ręcznego przepisywania (ok.{" "}
-              {Math.round(wynik.godzinyPoprawekTygodniowo * 10) / 10} godz.
+              Dodatkowy czas na poprawianie błędów, duplikatów i ręcznych braków
+              (ok. {Math.round(wynik.godzinyPoprawekTygodniowo * 10) / 10} godz.
               tygodniowo).
             </p>
           </div>
@@ -266,103 +274,168 @@ export function KalkulatorZwrotu() {
       </section>
 
       <section
-        className={styles.panelWynik}
+        className={styles.panelWynikCiemny}
         aria-labelledby="kalkulator-wynik-h2"
         aria-live="polite"
       >
-        <div>
-          <span className={styles.etykietaSzacunku}>
-            Szacunek na Twoich danych (orientacyjny)
+        <div className={styles.wynikNaglowek}>
+          <span className={styles.etykietaSzacunkuCiemna}>
+            Szacunek na żywo (orientacyjny, założenie 70-80% odciążenia)
           </span>
-          <h2 id="kalkulator-wynik-h2" className={styles.panelTytul} style={{ marginTop: 12 }}>
-            2. Wynik dla procesu: {wynik.proces.skrot}
+          <h2 id="kalkulator-wynik-h2" className={styles.panelTytulCiemny}>
+            2. Ile kosztuje Cię dziś: {wynik.proces.skrot}
           </h2>
-          <p className={styles.panelOpis} style={{ marginBottom: 0 }}>
-            Przyjmujemy uczciwe założenie, że system przejmuje 70-80%
-            powtarzalnej pracy, a 20-30% zostaje po stronie człowieka na
-            zatwierdzanie wyjątków.
-          </p>
         </div>
 
-        <div className={styles.metrykiSiatka}>
-          <div className={styles.metryka}>
-            <span className={styles.metrykaNazwa}>
-              Miesięczny koszt ręcznej pracy
-            </span>
-            <span className={styles.metrykaLiczba}>
-              {formatujPln(wynik.kosztMiesiecznyPln)}
-            </span>
-            <span className={styles.metrykaDopisek}>
-              ok. {wynik.godzinyMiesiecznie} godz. miesięcznie (w tym poprawki)
-            </span>
-          </div>
-
-          <div className={`${styles.metryka} ${styles.metrykaWyrozniona}`}>
-            <span className={styles.metrykaNazwa}>
+        <div className={styles.glownaMetryka}>
+          <div className={styles.glownaMetrykaLewa}>
+            <span className={styles.metrykaNazwaCiemna}>
               Roczny koszt ręcznej pracy
             </span>
-            <span className={`${styles.metrykaLiczba} ${styles.metrykaMiedz}`}>
+            <span className={styles.glownaLiczba}>
               {formatujPln(wynik.kosztRocznyPln)}
             </span>
-            <span className={styles.metrykaDopisek}>
-              ok. {formatujLiczbe(wynik.godzinyRocznie)} godz. rocznie
+            <span className={styles.metrykaDopisekCiemny}>
+              Miesięcznie: {formatujPln(wynik.kosztMiesiecznyPln)} (ok.{" "}
+              {wynik.godzinyMiesiecznie} godz./mies. z poprawkami)
+            </span>
+          </div>
+          <div className={styles.dniRoboczeBox}>
+            <span className={styles.dniRoboczeLiczba}>
+              {formatujLiczbe(wynik.dniRoboczeRocznie)}
+            </span>
+            <span className={styles.dniRoboczeOpis}>
+              pełnych dni roboczych zespołu rocznie (
+              {formatujLiczbe(wynik.godzinyRocznie)} godz.)
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.metrykiSiatkaCiemna}>
+          <div className={`${styles.metrykaCiemna} ${styles.metrykaZwloka}`}>
+            <span className={styles.metrykaNazwaCiemna}>
+              Koszt każdego tygodnia zwłoki
+            </span>
+            <span className={`${styles.metrykaLiczbaCiemna} ${styles.liczbaMiedzJasna}`}>
+              {formatujPln(wynik.kosztTygodniaZwlokiPln)}
+            </span>
+            <span className={styles.metrykaDopisekCiemny}>
+              Tyle firma traci w każdym kolejnym tygodniu robienia tego ręcznie.
             </span>
           </div>
 
-          <div className={styles.metryka}>
-            <span className={styles.metrykaNazwa}>
-              Godziny rocznie do odzyskania (70-80%)
+          <div className={styles.metrykaCiemna}>
+            <span className={styles.metrykaNazwaCiemna}>
+              Odzyskany czas rocznie (70-80%)
             </span>
-            <span className={styles.metrykaLiczba}>
+            <span className={styles.metrykaLiczbaCiemna}>
               {formatujLiczbe(wynik.godzinyDoOdzyskaniaRocznieOd)}-
               {formatujLiczbe(wynik.godzinyDoOdzyskaniaRocznieDo)} godz.
             </span>
-            <span className={styles.metrykaDopisek}>
-              Szacunek na Twoich danych, z kontrolą człowieka nad wyjątkami.
+            <span className={styles.metrykaDopisekCiemny}>
+              To {formatujLiczbe(wynik.dniRoboczeDoOdzyskaniaOd)}-
+              {formatujLiczbe(wynik.dniRoboczeDoOdzyskaniaDo)} dni roboczych do
+              przesunięcia na rozwój firmy.
             </span>
           </div>
 
-          <div className={styles.metryka}>
-            <span className={styles.metrykaNazwa}>
-              Wartość odzyskanego czasu rocznie
-            </span>
-            <span className={styles.metrykaLiczba}>
-              {formatujPln(wynik.oszczednoscRocznaPlnOd)} -{" "}
-              {formatujPln(wynik.oszczednoscRocznaPlnDo)}
-            </span>
-            <span className={styles.metrykaDopisek}>
+          <div className={`${styles.metrykaCiemna} ${styles.metrykaPelna}`}>
+            <div className={styles.zwrotWiersz}>
+              <div>
+                <span className={styles.metrykaNazwaCiemna}>
+                  Wartość odzyskanego czasu rocznie (70-80%)
+                </span>
+                <span className={styles.metrykaLiczbaCiemna}>
+                  {formatujPln(wynik.oszczednoscRocznaPlnOd)} -{" "}
+                  {formatujPln(wynik.oszczednoscRocznaPlnDo)}
+                </span>
+              </div>
+              <div className={styles.zwrotBadge}>
+                <span className={styles.zwrotBadgeEtykieta}>
+                  Szacunkowy zwrot
+                </span>
+                <strong className={styles.zwrotBadgeWartosc}>
+                  {wynik.werdykt.szacowanyZwrotMiesiace}
+                </strong>
+              </div>
+            </div>
+            <span className={styles.metrykaDopisekCiemny}>
               Miesięcznie: {formatujPln(wynik.oszczednoscMiesiecznaPlnOd)} -{" "}
-              {formatujPln(wynik.oszczednoscMiesiecznaPlnDo)}
+              {formatujPln(wynik.oszczednoscMiesiecznaPlnDo)} przy progu wejścia
+              od kilkunastu tysięcy złotych netto.
             </span>
           </div>
         </div>
 
-        <div className={styles.czlowiekRamka}>
-          <strong>Gdzie zostaje człowiek:</strong>{" "}
-          {wynik.proces.gdzieZostajeCzlowiek}
+        <div
+          className={styles.podzialPracy}
+          data-qa="kalkulator-podzial-pracy"
+        >
+          <h3 className={styles.podzialTytul}>
+            Co dokładnie przejmuje system AI vs co zostaje u człowieka
+          </h3>
+          <ol className={styles.krokiAutomatuLista}>
+            {wynik.proces.krokiAutomatu.map((krok, idx) => (
+              <li key={krok} className={styles.krokAutomatuItem}>
+                <span className={styles.krokNumer} aria-hidden="true">
+                  0{idx + 1}
+                </span>
+                <span>{krok}</span>
+              </li>
+            ))}
+          </ol>
+          <div className={styles.granicaCzlowiekaBox}>
+            <span className={styles.granicaEtykieta}>
+              Granica decyzji człowieka
+            </span>
+            <p className={styles.granicaTekst}>
+              {wynik.proces.gdzieZostajeCzlowiek}
+            </p>
+          </div>
+          <Link
+            href={wynik.proces.linkModulu.href}
+            className={styles.linkModulu}
+          >
+            {wynik.proces.linkModulu.etykieta}
+            <ArrowRight className="lm-btn__arrow" />
+          </Link>
         </div>
 
-        <div className={`${styles.werdyktBox} ${klasaWerdyktu}`}>
-          <h3 className={styles.werdyktTytul}>{wynik.werdykt.tytul}</h3>
-          <p className={styles.werdyktTekst}>{wynik.werdykt.opis}</p>
-          <p className={styles.werdyktZwrot}>
+        <div className={`${styles.werdyktBoxCiemny} ${klasaWerdyktu}`}>
+          <h3 className={styles.werdyktTytulCiemny}>{wynik.werdykt.tytul}</h3>
+          <p className={styles.werdyktTekstCiemny}>{wynik.werdykt.opis}</p>
+          <p className={styles.werdyktZwrotCiemny}>
             {wynik.werdykt.orientacyjnyZwrot}
           </p>
         </div>
 
-        <p className={styles.polePomoc}>
+        <p className={styles.polePomocCiemna}>
           {PROG_CENOWY_ZASADA} Dokładną wycenę i zakres ustalamy dopiero po
           sprawdzeniu Twoich danych i programów na rozmowie.
         </p>
 
-        <div className={styles.ctaKolumna}>
-          <Link href="/#formularz" className="lm-btn lm-btn--primary">
-            Umów rozmowę z Bartkiem
-            <ArrowRight className="lm-btn__arrow" />
-          </Link>
-          <Link href="/demo" className="lm-btn lm-btn--secondary">
-            Zobacz klikalne demo
-          </Link>
+        <div className={styles.ctaBlok}>
+          <div className={styles.ctaKolumna}>
+            <Link
+              href={linkDoFormularza}
+              className="lm-btn lm-btn--primary"
+              data-qa="kalkulator-cta-rozmowa"
+            >
+              Omów ten wynik na rozmowie
+              <ArrowRight className="lm-btn__arrow" />
+            </Link>
+            <Link
+              href="/demo"
+              className={`lm-btn lm-btn--secondary ${styles.przyciskNaCiemnym}`}
+            >
+              Zobacz klikalne demo
+            </Link>
+          </div>
+          <p className={styles.ctaDopisek}>
+            Twój wynik ({wynik.proces.skrot},{" "}
+            {formatujPln(wynik.kosztRocznyPln)}/rok) dopisze się automatycznie w
+            formularzu, żebyśmy od razu rozmawiali na konkretnych liczbach.
+          </p>
         </div>
       </section>
     </div>

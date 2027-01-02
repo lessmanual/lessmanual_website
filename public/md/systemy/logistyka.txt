@@ -3,7 +3,7 @@
 > Systemy AI dla logistyki: odczyt dokumentów PZ, awizacje dostaw oraz giełdy TIMOCOM i Trans.eu. Sprawdzone w zakładzie recyklingu i spedycji.
 
 > Source: https://www.lessmanual.ai/systemy/logistyka
-> Generated: 2027-01-01T17:26:26.177Z
+> Generated: 2027-01-02T09:13:30.577Z
 
 ---
 

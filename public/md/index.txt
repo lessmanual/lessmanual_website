@@ -3,7 +3,7 @@
 > Automatyzacja AI dla firm 10-100 osób. Budujemy systemy etapami, odpowiadamy za efekt spisany przed startem i opiekujemy się nimi po wdrożeniu.
 
 > Source: https://www.lessmanual.ai/
-> Generated: 2027-01-01T17:26:23.643Z
+> Generated: 2027-01-02T09:13:28.083Z
 
 ---
 
@@ -112,11 +112,11 @@ Sprzedaż
 
 ### Klienci z powodem do rozmowy
 
-**Efekt:** Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi)
+**Efekt:** Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu. [Zobacz opis systemu](https://www.lessmanual.ai/systemy/sprzedaz/okazje-sprzedazowe-i-przetargi)
 
 System codziennie sprawdza rejestry, przetargi, ogłoszenia i strony firm pod sygnały z profilu Twojego klienta.
 
-Działa w zakładzie recyklingu od 19.10.2026
+Działa codziennie od 12.10.2026
 
 #### Czego nie zrobi
 
@@ -178,10 +178,14 @@ Klienci w kółko pytają o to samo, a na Twojej stronie nie ma o tym ani słowa
 Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.
 
 -   [**330** dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania. Zakład recyklingu, 23.04-11.12.2026. Logistyka: obejrzyj film](https://www.lessmanual.ai/#system-logistyka)
--   [**310** spraw sprzedażowych i przetargów w jednym panelu handlowców. Zakład recyklingu, 29.09-29.12.2026. Sprzedaż: obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
+-   [**967** firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu. Od 12 października do 11 grudnia 2026. Sprzedaż: obejrzyj film](https://www.lessmanual.ai/#system-sprzedaz)
 -   [**9 843** kliknięć z Google z wpisów opublikowanych w sklepie w 2026 roku. Sklep z oświetleniem LED, odczyt 29.12.2026. Marketing: obejrzyj film](https://www.lessmanual.ai/#system-marketing)
 -   **8** systemów uruchomiliśmy u jednego klienta w dwóch spółkach. Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026.
 
+
+[Zobacz 6 wdrożeń](https://www.lessmanual.ai/wdrozenia)
+
+[Sprawdź klikalne demo](https://www.lessmanual.ai/demo)
 
 ![Sortownia: koperty, telefony, dokumenty i paczki rozjeżdżają się na pięć torów](https://www.lessmanual.ai/strona/sortownia-1920.webp)
 
@@ -219,6 +223,10 @@ Wzory dokumentów, dane przykładowe
 
     **Ty:** spotkanie raz na kwartał i decyzja.
 
+
+[Zobacz, od czego zależy koszt systemu AI](https://www.lessmanual.ai/ile-kosztuje-system-ai)
+
+[Policz koszt ręcznej pracy w kalkulatorze](https://www.lessmanual.ai/narzedzia/kalkulator-zwrotu)
 
 [Jak pracujemy: czas wdrożenia, model AI, dane i programy](https://www.lessmanual.ai/jak-pracujemy)
 
@@ -332,12 +340,10 @@ Obietnica dotyczy efektu zapisanego przed startem i mierzonego tak, jak go zapis
 
 7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
-Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
-
-Od 24 grudnia do 6 stycznia Bartek ma przerwę. Zgłoszenia z tego czasu czyta od 7 stycznia i odpisuje w ciągu 1 dnia roboczego.
+Po 7 pytaniach od razu wybierasz termin rozmowy w kalendarzu, a nasz system w kilka minut wysyła Ci potwierdzenie i krótkie podsumowanie Twojego zgłoszenia. Rozmowę prowadzę osobiście. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
 ![Bartłomiej Chudzik, założyciel LessManual](https://www.lessmanual.ai/strona/bartek-640.webp)
 
-Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
+Jestem Bartek, założyciel LessManual. Przez 8 lat pracowałem od środka w operacjach firm logistycznych i produkcyjnych, więc znam codzienny chaos w mailach, arkuszach i zleceniach. Dziś z moim zespołem buduję systemy AI, które zdejmują to z ludzi: od paneli sprzedaży, na których codziennie pracuje ponad 50 handlowców, po automaty wpisujące dokumenty prosto do ERP. Pierwszą rozmowę prowadzę osobiście.
 
 Jeśli nic nie pasuje, zaznacz „Inne” i dopisz swoje.

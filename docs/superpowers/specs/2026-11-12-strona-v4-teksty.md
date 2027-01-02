@@ -16,14 +16,29 @@ Jak czytać: „limit” i „długość” to znaki ze spacjami, długość pol
 
 ## 1. Nawigacja
 
-Miejsce: Nagłówek → pozycje menu · limit 15 zn. na pozycję · najdłuższy punkt 14 zn. · 18.12 (lejek wariant B)
+Miejsce: Nagłówek → pozycje menu · 02.01.2027 (6 pozycji + rozwijane listy)
 
 - Systemy
-- Współpraca
-- Opinie
-- Pytania
-- Sprawdź swoją pracę
+- Wdrożenia
+- Demo i narzędzia
+- Ile kosztuje AI
+- Porównania
 - Blog
+
+Miejsce: Nagłówek → podpozycje rozwijanych list · 02.01.2027
+
+- Logistyka
+- Operacje
+- Sprzedaż
+- Recepcja
+- Marketing
+- Wszystkie systemy
+- 6 wdrożeń u klientów
+- Jak pracujemy na co dzień (AI-OS)
+- Klikalne demo
+- Kalkulator zwrotu
+- Sprawdź swoją pracę
+- Prompty z rolek
 
 Notatka: 18.12 „Sprawdź proces” prowadzi do oceny jednego procesu (`ocena.lessmanual.ai/?z=menu`), decyzja Bartka „wariant B” (plan `materialy/cso/lejek-strona-ocena-2026-12-18/REVIEW.md` w AI-OS).
 
@@ -154,17 +169,17 @@ Miejsce: Sekcja pod systemami → liczby z wdrożeń, opis · 30.12
 
 Liczby z systemów, które pracują u klientów. Kliknij kafel z działem, żeby zobaczyć system na filmie.
 
-Miejsce: Sekcja pod systemami → kafle, opis pod liczbą (330, 310, 9 843, 8) · 31.12
+Miejsce: Sekcja pod systemami → kafle, opis pod liczbą (330, 967, 9 843, 8) · 02.01.2027
 
 - dokumentów przyjęcia (1 019 pozycji) wpisanych bez przepisywania
-- spraw sprzedażowych i przetargów w jednym panelu handlowców
+- firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu
 - kliknięć z Google z wpisów opublikowanych w sklepie w 2026 roku
 - systemów uruchomiliśmy u jednego klienta w dwóch spółkach
 
-Miejsce: Sekcja pod systemami → kafle, źródło · 31.12
+Miejsce: Sekcja pod systemami → kafle, źródło · 02.01.2027
 
 - Zakład recyklingu, 23.04-11.12.2026
-- Zakład recyklingu, 29.09-29.12.2026
+- Od 12 października do 11 grudnia 2026
 - Sklep z oświetleniem LED, odczyt 29.12.2026
 - Zakład recyklingu i spółka transportowa, XII 2025 - XII 2026
 
@@ -448,9 +463,9 @@ Miejsce: Sprzedaż → karta 1 → tytuł nad filmem · 09.12 (TEKSTY-PANELI-V2)
 
 Klienci z powodem do rozmowy
 
-Miejsce: Sprzedaż → karta 1 → plakietka · 31.12 (Katalog Prawdy CSO)
+Miejsce: Sprzedaż → karta 1 → plakietka · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
-Działa w zakładzie recyklingu od 19.10.2026
+Działa codziennie od 12.10.2026
 
 Miejsce: Sprzedaż → karta 1 → Problem · 09.12 (TEKSTY-PANELI-V2)
 
@@ -494,17 +509,17 @@ Miejsce: Sprzedaż → karta 2 → zakładki przykładu · limit 22 zn. · najd�
 - Rejestr firm
 - Ogłoszenie o pracę
 
-Miejsce: Sprzedaż → karta 2 → plakietka · 31.12 (Katalog Prawdy CSO)
+Miejsce: Sprzedaż → karta 2 → plakietka · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
-Działa w zakładzie recyklingu od 19.10.2026
+Działa codziennie u klienta pod NDA od 12.10.2026
 
 Miejsce: Sprzedaż → karta 2 → plakietka wspólna · limit 60 zn. · długość 32 zn.
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 31.12 (Katalog Prawdy CSO)
+Miejsce: Sprzedaż → karta 2 → drugi dowód pod przykładem · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
-Od 19.10 do 29.12.2026 system przekazał handlowcom 182 sygnały z firm, a bot przetargowy 96 przetargów (od 04.09.2026). Wszystkie 310 spraw trafiają do jednego panelu handlowców.
+Do 11.12.2026 system dał handlowcom 967 firm, a ponad 50 osób pracuje na nich w jednym panelu. Podobny bot szuka przetargów dla zakładu recyklingu.
 
 Notatka: liczby z Katalogu Prawdy CSO (31.12.2026, wyłącznie Karat).
 
@@ -675,9 +690,9 @@ Miejsce: Logistyka → karta 2 → plakietka wspólna · limit 60 zn. · długo�
 
 Działa u klientów, dane przykładowe
 
-Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · 31.12 (Katalog Prawdy CSO)
+Miejsce: Logistyka → karta 2 → drugi dowód pod przykładem · 02.01.2027 (pisemna zgoda Arka 15.12.2026)
 
-W archiwum korespondencji system przyjął 25 pism (17 zapisał w pełni automatycznie) i odrzucił 6 duplikatów (20.10-29.12.2026).
+U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.
 
 Miejsce: Logistyka → karta 3 → fragment opinii w wyglądzie Google · 1:1, jedno zdanie · długość 88 zn.
 
@@ -927,22 +942,22 @@ Miejsce: Formularz → linia pod H2 · limit 120 zn. · długość 112 zn. · zm
 
 7 krótkich pytań. Po nich wybierasz termin rozmowy z Bartkiem albo Bartek odpisuje Ci mailem, a po rozmowie dostajesz na piśmie pierwszy krok z ceną.
 
-Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · limit 80 zn. · długość 56 zn. · nowe 08.12 (R1)
+Miejsce: Formularz → zdanie o czasie odpowiedzi pod linią · 02.01.2027 (decyzja Bartka)
 
-Pierwszą odpowiedź dostajesz mailem w kilka minut, a Bartek odzywa się osobiście w ciągu 1 dnia roboczego. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
+Po 7 pytaniach od razu wybierasz termin rozmowy w kalendarzu, a nasz system w kilka minut wysyła Ci potwierdzenie i krótkie podsumowanie Twojego zgłoszenia. Rozmowę prowadzę osobiście. Przyjmujemy maksymalnie 4 nowe firmy miesięcznie.
 
 Miejsce: Formularz → imię i rola pod zdjęciem · bez zmian · najdłuższy punkt 21 zn.
 
 - Bartłomiej Chudzik
 - Założyciel LessManual
 
-Miejsce: Formularz → opis przy zdjęciu, pierwsza osoba (rekomendowany) · limit 300 zn. · długość 259 zn.
+Miejsce: Formularz → opis przy zdjęciu, pierwsza osoba (rekomendowany) · 02.01.2027 (decyzja Bartka)
 
-Jestem Bartek, założyciel LessManual. Od 2017 do 2025 roku organizowałem transport w firmach logistycznych i produkcyjnych, od dyspozytora po specjalistę. Dlatego zaczynam od Twojego procesu i liczb. Pierwszą rozmowę prowadzę sam i sam spisuję po niej zakres.
+Jestem Bartek, założyciel LessManual. Przez 8 lat pracowałem od środka w operacjach firm logistycznych i produkcyjnych, więc znam codzienny chaos w mailach, arkuszach i zleceniach. Dziś z moim zespołem buduję systemy AI, które zdejmują to z ludzi: od paneli sprzedaży, na których codziennie pracuje ponad 50 handlowców, po automaty wpisujące dokumenty prosto do ERP. Pierwszą rozmowę prowadzę osobiście.
 
-Miejsce: Formularz → opis przy zdjęciu, trzecia osoba (zamiennik) · limit 300 zn. · długość 153 zn.
+Miejsce: Formularz → opis przy zdjęciu, trzecia osoba (zamiennik) · 02.01.2027
 
-Od 2017 do 2025 roku pracował w transporcie i logistyce, od dyspozytora po specjalistę. Każdą pierwszą rozmowę prowadzi sam i sam spisuje po niej zakres.
+Przez 8 lat pracował od środka w operacjach firm logistycznych i produkcyjnych. Dziś ze swoim zespołem buduje systemy AI, które zdejmują ręczną pracę z ludzi, a pierwszą rozmowę prowadzi osobiście.
 
 Notatka: zamiast „Przez 8 lat” z S4, bo `context/profil.md` daje 2017-2025 z przerwą (Raben 2017-2018, Saint-Gobain 2020-2022, Mondi 2022-2025). Napis „Dane i kod są Twoje” pod opisem znika; ta treść jest w karcie Dane i kod.
 

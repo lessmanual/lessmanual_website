@@ -380,9 +380,6 @@ export function AiOsView({ page }: { page: AiOsPageData }) {
                       <li key={liczba}>{liczba}</li>
                     ))}
                   </ul>
-                  <p className={styles.aiosUwaga}>
-                    <strong>Uczciwa uwaga:</strong> {sys.uczciwaUwaga}
-                  </p>
                 </li>
               ))}
             </ul>

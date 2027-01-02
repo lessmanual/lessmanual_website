@@ -20,7 +20,7 @@ export function SiteHeader({ naZdjeciu = false }: { naZdjeciu?: boolean }) {
           <Logo height={30} variant="dark" />
         </Link>
         <nav className={styles.linki} aria-label="Główna nawigacja">
-          <SiteHeaderLinki className={styles.link} />
+          <SiteHeaderLinki wariant="desktop" />
         </nav>
         <a href={LINKS.form} className={styles.goraCta} data-qa="naglowek-umow">
           {nav.przycisk}
@@ -35,7 +35,7 @@ export function SiteHeader({ naZdjeciu = false }: { naZdjeciu?: boolean }) {
             }
           >
             <nav aria-label="Menu na telefonie" data-qa="menu-lista">
-              <SiteHeaderLinki className={styles.linkMenu} />
+              <SiteHeaderLinki wariant="mobile" />
             </nav>
           </SiteHeaderMenu>
         </div>

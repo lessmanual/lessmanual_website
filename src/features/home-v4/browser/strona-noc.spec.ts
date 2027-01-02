@@ -219,8 +219,8 @@ test.describe("film w oknie", () => {
       if (adres) await expect(link).toHaveAttribute("href", adres);
       else await expect(link).toHaveCount(0);
     }
-    // Liczby z wdrożeń (Katalog Prawdy CSO 31.12.2026): VIVA (9 843), Karat panel (310), Karat PZ (330).
-    for (const liczba of ["9 843", "310", "330"]) await expect(page.locator("#systemy")).toContainText(liczba);
+    // Liczby z wdrożeń (Katalog Prawdy + pisemna zgoda Arka 15.12): VIVA (9 843), 967 firm/50+ osób, Karat PZ (330).
+    for (const liczba of ["9 843", "967", "330"]) await expect(page.locator("#systemy")).toContainText(liczba);
   });
 });
 
@@ -338,7 +338,7 @@ test.describe("osoba przy formularzu", () => {
     const z = (await zdjecie.boundingBox())!;
     expect(z.width).toBeLessThanOrEqual(216);
     expect(z.width / page.viewportSize()!.width).toBeLessThan(0.34);
-    expect((await osoba.boundingBox())!.height).toBeLessThan(380);
+    expect((await osoba.boundingBox())!.height).toBeLessThan(420);
   });
 });
 

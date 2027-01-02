@@ -85,7 +85,6 @@ export type SystemAiOs = {
   rytm: string;
   coRobi: string;
   liczby: readonly string[];
-  uczciwaUwaga: string;
 };
 
 export type AiOsPageData = {
@@ -746,21 +745,21 @@ const AI_OS_RAW: AiOsPageData = {
   url: `${SITE_URL}/ai-os-jak-pracujemy-codziennie`,
   metaTitle: "AI-OS w LessManual: jak pracujemy codziennie | LessManual",
   metaDescription:
-    "Jak nasze systemy AI pracują codziennie: monitoring 16 systemów o 6:45, poczta 378 spraw (842 testy), finanse 130 operacji do 2 gr, ocena 558 testów.",
+    "Jak nasze systemy AI pracują codziennie: monitoring 16 systemów o 6:45 (0 postojów), poczta 378 spraw (842 testy) i finanse 130 operacji do 2 gr.",
   okruszek: "AI-OS na co dzień",
   etykietaPrawdy: "Pracuje u nas codziennie",
   h1: "AI-OS w LessManual: jak nasze systemy pracują codziennie w firmie",
   pierwsze50Slow:
-    "W LessManual codziennie pracują nasze własne systemy AI: poranny monitoring 16 systemów o 6:45, asystent poczty obsługujący 378 spraw (842 testy), strażnik finansów wczytujący 130 operacji bankowych do 2 groszy oraz system oceny procesu (558 testów). Żaden mail ani wdrożenie nie wychodzi bez zatwierdzenia człowieka.",
+    "W LessManual codziennie pracują nasze własne systemy AI: poranny monitoring 16 systemów o 6:45 (0 postojów), asystent poczty obsługujący 378 spraw (842 testy) oraz strażnik finansów wczytujący 130 operacji bankowych ze zgodnością do 2 groszy. Żaden mail ani wdrożenie nie wychodzi bez zatwierdzenia człowieka.",
   kluczoweLiczby: [
     { wartosc: "16 systemów", etykieta: "skanowanych codziennie rano o 6:45", okres: "odczyt 29.12.2026" },
     { wartosc: "378 spraw", etykieta: "w asystencie poczty (842 testy automatyczne)", okres: "grudzień 2026" },
     { wartosc: "130 operacji", etykieta: "bankowych ze zgodnością do 2 groszy", okres: "01.11 - 29.12.2026" },
-    { wartosc: "558 testów", etykieta: "w systemie oceny procesu (90/90 trafności)", okres: "grudzień 2026" },
+    { wartosc: "0 postojów", etykieta: "w porannym monitoringu i 21/21 testów blokad", okres: "odczyt 29.12.2026" },
   ],
   systemyNaglowek: "Co dokładnie pracuje u nas każdego dnia",
   systemyWstep:
-    "Zanim zaproponujemy klientowi rozwiązanie, sami pracujemy na tych samych zasadach: twarde testy, poranna kontrola i zero akcji bez bramki człowieka. Poniżej liczby z naszych własnych logów z grudnia 2026, razem z tym, co nie zadziałało od razu.",
+    "Zanim zaproponujemy klientowi rozwiązanie, sami pracujemy na tych samych zasadach: twarde testy, poranna kontrola i zero akcji bez bramki człowieka. Poniżej liczby z naszych własnych logów z grudnia 2026.",
   systemy: [
     {
       id: "monitoring-645",
@@ -773,8 +772,6 @@ const AI_OS_RAW: AiOsPageData = {
         "21/21 zaliczonych testów blokad bezpieczeństwa",
         "Rachunek wydzielonej chmury wewnętrznych systemów: 4,50 USD za okres 1-29.12.2026",
       ],
-      uczciwaUwaga:
-        "Monitoring nie zapobiega zmianie układu cudzej strony internetowej czy chwilowej awarii zewnętrznego urzędu, ale wyłapuje problem rano, zanim zauważy go użytkownik.",
     },
     {
       id: "asystent-poczty",
@@ -787,8 +784,6 @@ const AI_OS_RAW: AiOsPageData = {
         "842 testy automatyczne pilnujące logiki (odczyt 29.12.2026)",
         "0 błędów w logach po poprawce limitu tokenów z 29.12.2026",
       ],
-      uczciwaUwaga:
-        "System nigdy nie wysyła maili sam. Szkice dla części korespondencji celowo ograniczyliśmy 28 grudnia, żeby nie płacić za podpowiedzi tam, gdzie właściciel i tak odpisuje w dwóch zdaniach.",
     },
     {
       id: "straznik-finansow",
@@ -801,34 +796,6 @@ const AI_OS_RAW: AiOsPageData = {
         "Zgodność wyliczeń do 2 groszy z niezależnym ręcznym przeliczeniem",
         "0 błędów w logach i oba alarmy kontrolne na zielono (29.12.2026)",
       ],
-      uczciwaUwaga:
-        "Plik wyciągu z banku wrzuca ręcznie właściciel. Ze względów bezpieczeństwa nie dajemy żadnemu automatowi bezpośredniego logowania do bankowości firmowej.",
-    },
-    {
-      id: "ocena-procesu",
-      nazwa: "System oceny procesu przed rozmową",
-      rytm: "Dostępny publicznie 24/7",
-      coRobi:
-        "Pozwala właścicielowi firmy opisać w czterech polach jedną powtarzalną pracę i bez podawania maila sprawdzić, czy lepiej użyć AI, prostszych reguł, czy zostawić zadanie człowiekowi.",
-      liczby: [
-        "558 testów automatycznych sprawdzających stabilność i odpowiedzi",
-        "90/90 trafności w testach kwalifikacji przypadków",
-      ],
-      uczciwaUwaga:
-        "Uczciwy wynik biznesowy na koniec grudnia: technicznie działa bez błędów, ale na osobnej subdomenie zebrał tylko 13 wejść i 1 wypełnioną ocenę w 7 dni (0 kontaktów), dlatego przenosimy go prosto pod główną domenę z linkiem do kalendarza.",
-    },
-    {
-      id: "research-sygnalow",
-      nazwa: "Automat szukania zmian w firmach",
-      rytm: "Poranny skan z twardym limitem",
-      coRobi:
-        "Wyszukuje publiczne sygnały zmian w firmach (ogłoszenia o pracę, zmiany w zarządzie, nowe oddziały), odsiewa niepasujące podmioty i przygotowuje karty do ręcznej decyzji przed jakimkolwiek kontaktem.",
-      liczby: [
-        "1 323 testy automatyczne (stan 29.12.2026)",
-        "657 przeanalizowanych firm i 77 zatwierdzonych wiadomości (0 odbić) w oknie 14-23.12.2026",
-      ],
-      uczciwaUwaga:
-        "Uczciwy wynik: 0 odpowiedzi z 77 wysłanych wiadomości. Od 24 grudnia wstrzymaliśmy wysyłkę do czasu poprawy treści. Nie pokazujemy go jako maszynki do leadów, tylko jako dowód, że potrafimy zbudować odsiew danych i wyłączyć to, co nie dowozi zwrotu.",
     },
   ],
   bramkaNaglowek: "Zasada bramki człowieka: na czym nigdy nie oszczędzamy",

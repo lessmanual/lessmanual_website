@@ -420,6 +420,42 @@
   }
 }
 
+/* Widoczne przejścia z treści strony głównej (pod Efektami i we Współpracy). */
+.przejsciaPasek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 32px;
+}
+
+.przejsciePrzycisk {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--noc);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--noc);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s,
+    color 0.16s;
+}
+
+@media (hover: hover) {
+  .przejsciePrzycisk:hover {
+    background: var(--noc);
+    border-color: var(--noc);
+    color: #fff;
+  }
+}
+
 /* Głos klienta i liczby */
 .glos .ramka {
   display: grid;

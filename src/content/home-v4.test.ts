@@ -356,3 +356,68 @@ describe("pliki filmów", () => {
     expect(FILM_HERO.napisy && istnieje(FILM_HERO.napisy)).toBe(true);
   });
 });
+
+describe("poprawki 02.01.2027: menu 6 pozycji, kafel 967, formularz, bio i przejścia", () => {
+  it("górne menu ma 6 pozycji z rozwijanymi listami Systemy, Wdrożenia oraz Demo i narzędzia", () => {
+    expect(HOME_V4.nav.pozycje.map((p) => bezTwardychSpacji(p.label))).toEqual([
+      "Systemy",
+      "Wdrożenia",
+      "Demo i narzędzia",
+      "Ile kosztuje AI",
+      "Porównania",
+      "Blog",
+    ]);
+    const [systemy, wdrozenia, demo] = HOME_V4.nav.pozycje;
+    expect("podpozycje" in systemy ? systemy.podpozycje.map((s) => s.href) : []).toEqual([
+      "/systemy/logistyka",
+      "/systemy/operacje",
+      "/systemy/sprzedaz",
+      "/systemy/recepcja",
+      "/systemy/marketing",
+      "/systemy",
+    ]);
+    expect("podpozycje" in wdrozenia ? wdrozenia.podpozycje.map((s) => s.href) : []).toEqual([
+      "/wdrozenia",
+      "/ai-os-jak-pracujemy-codziennie",
+    ]);
+    expect("podpozycje" in demo ? demo.podpozycje.map((s) => s.href) : []).toEqual([
+      "/demo",
+      "/narzedzia/kalkulator-zwrotu",
+      "/narzedzia/ocena",
+      "/narzedzia",
+    ]);
+  });
+
+  it("kafel 967 i zdania zaakceptowane przez Arka stoją bez nazwy klienta i bez branży", () => {
+    const kafel967 = HOME_V4.efekty.kafle[1];
+    expect(kafel967.liczba).toBe("967");
+    expect(bezTwardychSpacji(kafel967.tekst)).toBe(
+      "firm z powodem do rozmowy dla handlowców, a ponad 50 osób pracuje na nich w jednym panelu",
+    );
+    expect(bezTwardychSpacji(kafel967.zrodlo)).toBe("Od 12 października do 11 grudnia 2026");
+    expect(bezTwardychSpacji(HOME_V4.dzialy.lista.sprzedaz.karty[0].plakietka)).toBe("Działa codziennie od 12.10.2026");
+    expect(bezTwardychSpacji(HOME_V4.dzialy.lista.sprzedaz.karty[1].drugiDowod)).toContain("967 firm");
+    expect(bezTwardychSpacji(HOME_V4.dzialy.lista.logistyka.karty[1].drugiDowod)).toBe(
+      "U klientów system porządkuje też całe archiwa, w tym liczące tysiące plików: każdy plik dostaje nazwę i swoje miejsce.",
+    );
+  });
+
+  it("sekcje Efekty i Współpraca mają widoczne przejścia do wdrożeń, demo, kosztów i kalkulatora", () => {
+    expect(HOME_V4.efekty.przejscia.map((l) => l.href)).toEqual(["/wdrozenia", "/demo"]);
+    expect(HOME_V4.wspolpraca.przejscia.map((l) => l.href)).toEqual([
+      "/ile-kosztuje-system-ai",
+      "/narzedzia/kalkulator-zwrotu",
+    ]);
+  });
+
+  it("formularz ma nowy tekst bez 1 dnia roboczego oraz nowy opis Bartka", () => {
+    const odp = bezTwardychSpacji(HOME_V4.formularz.odpowiedz);
+    expect(odp).not.toContain("1 dnia roboczego");
+    expect(odp).toContain("Po 7 pytaniach od razu wybierasz termin rozmowy w kalendarzu");
+    expect(odp).toContain("Rozmowę prowadzę osobiście.");
+    const bio = bezTwardychSpacji(HOME_V4.formularz.opis);
+    expect(bio).not.toContain("organizowałem transport");
+    expect(bio).toContain("Przez 8 lat pracowałem od środka w operacjach firm logistycznych i produkcyjnych");
+    expect(bio).toContain("ponad 50 handlowców");
+  });
+});

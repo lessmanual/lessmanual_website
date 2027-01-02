@@ -20,11 +20,11 @@ import {
 
 const SCIEZKA = "/narzedzia/kalkulator-zwrotu";
 const URL_STRONY = `${SITE_URL}${SCIEZKA}`;
-const DATA_PUBLIKACJI = "2027-01-01";
+const DATA_PUBLIKACJI = "2027-01-02";
 
 const H1 = "Kalkulator zwrotu z automatyzacji AI: policz na liczbach swojej firmy";
 const PIERWSZE_50_SLOW =
-  "Wpisz liczbę godzin tygodniowo spędzanych na ręcznej pracy, liczbę osób, średni koszt godziny zespołu oraz udział poprawek, żeby policzyć orientacyjny koszt ręcznej pracy i zwrot z wdrożenia systemu AI. Kalkulator liczy ostrożny wariant (przejęcie 70-80% powtarzalnej pracy, nie 100%) i pokazuje, przy jakiej skali wdrożenie ma sens ekonomiczny.";
+  "Wybierz jeden z pięciu codziennych procesów B2B i wpisz realne liczby swojego zespołu, żeby policzyć roczny koszt ręcznej pracy w złotych i pełnych dniach roboczych oraz koszt każdego tygodnia zwłoki. Kalkulator przyjmuje ostrożne założenie 70-80% odciążenia i od razu pokazuje, co przejmuje system, a gdzie zostaje człowiek.";
 
 const FAQ = [
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Dlaczego kalkulator zakłada przejęcie 70-80% pracy, a nie 100%?",
     a: "W prawdziwej firmie zawsze trafiają się wyjątki: nieczytelny skan, brak kodu towaru albo nietypowa prośba klienta. System bierze powtarzalną większość, a człowiek zatwierdza wyjątki i kluczowe decyzje.",
+  },
+  {
+    q: "Co dzieje się po kliknięciu „Omów ten wynik na rozmowie”?",
+    a: "Przechodzisz prosto do formularza na stronie głównej z wstępnie dopasowanym obszarem i krótkim podsumowaniem wyliczenia w polu opisu. Możesz je dowolnie doprecyzować przed wysłaniem.",
   },
   {
     q: "Ile kosztuje wdrożenie pierwszego systemu AI?",
@@ -48,7 +52,7 @@ const FAQ = [
 export const metadata: Metadata = pageMetadata({
   title: "Kalkulator zwrotu z automatyzacji AI | LessManual",
   description:
-    "Policz miesięczny i roczny koszt ręcznej pracy oraz liczbę godzin do odzyskania. Uczciwy kalkulator z założeniem 70-80% automatyzacji i kontrolą człowieka.",
+    "Policz roczny koszt ręcznej pracy w PLN i dniach roboczych oraz koszt każdego tygodnia zwłoki. 5 procesów B2B, założenie 70-80% odciążenia i kontrola człowieka.",
   path: SCIEZKA,
 });
 
@@ -105,11 +109,12 @@ export default function KalkulatorZwrotuPage() {
             </h2>
             <div className={narzedziaStyles.wzoryLista}>
               <article className={narzedziaStyles.wzorKarta}>
-                <h3>1. Czas pracy z poprawkami</h3>
+                <h3>1. Czas, dni robocze i tydzień zwłoki</h3>
                 <p>
-                  Mnożymy godziny tygodniowo przez liczbę osób i dodajemy podany
-                  przez Ciebie udział czasu na poprawki. Miesiąc liczymy jako
-                  4,33 tygodnia, a rok jako 52 tygodnie.
+                  Mnożymy godziny tygodniowo przez liczbę osób i dodajemy udział
+                  czasu na poprawki. Rok to 52 tygodnie, pełny dzień roboczy to
+                  8 godzin, a koszt tygodnia zwłoki to roczny koszt dzielony
+                  przez 52.
                 </p>
               </article>
               <article className={narzedziaStyles.wzorKarta}>
