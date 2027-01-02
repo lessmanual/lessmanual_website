@@ -74,7 +74,9 @@ export function IndeksWdrozenView() {
             />
             <div className={styles.pasekMetadanych}>
               <span className={styles.etykietaPrawdy}>{WDROZENIA_INDEX.etykietaPrawdy}</span>
-              <p className={styles.metaTag}>6 zweryfikowanych przykładów produkcyjnych (2026)</p>
+              <p className={styles.metaTag}>
+                {CASE_STUDIES.length} zweryfikowanych przykładów produkcyjnych (2026)
+              </p>
             </div>
             <h1 className={styles.h1}>{WDROZENIA_INDEX.h1}</h1>
             <p className={styles.lead}>{WDROZENIA_INDEX.lead}</p>
@@ -194,7 +196,7 @@ export function SzczegolWdrozeniaView({ item }: { item: CaseStudyItem }) {
             <div className={styles.goraCta}>
               <PrzyciskRozmowy />
               <Link href={WDROZENIA_INDEX.path} className="lm-link">
-                Wszystkie 7 wdrożeń
+                Wszystkie {CASE_STUDIES.length} wdrożeń
               </Link>
             </div>
             <ul className={styles.kpiSiatka} aria-label="Kluczowe liczby wdrożenia">
@@ -318,7 +320,7 @@ export function SzczegolWdrozeniaView({ item }: { item: CaseStudyItem }) {
           tytul="Zobacz kolejne wdrożenia i porównania"
           linki={item.powiazane}
           wszystkieHref={WDROZENIA_INDEX.path}
-          wszystkieTekst="Wróć do wszystkich 7 wdrożeń"
+          wszystkieTekst={`Wróć do wszystkich ${CASE_STUDIES.length} wdrożeń`}
         />
       </main>
       <SiteFooter />
@@ -417,7 +419,7 @@ export function AiOsView({ page }: { page: AiOsPageData }) {
           tytul="Sprawdź dowody u klientów i nasze zasady"
           linki={page.powiazane}
           wszystkieHref={WDROZENIA_INDEX.path}
-          wszystkieTekst="Przejdź do wszystkich 7 wdrożeń"
+          wszystkieTekst={`Przejdź do wszystkich ${CASE_STUDIES.length} wdrożeń`}
         />
       </main>
       <SiteFooter />

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { bezTwardychSpacji } from "@/lib/twarde-spacje";
 import {
@@ -254,5 +256,15 @@ describe("Fala 2: 7 Case Studies, AI-OS i 4 porównania X vs Y", () => {
       expect(page.metaTitle).not.toContain("\u00A0");
       expect(page.metaDescription).not.toContain("\u00A0");
     }
+  });
+
+  it("nie ma na sztywno wpisanego starego licznika 6 wdrożeń/przykładów w WidokDowodow.tsx", () => {
+    const widok = fs.readFileSync(
+      path.join(process.cwd(), "src/components/fala2/WidokDowodow.tsx"),
+      "utf8",
+    );
+    expect(widok).not.toMatch(/6\s+(zweryfikowanych|wdrożeń|przykładów)/i);
+    expect(widok).not.toMatch(/Sześć\s+wdrożeń/i);
+    expect(widok).toContain("{CASE_STUDIES.length} zweryfikowanych przykładów produkcyjnych");
   });
 });
